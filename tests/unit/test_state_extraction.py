@@ -292,3 +292,84 @@ def test_louisiana_runoff_file_replaces_the_first_round(tmp_path: Path) -> None:
     three.write_text('Office,Parish,"A (DEM)","B (REP)","C (REP)"\n' + f'{office},"Winn","1","2","3"\n')
     with pytest.raises(ValueError, match="two candidates"):
         se.extract("LA", [three])
+
+
+_FL_HEADER = (
+    "ElectionDate\tPartyCode\tPartyName\tRaceCode\t{name}\tCountyCode\tCountyName\tJuris1num\tJuris2num\t"
+    "Precincts\tPrecinctsReporting\tCanNameLast\tCanNameFirst\tCanNameMiddle\tCanVotes\n"
+)
+
+
+def _fl_row(party: str, code: str, contest: str, county: str, juris: str, last: str, votes: int) -> str:
+    cells = ["11/03/2026", party, party, code, contest, county, county, juris, " ", "9", "9", last, "A", ""]
+    return "\t".join([*cells, str(votes)]) + "\n"
+
+
+def test_florida_extract_sums_counties_and_skips_other_offices(tmp_path: Path) -> None:
+    house = "Representative in Congress, District 2"
+    path = tmp_path / "20261103_ElecResultsFL.txt"
+    path.write_text(
+        _FL_HEADER.format(name="RaceName")
+        + _fl_row("REP", "USS", "United States Senator", "ALA", "   ", "Moody", 10)
+        + _fl_row("REP", "USS", "United States Senator", "BAK", "   ", "Moody", 5)
+        + _fl_row("DEM", "USS", "United States Senator", "ALA", "   ", "Nixon", 12)
+        + _fl_row("NPA", "USS", "United States Senator", "ALA", "   ", "Gillespie", 1)
+        + _fl_row("DEM", "USR", house, "BAY", "002", "Green", 7)
+        + _fl_row("REP", "USR", house, "BAY", "002", "Rogers", 9)
+        + _fl_row("WRI", "USR", house, "BAY", "002", "Someone", 2)
+        + _fl_row("REP", "GOV", "Governor and Lieutenant Governor", "BAY", "   ", "X", 99)
+    )
+    out = se.extract("FL", [path]).set_index("office")
+    assert (out.loc["us_senate", "dem_votes"], out.loc["us_senate", "rep_votes"]) == (12, 15)
+    assert out.loc["us_senate", "other_votes"] == 1 and out.loc["us_senate", "winner_party"] == "REPUBLICAN"
+    house_row = out.loc["us_house"]
+    assert (house_row.district_num, house_row.dem_votes, house_row.rep_votes, house_row.other_votes) == (
+        2,
+        7,
+        9,
+        2,
+    )
+
+
+def test_florida_extract_reads_the_2024_column_name_and_checks_the_district(tmp_path: Path) -> None:
+    old = tmp_path / "FL_2024.txt"
+    old.write_text(
+        _FL_HEADER.format(name="OfficeDesc")
+        + _fl_row("DEM", "USR", "United States Representative", "BAY", "020", "A", 4)
+        + _fl_row("REP", "USR", "United States Representative", "BAY", "020", "B", 3)
+    )
+    assert se.extract("FL", [old]).iloc[0].district_num == 20
+    bad = tmp_path / "bad.txt"
+    bad.write_text(
+        _FL_HEADER.format(name="RaceName")
+        + _fl_row("DEM", "USR", "Representative in Congress, District 3", "BAY", "004", "A", 4)
+    )
+    with pytest.raises(ValueError, match="disagrees"):
+        se.extract("FL", [bad])
+    twice = tmp_path / "twice.txt"
+    row = _fl_row("DEM", "USR", "Representative in Congress, District 3", "BAY", "003", "A", 4)
+    twice.write_text(_FL_HEADER.format(name="RaceName") + row + row)
+    with pytest.raises(ValueError, match="listed twice"):
+        se.extract("FL", [twice])
+
+
+def test_an_unopposed_certified_race_with_no_votes_is_not_a_reconciliation_failure() -> None:
+    extracted = pd.DataFrame(
+        [{"office": "us_house", "district_num": 1, "dem_votes": 10, "rep_votes": 20, "other_votes": 0}]
+    )
+    certified = pd.DataFrame(
+        {
+            "state_po": "FL",
+            "cycle": 2024,
+            "office": "us_house",
+            "race_id": ["a_gen", "b_gen", "c_gen"],
+            "district_num": [1, 20, 21],
+            "dem_votes": [10, None, 50],
+            "rep_votes": [20, None, 60],
+            "uncontested_flag": [False, True, False],
+        }
+    )
+    rec = se.reconcile(extracted, certified, state="FL", cycle=2024).set_index("district_num")
+    assert rec.loc[20, "status"] == "unopposed_no_votes" and rec.loc[21, "status"] == "missing_in_extract"
+    assert not se.summarize(rec.reset_index())["passed"]
+    assert se.summarize(rec.reset_index().query("district_num != 21"))["passed"]

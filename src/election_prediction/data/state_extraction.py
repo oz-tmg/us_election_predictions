@@ -189,7 +189,11 @@ def reconcile(extracted: pd.DataFrame, race_results: pd.DataFrame, *, state: str
         if r["_merge"] == "left_only":
             row["status"] = "extra_in_extract"
         elif r["_merge"] == "right_only":
-            row["status"] = "missing_in_extract"
+            # An unopposed race certified with no votes cast (Florida keeps unopposed
+            # candidates off the ballot) has nothing for a results file to reproduce.
+            no_votes = not (float(r["dem_votes_cert"]) or float(r["rep_votes_cert"]))
+            unopposed = bool(r["uncontested_flag"]) and no_votes
+            row["status"] = "unopposed_no_votes" if unopposed else "missing_in_extract"
         else:
             d_ext, d_cert, r_ext, r_cert = (
                 float(r[k]) for k in ("dem_votes_ext", "dem_votes_cert", "rep_votes_ext", "rep_votes_cert")
@@ -205,7 +209,8 @@ def reconcile(extracted: pd.DataFrame, race_results: pd.DataFrame, *, state: str
 
 def summarize(reconciliation: pd.DataFrame) -> dict[str, object]:
     counts = reconciliation["status"].value_counts().to_dict()
-    passed = set(counts) <= {"exact", "within_tolerance"} and len(reconciliation) > 0
+    matched = counts.get("exact", 0) + counts.get("within_tolerance", 0)
+    passed = set(counts) <= {"exact", "within_tolerance", "unopposed_no_votes"} and matched > 0
     diffs = reconciliation.get("share_diff", pd.Series(dtype=float)).dropna().abs()
     return {
         "passed": bool(passed),

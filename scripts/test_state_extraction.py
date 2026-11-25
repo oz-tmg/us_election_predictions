@@ -211,11 +211,18 @@ STATES: dict[str, dict] = {
             "note": "Found 2026-11-12 by honest-client probe; manual browser download needed.",
         },
         "FL": {
-            "access": "blocked_manual_download",
-            "blocker": "Cloudflare challenge on floridaelectionwatch.gov and dos.fl.gov (2026)",
-            "official_files": [],
-            "urls_verified": False,
-            "note": "Found 2026-11-12 by honest-client probe; manual browser download needed.",
+            "access": "automated_ok",
+            # The 2026 site (floridaelectionwatch.gov) refuses the research client; only
+            # the legacy 2024 site serves it. The catalog records the 2026 access.
+            "catalog_access": "blocked_manual_download",
+            "files": ["FL_2024_general_ResultsExtract_official.txt"],
+            "source": "https://results.elections.myflorida.com/ResultsExtract.Asp",
+            "release_page": "https://results.elections.myflorida.com/downloadresults.asp?"
+            "ElectionDate=11/5/2024&DATAMODE=",
+            "official": "official (the page's own download form posts OfficialResults=Y)",
+            "note": "Tested 2026-11-25. Same tab-delimited layout as the 2026 file from Florida "
+            "Election Watch (contest column OfficeDesc in 2024, RaceName in 2026). CD20 was "
+            "unopposed in 2024 and has no rows; unopposed candidates are not on the ballot.",
         },
         "KS": {
             "access": "blocked_manual_download",
@@ -401,13 +408,19 @@ def main(argv: list[str] | None = None) -> int:
         "--input-dir", type=Path, required=True, help="<dir>/<STATE>/ holds each state's download"
     )
     ap.add_argument("--as-of", required=True)
+    ap.add_argument("--states", nargs="+", help="rehearse only these states (default: all configured)")
     args = ap.parse_args(argv)
+    selected = {s.upper() for s in args.states} if args.states else set(STATES)
+    if unknown := selected - set(STATES):
+        raise SystemExit(f"not configured: {sorted(unknown)}")
     output = Path("reports") / f"extraction_rehearsal_{args.as_of}"
     output.mkdir(parents=True, exist_ok=True)
     certified = pd.read_parquet("data/gold/race_results.parquet")
     summary: dict = {"as_of": args.as_of, "states": {}}
 
     for state, cfg in STATES.items():
+        if state not in selected:
+            continue
         entry = {k: v for k, v in cfg.items() if k != "files"}
         if cfg["access"] == "automated_ok":
             files = sorted({p for pat in cfg["files"] for p in (args.input_dir / state).glob(pat)})
@@ -429,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
             catalog[column] = default
     for state, entry in summary["states"].items():
         i = catalog.index[catalog.state_po == state][0]
-        catalog.loc[i, "download_access"] = entry["access"]
+        catalog.loc[i, "download_access"] = entry.get("catalog_access", entry["access"])
         if entry.get("reconciliation", {}).get("passed"):
             catalog.loc[i, "extraction_status"] = "parser_tested_2024"
             catalog.loc[i, "extraction_evidence"] = str(summary_path)

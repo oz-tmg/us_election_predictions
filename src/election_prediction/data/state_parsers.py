@@ -862,3 +862,53 @@ def hawaii(paths: Sequence[Path]) -> pd.DataFrame:
             )
             rows.append(from_candidates(frame, state_po="HI", office=office, district_num=district))
     return pd.DataFrame(rows)
+
+
+_FL_COLUMNS = {"ElectionDate", "PartyCode", "RaceCode", "CountyCode", "Juris1num", "CanNameLast", "CanVotes"}
+_FL_DISTRICT = re.compile(r"District (\d{1,2})$")
+
+
+@register("FL")
+def florida(paths: Sequence[Path]) -> pd.DataFrame:
+    """Florida Division of Elections results extract (tab-delimited, one file).
+
+    One row per county, contest and candidate; the contest name column is ``RaceName``
+    (``OfficeDesc`` in the 2024 file) and the layout is otherwise unchanged. Race codes
+    ``USS`` and ``USR`` are the federal contests; the House district is ``Juris1num``, which
+    must agree with the district in the contest name where one is printed (2026). Votes are summed over
+    counties per candidate. An unopposed candidate is not on the Florida ballot, so that
+    district has no rows here and is not extracted: its winner is recorded separately.
+    """
+    if len(paths) != 1:
+        raise ValueError("FL: expected the single statewide results extract")
+    data = pd.read_csv(
+        io.StringIO(_decode(paths[0].read_bytes())), sep="\t", dtype=str, keep_default_na=False
+    )
+    name = "RaceName" if "RaceName" in data else "OfficeDesc"
+    if missing := (_FL_COLUMNS | {name}) - set(data.columns):
+        raise ValueError(f"FL: extract is missing {sorted(missing)}")
+    if data["ElectionDate"].nunique() != 1:
+        raise ValueError("FL: extract holds more than one election")
+    federal = data[data["RaceCode"].isin({"USS", "USR"})].copy()
+    federal["votes"] = pd.to_numeric(federal["CanVotes"].str.replace(",", "")).astype(int)
+    who = ["PartyCode", "CanNameLast", "CanNameFirst", "CanNameMiddle"]
+    rows = []
+    for (code, contest, juris), group in federal.groupby(["RaceCode", name, "Juris1num"]):
+        if code == "USS":
+            if "senator" not in contest.lower() or juris.strip():
+                raise ValueError(f"FL: unexpected Senate contest {contest!r}")
+            office, district = "us_senate", None
+        else:
+            if "representative" not in contest.lower():
+                raise ValueError(f"FL: unexpected House contest {contest!r}")
+            printed = _FL_DISTRICT.search(contest.strip())
+            if printed and int(printed[1]) != int(juris):
+                raise ValueError(f"FL: district in {contest!r} disagrees with Juris1num {juris!r}")
+            office, district = "us_house", int(juris)
+        if group.duplicated(["CountyCode", *who]).any():
+            raise ValueError(f"FL: {contest}: a candidate is listed twice in one county")
+        candidates = group.groupby(who, as_index=False)["votes"].sum().rename(columns={"PartyCode": "party"})
+        rows.append(from_candidates(candidates, state_po="FL", office=office, district_num=district))
+    if not rows:
+        raise ValueError("FL: no federal contests in the extract")
+    return pd.DataFrame(rows)
