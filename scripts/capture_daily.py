@@ -23,6 +23,8 @@ the ledger reads a certified seat that later appears uncertified as a revocation
 revoke, remove the state's row from that file and say why in the commit. A seat listed
 in ``data/reference/unresolved_seats_2026.csv`` (a pending recount) is captured as
 unresolved, so certifying its state does not make that seat scoreable.
+An operator may record a reviewed attestation before the next free daily slot, leaving
+``first_captured_on`` blank; only a successful capture fills that date.
 
 The run writes ``reports/captures/capture_<date>.json``,
 the committed index of what the git-ignored ledger now holds. A state that fails (blocked,
@@ -116,14 +118,16 @@ def load_attestations(path: Path) -> pd.DataFrame:
 
 
 def record_attestations(path: Path, new: dict[str, str], observed_on: str) -> None:
-    """Append newly captured attestations; an existing row is never rewritten."""
+    """Record successful captures, keeping every previously observed date unchanged."""
     known = load_attestations(path)
+    first_capture = known.first_captured_on.eq("") & known.state_po.isin(new)
+    known.loc[first_capture, "first_captured_on"] = observed_on
     rows = [
         {"state_po": state, "certification_evidence": url, "first_captured_on": observed_on}
         for state, url in sorted(new.items())
         if state not in set(known.state_po)
     ]
-    if rows:
+    if rows or first_capture.any():
         path.parent.mkdir(parents=True, exist_ok=True)
         pd.concat([known, pd.DataFrame(rows)], ignore_index=True).to_csv(path, index=False)
 

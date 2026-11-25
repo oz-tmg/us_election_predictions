@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -18,6 +18,7 @@ capture_daily = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(capture_daily)
 
 TODAY = datetime.now(UTC).date().isoformat()
+TOMORROW = (datetime.fromisoformat(TODAY) + timedelta(days=1)).date().isoformat()
 
 
 def _fake_ma(labelled: str = "unknown"):
@@ -164,7 +165,7 @@ def test_an_attested_certification_carries_into_later_captures(env: dict, tmp_pa
         states=["MA"],
         certified={"MA": "https://example.gov/canvass"},
         dry_run=False,
-        observed_on="2026-11-20",
+        observed_on=TODAY,
         attestations=book,
         **env,
     )
@@ -173,15 +174,15 @@ def test_an_attested_certification_carries_into_later_captures(env: dict, tmp_pa
         {
             "state_po": "MA",
             "certification_evidence": "https://example.gov/canvass",
-            "first_captured_on": "2026-11-20",
+            "first_captured_on": TODAY,
         }
     ]
     # The next day's plain run must not record the seat as uncertified (a revocation).
     later = capture_daily.run(
-        states=["MA"], certified={}, dry_run=False, observed_on="2026-11-21", attestations=book, **env
+        states=["MA"], certified={}, dry_run=False, observed_on=TOMORROW, attestations=book, **env
     )
     assert later["certified_seats"] == 1 and later["states"]["MA"]["certification_carried_forward"]
-    snap = pd.read_csv(env["ledger_dir"] / "snapshot=2026-11-21.csv")
+    snap = pd.read_csv(env["ledger_dir"] / f"snapshot={TOMORROW}.csv")
     assert str(snap.loc[0, "certified"]) == "True"
     assert len(pd.read_csv(book)) == 1
 
@@ -200,6 +201,41 @@ def test_a_dry_run_or_failed_state_records_no_attestation(env: dict, tmp_path: P
         **env,
     )
     assert not book.exists()
+
+
+def test_reviewed_attestation_waits_for_a_successful_capture_date(env: dict, tmp_path: Path) -> None:
+    book = tmp_path / "certifications.csv"
+    book.write_text(
+        "state_po,certification_evidence,first_captured_on\n"
+        "MA,https://example.gov/canvass,\n"
+        "ZZ,https://example.gov/zz,\n"
+    )
+    before = book.read_bytes()
+    capture_daily.run(states=["MA"], certified={}, dry_run=True, attestations=book, **env)
+    assert book.read_bytes() == before
+    report = capture_daily.run(
+        states=["MA", "ZZ"],
+        certified={},
+        dry_run=False,
+        observed_on=TODAY,
+        attestations=book,
+        **env,
+    )
+    assert report["certified_seats"] == 1 and "ZZ" in report["failures"]
+    rows = capture_daily.load_attestations(book).set_index("state_po")
+    assert rows.loc["MA", "first_captured_on"] == TODAY
+    assert rows.loc["ZZ", "first_captured_on"] == ""
+    capture_daily.run(
+        states=["MA"],
+        certified={},
+        dry_run=False,
+        observed_on=TOMORROW,
+        attestations=book,
+        **env,
+    )
+    rows = capture_daily.load_attestations(book).set_index("state_po")
+    assert rows.loc["MA", "first_captured_on"] == TODAY
+    assert rows.loc["ZZ", "first_captured_on"] == ""
 
 
 def test_the_committed_attestations_cover_every_state_a_capture_index_certified() -> None:
