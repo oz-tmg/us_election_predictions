@@ -60,6 +60,126 @@ REPORT_DIR = Path("reports/captures")
 ATTESTATIONS = Path("data/reference/certifications_2026.csv")
 ATTESTATION_COLUMNS = ["state_po", "certification_evidence", "first_captured_on"]
 UNRESOLVED = Path("data/reference/unresolved_seats_2026.csv")
+UNOPPOSED = Path("data/reference/unopposed_seats_2026.csv")
+UNOPPOSED_COLUMNS = ["state_po", "office", "district_num", "winner_party", "evidence_url"]
+INBOX = Path("data/raw/manual_inbox")
+
+
+def load_unopposed(path: Path | None) -> pd.DataFrame:
+    """Seats won without a contest on the ballot, so no results file lists them."""
+    if path is None or not path.is_file():
+        return pd.DataFrame(columns=UNOPPOSED_COLUMNS)
+    frame = pd.read_csv(path, dtype=str).fillna("")
+    if list(frame.columns) != UNOPPOSED_COLUMNS:
+        raise SystemExit(f"{path}: expected columns {UNOPPOSED_COLUMNS}")
+    if not frame.office.isin({"us_house", "us_senate"}).all():
+        raise SystemExit(f"{path}: office must be us_house or us_senate")
+    if not frame.winner_party.isin({"DEMOCRAT", "REPUBLICAN", "OTHER"}).all():
+        raise SystemExit(f"{path}: winner_party must be DEMOCRAT, REPUBLICAN or OTHER")
+    if not frame.evidence_url.str.startswith("https://").all():
+        raise SystemExit(f"{path}: each row needs an https evidence URL")
+    return frame
+
+
+def add_unopposed(extracted: pd.DataFrame, listed: pd.DataFrame, state: str) -> tuple[pd.DataFrame, list]:
+    """Add a zero-vote row, with its winner, for each listed seat the release omits.
+
+    A listed seat that the release does report is an error: the list is then wrong.
+    """
+    listed = listed[listed.state_po == state]
+    if listed.empty:
+        return extracted, []
+    rows, added = [], []
+    for row in listed.itertuples():
+        district = None if row.office == "us_senate" else int(row.district_num)
+        present = extracted.office.eq(row.office) & (
+            extracted.district_num.isna() if district is None else extracted.district_num.eq(district)
+        )
+        if present.any():
+            raise ValueError(f"{state}: {row.office} {row.district_num} is listed unopposed but has results")
+        rows.append(
+            {
+                "state_po": state,
+                "district_num": district,
+                "office": row.office,
+                "dem_votes": 0,
+                "rep_votes": 0,
+                "other_votes": 0,
+                "winner_party": row.winner_party,
+            }
+        )
+        added.append({"office": row.office, "district_num": district, "winner_party": row.winner_party})
+    out = pd.concat([extracted, pd.DataFrame(rows)], ignore_index=True)
+    out["district_num"] = out["district_num"].astype("Int64")
+    return out, added
+
+
+def inbox_releases(inbox: Path | None, state: str) -> list[state_fetchers.FetchedRelease]:
+    """Releases an operator downloaded by hand for a state whose site refuses the client.
+
+    ``<inbox>/<STATE>/<file>`` must sit beside ``<file>.source.json`` holding ``source_url``
+    (https), ``retrieved_at`` (with a time zone) and ``labelled`` (official, unofficial or
+    unknown): the operator's record of where and when the file was downloaded.
+    """
+    folder = inbox / state if inbox else None
+    if folder is None or not folder.is_dir():
+        return []
+    out = []
+    for path in sorted(p for p in folder.iterdir() if p.is_file() and not p.name.endswith(".source.json")):
+        if path.name.startswith("."):
+            continue
+        sidecar = path.with_name(path.name + ".source.json")
+        if not sidecar.is_file():
+            raise ValueError(f"{state}: {path.name} has no .source.json beside it")
+        meta = json.loads(sidecar.read_text())
+        if not str(meta.get("source_url", "")).startswith("https://"):
+            raise ValueError(f"{state}: {sidecar.name} needs an https source_url")
+        if meta.get("labelled") not in {"official", "unofficial", "unknown"}:
+            raise ValueError(f"{state}: {sidecar.name} labelled must be official, unofficial or unknown")
+        out.append(
+            state_fetchers.FetchedRelease(
+                state, path, meta["source_url"], meta["retrieved_at"], meta["labelled"]
+            )
+        )
+    return out
+
+
+def preserve_once(release: state_fetchers.FetchedRelease, evidence_dir: Path | None) -> Path:
+    """Preserve a release, or return its existing manifest.
+
+    A hand-downloaded file stays in the inbox and is read again on later days. Its bytes
+    and retrieval time are unchanged, so it is already preserved: reuse that evidence.
+    """
+    directory = evidence_dir or results_sources.SOURCE_DIR
+    stamp = (
+        datetime.fromisoformat(release.retrieved_at.replace("Z", "+00:00"))
+        .astimezone(UTC)
+        .strftime("%Y%m%dT%H%M%S%fZ")
+    )
+    existing = (
+        directory
+        / f"state={release.state_po}"
+        / f"retrieved={stamp}"
+        / f"sha256={sha256_file(release.path)}"
+        / f"{release.path.name}.source.json"
+    )
+    if existing.is_file():
+        return existing
+    return results_sources.preserve_source(
+        release.path,
+        state=release.state_po,
+        url=release.source_url,
+        retrieved_at=release.retrieved_at,
+        directory=directory,
+    )
+
+
+def inbox_states(inbox: Path | None) -> list[str]:
+    if inbox is None or not inbox.is_dir():
+        return []
+    return sorted(p.name for p in inbox.iterdir() if p.is_dir() and len(p.name) == 2 and any(p.iterdir()))
+
+
 UNRESOLVED_COLUMNS = ["state_po", "office", "district_num", "reason", "evidence_url"]
 
 
@@ -177,6 +297,8 @@ def run(
     observed_on: str | None = None,
     attestations: Path | None = None,
     unresolved: Path | None = None,
+    unopposed: Path | None = None,
+    inbox: Path | None = None,
 ) -> dict:
     observed_on = observed_on or datetime.now(UTC).date().isoformat()
     ledger = ledger_dir or results_2026.SNAPSHOT_DIR
@@ -189,11 +311,14 @@ def run(
     )
     certified = {**certified, **carried}
     pending = load_unresolved(unresolved)
+    walkovers = load_unopposed(unopposed)
     slot = ledger / f"snapshot={observed_on}.csv"
     if slot.exists() and not dry_run:
         raise SystemExit(f"{slot} exists: today's UTC slot is taken (one observation per UTC day)")
     trust = results_sources.load_catalog().set_index("state_po")["extraction_status"]
-    unknown = sorted(set(states) - set(state_fetchers.FETCHERS))
+    manual = set(inbox_states(inbox)) & set(se.PARSERS)
+    states = sorted(set(states) | manual)
+    unknown = sorted(set(states) - set(state_fetchers.FETCHERS) - manual)
     if unknown:
         raise SystemExit(f"no fetcher for {unknown}; capture those states manually (runbook)")
 
@@ -206,8 +331,12 @@ def run(
         try:
             if trust.get(state, "manual_review_pending") == "manual_review_pending":
                 raise ValueError(f"{state}: parser has no recorded test or cross-check")
-            fetched = state_fetchers.FETCHERS[state](work)
-            releases = fetched if isinstance(fetched, list) else [fetched]
+            # A hand-downloaded release in the inbox is used instead of fetching.
+            releases = inbox_releases(inbox, state) if state in manual else []
+            from_inbox = bool(releases)
+            if not from_inbox:
+                fetched = state_fetchers.FETCHERS[state](work)
+                releases = fetched if isinstance(fetched, list) else [fetched]
             labels = {r.labelled for r in releases}
             if state in certified and "unofficial" in labels:
                 raise ValueError(f"{state}: release labels itself unofficial; refusing --certified")
@@ -218,13 +347,7 @@ def run(
             support: list[Path] = []
             preserved = []
             for release in releases:
-                manifest = results_sources.preserve_source(
-                    release.path,
-                    state=state,
-                    url=release.source_url,
-                    retrieved_at=release.retrieved_at,
-                    **({"directory": evidence_dir} if evidence_dir else {}),
-                )
+                manifest = preserve_once(release, evidence_dir)
                 record = json.loads(manifest.read_text())
                 records.append((manifest, record))
                 if release.role == "support":
@@ -243,6 +366,12 @@ def run(
                 ]
                 parts.append(part)
             extracted = pd.concat(parts, ignore_index=True)
+            extracted, walked = add_unopposed(extracted, walkovers, state)
+            if walked:
+                # An unopposed seat has no release of its own: cite the state's first one.
+                first = extracted["_url"].dropna().iloc[0], extracted["_retrieved_on"].dropna().iloc[0]
+                extracted["_url"] = extracted["_url"].fillna(first[0])
+                extracted["_retrieved_on"] = extracted["_retrieved_on"].fillna(first[1])
             check_coverage(extracted, expected_races(universe, state), state)
             extracted, marked = mark_unresolved(extracted, pending, state)
             for (url, day), group in extracted.groupby(["_url", "_retrieved_on"]):
@@ -262,6 +391,8 @@ def run(
                 "certification_evidence": certified.get(state),
                 "certification_carried_forward": state in carried,
                 "unresolved_seats": marked,
+                "unopposed_seats": walked,
+                "manual_download": from_inbox,
                 "labelled": "unofficial"
                 if "unofficial" in labels
                 else (labels.pop() if len(labels) == 1 else "mixed"),
@@ -321,6 +452,8 @@ def main(argv: list[str] | None = None) -> int:
         universe=args.universe,
         attestations=ATTESTATIONS,
         unresolved=UNRESOLVED,
+        unopposed=UNOPPOSED,
+        inbox=INBOX,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "states"}, indent=2))
     for state, info in report["states"].items():

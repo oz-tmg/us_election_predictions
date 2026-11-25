@@ -190,7 +190,7 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
   | Status (2026-11-13) | States |
   |---|---|
   | Parser tested, fetcher pending the certified release | MA, WI, MO (certified files post after certification) |
-  | Blocked to automated clients (manual browser download) | AK, AZ, FL, KS, KY, ME, MI, NH, NM, NV, NY, OH, OK, RI, TN; PA from 2026-11-20 (the whole site now answers the research client with an Incapsula challenge, HTTP 403; its November 15 rows stand until a manual download) |
+  | Blocked to automated clients (manual browser download) | AK, AZ, FL (parser tested; captured from the manual inbox since 2026-11-25), KS, KY, ME, MI, NH, NM, NV, NY, OH, OK, RI, TN; PA from 2026-11-20 (the whole site now answers the research client with an Incapsula challenge, HTTP 403; its November 15 rows stand until a manual download) |
   | 2024 release unavailable to test against | IA, OR, TX (2024 blocked or timed out) |
   | 2026 release not yet published | IL (after the December canvass), MS, NJ |
   | Other | CT (lookup file holds candidate addresses; manual), SD (no party labels in the export) |
@@ -225,6 +225,26 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
 - Each run writes `reports/captures/capture_<date>.json` (seats, certification flags and
   evidence URLs, release checksums, failures): commit it, as the index of the git-ignored
   ledger, and add a line to the Capture Log below.
+
+### Hand-downloaded releases and unopposed seats (from 2026-11-25)
+
+Some state sites refuse the research client and must be downloaded in a browser.
+
+- Save the file as `data/raw/manual_inbox/<STATE>/<file>` with `<file>.source.json` beside
+  it: `source_url` (https), `retrieved_at` (with a time zone) and `labelled` (`official`,
+  `unofficial` or `unknown`, as the file or its page says). The state needs a tested
+  parser. The capture then uses the inbox file instead of fetching, and names the state
+  `manual_download` in its report.
+- The file stays in the inbox and is read again each day, with its true download date,
+  until you replace it with a newer download. The inbox is git-ignored; the preserved
+  evidence and the capture index are the record.
+- A seat won without a contest on the ballot (Florida keeps unopposed candidates off
+  it) appears in no results file. List it in `data/reference/unopposed_seats_2026.csv`
+  with its winner's party and official evidence; it is captured with zero votes and that
+  winner. Listing a seat that does have results fails that state.
+- Florida: the tab-delimited file from https://floridaelectionwatch.gov/Downloads. Its
+  parser reproduced certified 2024 from the same layout on the legacy site (28 of 28
+  contested races exact; `reports/extraction_rehearsal_2026-11-25/`).
 
 ### Scheduled run (from 2026-11-20)
 
