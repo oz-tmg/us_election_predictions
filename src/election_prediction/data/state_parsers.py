@@ -232,7 +232,7 @@ _NC_CONTEST = re.compile(r"^US (SENATE|HOUSE OF REPRESENTATIVES DISTRICT (\d{1,2
 
 @register("NC")
 def north_carolina(paths: Sequence[Path]) -> pd.DataFrame:
-    """NCSBE ``results_pct_<date>.zip`` (tab-separated precinct results, one file inside).
+    """NCSBE precinct ZIP before canvass, certified contest-abstract PDF afterwards.
 
     Contests ``US SENATE`` and ``US HOUSE OF REPRESENTATIVES DISTRICT NN``. Every row is
     summed, including county-level absentee/one-stop/provisional batches (``Real Precinct
@@ -240,6 +240,21 @@ def north_carolina(paths: Sequence[Path]) -> pd.DataFrame:
     carry none and count as other.
     """
     import zipfile
+
+    pdfs = [path for path in paths if path.suffix.lower() == ".pdf"]
+    if pdfs:
+        if len(pdfs) != 1 or len(paths) != 1:
+            raise ValueError("NC: use one certified contest abstract, not mixed releases")
+        from pypdf import PdfReader
+
+        from .nc_certified_abstract import parse_lines
+
+        lines = [
+            line
+            for page in PdfReader(pdfs[0]).pages
+            for line in (page.extract_text(extraction_mode="layout") or "").splitlines()
+        ]
+        return parse_lines(lines)
 
     frames = []
     for path in paths:

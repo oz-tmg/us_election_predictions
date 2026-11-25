@@ -1,10 +1,10 @@
 """Fetch each state's official 2026 results release with an honest client.
 
 A fetcher exists for a state only when (1) the state's own release downloads with an
-honest research user agent, certificate checks on, no block evaded, and (2) the state's
-parser in ``state_parsers`` reproduced the 2024 certified result exactly
-(``scripts/test_state_extraction.py``). ``FETCHERS`` is therefore the list of states the
-daily capture can do unattended; every other state is a manual capture.
+honest research user agent, certificate checks on, no block evaded, and (2) its parser
+has a recorded historical reconciliation or an explicit, weaker current-cycle
+cross-check. The source catalog and capture report distinguish those checks.
+``FETCHERS`` lists supported collection paths; every other state is a manual capture.
 
 A fetcher returns the bytes as published plus the moment they were retrieved, and what
 the file itself says about its status (``labelled``): it never decides certification.
@@ -73,17 +73,30 @@ def _now() -> str:
 
 
 NC_URL = "https://dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+NC_CANVASS_URL = (
+    "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/"
+    "State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf"
+)
 
 
 @register("NC")
 def north_carolina(dest: Path) -> FetchedRelease:
-    """NCSBE precinct results, updated in place until certification. The file carries no
-    status label; the State Board's certification is observed separately."""
+    """Use the reviewed certified abstract from its actual publication date onward.
+
+    The precinct ZIP differs from the November 24 authenticated counts. Never fall
+    back to it if the certified abstract becomes unreadable. The publication date
+    selects a source, not certification: operator attestation is still required.
+    """
+    canvass = datetime.now(UTC).date().isoformat() >= "2026-11-24"
+    url = NC_CANVASS_URL if canvass else NC_URL
+    body = _get(_opener(), url)
     retrieved = _now()
-    body = _get(_opener(), NC_URL)
-    path = dest / "NC_2026GE_results_pct_20261103.zip"
+    if canvass and not body.startswith(b"%PDF-"):
+        raise RuntimeError("NC certified abstract did not return a PDF; no precinct fallback")
+    filename = "NC_2026GE_certified_contest_abstract.pdf" if canvass else "NC_2026GE_results_pct_20261103.zip"
+    path = dest / filename
     path.write_bytes(body)
-    return FetchedRelease("NC", path, NC_URL, retrieved, "unknown")
+    return FetchedRelease("NC", path, url, retrieved, "unknown")
 
 
 MT_URL = "https://electionresults.mt.gov/ResultsExport.aspx"

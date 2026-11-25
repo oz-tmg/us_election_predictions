@@ -1,0 +1,439 @@
+{
+  "state_po": "NC",
+  "checked_at": "2026-11-24T22:11:09.625093+00:00",
+  "extraction_status": "parser_cross_checked_2026",
+  "basis": "The new statewide contest-PDF extraction matches a separate county-by-county certified abstract for every federal race. Historical 2024 validation applies to the earlier precinct ZIP, not this new PDF path.",
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261124T215959723986Z/sha256=e5a446720f7c69de08601439d03a44875feed58422985cf1b058de318e13de7f/NC_certified_statewide_abstract_2026.pdf.source.json",
+      "role": "certified_aggregate_abstract",
+      "state_po": "NC",
+      "source_url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/Composite_Statewide_Abstract_Report-redacted_NCH62_DA21_w.pdf",
+      "retrieved_at": "2026-11-24T21:59:59.723986+00:00",
+      "retrieved_on": "2026-11-24",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261124T215959723986Z/sha256=e5a446720f7c69de08601439d03a44875feed58422985cf1b058de318e13de7f/NC_certified_statewide_abstract_2026.pdf",
+      "checksum_sha256": "e5a446720f7c69de08601439d03a44875feed58422985cf1b058de318e13de7f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261124T220523978800Z/sha256=f90c39a1f0f966403baaa7382373946cc95c8d088bac102ea65a6c386c77c939/NC_certified_contest_abstract_2026.pdf.source.json",
+      "role": "certified_aggregate_abstract",
+      "state_po": "NC",
+      "source_url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf",
+      "retrieved_at": "2026-11-24T22:05:23.978800+00:00",
+      "retrieved_on": "2026-11-24",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261124T220523978800Z/sha256=f90c39a1f0f966403baaa7382373946cc95c8d088bac102ea65a6c386c77c939/NC_certified_contest_abstract_2026.pdf",
+      "checksum_sha256": "f90c39a1f0f966403baaa7382373946cc95c8d088bac102ea65a6c386c77c939",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "contests": 15,
+  "exact_matches": 15,
+  "candidate_county_rows_checked": 727,
+  "each_printed_county_total_equals_four_vote_methods": true,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "certified_contest_abstract": {
+        "dem_votes": 157485,
+        "rep_votes": 146685,
+        "other_votes": 9944
+      },
+      "independent_county_abstract": {
+        "dem_votes": 157485,
+        "rep_votes": 146685,
+        "other_votes": 9944
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "certified_contest_abstract": {
+        "dem_votes": 246446,
+        "rep_votes": 76976,
+        "other_votes": 4834
+      },
+      "independent_county_abstract": {
+        "dem_votes": 246446,
+        "rep_votes": 76976,
+        "other_votes": 4834
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "certified_contest_abstract": {
+        "dem_votes": 118434,
+        "rep_votes": 118176,
+        "other_votes": 3004
+      },
+      "independent_county_abstract": {
+        "dem_votes": 118434,
+        "rep_votes": 118176,
+        "other_votes": 3004
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "certified_contest_abstract": {
+        "dem_votes": 284548,
+        "rep_votes": 68019,
+        "other_votes": 7004
+      },
+      "independent_county_abstract": {
+        "dem_votes": 284548,
+        "rep_votes": 68019,
+        "other_votes": 7004
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "certified_contest_abstract": {
+        "dem_votes": 139769,
+        "rep_votes": 139439,
+        "other_votes": 7578
+      },
+      "independent_county_abstract": {
+        "dem_votes": 139769,
+        "rep_votes": 139439,
+        "other_votes": 7578
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "certified_contest_abstract": {
+        "dem_votes": 140707,
+        "rep_votes": 134103,
+        "other_votes": 0
+      },
+      "independent_county_abstract": {
+        "dem_votes": 140707,
+        "rep_votes": 134103,
+        "other_votes": 0
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "certified_contest_abstract": {
+        "dem_votes": 158391,
+        "rep_votes": 160701,
+        "other_votes": 3173
+      },
+      "independent_county_abstract": {
+        "dem_votes": 158391,
+        "rep_votes": 160701,
+        "other_votes": 3173
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "certified_contest_abstract": {
+        "dem_votes": 142671,
+        "rep_votes": 147687,
+        "other_votes": 2910
+      },
+      "independent_county_abstract": {
+        "dem_votes": 142671,
+        "rep_votes": 147687,
+        "other_votes": 2910
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "certified_contest_abstract": {
+        "dem_votes": 139457,
+        "rep_votes": 133199,
+        "other_votes": 0
+      },
+      "independent_county_abstract": {
+        "dem_votes": 139457,
+        "rep_votes": 133199,
+        "other_votes": 0
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "certified_contest_abstract": {
+        "dem_votes": 144073,
+        "rep_votes": 146589,
+        "other_votes": 4711
+      },
+      "independent_county_abstract": {
+        "dem_votes": 144073,
+        "rep_votes": 146589,
+        "other_votes": 4711
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "certified_contest_abstract": {
+        "dem_votes": 196252,
+        "rep_votes": 141886,
+        "other_votes": 5369
+      },
+      "independent_county_abstract": {
+        "dem_votes": 196252,
+        "rep_votes": 141886,
+        "other_votes": 5369
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 12,
+      "certified_contest_abstract": {
+        "dem_votes": 220770,
+        "rep_votes": 51022,
+        "other_votes": 0
+      },
+      "independent_county_abstract": {
+        "dem_votes": 220770,
+        "rep_votes": 51022,
+        "other_votes": 0
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 13,
+      "certified_contest_abstract": {
+        "dem_votes": 160860,
+        "rep_votes": 152865,
+        "other_votes": 4511
+      },
+      "independent_county_abstract": {
+        "dem_votes": 160860,
+        "rep_votes": 152865,
+        "other_votes": 4511
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 14,
+      "certified_contest_abstract": {
+        "dem_votes": 147920,
+        "rep_votes": 141353,
+        "other_votes": 0
+      },
+      "independent_county_abstract": {
+        "dem_votes": 147920,
+        "rep_votes": 141353,
+        "other_votes": 0
+      },
+      "exact_match": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "certified_contest_abstract": {
+        "dem_votes": 2480649,
+        "rep_votes": 1648867,
+        "other_votes": 92798
+      },
+      "independent_county_abstract": {
+        "dem_votes": 2480649,
+        "rep_votes": 1648867,
+        "other_votes": 92798
+      },
+      "exact_match": true
+    }
+  ],
+  "superseded_precinct_discrepancies": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "abstract": {
+        "dem_votes": 157485,
+        "rep_votes": 146685,
+        "other_votes": 9944
+      },
+      "live_release": {
+        "dem_votes": 157490,
+        "rep_votes": 146696,
+        "other_votes": 9944
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "abstract": {
+        "dem_votes": 139769,
+        "rep_votes": 139439,
+        "other_votes": 7578
+      },
+      "live_release": {
+        "dem_votes": 139770,
+        "rep_votes": 139439,
+        "other_votes": 7579
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "abstract": {
+        "dem_votes": 158391,
+        "rep_votes": 160701,
+        "other_votes": 3173
+      },
+      "live_release": {
+        "dem_votes": 158391,
+        "rep_votes": 160702,
+        "other_votes": 3173
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "abstract": {
+        "dem_votes": 142671,
+        "rep_votes": 147687,
+        "other_votes": 2910
+      },
+      "live_release": {
+        "dem_votes": 142659,
+        "rep_votes": 147683,
+        "other_votes": 2909
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "abstract": {
+        "dem_votes": 139457,
+        "rep_votes": 133199,
+        "other_votes": 0
+      },
+      "live_release": {
+        "dem_votes": 139456,
+        "rep_votes": 133196,
+        "other_votes": 0
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "abstract": {
+        "dem_votes": 144073,
+        "rep_votes": 146589,
+        "other_votes": 4711
+      },
+      "live_release": {
+        "dem_votes": 144081,
+        "rep_votes": 146590,
+        "other_votes": 4710
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "abstract": {
+        "dem_votes": 196252,
+        "rep_votes": 141886,
+        "other_votes": 5369
+      },
+      "live_release": {
+        "dem_votes": 196251,
+        "rep_votes": 141885,
+        "other_votes": 5369
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_house",
+      "district_num": 13,
+      "abstract": {
+        "dem_votes": 160860,
+        "rep_votes": 152865,
+        "other_votes": 4511
+      },
+      "live_release": {
+        "dem_votes": 160860,
+        "rep_votes": 152864,
+        "other_votes": 4511
+      },
+      "exact_match": false
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "abstract": {
+        "dem_votes": 2480649,
+        "rep_votes": 1648867,
+        "other_votes": 92798
+      },
+      "live_release": {
+        "dem_votes": 2480640,
+        "rep_votes": 1648870,
+        "other_votes": 92794
+      },
+      "exact_match": false
+    }
+  ],
+  "live_precinct_disagreement_contests": 9,
+  "certification_evidence": "https://www.ncsbe.gov/news/press-releases/2026/11/24/state-board-unanimously-certifies-midterm-elections",
+  "certification_exceptions_are_not_federal": [
+    "NC House 62",
+    "District Attorney 21"
+  ],
+  "selected_source_url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf",
+  "unreadable_source_policy": "Fail; do not substitute the precinct ZIP for certified counts.",
+  "states": {
+    "NC": {
+      "state": "NC",
+      "extraction_status": "parser_cross_checked_2026",
+      "parsed_file_url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf",
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0,
+        "evidence_report": "reports/extraction_rehearsal_2026-11-12/summary.json",
+        "format": "Historical precinct ZIP; this is not a 2024 test of the new PDF format.",
+        "historical_raw_sha256_verified": true,
+        "retained_zip_parser_replayed_races": 14
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 15,
+        "status_counts": {
+          "exact": 15
+        },
+        "max_abs_share_diff": 0.0,
+        "basis": "New statewide contest abstract matched independent county-by-county certified abstract."
+      },
+      "notes": "The new statewide contest-PDF extraction matches a separate county-by-county certified abstract for every federal race. Historical 2024 validation applies to the earlier precinct ZIP, not this new PDF path."
+    }
+  }
+}
