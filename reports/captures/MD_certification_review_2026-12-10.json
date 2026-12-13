@@ -1,0 +1,378 @@
+{
+  "state_po": "MD",
+  "reviewed_at": "2026-12-10T22:02:42.262500+00:00",
+  "basis": "Primary Maryland State Board of Elections announcement explicitly reports completed December 3, 2026 certification of federal and statewide general-election results. Current official federal aggregate tables reconcile for all eight House contests; not inferred from a media call or meeting agenda.",
+  "certification_evidence_url": "https://www.elections.maryland.gov/press_room/documents/2026/GG2026-Board_of_State_Canvassers_Certifies_Results.pdf",
+  "authority_certification_date_printed": "2026-12-03",
+  "actual_first_source_review_date": "2026-12-10",
+  "raw_PDF_sha256": "a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04",
+  "raw_PDF_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261210T220024091369Z/sha256=a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04/MD_general_certification_2026.pdf",
+  "raw_PDF_retrieved_at": "2026-12-10T22:00:24.091369+00:00",
+  "PDF_pages": 1,
+  "PDF_all_pages_visually_reviewed": true,
+  "PDF_rendering": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/MD-certification-20261210-h8zaxj2i/MD_certificate-1.png",
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261210T215701660279Z/sha256=a155f78ab824a0fbd9c968a3d80b42fc5973f69f1c36120ddc78916210f79dc6/MD_2026GE_USHouse_gen_results_2026_4.html.source.json",
+      "role": "results",
+      "reused_existing_receipt": false,
+      "state_po": "MD",
+      "source_url": "https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_4.html",
+      "retrieved_at": "2026-12-10T21:57:01.660279+00:00",
+      "retrieved_on": "2026-12-10",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261210T215701660279Z/sha256=a155f78ab824a0fbd9c968a3d80b42fc5973f69f1c36120ddc78916210f79dc6/MD_2026GE_USHouse_gen_results_2026_4.html",
+      "checksum_sha256": "a155f78ab824a0fbd9c968a3d80b42fc5973f69f1c36120ddc78916210f79dc6",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=MD/retrieved=20261210T220024091369Z/sha256=a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04/MD_general_certification_2026.pdf.source.json",
+      "role": "MD_general_certification",
+      "reused_existing_receipt": false,
+      "state_po": "MD",
+      "source_url": "https://www.elections.maryland.gov/press_room/documents/2026/GG2026-Board_of_State_Canvassers_Certifies_Results.pdf",
+      "retrieved_at": "2026-12-10T22:00:24.091369+00:00",
+      "retrieved_on": "2026-12-10",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261210T220024091369Z/sha256=a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04/MD_general_certification_2026.pdf",
+      "checksum_sha256": "a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "federal_contests_reviewed": 8,
+  "house": 8,
+  "senate": 0,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "dem_votes": 151285,
+      "rep_votes": 165256,
+      "other_votes": 542,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Andy Harris",
+      "winner_party": "REPUBLICAN",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "dem_votes": 189855,
+      "rep_votes": 101464,
+      "other_votes": 601,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "John \"Johnny O\" Olszewski, Jr.",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "dem_votes": 212087,
+      "rep_votes": 100120,
+      "other_votes": 860,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Sarah Elfreth",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "dem_votes": 186318,
+      "rep_votes": 12382,
+      "other_votes": 10056,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Glenn F. Ivey",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "dem_votes": 229408,
+      "rep_votes": 92643,
+      "other_votes": 2339,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Adrian Boafo",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "dem_votes": 165031,
+      "rep_votes": 104682,
+      "other_votes": 8473,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "April McClain Delaney",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "dem_votes": 186984,
+      "rep_votes": 31818,
+      "other_votes": 862,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Kweisi Mfume",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "dem_votes": 245950,
+      "rep_votes": 42947,
+      "other_votes": 5672,
+      "all_candidate_rows_sum_to_published_Totals": true,
+      "same_aggregate_counts_and_winner_party_as_saved_Dec10_observation": true,
+      "winner_identity": "Jamie Raskin",
+      "winner_party": "DEMOCRAT",
+      "winner_identity_basis": "Unique highest named candidate in certified authority aggregate; no media call.",
+      "election_round": "general",
+      "outcome_resolved": true
+    }
+  ],
+  "candidate_checks": [
+    {
+      "district_num": 1,
+      "candidate_name": "Dan Schwartz",
+      "publisher_party_label": "Democratic",
+      "votes": 151285
+    },
+    {
+      "district_num": 1,
+      "candidate_name": "Andy Harris",
+      "publisher_party_label": "Republican",
+      "votes": 165256
+    },
+    {
+      "district_num": 1,
+      "candidate_name": "Edward Shlikas (Write-In)",
+      "publisher_party_label": "Unaffiliated",
+      "votes": 63
+    },
+    {
+      "district_num": 1,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 479
+    },
+    {
+      "district_num": 2,
+      "candidate_name": "John \"Johnny O\" Olszewski, Jr.",
+      "publisher_party_label": "Democratic",
+      "votes": 189855
+    },
+    {
+      "district_num": 2,
+      "candidate_name": "Dave Wallace",
+      "publisher_party_label": "Republican",
+      "votes": 101464
+    },
+    {
+      "district_num": 2,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 601
+    },
+    {
+      "district_num": 3,
+      "candidate_name": "Sarah Elfreth",
+      "publisher_party_label": "Democratic",
+      "votes": 212087
+    },
+    {
+      "district_num": 3,
+      "candidate_name": "Berney Flowers",
+      "publisher_party_label": "Republican",
+      "votes": 100088
+    },
+    {
+      "district_num": 3,
+      "candidate_name": "Robert L. Coffman (Write-In)",
+      "publisher_party_label": "Republican",
+      "votes": 32
+    },
+    {
+      "district_num": 3,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 860
+    },
+    {
+      "district_num": 4,
+      "candidate_name": "Glenn F. Ivey",
+      "publisher_party_label": "Democratic",
+      "votes": 186318
+    },
+    {
+      "district_num": 4,
+      "candidate_name": "George E. McDermott",
+      "publisher_party_label": "Republican",
+      "votes": 12382
+    },
+    {
+      "district_num": 4,
+      "candidate_name": "Sam Husseini",
+      "publisher_party_label": "Green",
+      "votes": 9713
+    },
+    {
+      "district_num": 4,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 343
+    },
+    {
+      "district_num": 5,
+      "candidate_name": "Adrian Boafo",
+      "publisher_party_label": "Democratic",
+      "votes": 229408
+    },
+    {
+      "district_num": 5,
+      "candidate_name": "Chris Chaffee",
+      "publisher_party_label": "Republican",
+      "votes": 92643
+    },
+    {
+      "district_num": 5,
+      "candidate_name": "Mildred Marie Hall (Write-In)",
+      "publisher_party_label": "Other Candidates",
+      "votes": 244
+    },
+    {
+      "district_num": 5,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 2095
+    },
+    {
+      "district_num": 6,
+      "candidate_name": "April McClain Delaney",
+      "publisher_party_label": "Democratic",
+      "votes": 165031
+    },
+    {
+      "district_num": 6,
+      "candidate_name": "Robin Ficker",
+      "publisher_party_label": "Republican",
+      "votes": 104682
+    },
+    {
+      "district_num": 6,
+      "candidate_name": "Moshe Y. Landman",
+      "publisher_party_label": "Green",
+      "votes": 7786
+    },
+    {
+      "district_num": 6,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 687
+    },
+    {
+      "district_num": 7,
+      "candidate_name": "Kweisi Mfume",
+      "publisher_party_label": "Democratic",
+      "votes": 186984
+    },
+    {
+      "district_num": 7,
+      "candidate_name": "Scott M. Collier",
+      "publisher_party_label": "Republican",
+      "votes": 31818
+    },
+    {
+      "district_num": 7,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 862
+    },
+    {
+      "district_num": 8,
+      "candidate_name": "Jamie Raskin",
+      "publisher_party_label": "Democratic",
+      "votes": 245950
+    },
+    {
+      "district_num": 8,
+      "candidate_name": "Cheryl Riley",
+      "publisher_party_label": "Republican",
+      "votes": 42947
+    },
+    {
+      "district_num": 8,
+      "candidate_name": "Nancy Wallace",
+      "publisher_party_label": "Green",
+      "votes": 5122
+    },
+    {
+      "district_num": 8,
+      "candidate_name": "Other Write-Ins",
+      "publisher_party_label": "",
+      "votes": 550
+    }
+  ],
+  "parser_status_unchanged": "parser_tested_2024",
+  "parser_or_collector_code_changed": false,
+  "completed_action_explicitly_sourced": true,
+  "separately_signed_canvass_not_claimed": true,
+  "prior_unofficial_meeting_packet_not_used_as_certification": true,
+  "review_only_compilation": {
+    "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-10/MD_current_certified_review.csv",
+    "sha256": "81317122c7b829e82c9c0b1dd96831bec80018c87feee62ddf600ea3c054ba01",
+    "manifest": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-10/MD_current_certified_review.manifest.json"
+  },
+  "rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/MD-certification-rehearsal-20261210-3r4v87uh",
+    "capture_cli_passed": true,
+    "certified_only_actual_contests": 8,
+    "temporary_observation_date": "2026-12-10",
+    "production_ledger_unchanged": true
+  },
+  "queued_attestation": {
+    "first_captured_on": null,
+    "fills_only_after_next_successful_daily_capture": true,
+    "no_backdating_to_authority_or_review_date": true
+  },
+  "Dec10_production_eligible_contests_unchanged": 75,
+  "cache_before_sha256": "a85929a7da892a43705c1694ca277a03a8c713fee103730766338c16af67875b",
+  "production_pending_attestation_added": true,
+  "cache_after_sha256": "74fc294522c82b983c2c022c79355f990d18ef03a55fa728fc3cff319fb2bae3",
+  "queued_attestation_cache_check": {
+    "dry_run": true,
+    "used_only_preserved_current_MD_source": true,
+    "certified_federal_contests": 8,
+    "failures": {},
+    "first_captured_on_still_blank": true,
+    "cache_bytes_unchanged_by_dry_run": true,
+    "temporary_report_directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/MD-queued-check-20261210-3lufvxwq/reports"
+  }
+}

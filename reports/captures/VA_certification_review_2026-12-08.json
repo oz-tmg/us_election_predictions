@@ -1,0 +1,688 @@
+{
+  "state_po": "VA",
+  "reviewed_at": "2026-12-08T22:15:24.636574+00:00",
+  "basis": "Disclosed policy inference: ELECT explicitly says official results are available after certification; its current authority home identifies the November 3, 2026 general results as official, the separate API isOfficialResults is true, and all 12 federal totals and explicit isWinner identities reconcile to the existing historically tested CSV extraction.",
+  "inference_disclosed": true,
+  "legal_certification_date_not_asserted": true,
+  "separate_signed_board_certification_or_minutes_not_found": true,
+  "publication_policy_url": "https://www.elections.virginia.gov/contact-us/media-resources/",
+  "publication_policy_statement": "The official results are available after certification.",
+  "certification_evidence_url": "https://www.elections.virginia.gov/contact-us/media-resources/",
+  "current_election_authority_url": "https://www.elections.virginia.gov/",
+  "current_status_API_url": "https://enr.elections.virginia.gov/results/public/api/elections/Virginia/2026-November-General",
+  "API_isOfficialResults": true,
+  "federal_contests_reviewed": 12,
+  "house": 11,
+  "senate": 1,
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T220522316391Z/sha256=5115566c8efd4b840b3a61f3f7287757bf7ee16f1770a0f05fdce291d86be4eb/VA_2026GE_ElectionResults.csv.source.json",
+      "role": "results",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_9eb7bdaf-8a07-490d-b02e-9ea11f183b72.csv",
+      "retrieved_at": "2026-12-08T22:05:22.316391+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T220522316391Z/sha256=5115566c8efd4b840b3a61f3f7287757bf7ee16f1770a0f05fdce291d86be4eb/VA_2026GE_ElectionResults.csv",
+      "checksum_sha256": "5115566c8efd4b840b3a61f3f7287757bf7ee16f1770a0f05fdce291d86be4eb",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250114984Z/sha256=f0c3b623394484eb3c297f30b14ae154602d1a7921912abad9b1332216d8493d/VA_current_API_status.json.source.json",
+      "role": "VA_current_API_status",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://enr.elections.virginia.gov/results/public/api/elections/Virginia/2026-November-General",
+      "retrieved_at": "2026-12-08T22:12:50.114984+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250114984Z/sha256=f0c3b623394484eb3c297f30b14ae154602d1a7921912abad9b1332216d8493d/VA_current_API_status.json",
+      "checksum_sha256": "f0c3b623394484eb3c297f30b14ae154602d1a7921912abad9b1332216d8493d",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250363090Z/sha256=bd30e331cab74348e42c29ecf856ebbcb84de14ee35ca5c45a8355f76268fa1c/VA_current_authority_home.html.source.json",
+      "role": "VA_current_authority_home",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://www.elections.virginia.gov/",
+      "retrieved_at": "2026-12-08T22:12:50.363090+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250363090Z/sha256=bd30e331cab74348e42c29ecf856ebbcb84de14ee35ca5c45a8355f76268fa1c/VA_current_authority_home.html",
+      "checksum_sha256": "bd30e331cab74348e42c29ecf856ebbcb84de14ee35ca5c45a8355f76268fa1c",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250407674Z/sha256=bb30d4f70364a3eca735f0596060c79fc111028dd6d720dad4d85b9a22cdab78/VA_publication_policy.html.source.json",
+      "role": "VA_publication_policy",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://www.elections.virginia.gov/contact-us/media-resources/",
+      "retrieved_at": "2026-12-08T22:12:50.407674+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221250407674Z/sha256=bb30d4f70364a3eca735f0596060c79fc111028dd6d720dad4d85b9a22cdab78/VA_publication_policy.html",
+      "checksum_sha256": "bb30d4f70364a3eca735f0596060c79fc111028dd6d720dad4d85b9a22cdab78",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221251251482Z/sha256=76c063e69d1715660988215588432e6dcd324c38e313efafbb07f31d2ff81ac6/VA_news_releases.html.source.json",
+      "role": "VA_news_releases",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://www.elections.virginia.gov/news-releases/",
+      "retrieved_at": "2026-12-08T22:12:51.251482+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221251251482Z/sha256=76c063e69d1715660988215588432e6dcd324c38e313efafbb07f31d2ff81ac6/VA_news_releases.html",
+      "checksum_sha256": "76c063e69d1715660988215588432e6dcd324c38e313efafbb07f31d2ff81ac6",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221251315152Z/sha256=5dbb1f534cd3fcbe797084399def9f012c6b4dd446af3103f48ba922ca0cec50/VA_current_federal_ballot_items.json.source.json",
+      "role": "VA_current_federal_ballot_items",
+      "reused_existing_receipt": false,
+      "state_po": "VA",
+      "source_url": "https://enr.elections.virginia.gov/results/public/api/elections/Virginia/2026-November-General/ballot-items",
+      "retrieved_at": "2026-12-08T22:12:51.315152+00:00",
+      "retrieved_on": "2026-12-08",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261208T221251315152Z/sha256=5dbb1f534cd3fcbe797084399def9f012c6b4dd446af3103f48ba922ca0cec50/VA_current_federal_ballot_items.json",
+      "checksum_sha256": "5dbb1f534cd3fcbe797084399def9f012c6b4dd446af3103f48ba922ca0cec50",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "dem_votes": 2251718,
+      "rep_votes": 1393864,
+      "other_votes": 9801,
+      "winner_identity": "Mark R. Warner",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "dem_votes": 212154,
+      "rep_votes": 200047,
+      "other_votes": 1021,
+      "winner_identity": "Shannon L. Taylor",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "dem_votes": 182933,
+      "rep_votes": 152130,
+      "other_votes": 8465,
+      "winner_identity": "Elaine G. Luria",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "dem_votes": 186251,
+      "rep_votes": 60387,
+      "other_votes": 8818,
+      "winner_identity": "Robert C. \"Bobby\" Scott",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "dem_votes": 230609,
+      "rep_votes": 81794,
+      "other_votes": 5051,
+      "winner_identity": "Jennifer L. McClellan",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "dem_votes": 178403,
+      "rep_votes": 184142,
+      "other_votes": 6741,
+      "winner_identity": "John J. McGuire III",
+      "winner_party": "REPUBLICAN",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "dem_votes": 144195,
+      "rep_votes": 177180,
+      "other_votes": 625,
+      "winner_identity": "Ben L. Cline",
+      "winner_party": "REPUBLICAN",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "dem_votes": 196075,
+      "rep_votes": 122195,
+      "other_votes": 8528,
+      "winner_identity": "Eugene S. Vindman",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "dem_votes": 259261,
+      "rep_votes": 57992,
+      "other_votes": 8920,
+      "winner_identity": "Donald S. Beyer, Jr.",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "dem_votes": 103147,
+      "rep_votes": 195488,
+      "other_votes": 610,
+      "winner_identity": "H. Morgan Griffith",
+      "winner_party": "REPUBLICAN",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "dem_votes": 207223,
+      "rep_votes": 122089,
+      "other_votes": 6802,
+      "winner_identity": "Suhas Subramanyam",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "dem_votes": 256593,
+      "rep_votes": 83080,
+      "other_votes": 5472,
+      "winner_identity": "James R. Walkinshaw",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_official_API_isWinner": true,
+      "API_candidate_totals_and_vote_total_match_tested_CSV_parser": true,
+      "election_round": "general",
+      "outcome_resolved": true
+    }
+  ],
+  "candidate_checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate_id": "cs290",
+      "candidate_name": "Mark R. Warner",
+      "votes": 2251718,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate_id": "cs291",
+      "candidate_name": "Bert Mizusawa",
+      "votes": 1393864,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate_id": "wi-cc142",
+      "candidate_name": "Write-In",
+      "votes": 9801,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate_id": "cs188",
+      "candidate_name": "Shannon L. Taylor",
+      "votes": 212154,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate_id": "cs189",
+      "candidate_name": "Robert J. \"Rob\" Wittman",
+      "votes": 200047,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate_id": "wi-cc90",
+      "candidate_name": "Write-In",
+      "votes": 1021,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate_id": "cs268",
+      "candidate_name": "Elaine G. Luria",
+      "votes": 182933,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate_id": "cs269",
+      "candidate_name": "Jen A. Kiggans",
+      "votes": 152130,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate_id": "cs270",
+      "candidate_name": "Geral D. \"Bishop\" Staten",
+      "votes": 3137,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate_id": "cs271",
+      "candidate_name": "J. Matt Baker",
+      "votes": 4913,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate_id": "wi-cc134",
+      "candidate_name": "Write-In",
+      "votes": 415,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate_id": "cs115",
+      "candidate_name": "Robert C. \"Bobby\" Scott",
+      "votes": 186251,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate_id": "cs116",
+      "candidate_name": "Edwin Rivera, Jr.",
+      "votes": 60387,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate_id": "cs117",
+      "candidate_name": "Makiba A. Gaines",
+      "votes": 4219,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate_id": "cs118",
+      "candidate_name": "Stephen C. Woll",
+      "votes": 4067,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate_id": "wi-cc57",
+      "candidate_name": "Write-In",
+      "votes": 532,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate_id": "cs443",
+      "candidate_name": "Jennifer L. McClellan",
+      "votes": 230609,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate_id": "cs444",
+      "candidate_name": "Robert P. \"Family Man\" Murray, Jr.",
+      "votes": 81794,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate_id": "cs445",
+      "candidate_name": "Joan E. \"Andrews\" Bell",
+      "votes": 4289,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate_id": "wi-cc203",
+      "candidate_name": "Write-In",
+      "votes": 762,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate_id": "cs60",
+      "candidate_name": "Tom S. P. Perriello",
+      "votes": 178403,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate_id": "cs61",
+      "candidate_name": "John J. McGuire III",
+      "votes": 184142,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate_id": "cs62",
+      "candidate_name": "Cooke C. Harvey",
+      "votes": 5992,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate_id": "wi-cc28",
+      "candidate_name": "Write-In",
+      "votes": 749,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate_id": "cs829",
+      "candidate_name": "Beth A. Macy",
+      "votes": 144195,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate_id": "cs830",
+      "candidate_name": "Ben L. Cline",
+      "votes": 177180,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate_id": "wi-cc367",
+      "candidate_name": "Write-In",
+      "votes": 625,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs479",
+      "candidate_name": "Eugene S. Vindman",
+      "votes": 196075,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs480",
+      "candidate_name": "Doug A. Ollivant",
+      "votes": 122195,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs481",
+      "candidate_name": "Taner E. Demirci Lopez",
+      "votes": 2734,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs482",
+      "candidate_name": "Alaha Ahrar",
+      "votes": 3195,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs483",
+      "candidate_name": "Joshua E. Ertle",
+      "votes": 811,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "cs484",
+      "candidate_name": "Randall A. Terry",
+      "votes": 1232,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate_id": "wi-cc211",
+      "candidate_name": "Write-In",
+      "votes": 556,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate_id": "cs236",
+      "candidate_name": "Donald S. Beyer, Jr.",
+      "votes": 259261,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate_id": "cs237",
+      "candidate_name": "Tony A. Sabio",
+      "votes": 57992,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate_id": "cs238",
+      "candidate_name": "Shelly M. Arnoldi",
+      "votes": 3883,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate_id": "cs239",
+      "candidate_name": "Tim S. Sharman",
+      "votes": 4138,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate_id": "wi-cc115",
+      "candidate_name": "Write-In",
+      "votes": 899,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "candidate_id": "cs790",
+      "candidate_name": "Joy A. Powers",
+      "votes": 103147,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "candidate_id": "cs791",
+      "candidate_name": "H. Morgan Griffith",
+      "votes": 195488,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "candidate_id": "wi-cc354",
+      "candidate_name": "Write-In",
+      "votes": 610,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "candidate_id": "cs823",
+      "candidate_name": "Suhas Subramanyam",
+      "votes": 207223,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "candidate_id": "cs824",
+      "candidate_name": "Dave T. Beckwith",
+      "votes": 122089,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "candidate_id": "cs825",
+      "candidate_name": "Ahsen Mujeeb Malik",
+      "votes": 6145,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "candidate_id": "wi-cc365",
+      "candidate_name": "Write-In",
+      "votes": 657,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "candidate_id": "cs218",
+      "candidate_name": "James R. Walkinshaw",
+      "votes": 256593,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "candidate_id": "cs219",
+      "candidate_name": "Arthur G. Purves",
+      "votes": 83080,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "candidate_id": "cs220",
+      "candidate_name": "Dianne L. Blais",
+      "votes": 4377,
+      "candidate_API_exact_matches_CSV": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "candidate_id": "wi-cc105",
+      "candidate_name": "Write-In",
+      "votes": 1095,
+      "candidate_API_exact_matches_CSV": true
+    }
+  ],
+  "parser_status_unchanged": "parser_tested_2024",
+  "parser_or_collector_code_changed": false,
+  "rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/VA-certification-rehearsal-20261208-pwyjyeyq",
+    "compiled_sha256": "636277673558711e77a0caa825b26c3508c1edfbe44cd8c2ba6861e445c0cbd3",
+    "capture_cli_passed": true,
+    "certified_only_actual_contests": 12,
+    "production_ledger_unchanged": true
+  },
+  "queued_attestation": {
+    "first_captured_on": null,
+    "fills_only_after_next_successful_daily_capture": true,
+    "no_backdating_to_policy_review_or_authority_dates": true
+  },
+  "Dec8_production_eligible_contests_unchanged": 63,
+  "queued_attestation_cache_check": {
+    "dry_run": true,
+    "used_only_preserved_current_VA_source": true,
+    "certified_federal_contests": 12,
+    "failures": {},
+    "first_captured_on_still_blank": true,
+    "cache_bytes_unchanged_by_dry_run": true,
+    "report_directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/VA-queued-check-20261208-vsth0oms/reports"
+  },
+  "production_pending_attestation_added": true
+}

@@ -1,0 +1,133 @@
+{
+  "state_po": "WA",
+  "reviewed_at": "2026-12-04T22:09:54.956920+00:00",
+  "prior_signed_PDF_visual_review": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/captures/WA_certification_review_2026-12-03.json",
+  "certification_evidence_url": "https://www.sos.wa.gov/sites/default/files/2026-12/Official%20canvass%20of%20returns%20G2026_Certification%2012%2003%202026.pdf",
+  "raw_current_certification_PDF_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220710692550Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_certification.pdf",
+  "raw_current_certification_PDF_sha256": "71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730",
+  "raw_PDF_matches_prior_review": true,
+  "authority_certification_date_printed": "2026-12-03",
+  "live_publisher_status_now_official": true,
+  "current_API_isOfficialResults": true,
+  "current_API_retrieved_at": "2026-12-04T22:07:09.621970+00:00",
+  "current_aggregate_release_labels": [
+    "official"
+  ],
+  "all_ten_federal_totals_and_write_ins_match": true,
+  "checks": [
+    {
+      "district_num": 1,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Susan DelBene"
+    },
+    {
+      "district_num": 2,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Rick Larsen"
+    },
+    {
+      "district_num": 3,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Marie Gluesenkamp Perez"
+    },
+    {
+      "district_num": 4,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "REPUBLICAN",
+      "winner_identity_from_unchanged_signed_certificate": "Amanda McKinney"
+    },
+    {
+      "district_num": 5,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "REPUBLICAN",
+      "winner_identity_from_unchanged_signed_certificate": "Michael Baumgartner"
+    },
+    {
+      "district_num": 6,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Emily Randall"
+    },
+    {
+      "district_num": 7,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Pramila Jayapal"
+    },
+    {
+      "district_num": 8,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Kim Schrier"
+    },
+    {
+      "district_num": 9,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Adam Smith"
+    },
+    {
+      "district_num": 10,
+      "party_totals_and_write_ins_match_signed_certificate": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity_from_unchanged_signed_certificate": "Marilyn Strickland"
+    }
+  ],
+  "basis": "The unchanged signed/sealed state certification explicitly covers congressional returns. Current official XLSX totals and winner parties match all ten reviewed contests, and the separately preserved API now also states official results.",
+  "temporary_capture_rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/WA-queued-certification-20261204-cexhc386",
+    "command_output": "captured 10 seats observed 2026-12-04\n  certified so far: 10 of 10\n  -> /var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/WA-queued-certification-20261204-cexhc386/ledger/snapshot=2026-12-04.csv\n",
+    "certified_resolved_contests": 10,
+    "production_capture_written": false,
+    "existing_scores_changed": false
+  },
+  "queued_for_next_successful_daily_capture": true,
+  "first_captured_on": null,
+  "Dec4_snapshot_or_scores_retroactively_changed": false,
+  "no_legal_date_backdating": true,
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220709621970Z/sha256=7f134fee851072d17611a949e00302a8ec5707045eea9c1f64a7762735c52fff/WA_status.json.source.json",
+      "role": "WA_current_publisher_status",
+      "reused_existing_receipt": false,
+      "state_po": "WA",
+      "source_url": "https://results.votewa.gov/results/public/api/elections/washington/20261103",
+      "retrieved_at": "2026-12-04T22:07:09.621970+00:00",
+      "retrieved_on": "2026-12-04",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220709621970Z/sha256=7f134fee851072d17611a949e00302a8ec5707045eea9c1f64a7762735c52fff/WA_status.json",
+      "checksum_sha256": "7f134fee851072d17611a949e00302a8ec5707045eea9c1f64a7762735c52fff",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220710692550Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_certification.pdf.source.json",
+      "role": "WA_current_signed_certification_PDF",
+      "reused_existing_receipt": false,
+      "state_po": "WA",
+      "source_url": "https://www.sos.wa.gov/sites/default/files/2026-12/Official%20canvass%20of%20returns%20G2026_Certification%2012%2003%202026.pdf",
+      "retrieved_at": "2026-12-04T22:07:10.692550+00:00",
+      "retrieved_on": "2026-12-04",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220710692550Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_certification.pdf",
+      "checksum_sha256": "71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "current_aggregate_receipts": [
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261204T220513197836Z/sha256=ef2949e2c541be07765e312269d7bfd459b7df538012841abb9d64e4eacfcc17/WA_2026GE_AllResults.xlsx.source.json"
+  ],
+  "prior_signed_PDF_source_staging_unchanged": true,
+  "queued_attestation_cache_check": {
+    "certified_resolved_contests_in_cached_dry_run": 10,
+    "production_cache_sha256_unchanged": "0553b9781b6ec470cc841960850d08fc9d45baedcda13a619599cb7412889614",
+    "first_captured_on_remains_blank": true,
+    "existing_nonblank_dates_unchanged": true,
+    "production_capture_written": false,
+    "dry_run": true
+  }
+}

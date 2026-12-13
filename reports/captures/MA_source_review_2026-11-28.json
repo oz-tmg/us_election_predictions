@@ -1,0 +1,662 @@
+{
+  "state_po": "MA",
+  "reviewed_at": "2026-11-28T22:03:42.884985+00:00",
+  "contests": 10,
+  "historical_2024_reconciliation_passed": true,
+  "historical_raw_hashes_verified": true,
+  "historical_parser_replayed_races": 10,
+  "current_contests_exact_csv_html_matches": 10,
+  "current_town_sums_match_totals": true,
+  "checks": [
+    {
+      "token": "SEN",
+      "election_id": "173531",
+      "contest_title": "PD43+ \u00bb 2026 U.S. Senate General Election",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173531/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220152615808Z/sha256=48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b/MA_2026GE_SEN_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 1718276,
+        "rep_votes": 855969,
+        "other_votes": 123993
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 351,
+      "blanks_excluded": 51371,
+      "total_votes_cast": 2749609,
+      "candidate_and_writein_total": 2698238,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Edward J. Markey",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD1",
+      "election_id": "173553",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 1st Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220325422856Z/sha256=0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770/MA_2026GE_CD1_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 180528,
+        "rep_votes": 0,
+        "other_votes": 97093
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 83,
+      "blanks_excluded": 20831,
+      "total_votes_cast": 298452,
+      "candidate_and_writein_total": 277621,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Richard E. Neal",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD2",
+      "election_id": "173571",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 2nd Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220327620045Z/sha256=95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3/MA_2026GE_CD2_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 234345,
+        "rep_votes": 0,
+        "other_votes": 5409
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 68,
+      "blanks_excluded": 69200,
+      "total_votes_cast": 308954,
+      "candidate_and_writein_total": 239754,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "James P. McGovern",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD3",
+      "election_id": "173537",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 3rd Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173537/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220329615306Z/sha256=d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32/MA_2026GE_CD3_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 180235,
+        "rep_votes": 80639,
+        "other_votes": 7035
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 35,
+      "blanks_excluded": 9642,
+      "total_votes_cast": 277551,
+      "candidate_and_writein_total": 267909,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Lori Loureiro Trahan",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD4",
+      "election_id": "173600",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 4th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173600/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220331629898Z/sha256=aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f/MA_2026GE_CD4_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 201643,
+        "rep_votes": 100330,
+        "other_votes": 1243
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 35,
+      "blanks_excluded": 15217,
+      "total_votes_cast": 318433,
+      "candidate_and_writein_total": 303216,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Jake Auchincloss",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD5",
+      "election_id": "173582",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 5th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173582/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220333558263Z/sha256=4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947/MA_2026GE_CD5_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 233768,
+        "rep_votes": 0,
+        "other_votes": 5309
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 23,
+      "blanks_excluded": 64352,
+      "total_votes_cast": 303429,
+      "candidate_and_writein_total": 239077,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Katherine M. Clark",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD6",
+      "election_id": "173565",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 6th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173565/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220335632096Z/sha256=63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300/MA_2026GE_CD6_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 211483,
+        "rep_votes": 121683,
+        "other_votes": 452
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 39,
+      "blanks_excluded": 12864,
+      "total_votes_cast": 346482,
+      "candidate_and_writein_total": 333618,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Dan Koh",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD7",
+      "election_id": "173639",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 7th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173639/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220337622828Z/sha256=d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d/MA_2026GE_CD7_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 185849,
+        "rep_votes": 0,
+        "other_votes": 5245
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 7,
+      "blanks_excluded": 27938,
+      "total_votes_cast": 219032,
+      "candidate_and_writein_total": 191094,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Ayanna S. Pressley",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD8",
+      "election_id": "173528",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 8th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173528/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220339647168Z/sha256=22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3/MA_2026GE_CD8_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 204532,
+        "rep_votes": 77158,
+        "other_votes": 11764
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 21,
+      "blanks_excluded": 12899,
+      "total_votes_cast": 306353,
+      "candidate_and_writein_total": 293454,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Stephen F. Lynch",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    },
+    {
+      "token": "CD9",
+      "election_id": "173546",
+      "contest_title": "PD43+ \u00bb 2026 U.S. House General Election 9th Congressional District",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173546/precincts_include:0/",
+      "raw_receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220341662144Z/sha256=b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575/MA_2026GE_CD9_by_town.csv.source.json",
+      "html_index_party_totals": {
+        "dem_votes": 218204,
+        "rep_votes": 139667,
+        "other_votes": 315
+      },
+      "csv_exact_matches_html": true,
+      "town_rows_sum_to_totals": true,
+      "town_rows": 49,
+      "blanks_excluded": 12737,
+      "total_votes_cast": 370923,
+      "candidate_and_writein_total": 358186,
+      "publisher_label": "unknown",
+      "certification_attestation_verified": false,
+      "official_winner_identity": "Bill Keating",
+      "official_winner_party": "DEMOCRAT",
+      "winner_from_official_general_election_result": true
+    }
+  ],
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T215900535216Z/sha256=f4fb8a4f4f3828b5054b3ab7e7d876b713f139fc5292db7298b95a46de552a7f/MA_2026_general_search.html.source.json",
+      "role": "MA_general_release_index",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/search/year_from%3A2026/year_to%3A2026/stage%3AGeneral",
+      "retrieved_at": "2026-11-28T21:59:00.535216+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T215900535216Z/sha256=f4fb8a4f4f3828b5054b3ab7e7d876b713f139fc5292db7298b95a46de552a7f/MA_2026_general_search.html",
+      "checksum_sha256": "f4fb8a4f4f3828b5054b3ab7e7d876b713f139fc5292db7298b95a46de552a7f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220000876221Z/sha256=622bb140c50d3b3c925740b67d7938f4021d00f83ae2801569c9730eb484398b/MA_2026_SEN_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173531/",
+      "retrieved_at": "2026-11-28T22:00:00.876221+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220000876221Z/sha256=622bb140c50d3b3c925740b67d7938f4021d00f83ae2801569c9730eb484398b/MA_2026_SEN_details.html",
+      "checksum_sha256": "622bb140c50d3b3c925740b67d7938f4021d00f83ae2801569c9730eb484398b",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220152615808Z/sha256=48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b/MA_2026GE_SEN_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173531/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:01:52.615808+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220152615808Z/sha256=48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b/MA_2026GE_SEN_by_town.csv",
+      "checksum_sha256": "48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220324474002Z/sha256=74c9bdebbc734273d8a7a441f7b897d7dd3c32f052d10ae2d04f2c6b7ee8f883/MA_2026GE_CD1_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173553/",
+      "retrieved_at": "2026-11-28T22:03:24.474002+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220324474002Z/sha256=74c9bdebbc734273d8a7a441f7b897d7dd3c32f052d10ae2d04f2c6b7ee8f883/MA_2026GE_CD1_details.html",
+      "checksum_sha256": "74c9bdebbc734273d8a7a441f7b897d7dd3c32f052d10ae2d04f2c6b7ee8f883",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220325422856Z/sha256=0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770/MA_2026GE_CD1_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:25.422856+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220325422856Z/sha256=0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770/MA_2026GE_CD1_by_town.csv",
+      "checksum_sha256": "0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220326644708Z/sha256=19ebaa107e3a677efe92653d3774a7a73c43afeae6da3e01e9cec7e7a7f24084/MA_2026GE_CD2_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173571/",
+      "retrieved_at": "2026-11-28T22:03:26.644708+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220326644708Z/sha256=19ebaa107e3a677efe92653d3774a7a73c43afeae6da3e01e9cec7e7a7f24084/MA_2026GE_CD2_details.html",
+      "checksum_sha256": "19ebaa107e3a677efe92653d3774a7a73c43afeae6da3e01e9cec7e7a7f24084",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220327620045Z/sha256=95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3/MA_2026GE_CD2_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:27.620045+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220327620045Z/sha256=95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3/MA_2026GE_CD2_by_town.csv",
+      "checksum_sha256": "95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220328736855Z/sha256=c5e520955eb428aad9bb6555fc43c769aa06a2911fc49f0732b9bfafd668fedb/MA_2026GE_CD3_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173537/",
+      "retrieved_at": "2026-11-28T22:03:28.736855+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220328736855Z/sha256=c5e520955eb428aad9bb6555fc43c769aa06a2911fc49f0732b9bfafd668fedb/MA_2026GE_CD3_details.html",
+      "checksum_sha256": "c5e520955eb428aad9bb6555fc43c769aa06a2911fc49f0732b9bfafd668fedb",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220329615306Z/sha256=d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32/MA_2026GE_CD3_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173537/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:29.615306+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220329615306Z/sha256=d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32/MA_2026GE_CD3_by_town.csv",
+      "checksum_sha256": "d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220330738390Z/sha256=137f7116d1081f24805a943f71090605deeb09abafbbb40a768bcd4169b5b767/MA_2026GE_CD4_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173600/",
+      "retrieved_at": "2026-11-28T22:03:30.738390+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220330738390Z/sha256=137f7116d1081f24805a943f71090605deeb09abafbbb40a768bcd4169b5b767/MA_2026GE_CD4_details.html",
+      "checksum_sha256": "137f7116d1081f24805a943f71090605deeb09abafbbb40a768bcd4169b5b767",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220331629898Z/sha256=aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f/MA_2026GE_CD4_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173600/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:31.629898+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220331629898Z/sha256=aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f/MA_2026GE_CD4_by_town.csv",
+      "checksum_sha256": "aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220332715983Z/sha256=63b5360b1b22e44740aa21aeb80e1fadb016284bedb5623fa3bd662c88614c97/MA_2026GE_CD5_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173582/",
+      "retrieved_at": "2026-11-28T22:03:32.715983+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220332715983Z/sha256=63b5360b1b22e44740aa21aeb80e1fadb016284bedb5623fa3bd662c88614c97/MA_2026GE_CD5_details.html",
+      "checksum_sha256": "63b5360b1b22e44740aa21aeb80e1fadb016284bedb5623fa3bd662c88614c97",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220333558263Z/sha256=4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947/MA_2026GE_CD5_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173582/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:33.558263+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220333558263Z/sha256=4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947/MA_2026GE_CD5_by_town.csv",
+      "checksum_sha256": "4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220334691705Z/sha256=60b5bbe9f4bb14d533426340842fdbc696783270c5eecd1392422053cd5e95ad/MA_2026GE_CD6_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173565/",
+      "retrieved_at": "2026-11-28T22:03:34.691705+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220334691705Z/sha256=60b5bbe9f4bb14d533426340842fdbc696783270c5eecd1392422053cd5e95ad/MA_2026GE_CD6_details.html",
+      "checksum_sha256": "60b5bbe9f4bb14d533426340842fdbc696783270c5eecd1392422053cd5e95ad",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220335632096Z/sha256=63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300/MA_2026GE_CD6_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173565/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:35.632096+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220335632096Z/sha256=63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300/MA_2026GE_CD6_by_town.csv",
+      "checksum_sha256": "63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220336745953Z/sha256=1e9deab9f043d8b013f4a5a7fcc4f906a2680d6170c5e46fb21efa5af5edf745/MA_2026GE_CD7_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173639/",
+      "retrieved_at": "2026-11-28T22:03:36.745953+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220336745953Z/sha256=1e9deab9f043d8b013f4a5a7fcc4f906a2680d6170c5e46fb21efa5af5edf745/MA_2026GE_CD7_details.html",
+      "checksum_sha256": "1e9deab9f043d8b013f4a5a7fcc4f906a2680d6170c5e46fb21efa5af5edf745",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220337622828Z/sha256=d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d/MA_2026GE_CD7_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173639/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:37.622828+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220337622828Z/sha256=d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d/MA_2026GE_CD7_by_town.csv",
+      "checksum_sha256": "d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220338769694Z/sha256=3e2b74678f9ce76a9af6e384ebe366dd9444e0fdbb10c0e6cc744f33234985d8/MA_2026GE_CD8_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173528/",
+      "retrieved_at": "2026-11-28T22:03:38.769694+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220338769694Z/sha256=3e2b74678f9ce76a9af6e384ebe366dd9444e0fdbb10c0e6cc744f33234985d8/MA_2026GE_CD8_details.html",
+      "checksum_sha256": "3e2b74678f9ce76a9af6e384ebe366dd9444e0fdbb10c0e6cc744f33234985d8",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220339647168Z/sha256=22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3/MA_2026GE_CD8_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173528/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:39.647168+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220339647168Z/sha256=22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3/MA_2026GE_CD8_by_town.csv",
+      "checksum_sha256": "22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220340781981Z/sha256=fb0ffd0385293b67ac4bf222490ff6eee3ad563e3a72365f0bbeff55d71b9af0/MA_2026GE_CD9_details.html.source.json",
+      "role": "MA_contest_detail_context",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/view/173546/",
+      "retrieved_at": "2026-11-28T22:03:40.781981+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220340781981Z/sha256=fb0ffd0385293b67ac4bf222490ff6eee3ad563e3a72365f0bbeff55d71b9af0/MA_2026GE_CD9_details.html",
+      "checksum_sha256": "fb0ffd0385293b67ac4bf222490ff6eee3ad563e3a72365f0bbeff55d71b9af0",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220341662144Z/sha256=b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575/MA_2026GE_CD9_by_town.csv.source.json",
+      "role": "MA_general_aggregate_csv",
+      "reused_existing_receipt": false,
+      "state_po": "MA",
+      "source_url": "https://electionstats.state.ma.us/elections/download/173546/precincts_include:0/",
+      "retrieved_at": "2026-11-28T22:03:41.662144+00:00",
+      "retrieved_on": "2026-11-28",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MA/retrieved=20261128T220341662144Z/sha256=b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575/MA_2026GE_CD9_by_town.csv",
+      "checksum_sha256": "b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "manual_inbox": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/manual_inbox/MA",
+  "first_daily_inclusion_pending": true,
+  "production_capture_performed": false,
+  "certification_attestation_entered": false,
+  "certified_or_scored_today": false,
+  "publication_status_recorded": "unknown",
+  "cached_inbox_rehearsal": {
+    "observed_on": "2026-11-28",
+    "dry_run": true,
+    "seats": 56,
+    "certified_seats": 0,
+    "states": {
+      "FL": {
+        "seats": 29,
+        "parser_status": "parser_tested_2024",
+        "certified": false,
+        "certification_evidence": null,
+        "certification_carried_forward": false,
+        "unresolved_seats": [],
+        "unopposed_seats": [
+          {
+            "office": "us_house",
+            "district_num": 10,
+            "winner_party": "DEMOCRAT"
+          }
+        ],
+        "manual_download": true,
+        "labelled": "unknown",
+        "releases": [
+          {
+            "source_url": "https://floridaelectionwatch.gov/Downloads",
+            "retrieved_at": "2026-11-25T06:56:49.749660+00:00",
+            "sha256": "6da5bdddd2f6dbd05e5f20b3a0f9e35dd64ef969401ed27ff3d4cc708035da90"
+          }
+        ]
+      },
+      "MA": {
+        "seats": 10,
+        "parser_status": "parser_tested_2024",
+        "certified": false,
+        "certification_evidence": null,
+        "certification_carried_forward": false,
+        "unresolved_seats": [],
+        "unopposed_seats": [],
+        "manual_download": true,
+        "labelled": "unknown",
+        "releases": [
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:25.422856+00:00",
+            "sha256": "0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:27.620045+00:00",
+            "sha256": "95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173537/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:29.615306+00:00",
+            "sha256": "d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173600/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:31.629898+00:00",
+            "sha256": "aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173582/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:33.558263+00:00",
+            "sha256": "4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173565/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:35.632096+00:00",
+            "sha256": "63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173639/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:37.622828+00:00",
+            "sha256": "d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173528/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:39.647168+00:00",
+            "sha256": "22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173546/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:03:41.662144+00:00",
+            "sha256": "b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575"
+          },
+          {
+            "source_url": "https://electionstats.state.ma.us/elections/download/173531/precincts_include:0/",
+            "retrieved_at": "2026-11-28T22:01:52.615808+00:00",
+            "sha256": "48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b"
+          }
+        ]
+      },
+      "PA": {
+        "seats": 17,
+        "parser_status": "parser_tested_2024",
+        "certified": false,
+        "certification_evidence": null,
+        "certification_carried_forward": false,
+        "unresolved_seats": [],
+        "unopposed_seats": [],
+        "manual_download": true,
+        "labelled": "unknown",
+        "releases": [
+          {
+            "source_url": "https://www.electionreturns.pa.gov/api/Reports/GenerateReport",
+            "retrieved_at": "2026-11-25T22:06:57.513928+00:00",
+            "sha256": "937e53eff13c2d26a0f0f8da7211e5f91f8e8695962a4e5c25a31321415e435a"
+          }
+        ]
+      }
+    },
+    "failures": {},
+    "snapshot_sha256": "3eeface5bbf2c67b61718ed45c3602e4ceedff4ecff150bc6ca17e7b3f2f4b7a",
+    "universe": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-29/projection_seats.csv"
+  },
+  "existing_attestations_unchanged": true,
+  "retained_inbox_requires_future_refresh": true
+}

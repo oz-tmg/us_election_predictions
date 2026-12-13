@@ -1,0 +1,198 @@
+{
+  "state_po": "WA",
+  "reviewed_at": "2026-12-03T22:11:53.704509+00:00",
+  "certification_evidence_url": "https://www.sos.wa.gov/sites/default/files/2026-12/Official%20canvass%20of%20returns%20G2026_Certification%2012%2003%202026.pdf",
+  "authority_landing": "https://www.sos.wa.gov/elections/data-research/election-data-and-maps/election-results-and-voters-pamphlets/2026-general-election",
+  "raw_PDF_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261203T220758677814Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_official_canvass_G2026_certification.pdf",
+  "raw_PDF_sha256": "71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730",
+  "retrieved_at": "2026-12-03T22:07:58.677814+00:00",
+  "raw_PDF_pages": 8,
+  "visual_review_pages": [
+    1,
+    2,
+    8
+  ],
+  "certification_statement_page": 1,
+  "signature_page": 8,
+  "signed_by": "Steve R. Hobbs, Secretary of State",
+  "authority_certification_date_printed": "2026-12-03",
+  "basis": "Authority-linked official canvass explicitly certifies congressional returns and is signed/sealed December 3. All ten federal contest totals, including write-ins, match the separately retrieved XLSX.",
+  "federal_contests_checked": [
+    {
+      "district_num": 1,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 199779,
+      "rep_votes": 95216,
+      "other_votes": 967,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Susan DelBene",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 2,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 232344,
+      "rep_votes": 115537,
+      "other_votes": 1380,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Rick Larsen",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 3,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 190680,
+      "rep_votes": 161207,
+      "other_votes": 3311,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Marie Gluesenkamp Perez",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 4,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 113521,
+      "rep_votes": 131334,
+      "other_votes": 569,
+      "write_ins_included": true,
+      "winner_party": "REPUBLICAN",
+      "winner_identity": "Amanda McKinney",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 5,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 157742,
+      "rep_votes": 173037,
+      "other_votes": 1215,
+      "write_ins_included": true,
+      "winner_party": "REPUBLICAN",
+      "winner_identity": "Michael Baumgartner",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 6,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 225213,
+      "rep_votes": 134575,
+      "other_votes": 710,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Emily Randall",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 7,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 328359,
+      "rep_votes": 45013,
+      "other_votes": 1359,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Pramila Jayapal",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 8,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 195458,
+      "rep_votes": 145683,
+      "other_votes": 800,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Kim Schrier",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 9,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 192103,
+      "rep_votes": 59705,
+      "other_votes": 1836,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Adam Smith",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    },
+    {
+      "district_num": 10,
+      "office": "us_house",
+      "PDF_page": 2,
+      "dem_votes": 178607,
+      "rep_votes": 98656,
+      "other_votes": 1702,
+      "write_ins_included": true,
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Marilyn Strickland",
+      "winner_identity_basis": "Named major-party candidate with the highest candidate total in the certified single-seat general-election table; combined write-ins are below that candidate.",
+      "independent_XLSX_exact_match": true
+    }
+  ],
+  "federal_rounds": "general",
+  "resolved_certified_outcomes_in_PDF": true,
+  "live_publisher_status_conflict": {
+    "intraday_release_label": [
+      "unofficial"
+    ],
+    "later_API_isOfficialResults": false,
+    "later_API_retrieved_at": "2026-12-03T22:10:18.268357+00:00",
+    "conflict_is_not_treated_as_legal_revocation": true,
+    "operator_attestation_not_queued_against_unofficial_feed": true,
+    "must_reconcile_status_or_use_reviewed_signed_PDF_source_in_future_combined_capture": true
+  },
+  "certified_PDF_source_staging": {
+    "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-03/WA_verified_from_signed_canvass_for_future_capture.csv",
+    "sha256": "2f9b0922435aabac63204bd394aa46377e588856fb019863df85aa973287dd46",
+    "source_evidence": [
+      "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261203T220758677814Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_official_canvass_G2026_certification.pdf.source.json"
+    ],
+    "not_in_production_ledger_or_scores": true
+  },
+  "temporary_rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/WA-certified-source-review-20261203-5xm_1o3v",
+    "command_output": "captured 10 seats observed 2026-12-03\n  certified so far: 10 of 10\n  -> /var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/WA-certified-source-review-20261203-5xm_1o3v/ledger/snapshot=2026-12-03.csv\n",
+    "certified_resolved_contests": 10,
+    "production_written": false
+  },
+  "new_parser_or_trust_upgrade": false,
+  "production_certification_attestation_added": false,
+  "production_first_captured_on": null,
+  "future_combined_daily_capture_required": true,
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261203T220758677814Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_official_canvass_G2026_certification.pdf.source.json",
+      "role": "WA_current_official_canvass_certification_requires_review",
+      "reused_existing_receipt": false,
+      "state_po": "WA",
+      "source_url": "https://www.sos.wa.gov/sites/default/files/2026-12/Official%20canvass%20of%20returns%20G2026_Certification%2012%2003%202026.pdf",
+      "retrieved_at": "2026-12-03T22:07:58.677814+00:00",
+      "retrieved_on": "2026-12-03",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261203T220758677814Z/sha256=71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730/WA_official_canvass_G2026_certification.pdf",
+      "checksum_sha256": "71882b10f79b4b3c0caad72519d8a960c4dfd7a799254b659e7f01e287b7c730",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ]
+}
