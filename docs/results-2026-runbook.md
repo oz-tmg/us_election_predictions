@@ -189,8 +189,8 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
 
   | Status (2026-11-13) | States |
   |---|---|
-  | Parser tested, fetcher pending the certified release | MA, WI, MO (certified files post after certification) |
-  | Blocked to automated clients (manual browser download) | AK, AZ, FL (parser tested; captured from the manual inbox since 2026-11-25), KS, KY, ME, MI, NH, NM, NV, NY, OH, OK, RI, TN; PA from 2026-11-20 (the whole site now answers the research client with an Incapsula challenge, HTTP 403; its November 15 rows stand until a manual download) |
+  | Parser tested, collection pending | WI, MO; MA first entered the daily ledger November 29 and was first observed certified November 30 |
+  | Blocked to automated clients (manual browser download) | AK, AZ, FL (tested parser; first daily inclusion November 26 from the retained November 25 inbox file), KS, KY, ME, MI, NH, NM, NV, NY, OH, OK, RI, TN; PA from 2026-11-20 (November 25 recovery was preserved; retained fallback staged November 26 as recorded below) |
   | 2024 release unavailable to test against | IA, OR, TX (2024 blocked or timed out) |
   | 2026 release not yet published | IL (after the December canvass), MS, NJ |
   | Other | CT (lookup file holds candidate addresses; manual), SD (no party labels in the export) |
@@ -245,6 +245,32 @@ Some state sites refuse the research client and must be downloaded in a browser.
 - Florida: the tab-delimited file from https://floridaelectionwatch.gov/Downloads. Its
   parser reproduced certified 2024 from the same layout on the legacy site (28 of 28
   contested races exact; `reports/extraction_rehearsal_2026-11-25/`).
+- Massachusetts: ten official 2026 general-election municipality CSVs were verified and
+  staged under `data/raw/manual_inbox/MA/` on November 28. The existing tested parser
+  reads nine House contests and the Senate contest. All totals match the official HTML
+  index, and every municipality column sums to its printed contest total. The retained
+  2024 files passed hash verification and a ten-contest parser replay. The November 29
+  observation first included these files with their real November 28 source timestamps,
+  initially uncertified and unscored. Later on November 29, the authority's explicit
+  publication-after-certification policy and its specific link to the November 3 results
+  were reviewed; a certification attestation was queued with its first-capture date
+  blank. The successful November 30 observation applied it, recording November 30 as
+  the first observed certification date; November 29 remains uncertified. The authority
+  evidence is an explicitly labelled web-tool rendering because direct HTML retrieval
+  returned HTTP 403; the linked results index and vote CSVs are preserved raw responses.
+  No legal certification date is inferred. Recheck the archive for revised/recount
+  exports before refreshing this retained inbox. See
+  `reports/captures/MA_source_review_2026-11-28.json` and
+  `reports/captures/MA_certification_review_2026-11-29.json`.
+- Pennsylvania fallback staged November 26: `data/raw/manual_inbox/PA/PA_2026GE_county_USC.csv`
+  is the already preserved November 25 research-client download, not a new download.
+  Its sidecar keeps the true `2026-11-25T22:06:57.513928+00:00` retrieval and unknown
+  status. This inbox **overrides live fetching** until refreshed or removed. Continue
+  checking the live PA fetcher separately during intraday reviews; update the inbox
+  only after verifying a newer official release. Do not describe repeated use as a
+  fresh download. The November 27 daily capture applied this fallback and replaced
+  the stale November 15 ledger values without changing any earlier observation.
+  Its actual source retrieval remains November 25.
 
 ### Scheduled run (from 2026-11-20)
 
@@ -302,6 +328,24 @@ The ledger lives in the git-ignored data lake; this log is its committed index.
 | 2026-11-22 | 23 states, PA unavailable | 192 | 21 | 36 receipts in the daily manifest; index `reports/captures/capture_2026-11-22.json` | The validated launchd run started 05:05:05 UTC (22:05 Vancouver November 21). MN/ND/SC attestations were applied and first-capture dates filled with November 22. Minnesota House 1 is certified but unresolved and has no recorded winner, leaving **20 scoreable contests**. LA-05/06 remain unresolved November first rounds. Pennsylvania returned HTTP 403; the ledger retains its November 15 rows. |
 | 2026-11-23 | 23 states, PA unavailable | 192 | 21 | 36 receipts in the daily manifest; index `reports/captures/capture_2026-11-23.json` | The validated launchd run started 05:05:03 UTC (22:05 Vancouver November 22). Twenty contests remain scoreable; MN House 1 and LA-05/06 remain unresolved. Certification dates and earlier observations were retained. Pennsylvania still returned HTTP 403. The later heartbeat preserved fresh evidence without overwriting the daily slot or scorecards. |
 | 2026-11-24 | 23 states, PA unavailable | 192 | 21 | 36 receipts in the daily manifest; index `reports/captures/capture_2026-11-24.json` | The validated launchd run started 05:05:04 UTC (22:05 Vancouver November 23). Twenty contests remain scoreable; MN House 1 and LA-05/06 remain unresolved. Pennsylvania returned HTTP 403. The later NC/UT certification review is queued for the next successful daily capture, with first-capture dates blank; it does not change this observation or its scores. |
+| 2026-11-25 | 23 states, PA unavailable overnight | 192 | 40 | 36 receipts in the daily manifest; index `reports/captures/capture_2026-11-25.json` | The validated launchd run started 05:05:01 UTC (22:05 Vancouver November 24). NC/UT were first observed certified on November 25, increasing the scoreable subset to **39**; MN House 1 and LA-05/06 remain unresolved. Florida was not yet in the inbox. PA returned HTTP 403 overnight but a fresh official export was preserved by the later intraday review. The occupied daily observation was not overwritten. |
+| 2026-11-26 | 24 states, PA unavailable | 221 | 40 | 37 receipts in the daily manifest; index `reports/captures/capture_2026-11-26.json` | The validated launchd run started 05:05:05 UTC (22:05 Vancouver November 25). Florida's 29 contests were first captured, retaining their November 25 source date and uncertified status. The carried-forward ledger now covers 238 contests in 25 states, with **39 scoreable**. PA returned HTTP 403; its November 15 ledger values remain until a later capture. MN House 1 and LA-05/06 remain unresolved. |
+| 2026-11-27 | 25 configured states | 238 | 40 | 38 receipts in the daily manifest; index `reports/captures/capture_2026-11-27.json` | The validated launchd run started 05:05:01 UTC (22:05 Vancouver November 26), with no configured-path failures. PA and FL used retained November 25 files, not fresh network downloads. The PA fallback replaced older ledger values in 14 contests without leading-party changes. **39 contests remain scoreable**; MN House 1 and LA-05/06 remain unresolved. Twenty-five states are still missing. |
+| 2026-11-28 | 25 configured states | 238 | 40 | 38 receipts in the daily manifest; index `reports/captures/capture_2026-11-28.json` | The validated launchd run started 05:05:02 UTC (22:05 Vancouver November 27), with no configured-path failures. PA/FL retain their November 25 source dates. Eighteen uncertified CA contests have revised counts against November 27, without leading-party changes. **39 contests remain scoreable**; MN House 1 and LA-05/06 remain unresolved. MA files were staged only after this observation; 25 states remain missing from the production ledger. |
+| 2026-11-29 | 26 configured states | 248 | 40 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-11-29.json` | The validated launchd run started 05:05:02 UTC (22:05 Vancouver November 28), with no configured-path failures. MA's ten contests were first included with their actual November 28 source dates; PA/FL retain November 25. **39 contests remain scoreable**. MA's later certification review is queued, not backdated into this observation. MN House 1 and LA-05/06 remain unresolved; 24 states are still missing. |
+| 2026-11-30 | 25 states; NE timed out | 244 | 50 | 46 receipts in the daily manifest; index `reports/captures/capture_2026-11-30.json` | The validated launchd run started 05:05:04 UTC (22:05 Vancouver November 29), with exit status 1 for Nebraska's timeout. Its four November 29 observations carry forward, so the ledger still covers 248 contests in 26 states. MA's ten contests were first observed certified November 30, raising the scoreable subset to **49: 44 House and five Senate**. MA/PA/FL retain their actual source dates. MN House 1 and LA-05/06 remain unresolved; 24 states are still missing. |
+| 2026-12-01 | 26 configured states | 248 | 50 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-01.json` | The validated launchd run started 05:05:02 UTC (22:05 Vancouver November 30), with no configured-path failures. Nebraska is included again. **49 contests remain scoreable: 44 House and five Senate**. MA/PA/FL retain their actual source retrieval dates; MA's first observed certification remains November 30. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. |
+| 2026-12-02 | 26 configured states | 248 | 50 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-02.json` | The validated launchd run started 05:05:05 UTC (22:05 Vancouver December 1), with no configured-path failures. **49 contests remain scoreable: 44 House and five Senate**. NE's publisher label changed to official, but its later reviewed certification is queued for a subsequent successful observation, not backdated into this snapshot. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. |
+| 2026-12-03 | 26 configured states | 248 | 54 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-03.json` | The validated launchd run started 05:05:00 UTC (22:05 Vancouver December 2), with no configured-path failures. NE's four contests were first observed certified December 3, increasing the scoreable subset to **53: 47 House and six Senate**. The earlier December 2 observation remains at 49 scoreable. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. |
+| 2026-12-04 | 26 configured states | 248 | 54 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-04.json` | The validated launchd run started 05:05:02 UTC (22:05 Vancouver December 3), with no configured-path failures. **53 contests remain scoreable: 47 House and six Senate**. The later WA certification review is queued for a subsequent successful observation, not backdated into this snapshot. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. |
+| 2026-12-05 | 26 configured states | 248 | 64 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-05.json` | The validated launchd run started 05:05:00 UTC (22:05 Vancouver December 4), with no configured-path failures. WA's reviewed attestation was applied, first observed certified December 5. **63 contests are scoreable: 57 House and six Senate**; December 4 remains at 53. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. Illinois's later 18-contest review is outside this occupied observation. |
+| 2026-12-06 | 26 configured states | 248 | 64 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-06.json` | The validated launchd run started 05:05:07 UTC (22:05 Vancouver December 5), with no configured-path failures. **63 contests remain scoreable: 57 House and six Senate**. WA's first observed certification remains December 5. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. No new certification or final recount resolution was verified by the later review. |
+| 2026-12-07 | 26 configured states | 248 | 64 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-07.json` | The validated launchd run started 05:05:04 UTC (22:05 Vancouver December 6), with no configured-path failures. **63 contests remain scoreable: 57 House and six Senate**. Earlier certification dates and scores are unchanged. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. The later MN recount-detail requests returned access challenges, so prior progress was not presented as a fresh result. |
+| 2026-12-08 | 26 configured states | 248 | 64 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-08.json` | The validated launchd run started 05:05:01 UTC (22:05 Vancouver December 7), with no configured-path failures. **63 contests remain scoreable: 57 House and six Senate**. The later reviewed VA attestation is queued for its next successful daily observation and does not change this snapshot or its scores. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. |
+| 2026-12-09 | 26 configured states | 248 | 76 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-09.json` | The validated launchd run started 05:05:04 UTC (22:05 Vancouver December 8), with no configured-path failures. VA's twelve reviewed contests were first observed certified December 9, raising the scoreable subset to **75: 68 House and seven Senate**. December 8 remains at 63. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. Later intraday revisions and source-access failures did not overwrite this observation. |
+| 2026-12-10 | 26 configured states | 248 | 76 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-10.json` | The validated launchd run started 05:05:04 UTC (22:05 Vancouver December 9), with no configured-path failures. **75 contests remain scoreable: 68 House and seven Senate**. MN House 1 carries the previously reviewed aggregate revision but remains unresolved, as do LA-05/06. The later Maryland certification review is queued for its next successful daily observation and does not change this snapshot or its scores. Twenty-four states remain missing. |
+| 2026-12-11 | 26 configured states | 248 | 84 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-11.json` | The validated launchd run started 05:05:02 UTC (22:05 Vancouver December 10), with no configured-path failures. Maryland's eight reviewed House contests were first observed certified December 11, raising the scoreable subset to **83: 76 House and seven Senate**. December 10 remains at 75. MN House 1 and LA-05/06 remain unresolved; 24 states remain missing. Later Minnesota certificate metadata did not overwrite this occupied observation. |
+| 2026-12-12 | 26 configured states | 248 | 84 | 48 receipts in the daily manifest; index `reports/captures/capture_2026-12-12.json` | The validated launchd run started 05:05:05 UTC (22:05 Vancouver December 11), with no configured-path failures. **83 contests remain scoreable: 76 House and seven Senate**. LA-05/06 retain positive unresolved November first-round totals; empty December runoff templates were excluded. MN House 1 remains unresolved and 24 states remain missing. Later pre-close reviews did not overwrite this observation or its scores. |
 
 One observation per UTC day: a capture early in a UTC day takes that day's slot, so
 add states to the same compiled snapshot before capturing, never in a second run.
@@ -509,6 +553,1137 @@ Vancouver**, distinct from the verified 22:05 local launchd run. Keep the manual
 fallback and continue certification, recount, revocation and December runoff review.
 The sealed forecast, registration, frozen comparisons, parameters, past snapshots,
 scorecards and unrelated working-tree edits were preserved.
+
+**November 25 review (trigger 22:03:53 UTC).** The saved daily snapshot, its 36 raw
+receipts and the launchd log were validated. The certified-only actual table is
+`data/gold/actual_2026_certified_asof_2026-11-25.csv`: **39 contests, 35 House and four
+Senate**, in MN, NC, ND, SC, UT, VT and WY. It reproduces all four frozen-run scorecards
+under all five assumptions. NC/UT first-observed certification dates are November 25,
+not their authority dates; November 24 still replays to 20 eligible contests and
+November 21 to three. Chamber evaluation and the failure trigger remain unevaluable.
+
+The later review preserved 64 additional raw receipts, with actual retrieval dates,
+URLs and SHA-256, using `preserve-source`. The evidence index is
+`reports/captures/intraday_2026-11-25T220353Z.json`. This is an intraday review, not a
+second daily observation:
+
+- **PA recovered:** its official aggregate export downloaded successfully, and all 17
+  House contests passed the existing extraction/coverage checks. Fourteen have revised
+  counts compared with the stale November 15 ledger rows, without a leading-party
+  change. These fresh releases await the next successful daily capture; today's ledger
+  still carries November 15 PA values.
+- **FL is ready for its first daily inclusion:** the operator's manual download retains
+  its actual November 25 06:56:49 UTC file-modification timestamp and unknown publisher
+  status. Its 28 contested federal races plus FL-10 from the reviewed unopposed register
+  pass coverage checks, but remain uncertified. The generic candidate-search landing
+  was preserved; it alone is not a new district-specific verification of the existing
+  FL-10 attestation. A zero-vote unopposed row denotes absence from the ballot, not a
+  reported vote total. Florida is absent from today's earlier production observation.
+- **NY remains outside the ledger:** the new county reader retrieved all 26 House
+  contests, with county and party-line totals internally reconciled. The source says
+  unofficial and explicitly warns that unscanned emergency ballots from Westchester
+  are missing. Preserve that warning even where reporting districts show 100%. The
+  raw House report and search form were preserved; no certified status or tested daily
+  ledger integration was inferred from that successful retrieval.
+- **AK official releases are now preserved:** the authority identifies the election as
+  certified, and the official summary and final House ranked-choice PDFs were reviewed
+  visually. The summary CSV omits write-ins, so it is not a complete substitute for the
+  summary PDF. The summary is first-choice data; the House RCV final is a different
+  round. A two-contest manual compilation with matching source evidence is staged at
+  `data/bronze/results_review_2026-11-25/AK_verified_for_future_capture.csv`. It is not
+  a daily observation and has not been scored or added to the automatic collector.
+  Preserve the party identities, include the Senate write-ins and exclude the House
+  final's blank/exhausted/overvote components from continuing-candidate totals. Add a
+  tested collection path or combine the reviewed rows manually into the next single
+  daily observation; do not backdate first-observed certification. No ballot-level CVR
+  was downloaded.
+
+The first intraday extraction covers 218 contests in 22 states, including the manual
+Florida file and recovered PA. CO, SC and WV source-version requests returned HTTP 202,
+so no fresh counts from those paths were substituted; their saved daily observations
+remain valid historical evidence. The ND certification announcement was readable again,
+with no federal revocation verified. MN's supplementary recount page still serves a
+CAPTCHA, while its primary announcement continues to confirm the requested House 1
+recount. The production ledger still has 209 contests in 24 states and **26 missing
+states**. All 26 primary landings were checked; reachable pages remain unvalidated
+unless the separate extraction review above says otherwise. Ninety-seven focused
+capture, extraction, NY-reader and scoring tests passed, with the existing Hawaii
+fixture warning. The sealed forecast, registration, comparison files, collector code,
+reference attestations, all prior observations and scorecards were preserved.
+
+This heartbeat arrived at **15:03 Vancouver**, distinct from the verified 22:05 local
+launchd partial capture. Keep the manual fallback. Next priorities are actual daily
+inclusion of the recovered/manual releases, validated AK/NY ledger integration, the
+remaining missing states, and continued certification, revocation, recount and December
+runoff review through final resolution or January 4, 2027.
+
+**November 26 review (trigger 22:00:37 UTC).** The saved snapshot, its 37 matching raw
+receipts and launchd log were validated. Florida is now in the daily ledger: 28
+contested federal races plus FL-10 from the existing unopposed register. Its true
+November 25 retrieval date, unknown publisher status and uncertified flag are retained.
+The ledger covers **238 contests in 25 states**, with **25 states still missing**.
+The certified-only actual table `data/gold/actual_2026_certified_asof_2026-11-26.csv`
+again reproduces all four frozen-run scorecards under all five assumptions: 39
+scoreable contests (35 House and four Senate). Earlier as-of replays, certification
+dates, recount/runoff exclusions and the unevaluable chamber condition are unchanged.
+
+The intraday review rechecked 221 contests in 24 states, including the retained Florida
+file. There were no count or leading-party changes against today's daily observation.
+CO, SC and WV downloads recovered from yesterday's discovery failures; PA again returned
+HTTP 403. Yesterday's verified PA export has now been staged in the manual inbox with
+its original retrieval timestamp and existing raw receipt. A cached PA/FL rehearsal
+validated 46 contests in a temporary ledger, without writing another production
+observation or changing attestations. This queues the PA refresh for a later successful
+daily capture; it does not update today's occupied slot. Follow the inbox instructions
+above to avoid treating the retained file as a new daily download.
+
+Washington's feed is now labelled official, but no new state certification was verified.
+The preserved November 4 authority announcement distinguishes county certification
+from state/federal certification and schedules the latter for December 3; the feed
+flag alone was not promoted to certification. Minnesota's primary certification
+announcement still confirms its pending House 1 recount. Both supplementary recount
+URLs served CAPTCHA pages, which were classified unreadable rather than successful
+content. AK official pages and PDFs returned HTTP 405, and NY's county reader stopped
+at HTTP 403. Their previously preserved November 25 evidence/staging remains intact;
+neither state was added to this daily ledger or scored. All 25 missing-state primary
+landings were checked: ten were reachable but unvalidated, and 15 were unreadable.
+
+See `reports/captures/intraday_2026-11-26T220037Z.json` for 61 newly preserved source
+receipts and two verified reused receipts (FL and the queued PA fallback), source
+timestamps, access errors and remaining work. No collector code, source catalog,
+forecast, parameters, reference attestation, prior snapshot or existing scorecard was
+changed. This heartbeat arrived at **15:00 Vancouver**, distinct from the verified
+22:05 local launchd partial capture. Retain the manual fallback and continue through
+certifications, revocations, the Minnesota recount and December runoffs, with the
+January 4, 2027 stop/extension rule unchanged.
+
+**November 27 review (trigger 22:03:51 UTC).** Today's saved 238-contest observation,
+38 raw receipts, launchd log and scorecards were validated. All 25 configured states
+were included, with 23 network-sourced states and retained PA/FL releases. Both retained
+files keep their actual November 25 retrieval timestamps. The PA fallback was applied
+for the first time: 14 contests have revised counts against the November 26 ledger,
+without a leading-party change. It remains uncertified. A separate live PA attempt
+still returned HTTP 403; a successful inbox capture does not establish live access.
+
+The certified-only table `data/gold/actual_2026_certified_asof_2026-11-27.csv` again
+reproduces every assumption of all four frozen-run scorecards: **39 scoreable contests,
+35 House and four Senate**. Historical as-of replays, certification dates and the
+MN House 1 / LA-05/06 exclusions remain unchanged. No chamber verdict is evaluable.
+The occupied daily observation and scorecards were not overwritten.
+
+The intraday review checked the same 238 contests, preserving later count revisions
+in 17 uncertified California districts without leading-party changes. Those later
+releases are evidence only until a later daily observation; they did not enter today's
+scores. All 25 missing-state primary landings were checked: ten were reachable but
+unvalidated, and 15 were unreadable. NY's county reader recovered and internally
+reconciled all 26 House contests, but the page is still unofficial, last updated
+November 25, and explicitly warns of missing Westchester emergency ballots. It remains
+outside the daily ledger. AK's official pages/PDFs returned HTTP 405; its previously
+reviewed staging has not been added to the daily collector. Both MN supplementary
+recount URLs remain behind CAPTCHA pages, while its primary announcement still
+confirms the requested congressional recount starting November 30.
+
+The Idaho catalog primary link was corrected from the obsolete elections-division URL
+to the verified authority page `https://voteidaho.gov/election-results/`. The current
+general-election audit was preserved and reviewed; no separate state certification
+attestation was verified from it. Primary-audit reports, calendar deadlines and an
+official feed label were not substituted for state certification. Idaho's extraction
+trust and certification status were not promoted. Eight source-catalog tests passed.
+
+See `reports/captures/intraday_2026-11-27T220351Z.json` for 65 new raw receipts, two
+verified reused receipts, the separate PA live-access check and remaining work. The
+sealed registration, frozen forecast inputs/parameters, collector code, attestations,
+manual inbox files, past observations, existing scorecards and earlier working-tree
+edits were preserved. The heartbeat arrived at **15:03 Vancouver**, separate from the
+verified 22:05 local launchd partial capture. Keep the manual fallback and continue
+through certifications, revocations, recounts and December runoffs, stopping at final
+resolution or January 4, 2027 and requesting any needed extension.
+
+**November 28 review (trigger 21:57:35 UTC).** The saved daily snapshot, 38 matching raw
+receipts and launchd log were validated. The production ledger still has 238 contests
+in 25 states, with 39 certified and resolved contests (35 House, four Senate). Its
+certified-only table `data/gold/actual_2026_certified_asof_2026-11-28.csv` reproduces
+all four frozen-run scorecards under all five assumptions. Historical as-of replays,
+first-observed certification dates and recount/runoff exclusions are unchanged. The
+18 CA count revisions in today's snapshot remain uncertified and have no leading-party
+changes. The later intraday check found no further count or leading-party changes in
+the same configured set. Existing observations and scores were not overwritten.
+
+Massachusetts's official archive now provides all ten 2026 federal general-election
+exports. Each was checked against the official HTML party totals and winner identity;
+municipality sums, blanks/write-ins and the frozen ten-race universe were verified.
+Historical raw hashes and the existing ten-race 2024 parser replay also passed. The
+ten CSVs were preserved with actual November 28 retrieval timestamps, URLs and SHA-256,
+then staged with sidecars in the supported manual inbox. A cached rehearsal of MA, PA
+and FL validated 56 contests in a temporary ledger with no certification promotions or
+production write. MA is **queued for its first actual daily inclusion**, not captured
+or scored today. The current production ledger therefore still has 25 missing states.
+
+The live PA export still returned HTTP 403, independently of its retained inbox copy.
+NY's reader again internally reconciled 26 House contests, but its page remains
+unofficial, last updated November 25, and warns of missing Westchester emergency
+ballots. It remains outside the ledger. AK's official detail page returned HTTP 405.
+MN's primary announcement still confirms the pending House 1 recount; supplementary
+pages serving CAPTCHA are treated as unreadable, not as successful evidence. Official
+feed labels and planned certification dates were not promoted to attestations. All
+25 missing-state primary landings were checked, with reachable-but-unvalidated pages
+and errors distinguished in the audit.
+
+See `reports/captures/intraday_2026-11-28T215735Z.json` and the linked MA source review
+for 85 newly preserved raw receipts, two verified reused receipts, checksums, capture
+readiness and remaining work. No collector code, catalog, attestation, sealed forecast,
+parameters, earlier raw source compilation, past observation or existing scorecard was
+changed. Existing PA/FL inbox files and earlier working-tree edits were preserved.
+This heartbeat arrived at **14:57 Vancouver**, separate from the verified 22:05 local
+launchd partial capture. Retain the manual fallback and continue through certification,
+revocation, the Minnesota recount and December runoffs, with the January 4, 2027
+stop/extension rule unchanged.
+
+**November 29 review (trigger 21:58:20 UTC).** The saved snapshot, all 48 matching raw
+receipts and launchd log were validated. Massachusetts's ten contests were captured for
+the first time, increasing coverage to **248 contests in 26 states**, with **24 states
+still missing**. MA source retrievals remain November 28; PA/FL remain November 25.
+The certified-only table `data/gold/actual_2026_certified_asof_2026-11-29.csv` reproduces
+all four frozen-run scorecards under all five assumptions: **39 scoreable contests,
+35 House and four Senate**. Historical as-of replays, certification dates and the
+MN House 1 / LA-05/06 exclusions are unchanged; chamber evaluation remains unevaluable.
+
+MA certification is now queued for the next successful daily capture, with
+`first_captured_on` blank. This operator attestation uses the Elections Division's
+explicit policy that results are published after certification and its specific link
+to the November 3, 2026 results. The linked raw index was fetched and cross-checked
+against all ten retained federal contests, including winner identities and party totals.
+This is a disclosed inference from the publisher's policy and current-election link,
+not an assertion of a legal certification date. The authority's exact web-tool rendering
+and retrieval time were archived with a checksum; it is explicitly **not raw HTTP HTML**.
+Direct authority downloads returned HTTP 403, and the web tool describes its authority
+page as crawled five days earlier. Raw vote CSVs and the linked aggregate index remain
+separately preserved. See `reports/captures/MA_certification_review_2026-11-29.json`.
+
+A cached MA/PA/FL rehearsal validated 56 contests, including ten MA contests with the
+queued attestation, entirely outside production. It left the first-capture date blank
+and did not overwrite today's occupied snapshot or scores. Nineteen capture tests
+passed. No MA certification was inserted retrospectively into the November 29 daily
+observation; its 39-contest scoreable subset is unchanged.
+
+The initial intraday extraction preserved later revisions in three uncertified Maryland
+House contests (4, 5 and 8), without leading-party changes. NY's 26-contest reader again
+passed internal checks but remains unofficial and warns of missing Westchester ballots;
+it is not a daily ledger path. The live PA export still returned HTTP 403 and AK's detail
+page HTTP 405. MN's primary announcement continues to confirm the requested House 1
+recount starting November 30; CAPTCHA responses on supplementary pages are not treated
+as recount content. Continue checking actual recount progress and resolution, not merely
+the calendar. All 24 missing-state primary landings were checked; reachable-but-untested
+pages and access failures remain explicit.
+
+The full evidence index is `reports/captures/intraday_2026-11-29T215820Z.json`: 64 new raw
+HTTP-source receipts, one separately labelled rendered-authority-context receipt, and
+12 reused raw receipts with their original retrieval dates. Only the documented MA
+pending attestation and runbook were changed; sealed forecasts, parameters, source
+compilations, collector code, catalog, inbox files, prior observations, existing scores
+and earlier working-tree edits were preserved. This heartbeat arrived at **14:58
+Vancouver**, separate from the verified 22:05 local launchd partial capture. Keep the
+manual fallback and continue through certification, revocation, recounts and December
+runoffs, with the January 4, 2027 stop/extension rule unchanged.
+
+**November 30 review (trigger 22:05:05 UTC).** The saved 244-contest snapshot, all 46
+matching raw receipts, capture log and existing scorecards were validated. Nebraska's
+overnight fetch timed out, so its four November 29 observations carry forward; the
+as-of ledger covers 248 contests in 26 states. The later Nebraska retry succeeded and
+its counts match the retained ledger. Its fresh release is preserved as intraday
+evidence without overwriting today's occupied daily slot.
+
+MA's reviewed certification was applied by the successful daily observation, with
+`first_captured_on=2026-11-30`. Its ten contests join the scoreable subset, now **49
+contests: 44 House and five Senate**. The current official results index again matches
+all ten retained November 28 CSV totals and winner identities. The November 29 policy
+evidence remains the disclosed publisher-policy inference described above, not a legal
+certification date; direct authority HTML remains HTTP 403. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-11-30.csv` independently reproduces all four
+frozen-run scorecards under every assumption. Earlier as-of dates still produce three,
+20 and 39 eligible contests as previously recorded. Chamber evaluation remains
+`not_evaluable_incomplete_chamber`, with a null failure trigger.
+
+Minnesota now publishes actual partial House 1 recount progress through its official
+results site's recount page. The preserved November 30 release reports 13 of 750
+precincts recounted and explicitly labels the results incomplete and unofficial. These
+partial recount totals are separate evidence, not replacements for full-district
+general-election counts. MN House 1 remains unresolved, with no winner and no scoreable
+certification date. Supplementary SOS recount information pages still return CAPTCHA
+content; that does not prevent the separate results-site release from being readable.
+LA-05/06 remain unresolved November first rounds pending December 12 runoffs.
+
+The intraday review verified 248 contests in 26 states, including 23 network-sourced
+states and retained MA/PA/FL files. It preserved later revisions in 18 uncertified CA
+House contests and IN House 9, without leading-party changes. The live PA export still
+returns HTTP 403 independently of its retained November 25 inbox file. NY's reader
+again internally reconciles 26 House contests and 809 rows, but the publisher still
+labels the report unofficial, last updated November 25, and warns of missing
+Westchester emergency ballots. It remains outside the daily ledger. AK's official
+detail page returns HTTP 405; its previously reviewed staging remains outside capture.
+All 24 missing-state primary landings were checked; reachable pages remain unvalidated.
+No additional certification, revocation or final recount resolution was verified.
+
+See `reports/captures/intraday_2026-11-30T220505Z.json` for source receipts, source dates,
+access failures, recount progress, score reproduction and remaining work. The sealed
+forecast, frozen inputs/parameters, source compilations, prior observations, existing
+scorecards, collector code and earlier unrelated edits were preserved. This heartbeat
+arrived at **15:05 Vancouver**, separate from the validated 22:05 local launchd partial
+capture, which had the Nebraska failure. Keep the manual fallback and continue source,
+certification/revocation, recount and runoff checks through final resolution or January
+4, 2027, requesting an extension if still unresolved at that stop date.
+
+**December 1 review (trigger 22:03:51 UTC).** The saved 248-contest snapshot, all 48
+matching raw receipts, launchd log and scorecards were validated. All 26 configured
+states were included, including Nebraska after yesterday's timeout. This is partial
+national coverage, not complete capture. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-01.csv` reproduces all four frozen-run
+scorecards under all five assumptions: 49 eligible contests, 44 House and five Senate.
+The earlier as-of counts, certification dates and unresolved-seat exclusions remain
+unchanged. Chamber evaluation remains unevaluable, with a null failure trigger.
+
+Minnesota's preserved official House 1 recount release now reports **170 of 750
+precincts recounted**, up from 13 yesterday. The publisher still labels the counts
+incomplete and unofficial. Partial recount totals remain separate evidence and do not
+replace full-district general-election totals or resolve the seat. The supplementary
+`www.sos.mn.gov` recount information page was readable today; the non-www information
+page and primary certification announcement served CAPTCHA content. Those access
+failures are not revocations. The results-site recount release remains readable.
+LA-05/06 remain unresolved November first rounds pending the December 12 runoffs.
+
+**Georgia write-in review required.** The authority's current results landing links a
+document described as November 3, 2026 certified write-in votes. Its web-tool text
+preview instead says November 5, 2026 and shows qualified write-in tallies for the
+Senate and House 10, 11, 13 and 14; the current aggregate feed records zero other votes
+in those five contests. This is a possible omission requiring reconciliation, not a
+verified correction. Both the landing and raw PDF download returned HTTP 403 to the
+research client. The exact web-tool preview was preserved with a checksum and is
+explicitly labelled **not raw PDF**, with no completed visual inspection. Do not add
+these preview counts, attest the full state or treat a write-in-only document as a
+complete statewide certification. Obtain the original document and authority
+clarification or a corrected November 3 release, then reconcile it to the current
+aggregate feed. The audit includes the exact URL and requested filename; do not put
+an unparsed supplementary PDF in the manual inbox, which would override live fetching.
+
+The later intraday review verified the same 248 configured contests and preserved
+further count revisions in ten uncertified CA House contests, without leading-party
+changes. MA's current index still matches all ten retained November 28 exports and
+winner identities. PA's separate live fetch and NY's county reader both returned
+HTTP 403; older preserved releases are retained with their true dates and status.
+AK's official detail page returned HTTP 405. MO's readable authority page still links
+unofficial November results and no 2026 general-election canvass PDF; WI's primary
+landing remains HTTP 403. The linked MS general-results page exposes no aggregate
+download in the received HTML. All 24 missing-state primary landings were checked;
+reachable landings remain unvalidated. No additional certification, revocation or
+final recount resolution was verified.
+
+See `reports/captures/intraday_2026-12-01T220351Z.json` for evidence representations,
+source receipts, access failures, the Georgia verification blocker and remaining work.
+The sealed forecast, frozen inputs/parameters, collector code, attestations, inbox
+files, prior observations, existing scorecards and earlier unrelated edits were
+preserved. This heartbeat arrived at **15:03 Vancouver**, separate from the validated
+22:05 local launchd partial capture. Keep the manual fallback and continue certification,
+revocation, recount and runoff checks through final resolution or January 4, 2027,
+requesting any necessary extension at that stop date.
+
+**December 2 review (trigger 22:00:36 UTC).** The saved 248-contest snapshot, all 48
+matching raw receipts, launchd log and scorecards were validated. The certified-only
+table `data/gold/actual_2026_certified_asof_2026-12-02.csv` reproduces all four frozen
+runs under all five assumptions: **49 eligible contests, 44 House and five Senate**.
+Earlier as-of dates, certification episodes and recount/runoff exclusions remain
+unchanged. Chamber evaluation remains unevaluable, with a null failure trigger.
+
+**NE certification is queued.** Nebraska's newly official publisher label prompted a
+separate certification review. The raw 88-page general-election canvass book was
+downloaded and preserved, including its explicit November 30 certification statement
+on page 88, four visible board signatures and state seal. The three House totals and
+Senate total, party identities and explicitly marked winners exactly match the
+separately retrieved official CSV reports. The Senate's combined other-party votes
+exceed the Republican total, but no individual other candidate exceeds Pete Ricketts;
+retain the explicitly sourced Republican winner when interpreting combined
+other-party vote totals. This review does not upgrade the existing parser trust.
+
+The pending attestation in `certifications_2026.csv` has `first_captured_on` blank.
+It applies only after a later successful daily capture, with that observation's date;
+neither the authority's November 30 date nor this review is backdated into December 2.
+A four-contest capture rehearsal in a temporary ledger and a cached dry run of the
+queued attestation passed. The dry run left the production cache's dates unchanged.
+See `reports/captures/NE_certification_review_2026-12-02.json`. The source catalog's
+obsolete NE results landing returned 404 and was corrected to the verified authority
+elections page, with the separately preserved results portal as fallback. Existing
+ID edits and all extraction statuses were retained. All 27 source-catalog and daily
+capture tests passed.
+
+MN House 1 remains unresolved. Its current direct recount page and publicly linked
+aggregate-download landing returned CAPTCHA content; these responses were preserved
+as access failures. The official web-tool rendering reports **475 of 750 precincts
+recounted**, versus yesterday's readable raw release at 170. The exact rendering,
+actual retrieval time and checksum were preserved and explicitly labelled **not raw
+HTTP HTML**. It remains incomplete and unofficial; no partial recount totals replace
+the full-district general-election counts or enter scoring. Supplementary `www` SOS
+information and the recount index remain readable. LA-05/06 remain unresolved November
+first rounds pending the December 12 runoffs.
+
+The Georgia raw write-in PDF and authority landing still return HTTP 403. The web
+preview still shows the November 5 date mismatch. Its prior December 1 preview
+receipt retains its actual date and remains an unverified source for a possible
+five-contest write-in omission; no counts or state certification were promoted.
+The same original PDF and authority date clarification/corrected release remain
+needed, as recorded in the December 1 audit. The later intraday review preserved
+further revisions in three uncertified CA House contests (5, 19 and 24), without
+leading-party changes. MA's current index still matches all ten retained exports.
+
+PA's separate live fetch remains HTTP 403; its inbox retains the actual November 25
+source date. NY's reader recovered and internally reconciled 26 House contests and
+809 rows, but remains unofficial, last updated November 25, with the same missing
+Westchester ballot warning and no daily integration. AK's official detail page is
+HTTP 405. All 24 missing-state primary landings were checked; readable landings
+remain unvalidated. MO's separate authority page timed out and WI's primary landing
+remains blocked. The linked MS page still exposes no aggregate download. No other
+certification, revocation or final recount resolution was verified.
+
+See `reports/captures/intraday_2026-12-02T220036Z.json` for full evidence representations,
+source receipts, blocked/untested states and remaining work. Only the NE pending
+attestation, NE catalog links and this runbook were edited during the review; sealed
+forecasts, parameters, source compilations, collector code, inbox files, prior
+observations, existing scores and earlier unrelated edits were preserved. This
+heartbeat arrived at **15:00 Vancouver**, separate from the validated 22:05 local
+launchd partial capture. Keep the manual fallback and continue through certification,
+revocation, recount and runoff resolution or January 4, 2027, requesting any needed
+extension at that stop date.
+
+**December 3 review (trigger 22:00:51 UTC).** The saved 248-contest snapshot, all 48
+matching raw receipts, launchd log and scorecards were validated. NE's four reviewed
+contests were first captured certified on December 3, increasing the eligible subset
+to **53 contests: 47 House and six Senate**. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-03.csv` reproduces all four frozen runs
+under all five assumptions. December 2 still replays to 49, and earlier certification
+dates remain unchanged. NE's raw certification PDF hash matches the reviewed original;
+its authority's November 30 date is not the ledger date. Chamber evaluation remains
+unevaluable, with a null failure trigger.
+
+**Washington certification proof is verified, with an automatic-feed status conflict.**
+The authority-linked eight-page official canvass was preserved with actual retrieval
+time, URL and SHA-256. Page 1 explicitly certifies congressional returns; page 8 is
+signed and sealed December 3. All ten House totals, including write-ins, and candidate
+identities on page 2 match the independently downloaded XLSX. A ten-contest capture
+rehearsal from the signed PDF source passed in a temporary ledger. The verified
+PDF-sourced compilation is staged at
+`data/bronze/results_review_2026-12-03/WA_verified_from_signed_canvass_for_future_capture.csv`,
+with matching source evidence and manifest. It is not a production observation and
+has not entered scoring.
+
+The earlier daily WA export was labelled official, but the intraday exporter and a
+later separately preserved API response say unofficial (`isOfficialResults=False`).
+The numerical totals still match the signed certificate. Do not queue an automatic
+attestation against that currently unofficial feed or silently override the guard.
+Reconcile the publisher status or combine the separately reviewed signed-PDF-source
+rows into a later single daily capture. No legal revocation was inferred from the
+conflicting API flag. See `reports/captures/WA_certification_review_2026-12-03.json`.
+
+**Maryland changed its live result titles to official.** The authority also links a
+December 3 state-certification meeting, video and public Box materials. The public
+download permission and file index were checked, and the 183-page aggregate results
+packet was preserved through its public download link. Its actual title is Maryland
+Unofficial Results and its run date December 1, as confirmed by text extraction and
+visual review. That earlier meeting packet is not a signed certification of the later
+official live results. The agenda/meeting listing and new official label alone were
+not treated as completed certification. No MD attestation was added; obtain readable
+confirmation of the actual action and reconcile any remaining exceptions first.
+
+MN House 1's direct results page is readable again. The preserved raw release reports
+**736 of 750 precincts recounted**, last updated December 3 at 3:49 p.m.; an earlier
+web rendering showed 701 at 3:47 p.m. The newer raw release is used for progress, not
+the cached earlier rendering. It remains explicitly incomplete and unofficial. No
+partial recount votes replace full-district counts or resolve the seat. Supplementary
+`www` information and the recount index are readable; the non-www information and
+primary certification pages still serve CAPTCHA content. These access failures are
+not revocations. LA-05/06 remain unresolved first rounds pending December 12 runoffs.
+
+The intraday review preserved a later uncertified CA House 2 count revision without a
+leading-party change. MA's current index still matches all ten retained November 28
+exports and winner identities. The live PA export and NY reader both return HTTP 403;
+retained releases keep their original dates and status. AK's detail page is HTTP 405,
+MO's separate authority page timed out, and WI's primary landing remains blocked. The
+Georgia raw write-in PDF and authority landing remain HTTP 403; the earlier preview's
+date mismatch and possible five-contest omission remain unverified, with no counts
+promoted. All 24 missing-state primary landings were checked; reachable landings are
+not validated feeds. No other certification, revocation or final recount resolution
+was verified.
+
+See `reports/captures/intraday_2026-12-03T220051Z.json` for source receipts, current
+publisher-status conflicts, evidence representations and remaining work. Only this
+runbook was edited during the review; no collector, parser, catalog or attestation
+change was made. New dated raw evidence, reviews and WA staging preserve the sealed
+forecast, parameters, previous source compilations, observations, scores and earlier
+working-tree edits. This heartbeat arrived at **15:00 Vancouver**, separate from the
+validated 22:05 local launchd partial capture. Keep the manual fallback and continue
+through certification, revocation, recount and runoff resolution or January 4, 2027,
+requesting any needed extension at that stop date.
+
+**December 4 review (trigger 22:03:36 UTC).** The saved 248-contest snapshot, all 48
+matching raw receipts, launchd log and scorecards were validated. The certified-only
+table `data/gold/actual_2026_certified_asof_2026-12-04.csv` reproduces all four frozen
+runs under all five assumptions: **53 eligible contests, 47 House and six Senate**.
+Earlier as-of counts and first-observed certification dates remain unchanged. MN
+House 1 and LA-05/06 remain excluded; chamber evaluation remains unevaluable with a
+null failure trigger. The later configured-state extraction found no count or
+leading-party changes against today's saved observation.
+
+**Washington's status conflict is resolved and its certification is queued.** Both
+the current aggregate export and the separately preserved API now state official
+results (`isOfficialResults=True`). The current signed certification PDF hash is
+identical to the eight-page document visually reviewed December 3. All ten current
+House totals, including write-ins, and winner parties match that signed certificate.
+The reviewed operator attestation is now in `certifications_2026.csv`, with
+`first_captured_on` blank until a later successful daily capture records its actual
+observation date. Neither the authority's December 3 date nor this review is backdated
+into the ledger. Today's occupied snapshot and scores still exclude WA.
+
+A ten-contest capture rehearsal and a cached dry run of the queued attestation
+passed entirely outside production. The dry run left the new date blank and all
+earlier dates unchanged. All 19 daily-capture tests passed. See
+`reports/captures/WA_certification_review_2026-12-04.json`. The previous December 3
+review and PDF-sourced staging remain unchanged as historical evidence; no parser,
+collector, source catalog or forecast changes were needed.
+
+MN House 1's readable raw recount release now reports **750 of 750 precincts**, last
+updated December 4 at 2:55 p.m. The publisher still explicitly labels the recount
+incomplete and unofficial, and challenged ballots may still be adjusted. Full
+precinct reporting is not final certification or an outcome-resolution attestation.
+Retain `outcome_resolved=False`, no recorded winner and no scoreable certification
+date. Recount totals remain separate evidence and do not replace the full-district
+general-election counts. Continue checking for the final board action rather than
+assuming the December 8 scheduled meeting has occurred. LA-05/06 remain unresolved
+November first rounds pending December 12 runoffs.
+
+Maryland's live federal titles remain official, but no new readable confirmation of
+the completed state-certification action was found. Its public December 3 meeting
+folder has the same four file IDs, names, content-update timestamps and version
+counts as yesterday; no new completed-action record was exposed. The earlier
+December 1 unofficial aggregate packet remains separately preserved with its true
+retrieval date. The press-room and meeting pages did not establish a new general
+election certification. MD remains unscored and without a certification attestation.
+
+MA's current index still matches all ten retained exports and winner identities.
+PA's separate live export remains HTTP 403. NY's county reader recovered and passed
+its internal 26-contest/809-row checks, but still says unofficial, last updated
+November 25, and warns of missing Westchester emergency ballots; it remains outside
+the daily ledger. AK's detail page is HTTP 405, MO's separate authority page timed
+out, and WI's primary landing remains blocked. GA's raw write-in PDF and authority
+landing remain HTTP 403, so the earlier date mismatch and possible five-contest
+omission remain unverified, with no preview counts promoted. All 24 missing-state
+primary landings were checked; readable landings are not validated feeds. No other
+certification, revocation or final recount resolution was verified.
+
+See `reports/captures/intraday_2026-12-04T220336Z.json` for source receipts, access
+failures, the WA pending attestation and remaining work. Only the WA pending
+attestation and this runbook were edited during the review. Sealed forecasts,
+parameters, source compilations, code, catalog, inbox files, earlier snapshots,
+existing scorecards and unrelated edits were preserved. This heartbeat arrived at
+**15:03 Vancouver**, separate from the validated 22:05 local launchd partial capture.
+Keep the manual fallback and continue certification, revocation, recount and runoff
+checks through final resolution or January 4, 2027, requesting any needed extension
+at that stop date.
+
+**December 5 review (trigger 22:02:19 UTC).** The saved 248-contest snapshot,
+all 48 matching raw receipts, successful launchd log and scorecards were validated.
+WA's pending attestation was applied by this successful daily capture, recording
+**December 5 as its first observed certification date**. All ten current WA House
+totals, write-ins and winner parties match the previously reviewed signed canvass;
+the separately retrieved current API remains official and the certificate's bytes
+are unchanged. The authority's December 3 date and the December 4 review were not
+backdated. The attestation cache already contained December 5 when this heartbeat
+started and was not edited during this review.
+
+The certified-only table `data/gold/actual_2026_certified_asof_2026-12-05.csv`
+reproduces all four frozen runs under all five assumptions: **63 eligible contests,
+57 House and six Senate**. There are 64 certified rows, with MN House 1 excluded
+because its outcome remains unresolved. Historical as-of replay still yields 53
+eligible contests for December 4. Chamber evaluation remains unevaluable and its
+failure trigger null. The later configured-state extraction found no general-release
+count or leading-party changes against today's saved observation. No second daily
+capture or scorecard overwrite was attempted.
+
+**Illinois now publishes federal aggregate returns.** Today's preserved HTML
+selects the 2026 general election and contains all 17 House districts and the Senate
+contest. All 50 candidate vote rows and party sums reconcile to their printed
+contest footers. The authority's public download page, after selecting 2026, exposes
+an `Official Canvass` PDF; its cover, Senate summary and all House pages were visually
+reviewed. All 50 candidate names, party labels and vote totals match the HTML,
+including minor parties and blank-party write-ins. This corrects the older November
+13 availability table for Illinois; that dated table remains a historical record.
+
+See `reports/captures/IL_source_review_2026-12-05.json` and the review-only files in
+`data/bronze/results_review_2026-12-05/`. The PDF's publication does not supply a
+verified legal certification date or a separately verified completed proclamation
+action. No certification or outcome-resolution attestation was added. The catalog
+remains `manual_review_pending`, and no historically tested parser or production
+collector was added. Review certification evidence and the extraction path before
+future combined daily integration. Illinois remains among the 24 missing production
+states; its reviewed counts do not enlarge today's coverage or scoring denominator.
+
+MN House 1 still reports **750 of 750 precincts**, explicitly incomplete and
+unofficial. Today's raw release displays December 4 at 4:53 p.m.; both major-candidate
+totals are unchanged from yesterday's review, while `All Other Ballots` is 3,067,
+one lower. These are separate recount evidence, not replacement general-election
+totals or final board action. Keep the outcome unresolved, winner blank and no
+scoreable certification date. The December 8 board meeting remains a scheduled
+checkpoint; LA-05/06 remain unresolved November first rounds pending December 12
+runoff releases and final certification.
+
+Maryland's live federal titles remain official, but no readable completed
+state-certification action was verified. Its public meeting folder still has the
+same four file IDs, names and version metadata as December 4. The earlier unofficial
+aggregate packet keeps its actual December 3 retrieval date and was not downloaded
+again. No MD attestation was added. MA's current index still matches all ten retained
+exports and winner identities; its CSVs retain November 28, and PA/FL retain
+November 25. PA's separate live export is still HTTP 403.
+
+NY's reader passes its internal 26-contest/809-row checks but remains unofficial,
+last updated November 25, with missing Westchester emergency ballots disclosed; it
+is outside the daily ledger. AK's detail page is HTTP 405; MO's separate authority
+page timed out. GA's authority landing and original write-in PDF remain HTTP 403,
+so the earlier date mismatch and possible five-contest omission remain unverified.
+No preview counts were promoted. All 24 missing-state primary landings were checked;
+reachability alone does not validate an aggregate feed. No other certification,
+revocation or final recount resolution was verified.
+
+See `reports/captures/intraday_2026-12-05T220219Z.json` for receipts, source failures,
+replay validation and remaining work. Only this runbook was edited among existing
+baseline files during the heartbeat. The sealed forecasts, registration files,
+parameters, previous source compilations, code, catalog, cache, inbox files, earlier
+observations, existing scorecards and unrelated edits were preserved. This heartbeat
+arrived at **15:02 Vancouver**, separate from the validated 22:05 local launchd
+partial capture. The intended 22:00 heartbeat timing remains discrepant; retain the
+manual fallback. Continue certification, revocation, recount and runoff checks until
+final resolution or January 4, 2027; request an extension if still unresolved then.
+
+**December 6 review (trigger 21:57:04 UTC).** The saved 248-contest snapshot,
+its compiled SHA-256, all 48 matching raw-source receipts, successful launchd log and
+scorecards validate. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-06.csv` reproduces all four frozen runs
+under all five assumptions: **63 eligible contests, 57 House and six Senate**.
+Historical as-of replay retains 53 eligible contests for December 4 and 63 for
+December 5. WA's first observed certification remains December 5. Chamber evaluation
+remains unevaluable, with a null failure trigger. The later configured-state review
+found no general-release vote-count or leading-party changes; today's occupied
+observation and scorecards were not overwritten.
+
+MN House 1's raw recount release remains at **750 of 750 precincts**, explicitly
+incomplete and unofficial, last updated December 4 at 4:53 p.m. Both major-candidate
+totals and the 3,067 `All Other Ballots` are unchanged from yesterday's review.
+The count does not establish final board certification or resolution of challenges.
+The board's December 8 meeting remains a future checkpoint; a supplementary news
+page returned an access challenge even though the aggregate recount release is
+readable. Keep the outcome unresolved and winner blank. LA-05/06 remain unresolved
+November first rounds pending December 12 runoff returns and final certification.
+
+Maryland's live federal titles remain official, but no readable completed
+state-certification action was verified. Its public meeting folder still has the
+same four file IDs, names, content-update timestamps and version counts as December
+5. The press-room's current releases do not establish November general-election
+certification; its July primary certification is a separate election. The earlier
+unofficial packet retains its actual December 3 retrieval date. No MD attestation
+was added.
+
+Illinois's current 18 federal web tables still contain the same 50 candidate, party
+and vote totals reviewed December 5, and every candidate sum reconciles to its
+printed contest footer. The newly preserved canvass PDF has exactly the same bytes
+as the version visually reviewed yesterday. The board's December 4 agenda describes
+a planned proclamation; no completed-action evidence was verified. Illinois remains
+outside the production ledger, without a certification attestation or historically
+validated parser. Its earlier review and source compilations were preserved.
+
+MA's current index bytes differ from yesterday, but a new table-level check confirms
+all ten federal party totals and winner identities still match the retained November
+28 exports. PA/FL retain their true November 25 source dates; PA's separate live
+export remains HTTP 403. NY's reader still passes its internal 26-contest/809-row
+checks while reporting unofficial, incomplete November 25 data. AK's detail page is
+HTTP 405, MO's separate authority page timed out, and GA's original write-in PDF and
+authority landing remain HTTP 403. No GA preview counts or disputed source dates
+were promoted. All 24 missing-state primary landings were checked; readable landings
+remain distinct from validated feeds. No other certification, revocation or final
+recount resolution was verified.
+
+See `reports/captures/intraday_2026-12-06T215704Z.json` for preserved receipts,
+unreadable sources, replay validation, all missing states and remaining work. The app
+update interrupted the audit write-up after acquisition; the saved evidence was
+recovered and the audit finalized without repeating the daily capture. Only this
+runbook was edited among existing baseline files. The sealed forecasts,
+registrations, parameters, prior source compilations, code, catalog, certification
+cache, inbox files, earlier observations, existing scores and unrelated edits remain
+unchanged. This heartbeat arrived at **14:57 Vancouver**, separate from the validated
+22:05 local launchd partial capture. Keep the manual fallback because intended 22:00
+heartbeat execution remains discrepant. Continue through final certification,
+revocation, recount and runoff resolution or January 4, 2027; request any extension
+needed at that stop date.
+
+**December 7 review (trigger 22:00:23 UTC).** The saved 248-contest snapshot,
+all 48 matching raw-source receipts, compiled hash, successful launchd log and
+scorecards validate. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-07.csv` reproduces all four frozen runs
+under all five assumptions: **63 eligible contests, 57 House and six Senate**.
+Earlier as-of results and first-observed certification dates remain unchanged.
+Chamber evaluation remains unevaluable with a null failure trigger. The later
+configured-state extraction found no general-release count or leading-party changes;
+today's occupied observation and scores were not overwritten.
+
+MN House 1's current recount-detail request and one ordinary HTTP retry both returned
+access challenges. Those responses were preserved as access-failure evidence, not
+aggregate returns; no challenge was bypassed. The last readable raw recount evidence
+is still the December 6 retrieval displaying December 4 at 4:53 p.m., with 750 of
+750 precincts, explicit incomplete/unofficial status and 3,067 `All Other Ballots`.
+Its source timestamp was retained and no claim of unchanged fresh recount counts was
+made. The readable official recount-information page now explicitly confirms the
+scheduled December 8 board review of challenged ballots and canvass. That future
+meeting is not completed certification. Keep MN House 1 unresolved and its winner
+blank; LA-05/06 remain unresolved November first rounds pending December 12 runoffs
+and final certification.
+
+Maryland's live federal titles remain official, while its public meeting folder
+retains the same four file IDs, names and version metadata as December 6. The current
+press-room and meeting pages do not establish a new completed November general
+certification. No MD attestation was added. Illinois's current 18 federal tables and
+all 50 candidate/party/vote rows still match the prior reviewed compilation and
+printed contest footers. Its newly retrieved canvass bytes match the December 5
+visual review; no completed proclamation action or historically validated parser was
+verified. Its earlier review remains unchanged and outside production coverage.
+
+Missouri's supplementary authority landing is readable again and labels its November
+3 link `View Official Results`, but that link still leads to the primary portal,
+which returned HTTP 403. The recovered landing is not a validated aggregate feed or
+a certification attestation. MO remains missing from the ledger. MA's new index
+check reconciles all ten federal party totals and winner identities to the retained
+November 28 files. PA/FL retain their November 25 source dates; PA's separate live
+export and GA's original write-in PDF remain HTTP 403. No GA preview count or source
+date ambiguity was promoted. NY's internal 26-contest/809-row checks still pass on
+unofficial, incomplete November 25 data, outside the ledger. AK's detail page remains
+HTTP 405. All 24 missing-state primary landings were checked; readable landings do
+not establish validated feeds. No new certification, revocation or final recount
+resolution was verified.
+
+See `reports/captures/intraday_2026-12-07T220023Z.json` for raw receipts, unreadable
+and unvalidated source lists, replay verification and remaining work. Only this
+runbook was edited among existing baseline files; sealed forecasts, registration
+files, parameters, prior source compilations, code, catalog, certification cache,
+inbox files, earlier snapshots, existing scores and unrelated edits were preserved.
+The heartbeat arrived at **15:00 Vancouver**, separate from the validated 22:05 local
+launchd partial capture. The timing discrepancy is unchanged; retain manual fallback.
+Routine notification is suppressed because the monitored outcomes remain pending
+with no new user action required. Continue through final certification, revocation,
+recounts and runoffs or January 4, 2027, requesting an extension if unresolved then.
+
+**December 8 review (trigger 22:04:09 UTC).** The saved 248-contest snapshot,
+compiled hash, all 48 matching raw-source receipts, successful launchd log and
+scorecards validate. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-08.csv` reproduces all four frozen runs
+under all five assumptions: **63 eligible contests, 57 House and six Senate**.
+Earlier as-of results and first-observed certification dates remain unchanged.
+Chamber evaluation remains unevaluable with a null failure trigger. The later
+configured-state extraction found no general-release count or leading-party changes.
+Today's occupied observation and existing scorecards were not overwritten.
+
+**Virginia's reviewed certification attestation is queued.** ELECT's current
+authority home expressly identifies the November 3, 2026 general results as official.
+Its published media policy states that official results are available after
+certification, and its separately preserved current API has `isOfficialResults=True`.
+These primary-authority statements support a **disclosed publication-policy
+inference**, consistent with the earlier MA review. No legal certification date is
+asserted, and no separate signed board certificate or completed-action minutes were
+found. The policy, current home, API metadata, API ballot-item results and current
+precinct aggregate CSV are preserved with their actual retrieval timestamps.
+
+All **12 federal contests, 11 House and one Senate**, reconcile between the API and
+the existing historically tested CSV parser. All 50 candidate totals match, including
+write-ins read from the CSV's designated `WriteInVote` field. Each winner identity
+and party matches an explicit official API `isWinner` flag. Senate and House round
+identity remains ordinary general, with resolved outcomes. A twelve-contest module
+CLI capture with matching source evidence and certified-only actual build passed in
+an isolated temporary directory. No parser, collector or source catalog changed.
+
+The pending VA row in `certifications_2026.csv` has `first_captured_on` blank. A dry
+run using only the preserved VA release applied the queued attestation to all twelve
+contests, with no failures, and left the cache bytes and blank date unchanged. Only
+its next successful production daily capture may fill that date. The current
+December 8 denominator stays at 63; no authority publication date or review date is
+backdated. See `reports/captures/VA_certification_review_2026-12-08.json` for the
+inference, source receipts, candidate reconciliation and both rehearsals.
+
+MN House 1's raw recount detail is readable again. Its newly retrieved release still
+explicitly says incomplete and unofficial, displays December 4 at 4:53 p.m., and
+reports 750 of 750 precincts with the same candidate totals and 3,067 `All Other
+Ballots` as the last verified December 6 response. December 7's blocked requests
+remain access-failure evidence. The current information page still describes the
+December 8 board review as scheduled; a completed final certification was not
+verified. Direct newsroom and canvassing-board requests returned access challenges;
+the web-rendered board page describes the earlier November 19 action. Keep MN House
+1 unresolved and its winner blank. Recount `All Other Ballots` remain separate from
+general-election vote totals. LA-05/06 remain unresolved first rounds pending
+December 12 runoff returns and final certification.
+
+MD's public meeting folder retains the same four files and version metadata as
+December 7; no completed general-certification action was verified. IL's 18 federal
+tables and all 50 candidate totals still match the prior reviewed compilation and
+contest footers; its canvass bytes are unchanged from the December 5 visual review.
+Both states retain their prior unscored status. MA's current index still reconciles
+all ten federal party totals and winner identities to its retained November 28 CSVs.
+PA/FL retain November 25 source dates; PA's separate live export and GA's original
+write-in PDF remain HTTP 403. No GA preview counts were promoted. NY's reader still
+passes its internal 26-contest/809-row checks on unofficial, incomplete November 25
+data outside the ledger. AK's detail page is HTTP 405 and MO's supplementary authority
+page timed out. All 24 missing-state primary landings were checked; reachable
+landings remain distinct from validated aggregate feeds.
+
+See `reports/captures/intraday_2026-12-08T220409Z.json` for current raw receipts,
+access failures, all missing states and remaining work. The VA pending attestation
+and this runbook are the only existing baseline files edited during this review.
+Sealed forecasts, registrations, parameters, prior source compilations, code,
+catalog, inbox files, earlier observations, existing scores and unrelated edits were
+preserved. The heartbeat arrived at **15:04 Vancouver**, separate from the validated
+22:05 local launchd partial capture. Keep manual fallback because the intended 22:00
+heartbeat timing remains discrepant. Continue certification, revocation, recount
+and runoff checks until final resolution or January 4, 2027; request any extension
+needed at that stop date.
+
+**December 9 review (trigger 21:57:25 UTC).** The saved 248-contest snapshot,
+compiled hash, all 48 matching raw-source receipts, successful launchd log and
+scorecards validate. VA's reviewed attestation was applied by this successful daily
+capture, filling **December 9 as its first observed certification date**. The
+certified-only table `data/gold/actual_2026_certified_asof_2026-12-09.csv` reproduces
+all four frozen runs under all five assumptions: **75 eligible contests, 68 House
+and seven Senate**. December 8 still replays to 63 eligible contests. Earlier
+certification dates and scores remain unchanged; chamber evaluation remains
+unevaluable with a null failure trigger.
+
+VA's current CSV bytes match the source reviewed December 8. All 50 candidate names
+and totals and all twelve explicit API winner identities were rechecked against the
+fresh public API. The authority home, publication policy and official-status API
+remain consistent with the disclosed publication-after-certification inference in
+`reports/captures/VA_certification_review_2026-12-08.json`. That earlier review was
+preserved as historical evidence. No legal certification date was inferred, and its
+publication/review dates were not backdated. The attestation cache already contained
+December 9 when this heartbeat began and was not edited during the review.
+
+**A later MN House 1 general aggregate revision was preserved separately.** The
+official statewide House file now reports 163,154 Democratic votes and 162,837
+Republican votes, increases of 89 and 96 against today's saved early observation.
+Its other-candidate votes remain 391. These are verified general-election file
+counts, distinct from the recount's 3,067 `All Other Ballots`. The revised counts
+match the last verified recount's two major-candidate totals but do not establish
+completed certification or resolved ballot challenges. MN House 1 stays unresolved,
+with no recorded winner or scoreable certification date. Today's production
+observation and all scores retain their original values; the next daily capture may
+observe the revised general totals under the existing as-of rules.
+
+The current raw recount-detail request returned an access challenge, so the earlier
+December 8 raw response keeps its true retrieval date. Direct newsroom and board
+pages also returned challenges. The web-rendered board page still identifies the
+earlier November 19 certificate. Its linked public document record is dated November
+19, although its status-change field shows December 9; a metadata change alone does
+not establish the recount's final certification. Public election-document searches
+for November 1 through December 9 found that single `Canvass` record and no record
+with `Recount` in its name. Those are bounded metadata searches, not proof that no
+other filing exists. No final recount certification or revocation was verified, and
+the unresolved-seat register was retained. LA-05/06 remain unresolved November
+first rounds pending December 12 runoff returns and final certification.
+
+**MD's index and certification-page requests returned HTTP 403.** The standard
+intraday path initially reviewed 25 states and 240 contests. A subsequent ordinary
+request to the known official federal-results release URL succeeded; its existing
+tested parser recovered all eight House contests. The catalog's bare-host authority
+landing is also readable. No challenge was solved or bypassed. The combined review
+therefore covers all 248 configured contests across 26 states, while the failed
+index/authority requests remain explicitly recorded. This recovery changes no
+collector, parser, catalog or manual inbox. MD's public meeting folder retains the
+same four files and version metadata as December 8, and no certification attestation
+was added.
+
+The combined intraday compilation and manifest are preserved as review-only files
+under `data/bronze/results_review_2026-12-09/`, with matching source receipts. This is
+separate from the already occupied daily observation. The one MN count revision had
+no recorded winner change. IL's eighteen federal tables and fifty candidate totals
+still reconcile to the prior review; it remains outside the ledger without completed
+certification evidence or a historically validated extraction path. MA's current
+index still matches all ten retained November 28 exports and winner identities.
+PA/FL retain November 25 source dates, and PA's separate live export remains HTTP
+403. GA's original write-in PDF remains HTTP 403, with no preview counts promoted.
+NY's reader passes its internal 26-contest/809-row checks on unofficial, incomplete
+November 25 data outside the ledger. AK's detail page remains HTTP 405 and MO's
+supplementary page timed out. All 24 missing-state primary landings were checked;
+reachability remains distinct from validated extraction.
+
+See `reports/captures/intraday_2026-12-09T215725Z.json` for source receipts, the MN
+revision, MD recovery and remaining work. Only this runbook was edited among
+existing baseline files during the review. Sealed forecasts, registrations,
+parameters, prior source compilations and gold tables, code, catalog, certification
+cache, inbox files, earlier observations, existing scores and unrelated edits were
+preserved. The heartbeat arrived at **14:57 Vancouver**, separate from the validated
+22:05 local launchd partial capture. Keep manual fallback because the intended 22:00
+heartbeat timing remains discrepant. Continue certification, revocation, recount
+and runoff checks until final resolution or January 4, 2027; request any extension
+needed at that stop date.
+
+**December 10 review (trigger 21:55:42 UTC).** The saved 248-contest snapshot,
+manifest, 48 matching aggregate receipts, successful launchd log and saved scorecards
+validate. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-10.csv` reproduces all four frozen runs
+under all five assumptions for **75 eligible contests: 68 House and seven Senate**.
+Its SHA-256 remains `1f2e53adfa396c4dd7271cc725933392d96d7277e65df12c4908c703f0cdcd96`.
+Earlier as-of scores and certification dates are unchanged. Chamber evaluation
+remains incomplete, with no failure trigger determined.
+
+**Maryland's certification is verified and queued.** The now-readable SBE press
+index links a one-page primary announcement explicitly confirming that the Board
+of State Canvassers certified the 2026 federal and statewide general-election
+results on **December 3**. The raw PDF was actually retrieved **December 10 at
+22:00:24 UTC**, preserved through `preserve-source` with its URL and SHA-256
+`a5b42b8ff10ac68933960132d53d053e2d975e9764ecda359b3e96779aa63d04`, and visually
+reviewed in full. This completed-action statement resolves the earlier evidence
+blocker; the unchanged earlier unofficial meeting packet and scheduled agenda are
+not the certification basis. No separately signed canvass is claimed.
+
+The current official federal release passed the existing historically tested
+parser. All **eight House contests and 30 candidate/write-in rows** reconcile to
+the published totals and today's saved aggregates; each recorded winner is the
+unique leading named candidate in these certified authority counts. No unresolved
+Maryland federal exception was identified in the reviewed sources. A separate
+review-only compilation is preserved under `data/bronze/results_review_2026-12-10/`.
+An isolated module-CLI capture and actual build both passed for eight certified
+contests. See `reports/captures/MD_certification_review_2026-12-10.json`.
+
+The pending MD row in `certifications_2026.csv` has **`first_captured_on` blank**.
+A dry run using only the preserved current release applied the queued attestation
+to all eight contests without filling that date or changing the cache. Only the
+next successful daily capture may establish its actual first-observed certification
+date. December 10's occupied production snapshot remains at 75 eligible contests;
+neither the December 3 announcement date nor today's review is backdated into the
+ledger. Recheck publication status and any exceptions on the next capture.
+
+All 26 configured intraday paths succeeded, including Maryland's normal index and
+release path; no collector, parser, catalog or inbox change was needed. Intraday
+counts and leading parties match today's saved snapshot. MN House 1's previously
+reviewed revision is now in that daily observation: D 163,154, R 162,837 and other
+candidate votes 391. The recount-detail raw HTML is readable again and still
+explicitly **incomplete and unofficial**, showing 750/750 precincts, unchanged
+major-candidate totals and `All Other Ballots` 3,067, with publisher update
+December 8 at 11:16 AM. That broader ballot category does not replace the 391
+other-candidate votes. The primary board and newsroom pages still serve CAPTCHA
+content; no bypass was attempted. A scheduled December 8 board review is not proof
+of completed final certification. MN House 1 stays unresolved with no recorded
+winner or scoreable certification date. LA-05/06 retain positive November
+first-round totals pending **December 12** runoff returns and final certification.
+
+WA's current official API and identical signed-canvass PDF, and NE/UT certification
+document hashes, remain consistent with prior reviews. VA's current official API,
+all 50 candidate totals and twelve explicit winner identities match the reviewed
+CSV. Its publication-policy URL had a DNS error this review; prior policy evidence
+retains its original retrieval date and the disclosed policy inference. VA's first
+observed certification stays December 9. MA's current ten totals and winner names
+match the retained November 28 exports. Illinois's 18 current tables and identical
+canvass PDF still reconcile outside the production ledger, without a historically
+validated extraction path or verified completed proclamation.
+
+PA/FL retain November 25 source dates. PA's separate live export remains HTTP 403;
+NY's current reader also returned HTTP 403, so its December 9 review of incomplete,
+unofficial November 25 data was not presented as a fresh retrieval. AK's detail
+page remains HTTP 405, MO's supplementary landing timed out, and GA's original
+write-in PDF remains HTTP 403 with its earlier date ambiguity unresolved. No
+preview counts or additional state certification were promoted. All 24 missing
+states are listed in the report; their primary landing checks yielded **15
+unreadable and nine reachable but unvalidated** sources. National capture remains
+incomplete.
+
+See `reports/captures/intraday_2026-12-10T215542Z.json` for raw-source receipts,
+validation, missing states and remaining work. Only this runbook's appended row
+and review, and the pending MD cache row, changed existing baseline files. Sealed
+forecasts, registrations, parameters, earlier source compilations and gold tables,
+code, catalog, inbox, prior snapshots, scores and unrelated edits were preserved.
+The heartbeat arrived at **14:55 Vancouver**, separate from the validated 22:05
+local launchd partial capture. Retain manual fallback because intended 22:00
+heartbeat timing remains discrepant. Continue through certification, revocation,
+recounts and runoffs until final resolution or January 4, 2027; request any needed
+extension then.
+
+**December 11 review (trigger 22:03:58 UTC).** The saved 248-contest snapshot,
+manifest, 48 matching source receipts, successful launchd log and saved scorecards
+validate. Maryland's reviewed attestation was applied by the successful daily
+capture, recording **December 11 as its first observed certification date**. The
+certified-only table `data/gold/actual_2026_certified_asof_2026-12-11.csv` reproduces
+all four frozen runs under all five assumptions for **83 eligible contests: 76
+House and seven Senate**. Its SHA-256 is
+`a51ffb717df2f1004e45103a7b94c156763533c52fceae09d79d31d486792e95`.
+December 10 still replays to 75, December 8 to 63, and all earlier as-of dates and
+certification episodes remain unchanged. Chamber evaluation remains incomplete,
+with no failure trigger determined.
+
+Maryland's current official federal release reconciles all eight House contests
+and 30 candidate/write-in rows to the December 10 review. The current certification
+PDF has the same bytes as the document fully reviewed December 10; it was preserved
+again with its actual December 11 retrieval, without redating the earlier receipt
+or asserting a new visual review. The original announcement reports a December 3
+board action; that earlier authority date is distinct from the ledger's December
+11 first observation. The attestation cache already contained December 11 when
+this heartbeat began and was not edited. Supplementary `www` board/index requests
+had TLS timeouts, while the configured bare-host index and federal release both
+succeeded. The public meeting folder's four file/version records remain unchanged.
+
+**A new Minnesota recount-certificate record is available; its contents remain
+needed.** Bounded public Election-document searches for November 1 through December
+11 returned document **20263930**, titled *2026 State Canvassing Board Certificate
+Congressional District 1 and Senate District 4 Recounts*. Its public detail record
+is [161176](https://officialdocuments.sos.mn.gov/Document/Details/161176), with
+document date **December 8** and status-change date **December 10**. The actual
+metadata was retrieved December 11 at 22:07:05 UTC and preserved raw with its URL
+and SHA-256. The original November 19 certificate remains a separate record.
+
+The current official recount-information page now explicitly says the board **met
+on December 8** to review challenged ballots and canvass recount results. It also
+announces a December 14 recanvass specifically for a typographic error in **State
+Senate District 4**; this is not a federal Senate race, and no House 1 scope is
+inferred from that notice. This new meeting statement and certificate filing are
+recorded separately from verification of final House 1 counts and disposition.
+
+The public document detail page exposes no certificate download or embedded copy;
+its PDF link is only a request form. No email or other third-party message was
+sent. The needed file is
+**`MN_2026-12-08_canvassing_board_certificate_20263930.pdf`**, or an equivalent final
+public authority release showing candidate counts, winner identity and recount
+disposition. Review that content before removing House 1's unresolved-seat guard.
+The current recount-detail request again served CAPTCHA content, with no bypass
+attempted. Its last verified raw count evidence retains its **December 10** actual
+retrieval and December 8 publisher-update display; it was not redated as current
+progress. Today's general aggregate remains D 163,154, R 162,837 and other-candidate
+votes 391. The recount's broader `All Other Ballots` 3,067 category does not replace
+those 391 votes. House 1 stays unresolved, with no recorded winner or scoreable
+certification date in the saved ledger.
+
+LA-05/06 still contain positive November first-round totals and remain unresolved.
+The runoffs are **tomorrow, December 12**. Capture genuine official runoff returns
+when posted, retaining round identity and final certification evidence; future
+empty templates must not displace the first-round counts.
+
+All 26 configured intraday paths succeeded and their counts/winner parties match
+today's snapshot. MA's ten current totals and winner names still match the retained
+November 28 exports. PA/FL retain their actual November 25 source dates; PA's separate
+live export remains HTTP 403. NY's separate reader recovered after yesterday's 403
+and passed its 26-contest/809-row aggregate checks, but the publisher still labels
+its November 25 returns **unofficial and incomplete**, including missing Westchester
+emergency ballots. It stays outside production coverage and scores. The concurrent
+NY primary landing probe was unreadable; that probe and the recovered reader are
+separate observations.
+
+Illinois's federal HTML request had a TLS timeout. Its current canvass PDF is
+byte-identical to the previously reviewed document; the last successful HTML
+reconciliation remains December 10 and was not presented as a new reconciliation.
+Its 18 reviewed contests remain outside the daily ledger pending historical
+extraction validation and completed certification evidence. WA's official API,
+unchanged signed-canvass PDF, NE/UT document hashes, and VA's current policy/API/CSV
+and all 50 candidate totals/twelve explicit winner identities remain consistent
+with prior reviews. A separate VA policy request timed out, but the main policy
+request succeeded and preserved the explicit publication-after-certification
+statement; the prior disclosed policy inference is unchanged.
+
+AK's detail page remains HTTP 405, MO's supplementary landing timed out, and GA's
+original write-in PDF remains HTTP 403 with its earlier date ambiguity unresolved.
+No preview counts or additional certification/outcome attestation were promoted.
+All **24 missing states** are listed in the report. Their primary landing probes
+yielded **16 unreadable and eight reachable but unvalidated** sources; national
+capture remains incomplete.
+
+See `reports/captures/intraday_2026-12-11T220358Z.json` for preserved source receipts,
+the new Minnesota metadata, validation and remaining work. Only this runbook's new
+row and review changed existing baseline files during the heartbeat. The sealed
+forecasts, registrations, parameters, prior source compilations and gold tables,
+code, catalog, attestation cache, inbox, prior snapshots, scores and unrelated edits
+were preserved. The heartbeat arrived at **15:03 Vancouver**, separate from the
+validated 22:05 local launchd partial capture. Retain manual fallback because the
+intended 22:00 heartbeat timing remains discrepant. Continue certification,
+revocation, recount and runoff checks until final resolution or January 4, 2027;
+request any extension needed at that stop date.
+
+**December 12 review (trigger 22:01:43 UTC).** The saved 248-contest snapshot,
+manifest, 48 matching source receipts, successful launchd log and saved scorecards
+validate. The certified-only table
+`data/gold/actual_2026_certified_asof_2026-12-12.csv` reproduces all four frozen runs
+under all five assumptions for **83 eligible contests: 76 House and seven Senate**.
+Its SHA-256 is unchanged from December 11:
+`a51ffb717df2f1004e45103a7b94c156763533c52fceae09d79d31d486792e95`.
+Earlier as-of scores and certification dates remain unchanged, including Maryland's
+December 11 first observation. Chamber evaluation remains incomplete, with no
+failure trigger determined.
+
+**Louisiana is still voting; the runoff files are empty templates.** The heartbeat
+arrived at **16:01 CST / 15:01 Vancouver**. The preserved official election-date and
+voting-hours pages confirm an **20:00 CST close, 02:00 UTC December 13**. Separate
+raw downloads at 22:04 UTC preserve the posted December 12 election metadata
+(`ResultsOfficial=0`), federal race index, and the two by-parish files:
+
+- House 5, race **71423**: every reported vote cell is zero, SHA-256
+  `1537937e9c46a7e0b5a494f17ea07c84e1f6d42a121d33a58c714439244437d6`.
+- House 6, race **71424**: every reported vote cell is zero, SHA-256
+  `77de9c2c9284dfe06cfc22000c68453087ff0d4fbc7a62cd092151cc3d411f66`.
+
+These files were preserved through `preserve-source` with their actual URLs,
+retrieval timestamps and checksums as pre-close context. They are **not verified
+runoff returns**, were not compiled or scored, and do not replace the positive
+November first-round tallies. Both the overnight capture and current configured
+fetch exercised the existing empty-runoff safeguard successfully. LA-05/06 remain
+unresolved with blank winners. No new parser or collector change was needed.
+
+The next scheduled 22:05 Vancouver acquisition would be **05:05 UTC December 13**,
+after the scheduled close. That is a plan, not a claimed future success. Retain
+manual fallback after the close, preserve actual official releases, and use the
+next free UTC observation date. Today's occupied December 12 snapshot and scores
+must not be overwritten, and later runoff returns must not be backdated.
+
+Minnesota's December 8 certificate record **20263930 / 161176** has identical public
+metadata to December 11. Current bounded public election-document searches expose
+the same recount record, and its detail page still provides no actual certificate
+download or embed. The needed certificate or equivalent final authority release
+remains the file specified in the December 11 review. The recount-detail request
+still served CAPTCHA content; its last verified raw count evidence retains its
+actual **December 10** retrieval, rather than being presented as today's progress.
+The official information page continues to confirm the December 8 board meeting
+and a December 14 typographic recanvass confined to **State Senate District 4**.
+No final House 1 counts, winner or disposition were verified from the certificate
+contents. House 1 remains unresolved and unscored. No third-party message was sent.
+
+All 26 configured intraday paths succeeded, with no count or winner-party changes
+from today's snapshot. MA's ten totals and winner names match the retained November
+28 exports; PA/FL keep their actual November 25 source dates, and PA's separate
+live export remains HTTP 403. Illinois's federal HTML recovered from yesterday's
+timeout and all 18 contests/50 candidate rows reconcile unchanged to the prior
+review; its current canvass PDF is byte-identical. It remains outside the ledger
+pending historical extraction validation and completed certification evidence.
+NY's readable 26-contest/809-row reader still reports **unofficial, incomplete
+November 25** returns and remains outside production coverage and scores.
+
+WA's official API and unchanged signed canvass, NE/UT certification document hashes,
+MD's eight contests/30 candidate rows and unchanged certification PDF, and VA's
+current publication policy/API/CSV and 50 candidate totals/twelve explicit winner
+identities match prior reviews. Separate NE book and VA policy requests timed out,
+but the main requests preserved both sources successfully; those failed attempts
+are recorded separately. MD's meeting folder metadata is unchanged. No prior
+visual-review or source timestamp was redated.
+
+AK's detail request remains HTTP 405 and GA's original write-in PDF remains HTTP
+403 with the earlier date ambiguity unresolved. MO's supplementary landing was
+readable, while its linked production source remains blocked; no aggregate feed
+or certification was promoted from that landing. The report lists all **24 missing
+states**, with **15 unreadable primary landings and nine reachable but unvalidated**
+sources. Capture remains incomplete nationally. These source/certification blockers
+and the eligible subset are unchanged; the notification decision is **DONT_NOTIFY**.
+
+See `reports/captures/intraday_2026-12-12T220143Z.json` for raw receipts, preserved
+runoff templates, validation and remaining work. Only this runbook's appended row
+and review changed existing baseline files during the heartbeat. Sealed forecasts,
+registrations, parameters, prior source compilations and gold tables, code, catalog,
+attestation cache, inbox, prior observations, scores and unrelated edits were
+preserved. The heartbeat still differs from intended 22:00 Vancouver timing; the
+separate saved 22:05 local launchd partial capture is validated. Continue through
+certification, revocation, recount and runoff resolution or January 4, 2027, and
+request any extension needed at that stop date.
 
 ## State Extraction: the 11 Probe-Failure States (tested 2026-10-30)
 
