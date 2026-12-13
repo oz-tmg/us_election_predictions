@@ -1,0 +1,601 @@
+{
+  "observed_on": "2026-12-08",
+  "dry_run": false,
+  "seats": 248,
+  "certified_seats": 64,
+  "states": {
+    "AL": {
+      "seats": 8,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unofficial",
+      "releases": [
+        {
+          "source_url": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+          "retrieved_at": "2026-12-08T05:05:04.896884+00:00",
+          "sha256": "7abf1e7ea0d9e3eb5e382a7956ef2af92620220c9d87f8c069f11f953b7aa060"
+        }
+      ]
+    },
+    "AR": {
+      "seats": 5,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestResults?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd&contestType=Federal",
+          "retrieved_at": "2026-12-08T05:05:07.311141+00:00",
+          "sha256": "156a688f828b880a2a54d4c3b79c0dbba152cb629bc918c4b20ccfa1235d42e1"
+        },
+        {
+          "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestSearchList?cid=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+          "retrieved_at": "2026-12-08T05:05:07.810708+00:00",
+          "sha256": "e2c52261f750a69e9126ec6604872636150d2f03b582cecf81bbb2735cd1fb49"
+        },
+        {
+          "source_url": "https://enr-results-api.totalresults.com/Election/GetElectionInfo?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+          "retrieved_at": "2026-12-08T05:05:08.635283+00:00",
+          "sha256": "903f14726963dfb5b95764385e979992a35c7daa968f85746b3627272edc2d3d"
+        }
+      ]
+    },
+    "CA": {
+      "seats": 52,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://media.sos.ca.gov/media/us-rep.json",
+          "retrieved_at": "2026-12-08T05:05:09.373840+00:00",
+          "sha256": "56af3f12ba7bb8fc2a47fbd50921e645a801c0651dbc7c970a9c578de04d4f24"
+        }
+      ]
+    },
+    "CO": {
+      "seats": 9,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://results.enr.clarityelections.com/CO/127407/387525/reports/detailxml.zip",
+          "retrieved_at": "2026-12-08T05:05:10.184445+00:00",
+          "sha256": "e83f01db4bdb15279ff9fd622a483749aaddeabc7d28285a80e2944207e5d3bf"
+        }
+      ]
+    },
+    "DE": {
+      "seats": 2,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://data.delaware.gov/resource/4hbv-7brf.csv?electiondate=2026-11-03T00:00:00.000",
+          "retrieved_at": "2026-12-08T05:05:11.431769+00:00",
+          "sha256": "f75e9b91fceea53ce29618411c3491b1294787a1210a2b5614f88f6ba52d1fb2"
+        }
+      ]
+    },
+    "FL": {
+      "seats": 29,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [
+        {
+          "office": "us_house",
+          "district_num": 10,
+          "winner_party": "DEMOCRAT"
+        }
+      ],
+      "manual_download": true,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://floridaelectionwatch.gov/Downloads",
+          "retrieved_at": "2026-11-25T06:56:49.749660+00:00",
+          "sha256": "6da5bdddd2f6dbd05e5f20b3a0f9e35dd64ef969401ed27ff3d4cc708035da90"
+        }
+      ]
+    },
+    "GA": {
+      "seats": 15,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_b4156d6b-fdd0-46b8-885a-2cb1b8c0349b.xlsx",
+          "retrieved_at": "2026-12-08T05:05:15.078494+00:00",
+          "sha256": "d7e73f159766804fa0ea3848a592429f0e3e5f8f318c80170ef07879e35ec510"
+        }
+      ]
+    },
+    "HI": {
+      "seats": 2,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+          "retrieved_at": "2026-12-08T05:05:15.453359+00:00",
+          "sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4"
+        }
+      ]
+    },
+    "ID": {
+      "seats": 3,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unofficial",
+      "releases": [
+        {
+          "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026/ballot-items",
+          "retrieved_at": "2026-12-08T05:05:15.849524+00:00",
+          "sha256": "2894477dd1906f51e02527516fac1eeba438f21d22fdeecc72188c18c938f22b"
+        },
+        {
+          "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026",
+          "retrieved_at": "2026-12-08T05:05:15.713890+00:00",
+          "sha256": "4ff17ddc41fc8b33a9b9df4eb4ad3d4b29d2c7ec351205e1ef11dab7acc10b25"
+        }
+      ]
+    },
+    "IN": {
+      "seats": 9,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unofficial",
+      "releases": [
+        {
+          "source_url": "https://enr.indianavoters.in.gov/site/download/AllOfficeResults.csv",
+          "retrieved_at": "2026-12-08T05:05:17.353817+00:00",
+          "sha256": "3567dc6822ca6cc62601348e2d8b7cef75fe55abf3754afa0047e6b73d6258e0"
+        }
+      ]
+    },
+    "LA": {
+      "seats": 7,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_67997.csv",
+          "retrieved_at": "2026-12-08T05:05:22.930813+00:00",
+          "sha256": "66947eb67880e3525f5c94fdb27d9b38ccfa58b883d729c164d22cdbc3a32132"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70195.csv",
+          "retrieved_at": "2026-12-08T05:05:23.076396+00:00",
+          "sha256": "b992f91582a2387a70dd877618d2081bcf4ee53594e9071bf81ee954d83e5dee"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70196.csv",
+          "retrieved_at": "2026-12-08T05:05:23.203638+00:00",
+          "sha256": "f3e5285db5ad49457b6a739f94d41f9278d34acd7f5f779ccd48b67207770d41"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70197.csv",
+          "retrieved_at": "2026-12-08T05:05:23.346390+00:00",
+          "sha256": "fcabfadc356d8ccd4b63d758c2f217fc9d85027e8a23d208c90671d60156cee6"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70198.csv",
+          "retrieved_at": "2026-12-08T05:05:24.482041+00:00",
+          "sha256": "5560e277cf3cc3ce59b6ff50a7cffd40e240da74d9e94cd1f4d72b5fbc844085"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70199.csv",
+          "retrieved_at": "2026-12-08T05:05:24.692946+00:00",
+          "sha256": "3aaf5a2184af681e6df916a8790a7dbddde8d2aea62cacf18d7010589c0fb3f9"
+        },
+        {
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70200.csv",
+          "retrieved_at": "2026-12-08T05:05:24.841961+00:00",
+          "sha256": "0462454ebf3091fdc1cc22adfa6bb8a026975fc44c0ff843b5bb7ed4d27686e4"
+        }
+      ]
+    },
+    "MA": {
+      "seats": 10,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://www.sec.state.ma.us/divisions/elections/elections-and-voting.htm?os=a",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": true,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:25.422856+00:00",
+          "sha256": "0b10e613f38bbbef9851ac9ec4b2797772f54ea5458646993dc5c8199cfe1770"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:27.620045+00:00",
+          "sha256": "95f1deb33e438ac01187ddab7419676f7d8331af34460521ca15aa72f862cba3"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173537/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:29.615306+00:00",
+          "sha256": "d030cb020eb63a86c00f3b7f24d457ebd8efbac29449cefff7f2d44a3dbc2d32"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173600/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:31.629898+00:00",
+          "sha256": "aafac6d7cd2c8af1ca77217751aa896aa1202d4a9ba1c863543e61478a26ea4f"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173582/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:33.558263+00:00",
+          "sha256": "4a89643fd88c2d47fef56a563e262468647286a6f938859b20f54fc25dc36947"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173565/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:35.632096+00:00",
+          "sha256": "63153aec92438adc6b3be9de1f0d66bfec100b1e7facdae12a3ea6a1e4f89300"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173639/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:37.622828+00:00",
+          "sha256": "d89135cfd82e9283775b6916d119a0d484fb0bc5e1b5840b785fc9abca2e298d"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173528/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:39.647168+00:00",
+          "sha256": "22568d66bf56578f668854f843cef908ca92fd5711bccf9e1c7f28253379a7f3"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173546/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:03:41.662144+00:00",
+          "sha256": "b8ab31e44337cfaa2eb2915a31337e6e9919c5152e3328e8e60f68d2cd8d1575"
+        },
+        {
+          "source_url": "https://electionstats.state.ma.us/elections/download/173531/precincts_include:0/",
+          "retrieved_at": "2026-11-28T22:01:52.615808+00:00",
+          "sha256": "48bc8dee667684cdd4f713ad80c8113ac6ccfbb28e4340f5d76350db05b7ff1b"
+        }
+      ]
+    },
+    "MD": {
+      "seats": 8,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_4.html",
+          "retrieved_at": "2026-12-08T05:05:26.886566+00:00",
+          "sha256": "daa39b23a6dc4e56437fba55ecd661a896edecef5cfadae18add93b12893abf6"
+        }
+      ]
+    },
+    "MN": {
+      "seats": 9,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://sos.mn.gov/about-the-office/news-room/state-canvassing-board-certifies-results-of-the-2026-general-election/",
+      "certification_carried_forward": true,
+      "unresolved_seats": [
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "reason": "Requested recount begins 2026-11-30; board reconvenes 2026-12-08 if necessary"
+        }
+      ],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ushouse.txt",
+          "retrieved_at": "2026-12-08T05:05:27.696435+00:00",
+          "sha256": "69cc9e24e88147ae4ebd1cb279cc18235a042a2237ae4a6952fde9ac43ebf4c7"
+        },
+        {
+          "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ussenate.txt",
+          "retrieved_at": "2026-12-08T05:05:27.933913+00:00",
+          "sha256": "ec68ec40dbfbbeae51e427998f85791bbe43ae056fbf6bbaa31ba106f8356824"
+        }
+      ]
+    },
+    "MT": {
+      "seats": 3,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unofficial",
+      "releases": [
+        {
+          "source_url": "https://electionresults.mt.gov/ResultsExport.aspx",
+          "retrieved_at": "2026-12-08T05:05:28.750748+00:00",
+          "sha256": "79e26451777d95c49043e46563efbb58cad773a7cd086714aa9ac4c5a239a654"
+        }
+      ]
+    },
+    "NC": {
+      "seats": 15,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": true,
+      "certification_evidence": "https://www.ncsbe.gov/news/press-releases/2026/11/24/state-board-unanimously-certifies-midterm-elections",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf",
+          "retrieved_at": "2026-12-08T05:05:30.519352+00:00",
+          "sha256": "f90c39a1f0f966403baaa7382373946cc95c8d088bac102ea65a6c386c77c939"
+        }
+      ]
+    },
+    "ND": {
+      "seats": 1,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": true,
+      "certification_evidence": "https://www.sos.nd.gov/news/state-canvassing-board-certifies-2026-general-election-results",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW",
+          "retrieved_at": "2026-12-08T05:05:32.899628+00:00",
+          "sha256": "aeb40acbbf6ed2eb9f6ca47c3664a1ac4b19251f05292873dbd6c243cd9e552a"
+        },
+        {
+          "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestSearchList?cid=north-dakota&electionID=348",
+          "retrieved_at": "2026-12-08T05:05:33.290097+00:00",
+          "sha256": "d564cb82f326f0075a5ef2cc2c118c79b2e80a42673ddb9d414f87c79c84b937"
+        }
+      ]
+    },
+    "NE": {
+      "seats": 4,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": true,
+      "certification_evidence": "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_General_Canvass_Book.pdf",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=CG&map=DIST",
+          "retrieved_at": "2026-12-08T05:05:34.073799+00:00",
+          "sha256": "04ff3c1cc6403b34f83ebb6b7779ddad520bf0ac2a848767b9ff1d1803cc01dd"
+        },
+        {
+          "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+          "retrieved_at": "2026-12-08T05:05:34.330387+00:00",
+          "sha256": "33a9245848ce0be273cb8c94e04594e0c271be644754c0bcd0bc155dabcd416a"
+        }
+      ]
+    },
+    "PA": {
+      "seats": 17,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": true,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://www.electionreturns.pa.gov/api/Reports/GenerateReport",
+          "retrieved_at": "2026-11-25T22:06:57.513928+00:00",
+          "sha256": "937e53eff13c2d26a0f0f8da7211e5f91f8e8695962a4e5c25a31321415e435a"
+        }
+      ]
+    },
+    "SC": {
+      "seats": 8,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://scvotes.gov/state-election-commission-certifies-2026-statewide-general-election/",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://www.enr-scvotes.org/SC/127300/386661/reports/summary.zip",
+          "retrieved_at": "2026-12-08T05:05:35.238474+00:00",
+          "sha256": "910b1f0c4eaf6d4cb5a8d298acb4d165ba0ea232f8c556a37310a8cd5af47886"
+        },
+        {
+          "source_url": "https://www.enr-scvotes.org/SC/127592/386752/reports/summary.zip",
+          "retrieved_at": "2026-12-08T05:05:35.543653+00:00",
+          "sha256": "035bc0b7ba6a5c944f04e525c1b72d45f59fc984e8c0e1df47941fcc4e252cb9"
+        }
+      ]
+    },
+    "UT": {
+      "seats": 4,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://www.utah.gov/pmn/files/1522219.pdf",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://electionresults.utah.gov/cdn/results/Utah/export-General11032026.json",
+          "retrieved_at": "2026-12-08T05:05:35.815201+00:00",
+          "sha256": "aac4470b4e771126589f34ab4f41cff1b3506a430196f750dfd17d3fd661171a"
+        }
+      ]
+    },
+    "VA": {
+      "seats": 12,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_9eb7bdaf-8a07-490d-b02e-9ea11f183b72.csv",
+          "retrieved_at": "2026-12-08T05:05:36.775445+00:00",
+          "sha256": "5115566c8efd4b840b3a61f3f7287757bf7ee16f1770a0f05fdce291d86be4eb"
+        }
+      ]
+    },
+    "VT": {
+      "seats": 1,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://sos.vermont.gov/elections/election-info-resources/elections-results-data",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json",
+          "retrieved_at": "2026-12-08T05:05:39.413047+00:00",
+          "sha256": "144361738949a56b731b9de97a04118210167940e3d55b7332c81251ccc7a31c"
+        }
+      ]
+    },
+    "WA": {
+      "seats": 10,
+      "parser_status": "parser_cross_checked_2026",
+      "certified": true,
+      "certification_evidence": "https://www.sos.wa.gov/sites/default/files/2026-12/Official%20canvass%20of%20returns%20G2026_Certification%2012%2003%202026.pdf",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://results.votewa.gov/cdn/results/01000000-f977-1a83-1ed4-08ddd69e9e69/All%20Results_c15a4bca-9546-4d20-883b-37a12377a4f9.xlsx",
+          "retrieved_at": "2026-12-08T05:05:39.980748+00:00",
+          "sha256": "ef2949e2c541be07765e312269d7bfd459b7df538012841abb9d64e4eacfcc17"
+        }
+      ]
+    },
+    "WV": {
+      "seats": 3,
+      "parser_status": "parser_tested_2024",
+      "certified": false,
+      "certification_evidence": null,
+      "certification_carried_forward": false,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "unknown",
+      "releases": [
+        {
+          "source_url": "https://results.enr.clarityelections.com/WV/127496/387101/reports/summary.zip",
+          "retrieved_at": "2026-12-08T05:05:40.518767+00:00",
+          "sha256": "9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0"
+        }
+      ]
+    },
+    "WY": {
+      "seats": 2,
+      "parser_status": "parser_tested_2024",
+      "certified": true,
+      "certification_evidence": "https://sos.wyo.gov/",
+      "certification_carried_forward": true,
+      "unresolved_seats": [],
+      "unopposed_seats": [],
+      "manual_download": false,
+      "labelled": "official",
+      "releases": [
+        {
+          "source_url": "https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip",
+          "retrieved_at": "2026-12-08T05:05:40.673968+00:00",
+          "sha256": "c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1"
+        }
+      ]
+    }
+  },
+  "failures": {},
+  "snapshot_sha256": "600e09350683dc9c9b8d5717ad552fe97038491a41e6d4f1a10bd7f2dbaddb10",
+  "universe": "reports/refresh_2026-10-29/projection_seats.csv"
+}
