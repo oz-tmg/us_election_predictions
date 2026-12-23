@@ -1,0 +1,6 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+OK,us_house,1,107903.0,107903.0,188832.0,188832.0,0.0,exact
+OK,us_house,2,68841.0,68841.0,238123.0,238123.0,0.0,exact
+OK,us_house,3,,0.0,,0.0,,unopposed_no_votes
+OK,us_house,4,86641.0,86641.0,199962.0,199962.0,0.0,exact
+OK,us_house,5,134471.0,134471.0,207636.0,207636.0,0.0,exact

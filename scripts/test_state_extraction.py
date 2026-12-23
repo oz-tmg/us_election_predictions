@@ -37,6 +37,7 @@ from election_prediction.data import (
 from election_prediction.data import state_extraction as se  # noqa: E402
 from election_prediction.data.manifest import SourceManifest, sha256_file  # noqa: E402
 from election_prediction.data.privacy import PrivacyTier  # noqa: E402
+from election_prediction.data.state_layouts import me_rcv  # noqa: E402
 
 RAW_SOURCE = "state_results_rehearsal_2024"
 #: The election every rehearsed file is from; a file that prints another year fails.
@@ -138,6 +139,8 @@ STATES: dict[str, dict] = {
             "itself labeled 'certified'); Biennial Abstract PDF = official certified results "
             "(General Election from p.103)",
             "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+            # The 2026 capture reads the certified abstract, which this 2024 file does not test.
+            "tests_2026_source": False,
         },
         "PA": {
             "access": "automated_ok",
@@ -148,6 +151,8 @@ STATES: dict[str, dict] = {
             "Presidential Election')",
             "official": "OFFICIAL (ElectionStatus='O')",
             "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+            # The site has answered the research client with a challenge since 2026-11-20.
+            "catalog_access": "blocked_manual_download",
         },
         "AR": {
             "access": "automated_ok",
@@ -303,6 +308,8 @@ STATES: dict[str, dict] = {
         "note": "Same file the registered nc_official_precinct_returns source holds. The 2026 file "
         "(ENRS/2026_11_03/results_pct_20261103.zip) downloads with the honest client; it is updated "
         "in place until certification, so preserve each retrieval.",
+        # The 2026 capture reads the certified contest abstract, which this file does not test.
+        "tests_2026_source": False,
     },
     "MI": {
         "access": "blocked_manual_download",
@@ -384,11 +391,12 @@ STATES.update(
             "source": "https://www.elections.alaska.gov/results/24GENR/ElectionSummaryReport.pdf",
             "release_page": "https://www.elections.alaska.gov/election-results/e/?id=24genr",
             "official": "official (page 'Results Status: Official'; the PDF prints 'OFFICIAL RESULTS')",
-            "note": "The certified 2024 reference holds first-choice votes, so only the summary "
-            "report is reconciled (first round, unresolved: no first-choice majority). The RCV "
-            "Detailed Report reader is checked by the report's own round totals; on the 2024 file it "
-            "gives the final round 164,861 to 156,985. The host refused a Canadian egress on "
-            "2026-10-29 and answered a United States one on 2026-12-21.",
+            "note": "The certified 2024 reference holds first-choice votes, and so does a capture: the "
+            "votes are the summary's first choices, and the RCV Detailed Report gives only the winner "
+            "of the final round. The summary report is what is reconciled here. The report's reader is "
+            "checked by the report's own round totals; on the 2024 file it gives the final round "
+            "164,861 to 156,985. The host refused a Canadian egress on 2026-10-29 and answered a "
+            "United States one on 2026-12-21.",
         },
         "CT": {
             "access": "automated_ok",
@@ -401,10 +409,10 @@ STATES.update(
             "release_page": "https://ctemspublic.tgstg.net/",
             "official": "none printed (precincts reported 759 of 759; the JSON carries no status wording)",
             "note": "Lookup file rehearsed from a copy with the candidate-address key removed. The "
-            "Senate and districts 2 and 4 match exactly. Districts 1, 3 and 5 differ by exactly the "
-            "candidate's cross-endorsement line (10,861, 5,018 and 8,931 votes), which the certified "
-            "reference leaves out of the candidate while counting it in the race total: a defect in "
-            "the reference for those three races, not a parser difference. Left pending for review.",
+            "certified reference used to leave a candidate's cross-endorsement line out of the "
+            "candidate's votes in districts 1, 3 and 5 (10,861, 5,018 and 8,931 votes). The reference "
+            "is corrected from the state's official figures (data/reference/party_line_corrections.csv), "
+            "and all six contests now match exactly.",
         },
         "IL": {
             "access": "automated_ok",
@@ -506,6 +514,128 @@ STATES.update(
         },
     }
 )
+
+
+# Added 2026-12-23. The operator saved these 2024 releases in a browser, because the hosts
+# refuse the research client; Rhode Island's and Maine's files were fetched by it. They
+# supersede the blocked entries above for ME, OH and TN.
+OPERATOR = "Operator browser download, 2026-12-23: the host refuses the research client. "
+OHIO_FILES = "https://publicfiles.ohiosos.gov/election-results/past-elections/2024/"
+MAINE_LIBRARY = "https://lldc.mainelegislature.org/Open/Elections/Returns/2024/20241105/"
+STATES.update(
+    {
+        "IA": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["summary.zip"],
+            "source": "https://electionresults.iowa.gov//IA//122322/356043/reports/summary.zip",
+            "release_page": "https://electionresults.iowa.gov/IA/122322/web.345435/",
+            "official": "none printed in the export",
+            "note": OPERATOR + "Four House contests; Iowa had no U.S. Senate contest in 2024.",
+        },
+        "ME": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["elec_20241105b.xlsx", "elec_20241105c.xlsx"],
+            "source": MAINE_LIBRARY + "elec_20241105c.xlsx",
+            "sources": {
+                "elec_20241105b.xlsx": MAINE_LIBRARY + "elec_20241105b.xlsx",
+                "elec_20241105n.pdf": MAINE_LIBRARY + "elec_20241105n.pdf",
+            },
+            "final_round": {
+                "file": "elec_20241105n.pdf",
+                "office": "us_house",
+                "district_num": 2,
+                "parties": {"Golden, Jared Forrest": "DEMOCRAT", "Theriault, Austin": "REPUBLICAN"},
+            },
+            "release_page": MAINE_LIBRARY,
+            "official": "none printed (the Secretary of State's files, kept by the Maine State Law and "
+            "Legislative Reference Library)",
+            "note": "The Senate and District 1 rows come from the first-choice workbooks, the District 2 row "
+            "from the last round of the ranked-choice report, because the certified reference holds the "
+            "last round there. The District 2 first-choice workbook of 2024 was not found, so first "
+            "choices are tested on the other two contests. The Senate differs by 16 and 96 votes, one "
+            "town, inside the tolerance.",
+        },
+        "NY": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["2024-ge-results-certification.xlsx"],
+            "source": "https://elections.ny.gov/system/files/documents/2024/12/2024-ge-results-certification.xlsx",
+            "release_page": "https://elections.ny.gov/certified-november-5-2024-general-election-results-"
+            "approved-12092024",
+            "official": "first State Board certification, approved 2024-12-09 by the page address (the "
+            "workbook prints no status word)",
+            "note": OPERATOR + "The 26 House seats are exact. The Senate is within tolerance (371 and 576 "
+            "votes): the Allegany, Nassau and Yates corrections of the later amended workbook, which the "
+            "certified reference holds. The amended workbook is refused: its District 4 sheet does not add up.",
+        },
+        "OH": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["statewide-race-summary.xlsx"],
+            "source": OHIO_FILES
+            + "General%20Election:%20November%205,%202024/group1/statewide-race-summary.xlsx",
+            "release_page": "https://data.ohiosos.gov/portal/past-election-results",
+            "official": "official (every contest sheet is headed 'Official Canvass')",
+            "note": OPERATOR + "The 2026 workbook has the same layout; its figures equal the certified "
+            "canvass of December 6, 2026, a separate document.",
+        },
+        "OK": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["20241105_CountyResults_csv.zip"],
+            "source": "https://results.okelections.gov/OKER/?elecDate=20241105",
+            "release_page": "https://results.okelections.gov/OKER/?elecDate=20241105",
+            "official": "none printed in the export",
+            "note": OPERATOR + "The page builds the export in the browser, so the page is cited. District 3 "
+            "was unopposed and not on the ballot.",
+        },
+        "RI": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["Gen24SummaryReport.pdf"],
+            "source": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2024-12/Gen24SummaryReport.pdf",
+            "release_page": "https://elections.ri.gov/elections/previous-election-results",
+            "official": "official (every page is headed 'OFFICIAL RESULTS / General Election 2024 / "
+            "November 5, 2024')",
+            "note": "The 2026 capture reads the Board's results application, a different layout, which this "
+            "file does not test; its record is reports/extraction_cross_check_2026-12-23/RI.json.",
+            "tests_2026_source": False,
+        },
+        "TN": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["20241105AllbyPrecinct.xlsx"],
+            "source": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20241105AllbyPrecinct.xlsx",
+            "release_page": "https://sos.tn.gov/elections/results",
+            "official": "none printed (the workbook prints no status word)",
+            "note": OPERATOR
+            + "Precinct rows are added up; they agree with the state's Results by County PDF "
+            "in all 1,902 county figures.",
+        },
+        "TX": {
+            "access": "automated_ok",
+            "files": ["OfficialCanvassReport.pdf"],
+            "source": "https://results.texas-election.com/static/data/Reports/49664/OfficialCanvassReport.pdf",
+            "release_page": "https://results.texas-election.com/races",
+            "official": "official (every page is headed 'Official Canvass Report')",
+            "note": OPERATOR + "Agrees with the County by County Canvass Report of the same page in all 592 "
+            "contests.",
+        },
+    }
+)
+
+
+def final_round_row(state: str, rule: dict, path: Path) -> dict[str, object]:
+    """The last round of a ranked-choice report as a race row, where the reference holds that round."""
+    votes = me_rcv.read_summary(path).final_round.votes
+    if set(votes) != set(rule["parties"]):
+        raise SystemExit(f"{state}: {path.name} names {sorted(votes)}, expected {sorted(rule['parties'])}")
+    candidates = pd.DataFrame([{"party": rule["parties"][name], "votes": n} for name, n in votes.items()])
+    return se.from_candidates(
+        candidates, state_po=state, office=rule["office"], district_num=rule["district_num"]
+    )
 
 
 def preserve(
@@ -610,6 +740,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise SystemExit(f"{state}: no files matching {cfg['files']} under {args.input_dir / state}")
             entry["preserved"] = preserve(state, files, args.as_of, cfg["source"], cfg.get("sources"))
             extracted = se.extract(state, files)
+            if rule := cfg.get("final_round"):
+                report = args.input_dir / state / rule["file"]
+                entry["preserved"] += preserve(state, [report], args.as_of, cfg["source"], cfg.get("sources"))
+                row = pd.DataFrame([final_round_row(state, rule, report)])
+                extracted = pd.concat([extracted, row], ignore_index=True)
             rec = se.reconcile(extracted, certified, state=state, cycle=2024)
             rec.to_csv(output / f"reconciliation_{state}.csv", index=False)
             entry["reconciliation"] = se.summarize(rec)
@@ -648,7 +783,7 @@ def main(argv: list[str] | None = None) -> int:
     for state, entry in rerun.items():
         i = catalog.index[catalog.state_po == state][0]
         catalog.loc[i, "download_access"] = entry.get("catalog_access", entry["access"])
-        if entry.get("reconciliation", {}).get("passed"):
+        if entry.get("reconciliation", {}).get("passed") and entry.get("tests_2026_source", True):
             catalog.loc[i, "extraction_status"] = "parser_tested_2024"
             catalog.loc[i, "extraction_evidence"] = str(summary_path)
     catalog.to_csv(results_sources.CATALOG, index=False)

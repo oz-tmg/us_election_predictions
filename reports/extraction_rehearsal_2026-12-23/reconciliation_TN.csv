@@ -1,0 +1,11 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+TN,us_house,1.0,64021,64021.0,257825,257825.0,0.0,exact
+TN,us_house,2.0,111316,111316.0,250782,250782.0,0.0,exact
+TN,us_house,3.0,102841,102841.0,236519,236519.0,0.0,exact
+TN,us_house,4.0,83832,83832.0,219133,219133.0,0.0,exact
+TN,us_house,5.0,142387,142387.0,205075,205075.0,0.0,exact
+TN,us_house,6.0,106144,106144.0,225543,225543.0,0.0,exact
+TN,us_house,7.0,122764,122764.0,191992,191992.0,0.0,exact
+TN,us_house,8.0,85043,85043.0,240411,240411.0,0.0,exact
+TN,us_house,9.0,159522,159522.0,57411,57411.0,0.0,exact
+TN,us_senate,,1027461,1027461.0,1918743,1918743.0,0.0,exact
