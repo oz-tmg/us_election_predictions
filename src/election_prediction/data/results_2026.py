@@ -66,6 +66,17 @@ ACTUAL_COLUMNS = ["geography_id", "office", "actual_dem_share", "certified_on"]
 
 SNAPSHOT_DIR = Path("data/raw/source=state_canvass/dataset=us_house_2026")
 
+#: A ranked-choice contest as it is captured: the votes are first-choice votes, candidates
+#: of one party added together (the basis of the certified history the forecast was fitted
+#: on), and ``winner_party`` is the winner of the tabulation's final round.
+RANKED_FIRST_CHOICE = "rcv_first_choice"
+#: A row whose votes are the final round of a ranked-choice tabulation, where a party
+#: eliminated earlier has no votes at all. No reader writes it any more. It stays readable
+#: because the snapshots of 2026-12-22 and 2026-12-23 hold one, ``to_actual`` never scores
+#: it, and ``write_snapshot`` does not store a certified one.
+RANKED_LAST_ROUND = "rcv_final"
+ELECTION_ROUNDS = frozenset({"general", "first_round", "runoff", RANKED_FIRST_CHOICE, RANKED_LAST_ROUND})
+
 
 class SnapshotRejected(ValueError):
     """A compiled snapshot is missing provenance or is internally inconsistent."""
@@ -146,7 +157,7 @@ def validate_snapshot(df: pd.DataFrame) -> pd.DataFrame:
     if louisiana_house.any() and not {"election_round", "outcome_resolved"}.issubset(out):
         raise SnapshotRejected("Louisiana House needs election_round and explicit outcome_resolved")
     out["election_round"] = out.get("election_round", pd.Series("general", index=out.index)).fillna("general")
-    if not out.election_round.isin({"general", "first_round", "runoff", "rcv_final"}).all():
+    if not out.election_round.isin(ELECTION_ROUNDS).all():
         raise SnapshotRejected("unsupported election_round; do not ingest nomination-primary counts")
     if (louisiana_house & ~out.election_round.isin({"first_round", "runoff"})).any():
         raise SnapshotRejected("Louisiana House uses first_round or runoff, not ordinary general")
@@ -167,6 +178,33 @@ def validate_snapshot(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _refuse_ranked_choice(rows: pd.DataFrame, eligible: pd.Series) -> None:
+    """Refuse a ranked-choice row that is up for scoring and cannot be scored.
+
+    ``eligible`` marks the rows that are certified with a resolved outcome. The rule is
+    applied when a row would be scored and already when it would be stored, because a
+    stored snapshot is never rewritten: one such row would block every scorecard from its
+    date until a later capture replaced it.
+    """
+    rounds = rows.get("election_round", pd.Series("general", index=rows.index)).fillna("general")
+    rounds = rounds.astype(str).str.strip().str.lower()
+    last_round = rounds.eq(RANKED_LAST_ROUND) & eligible
+    if last_round.any():
+        held = rows[last_round]
+        seats = ", ".join(sorted(f"{s} {o}" for s, o in zip(held["state_po"], held["office"], strict=True)))
+        raise SnapshotRejected(
+            f"{seats}: a certified {RANKED_LAST_ROUND} row holds the last round of a ranked-choice "
+            "count, not first choices, and is not scored; capture the contest again as "
+            f"{RANKED_FIRST_CHOICE} (first-choice votes, winner from the final round)"
+        )
+    winner = rows.get("winner_party", pd.Series("", index=rows.index)).fillna("")
+    if (rounds.eq(RANKED_FIRST_CHOICE) & winner.eq("") & eligible).any():
+        raise SnapshotRejected(
+            f"a certified {RANKED_FIRST_CHOICE} row needs winner_party from the final round; "
+            "first-choice votes do not say who won"
+        )
+
+
 def write_snapshot(
     df: pd.DataFrame, *, observed_on: str | None = None, directory: Path | None = None
 ) -> Path:
@@ -177,6 +215,7 @@ def write_snapshot(
     rule ``reporting.preregistration`` applies to the seal itself.
     """
     validated = validate_snapshot(df)
+    _refuse_ranked_choice(validated, validated["certified"] & validated["outcome_resolved"])
     observed_on = observed_on or datetime.now(UTC).date().isoformat()
     try:
         observed_on = date.fromisoformat(observed_on).isoformat()
@@ -279,6 +318,14 @@ def to_actual(ledger: pd.DataFrame, *, state_fips: dict[str, str]) -> pd.DataFra
     ``actual_dem_share`` is a **two-party** share, matching the basis the forecast predicted
     on (CLAUDE.md §6). A seat never seen certified carries a null ``certified_on``, which the
     scorer treats as unscored at any ``as_of`` — the registered behaviour, not a convenience.
+
+    A ranked-choice seat (``rcv_first_choice``) is scored like any other on its votes, which
+    are first-choice votes, and its Democratic-win flag is its ``winner_party``, the winner
+    of the final round: more first choices for one party than the other does not say who
+    won that round, so a certified row without ``winner_party`` is refused.
+    A row of last-round votes (``rcv_final``) is never scored: a party eliminated before the
+    last round would read as a share of zero. Its share is left empty, and a certified one
+    is refused until the contest has been captured again on first choices.
     """
     if not len(ledger):
         return pd.DataFrame(columns=ACTUAL_COLUMNS)
@@ -290,8 +337,11 @@ def to_actual(ledger: pd.DataFrame, *, state_fips: dict[str, str]) -> pd.DataFra
         if col not in out:
             out[col] = 0
         out[col] = pd.to_numeric(out[col], errors="coerce")
+    _refuse_ranked_choice(out, out["certified_on"].notna())
+    rounds = out.get("election_round", pd.Series("general", index=out.index)).fillna("general")
+    last_round = rounds.astype(str).str.strip().str.lower().eq(RANKED_LAST_ROUND)
     two_party = out["dem_votes"] + out["rep_votes"]
-    out["actual_dem_share"] = out["dem_votes"] / two_party.where(two_party > 0)
+    out["actual_dem_share"] = (out["dem_votes"] / two_party.where(two_party > 0)).mask(last_round)
     winner = out.get("winner_party", pd.Series("", index=out.index)).fillna("").str.upper()
     ambiguous = (out["other_votes"] > 0) & (out["other_votes"] >= out[["dem_votes", "rep_votes"]].max(axis=1))
     if (ambiguous & winner.eq("") & out["certified_on"].notna()).any():
