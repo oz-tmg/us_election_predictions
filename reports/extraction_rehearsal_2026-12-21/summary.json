@@ -1,0 +1,249 @@
+{
+  "as_of": "2026-12-21",
+  "states": {
+    "KS": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://sos.ks.gov/elections/24elec/2024-General-Election-Official-Vote-Totals.pdf",
+      "release_page": "https://sos.ks.gov/elections/elections-statistics-data.html",
+      "official": "official (header 'Kansas Secretary of State / 2024 General Election / Official Vote Totals')",
+      "note": "Refused a Canadian egress on 2026-11-12 (apparently geographic); answered a United States one on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "2024-General-Election-Official-Vote-Totals.pdf",
+          "sha256": "0f0d5cdf0f6a03dbc2557cf2cb820fbd729cadc1ef484e85986fe41771cc2813",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=KS/sha256=0f0d5cdf0f6a03dbc2557cf2cb820fbd729cadc1ef484e85986fe41771cc2813/2024-General-Election-Official-Vote-Totals.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "NM": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=FED&map=CTY&eid=2882",
+      "release_page": "https://www.sos.nm.gov/sos-archive/election-results-archive/2024-election-results/",
+      "official": "official (page header 'Official Results', last updated 5/30/2025)",
+      "note": "In 2024 the U.S. Senate contest is on the statewide page, in 2026 on the federal page. Refused on 2026-11-12 (F5 403); answered a United States egress on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "nm_2024_general_federal_resultsSW_eid2882.html",
+          "sha256": "eedfac25536647d42b1eea6bd53c22ac2b80c686fe43cccf1e4c8d12a5fcf71f",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NM/sha256=eedfac25536647d42b1eea6bd53c22ac2b80c686fe43cccf1e4c8d12a5fcf71f/nm_2024_general_federal_resultsSW_eid2882.html"
+        },
+        {
+          "file": "nm_2024_general_statewide_resultsSW_typeSW_eid2882.html",
+          "sha256": "455f24c4301ac40db8a2a51ececabad85e7fdf9e69a9775a48cd44165272743e",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NM/sha256=455f24c4301ac40db8a2a51ececabad85e7fdf9e69a9775a48cd44165272743e/nm_2024_general_statewide_resultsSW_typeSW_eid2882.html"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "MO": {
+      "access": "automated_ok",
+      "source": "https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/2024GeneralElection.pdf",
+      "release_page": "https://www.sos.mo.gov/elections/s_default",
+      "official": "Certified canvass returns, announced 2024-12-05 (PDF, text layer); the by-county PDF prints 'OFFICIAL RESULTS' on every page",
+      "note": "sos.mo.gov answers the honest research user agent (200) but refuses curl's default (403); enr.sos.mo.gov (election-night) is behind a Cloudflare challenge. Two layouts, one registered parser: the Grand Totals PDF (candidates sum to each printed contest total) and the Results by County PDF, the only one posted for 2026 as of 2026-12-21 (county rows sum to each printed Total row).",
+      "preserved": [
+        {
+          "file": "2024GeneralElection.pdf",
+          "sha256": "fd3e58901873bde13552b06c2a48b1e47e94f9da6529d174a3e2fb51cccb7ebf",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MO/sha256=fd3e58901873bde13552b06c2a48b1e47e94f9da6529d174a3e2fb51cccb7ebf/2024GeneralElection.pdf"
+        },
+        {
+          "file": "ActualResults-November52024.pdf",
+          "sha256": "0ddbfb6f895e25cddb0769f1a179e8e4d9085fdc844b670576fe5060e5f2fc69",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MO/sha256=0ddbfb6f895e25cddb0769f1a179e8e4d9085fdc844b670576fe5060e5f2fc69/ActualResults-November52024.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 9,
+        "status_counts": {
+          "exact": 9
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "other_layouts": {
+        "results_by_county": {
+          "passed": true,
+          "races": 9,
+          "status_counts": {
+            "exact": 9
+          },
+          "max_abs_share_diff": 0.0
+        }
+      }
+    },
+    "AK": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.elections.alaska.gov/results/24GENR/ElectionSummaryReport.pdf",
+      "release_page": "https://www.elections.alaska.gov/election-results/e/?id=24genr",
+      "official": "official (page 'Results Status: Official'; the PDF prints 'OFFICIAL RESULTS')",
+      "note": "The certified 2024 reference holds first-choice votes, so only the summary report is reconciled (first round, unresolved: no first-choice majority). The RCV Detailed Report reader is checked by the report's own round totals; on the 2024 file it gives the final round 164,861 to 156,985. The host refused a Canadian egress on 2026-10-29 and answered a United States one on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "ElectionSummaryReport.pdf",
+          "sha256": "28ad3a6eac9a0976965995060f2223249f0a31d49da31fa1bfdcb4ee0a0d8953",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=AK/sha256=28ad3a6eac9a0976965995060f2223249f0a31d49da31fa1bfdcb4ee0a0d8953/ElectionSummaryReport.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 1,
+        "status_counts": {
+          "exact": 1
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "CT": {
+      "access": "automated_ok",
+      "source": "https://ctemspublic.tgstg.net/ng-app/data/election/91/80741/stateVotes_Electiondata.json",
+      "release_page": "https://ctemspublic.tgstg.net/",
+      "official": "none printed (precincts reported 759 of 759; the JSON carries no status wording)",
+      "note": "Lookup file rehearsed from a copy with the candidate-address key removed. The Senate and districts 2 and 4 match exactly. Districts 1, 3 and 5 differ by exactly the candidate's cross-endorsement line (10,861, 5,018 and 8,931 votes), which the certified reference leaves out of the candidate while counting it in the race total: a defect in the reference for those three races, not a parser difference. Left pending for review.",
+      "preserved": [
+        {
+          "file": "ems_91_v80741_Lookupdata.REDACTED-no-addresses.json",
+          "sha256": "f5b17797dcb9bb8403048cc7135a00f25a9b7e113273af66d1ca1fa0694bf030",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=CT/sha256=f5b17797dcb9bb8403048cc7135a00f25a9b7e113273af66d1ca1fa0694bf030/ems_91_v80741_Lookupdata.REDACTED-no-addresses.json"
+        },
+        {
+          "file": "ems_91_v80741_stateVotes_Electiondata.json",
+          "sha256": "cce1f41cc4f6d2c5e934b1950695321b324e4c41058e7c937daaf51f4dfba345",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=CT/sha256=cce1f41cc4f6d2c5e934b1950695321b324e4c41058e7c937daaf51f4dfba345/ems_91_v80741_stateVotes_Electiondata.json"
+        }
+      ],
+      "reconciliation": {
+        "passed": false,
+        "races": 6,
+        "status_counts": {
+          "mismatch": 3,
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.012663234636218546
+      }
+    },
+    "IL": {
+      "access": "automated_ok",
+      "source": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+      "release_page": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+      "official": "official (cover prints 'OFFICIAL CANVASS / General Election / November 5, 2024')",
+      "note": "The download link carries a per-session token, so the form page is cited. Read in pypdf layout mode; checks are the printed plurality and percentages.",
+      "preserved": [
+        {
+          "file": "2024GEOfficialVote.pdf",
+          "sha256": "29d14130213472e0c9e5a4c829ccb295d7c9001e75ae001970e1fc4d02b93512",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=IL/sha256=29d14130213472e0c9e5a4c829ccb295d7c9001e75ae001970e1fc4d02b93512/2024GEOfficialVote.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 17,
+        "status_counts": {
+          "exact": 17
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "NJ": {
+      "access": "automated_ok",
+      "source": "https://www.nj.gov/state/elections/assets/pdf/election-results/2024/2024-official-general-results-us-house.pdf",
+      "release_page": "https://www.nj.gov/state/elections/election-information-2024.shtml",
+      "official": "official (the PDFs print 'Official List', dated 12/05/2024)",
+      "note": "The PDFs print each candidate's address, so the rehearsal reads the text layer with the name-and-address lines removed (state_layouts.nj.without_addresses); the same parser reads the PDFs directly and gives identical rows.",
+      "preserved": [
+        {
+          "file": "NJ_2024_official_general_results_us_house.no-addresses.txt",
+          "sha256": "4270acd457ad11b2d779ea49c85c7d751c560a0a5818985c1a5f115d25395b2f",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NJ/sha256=4270acd457ad11b2d779ea49c85c7d751c560a0a5818985c1a5f115d25395b2f/NJ_2024_official_general_results_us_house.no-addresses.txt"
+        },
+        {
+          "file": "NJ_2024_official_general_results_us_senate.no-addresses.txt",
+          "sha256": "2924d8df917e95bd8129514797b10e72587ce201cb2ca2e2aeb609f04145c8e4",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NJ/sha256=2924d8df917e95bd8129514797b10e72587ce201cb2ca2e2aeb609f04145c8e4/NJ_2024_official_general_results_us_senate.no-addresses.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 13,
+        "status_counts": {
+          "exact": 13
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "SD": {
+      "access": "automated_ok",
+      "source": "https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY&eid=684",
+      "release_page": "https://sdsos.gov/elections-voting/election-resources/election-history/default.aspx",
+      "official": "unofficial (the page header still reads 'Unofficial Results' after the canvass)",
+      "note": "The page was not updated after the 2024 state canvass: it shows 117,785 and 303,479 where the canvass certified 117,818 and 303,630, inside the reconciliation tolerance. A capture from this page labels itself unofficial.",
+      "preserved": [
+        {
+          "file": "sd_2024_general_statewide_resultsSW_eid684.html",
+          "sha256": "8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=SD/sha256=8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af/sd_2024_general_statewide_resultsSW_eid684.html"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 1,
+        "status_counts": {
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 4.376867133798479e-05
+      }
+    },
+    "OR": {
+      "access": "automated_ok",
+      "catalog_access": "untested",
+      "source": "https://digitalcollections.library.oregon.gov/assets/downloadwiz/1418465",
+      "release_page": "https://digitalcollections.library.oregon.gov/nodes/view/292513",
+      "official": "none printed on the pages (every page is titled 'November 5, 2024, General Election Abstract of Votes'; the State Library of Oregon lists it as the Secretary of State's abstract of votes)",
+      "note": "The Secretary of State's 2024 abstract, taken from the State Library of Oregon's depository copy: the Secretary of State's own results list is loaded by script and gave the research client no document link. Columns are matched to parties by position on the page, not by text order. There was no U.S. Senate contest in 2024, so the test covers the six House tables; the statewide table path is covered by unit tests only. The 2026 abstract is a browser download whose exact link is not recorded.",
+      "preserved": [
+        {
+          "file": "OR_2024-11-05_general_election_abstract_of_votes.pdf",
+          "sha256": "0f363d746a15bfe1f1c2d36d1f97487520b95504457e7946d001804092563b97",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=OR/sha256=0f363d746a15bfe1f1c2d36d1f97487520b95504457e7946d001804092563b97/OR_2024-11-05_general_election_abstract_of_votes.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 6,
+        "status_counts": {
+          "exact": 6
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "OR_2024-11-05_general_election_abstract_of_votes.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    }
+  }
+}

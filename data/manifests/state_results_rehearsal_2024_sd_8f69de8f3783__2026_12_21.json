@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-22T01:26:19+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "sd_2024_general_statewide_resultsSW_eid684.html",
+  "election_cycle": "2024",
+  "file_format": "html",
+  "geography_coverage": [
+    "state",
+    "district"
+  ],
+  "known_caveats": "",
+  "license_or_terms": "Public official election results; cite the state authority.",
+  "office_coverage": [
+    "us_house",
+    "us_senate"
+  ],
+  "owner": "Alex Oswald (data steward)",
+  "permitted_use": "Nonpartisan rehearsal of results extraction against certified history.",
+  "privacy_tier": 0,
+  "prohibited_use": "No personal data; aggregate results only.",
+  "raw_path": "data/raw/source=state_results_rehearsal_2024/state=SD/sha256=8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af/sd_2024_general_statewide_resultsSW_eid684.html",
+  "redistribution_allowed": true,
+  "required_attribution": "",
+  "review_date": "2027-12-21",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-21",
+  "source_id": "state_results_rehearsal_2024_sd_8f69de8f3783",
+  "source_owner": "SD state election authority",
+  "source_url": "https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY&eid=684",
+  "unique_key": [],
+  "update_cadence": "per_cycle",
+  "validation_status": "passed"
+}
