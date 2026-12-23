@@ -962,3 +962,29 @@ def test_results_figure_separates_certified_from_unofficial() -> None:
     fig = figures.results_vs_run(joined)
     symbols = {t.name: t.marker.symbol for t in fig.data if t.name}
     assert symbols == {"Certified": "circle", "Unofficial": "circle-open"}
+
+
+def test_results_figure_shows_a_seat_with_one_party_in_the_count() -> None:
+    """Such a seat is observed at exactly 0% or 100%; the axes once stopped at 10% and 90%."""
+    joined = pd.DataFrame(
+        {
+            "label": ["A", "B"],
+            "status": ["certified", "certified"],
+            "mean_dem_share": [0.95, 0.05],
+            "sigma": [0.1, 0.1],
+            "two_party_dem_share": [1.0, 0.0],
+        }
+    )
+    fig = figures.results_vs_run(joined)
+    for axis in (fig.layout.xaxis, fig.layout.yaxis):
+        assert axis.range[0] < 0 and axis.range[1] > 1
+
+
+def test_results_page_counts_the_seats_it_does_not_draw(bundles: Path, tmp_path: Path) -> None:
+    from election_prediction.dashboard import app as app_mod
+    from election_prediction.dashboard.export import export_results
+
+    export_results(_ledger(tmp_path), bundles, as_of="2026-11-20", universe=_seat_list(tmp_path))
+    vault = BundleStore(bundles, Tier.VAULT)
+    text = str(app_mod.page_results(vault, "refresh_2026-10-22", "shrinkage=0.5"))
+    assert "Listed below but not drawn: 1 without a two-party share" in text

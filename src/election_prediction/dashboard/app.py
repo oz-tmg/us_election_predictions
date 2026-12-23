@@ -479,6 +479,13 @@ def page_results(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
     unresolved = cov["seats_unresolved"]
     why = "runoff, recount or ranked-choice count"
     pending = f", of which {unresolved} recorded as unresolved ({why})" if unresolved else ""
+    absent = len(joined) - len(plotted)
+    unplotted = (
+        f" Listed below but not drawn: {absent} without a two-party share or without a prediction in "
+        "the selected run."
+        if absent
+        else ""
+    )
     return [
         html.Div(
             className="status status-results",
@@ -517,7 +524,8 @@ def page_results(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
                 uncertainty="Bars are the run's 90% interval per seat. Unofficial counts still change "
                 "and are not scored; scoring uses certified seats only (see the scorecards).",
                 summary="Each marker is one seat: where the selected run put its two-party share, and "
-                "where the count stands. Hollow markers are unofficial.",
+                "where the count stands. Hollow markers are unofficial. A seat at 0% or 100% had only "
+                "one of the two parties in the count." + unplotted,
             ),
         ),
         html.Section(

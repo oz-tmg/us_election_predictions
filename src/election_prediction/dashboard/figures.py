@@ -596,6 +596,9 @@ def results_vs_run(joined: pd.DataFrame) -> go.Figure:
     fill carries the status, so an unofficial count can never read as a result. The
     dotted diagonal is "observed equals predicted"; horizontal bars are the run's own 90%
     interval for the seat.
+
+    Both axes run a little past 0% and 100%, because a seat with only one of the two parties
+    in the count is observed at exactly 0% or 100% and its marker has to be seen whole.
     """
     fig = go.Figure()
     fig.add_trace(
@@ -648,15 +651,13 @@ def results_vs_run(joined: pd.DataFrame) -> go.Figure:
         margin=dict(l=56, r=24, t=48, b=44),
     )
     fig.update_xaxes(
-        title=dict(
-            text="Predicted two-party Dem share (selected run and assumption)", font=dict(color=INK_2)
-        ),
+        title=dict(text="Predicted two-party Dem share", font=dict(color=INK_2)),
         tickformat=".0%",
-        range=[0.1, 0.9],
+        range=[-0.03, 1.03],
     )
     fig.update_yaxes(
         title=dict(text="Observed two-party Dem share", font=dict(color=INK_2)),
         tickformat=".0%",
-        range=[0.1, 0.9],
+        range=[-0.03, 1.03],
     )
     return fig
