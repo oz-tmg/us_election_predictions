@@ -1,5 +1,5 @@
-"""Inbox sidecar ``role``: a support file goes to the parser with each results file, only in
-a state whose parser takes one (no network)."""
+"""Inbox sidecar ``role`` and ``supports``: a support file goes to the parser with each results
+file, or with the one it names, only in a state whose parser takes one (no network)."""
 
 from __future__ import annotations
 
@@ -156,9 +156,10 @@ def test_any_other_label_is_rejected(tmp_path: Path, labelled: object) -> None:
 
 
 def test_the_states_whose_parser_takes_a_support_file_are_declared() -> None:
-    # Alaska's ranked-choice report and Connecticut's name lookup arrive through the inbox;
-    # the Arkansas, Idaho and North Dakota fetchers each return a release with role support.
-    assert capture_daily.SUPPORT_FILE_STATES == {"AK", "AR", "CT", "ID", "ND"}
+    # Alaska's and Maine's ranked-choice reports, Connecticut's name lookup and Rhode Island's
+    # election record arrive through the inbox; the Arkansas, Idaho and North Dakota fetchers
+    # each return a release with role support.
+    assert capture_daily.SUPPORT_FILE_STATES == {"AK", "AR", "CT", "ID", "ME", "ND", "RI"}
     assert capture_daily.SUPPORT_FILE_STATES <= set(se.PARSERS)
     assert {"AR", "ID", "ND"} <= set(state_fetchers.FETCHERS)
 
@@ -266,6 +267,88 @@ def test_a_support_file_goes_to_the_parser_with_each_results_file(env: dict) -> 
     assert (snap.loc["us_house", "dem_votes"], snap.loc["us_house", "rep_votes"]) == (450, 500)
     assert (snap.loc["us_senate", "dem_votes"], snap.loc["us_senate", "rep_votes"]) == (6000, 4000)
     assert int(snap.loc["us_house", "other_votes"]) == 50
+
+
+def test_a_support_file_that_names_one_results_file_goes_with_it_alone(
+    env: dict, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = env["calls"]
+
+    def parse(paths: list[Path]) -> pd.DataFrame:
+        """The House file needs the lookup beside it; the Senate file has to come without it."""
+        calls.append([path.name for path in paths])
+        contest = json.loads(paths[0].read_text())
+        if (contest["office"] == "us_house") != (len(paths) == 2):
+            raise ValueError("a file has the other's support file, or lacks its own")
+        votes = pd.DataFrame(
+            {"party": [NAMES[c] for c in contest["votes"]], "votes": contest["votes"].values()}
+        )
+        office, district = contest["office"], contest["district_num"]
+        return pd.DataFrame([se.from_candidates(votes, state_po=STATE, office=office, district_num=district)])
+
+    monkeypatch.setitem(se.PARSERS, STATE, parse)
+    seen: list[list[str]] = []
+
+    def facts(paths: list[Path]) -> dict[str, object]:
+        seen.append([path.name for path in paths])
+        return {"election_years": {2026}}
+
+    monkeypatch.setitem(se.PRINTED_FACTS, STATE, facts)
+    _put(env["inbox"], "votes_house.json", HOUSE)
+    _put(env["inbox"], "votes_senate.json", SENATE)
+    report_file = _put(env["inbox"], "report.json", NAMES, role="support", supports="votes_house.json")
+
+    def run(day: str) -> dict:
+        return capture_daily.run(
+            states=[], certified={}, dry_run=False, observed_on=day, inbox=env["inbox"], **env["run"]
+        )
+
+    report = run(TODAY)
+    assert not report["failures"] and report["seats"] == 2
+    assert calls == seen == [["votes_house.json", "report.json"], ["votes_senate.json"]]
+    # It is evidence like the others, and the row names the results file.
+    assert len(report["states"][STATE]["releases"]) == 3
+    snap = pd.read_csv(env["run"]["ledger_dir"] / f"snapshot={TODAY}.csv").set_index("office")
+    assert snap.loc["us_house", "source_url"] == "https://example.gov/files/votes_house.json"
+
+    # Without the key it goes with every results file, and this parser refuses the Senate one.
+    sidecar = report_file.with_name("report.json.source.json")
+    record = json.loads(sidecar.read_text())
+    del record["supports"]
+    sidecar.write_text(json.dumps(record))
+    with pytest.raises(SystemExit, match="nothing captured.*a file has the other's support file"):
+        run("2099-01-01")
+
+
+@pytest.mark.parametrize(
+    ("sidecars", "message"),
+    [
+        (
+            {"names.json": {"role": "support", "supports": "votes_hose.json"}},
+            "supports 'votes_hose.json', which",
+        ),
+        (
+            {"names.json": {"role": "support", "supports": "names.json"}},
+            "supports 'names.json', which is not",
+        ),
+        ({"names.json": {"role": "support", "supports": ""}}, "supports '', which is not one of"),
+        ({"names.json": {"role": "support", "supports": None}}, "supports None, which is not one of"),
+        ({"names.json": {"role": "support", "supports": ["votes_house.json"]}}, r"supports \['votes_house"),
+        (
+            {"names.json": {"role": "support"}, "votes_senate.json": {"supports": "votes_house.json"}},
+            "votes_senate.json.source.json has supports, but its role is not support",
+        ),
+    ],
+)
+def test_supports_must_name_a_results_file_of_the_state(env: dict, sidecars: dict, message: str) -> None:
+    contents = {"names.json": NAMES, "votes_house.json": HOUSE, "votes_senate.json": SENATE}
+    for name, content in contents.items():
+        _put(env["inbox"], name, content, **sidecars.get(name, {}))
+    with pytest.raises(SystemExit, match=f"nothing captured.*ValueError: CT: .*{message}"):
+        capture_daily.run(
+            states=[], certified={}, dry_run=False, observed_on=TODAY, inbox=env["inbox"], **env["run"]
+        )
+    assert env["calls"] == []
 
 
 def test_without_the_support_role_each_file_is_parsed_on_its_own(env: dict) -> None:

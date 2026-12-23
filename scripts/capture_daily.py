@@ -69,9 +69,11 @@ UNOPPOSED_COLUMNS = ["state_po", "office", "district_num", "winner_party", "evid
 INBOX = Path("data/raw/manual_inbox")
 #: States whose parser reads a file that carries no results of its own beside each results
 #: file: Alaska's ranked-choice round report, the Arkansas and North Dakota contest and
-#: party lookups, Connecticut's name lookup, Idaho's election record. Every other parser
-#: reads each path it is given as results, so a ``support`` role there is refused.
-SUPPORT_FILE_STATES = frozenset({"AK", "AR", "CT", "ID", "ND"})
+#: party lookups, Connecticut's name lookup, the Idaho and Rhode Island election records
+#: (and Rhode Island's federal contests by city and town, if filed), Maine's ranked-choice
+#: summary report. Every other parser reads each path it is given as results, so a
+#: ``support`` role there is refused.
+SUPPORT_FILE_STATES = frozenset({"AK", "AR", "CT", "ID", "ME", "ND", "RI"})
 
 
 def load_unopposed(path: Path | None) -> pd.DataFrame:
@@ -131,7 +133,8 @@ def inbox_releases(inbox: Path | None, state: str) -> list[state_fetchers.Fetche
     unknown): the operator's record of where and when the file was downloaded. An optional
     ``role`` of ``support`` marks a file that carries no results of its own and is passed
     alongside every results file of the state (a name lookup, a ranked-choice round report);
-    only a state in ``SUPPORT_FILE_STATES`` may have one (``check_roles``).
+    only a state in ``SUPPORT_FILE_STATES`` may have one (``check_roles``). A support file
+    that belongs to one results file names it under ``supports`` (``supported_files``).
     """
     folder = inbox / state if inbox else None
     if folder is None or not folder.is_dir():
@@ -179,11 +182,38 @@ def check_roles(state: str, releases: list[state_fetchers.FetchedRelease]) -> No
         raise ValueError(f"{state}: {held}; no results file to read")
 
 
+def supported_files(state: str, releases: list[state_fetchers.FetchedRelease]) -> dict[str, str]:
+    """The support files of an inbox folder that belong to one results file: its name by theirs.
+
+    Where a state's results come as one file per contest, a support file may be about one of
+    them only (Maine's ranked-choice report). The optional sidecar key ``supports`` then holds
+    the name of that results file, and the parser gets the support file with it alone. A
+    support file without the key goes with every results file.
+    """
+    results = {r.path.name for r in releases if r.role != "support"}
+    named = {}
+    for release in releases:
+        sidecar = release.path.with_name(release.path.name + ".source.json")
+        meta = json.loads(sidecar.read_text())
+        if "supports" not in meta:
+            continue
+        only = meta["supports"]
+        if release.role != "support":
+            raise ValueError(f"{state}: {sidecar.name} has supports, but its role is not support")
+        if not isinstance(only, str) or only not in results:
+            raise ValueError(
+                f"{state}: {sidecar.name} supports {only!r}, which is not one of the state's results files "
+                f"({', '.join(sorted(results))})"
+            )
+        named[release.path.name] = only
+    return named
+
+
 def check_printed_facts(state: str, release: state_fetchers.FetchedRelease, paths: list[Path]) -> None:
     """Refuse a results file that prints another election year or another status than recorded.
 
-    ``paths`` are the files the parser gets: the results file first, then the state's
-    support files. This relies on the state's printed-facts reader
+    ``paths`` are the files the parser gets: the results file first, then the support files
+    that go with it. This relies on the state's printed-facts reader
     (``state_extraction.register_printed_facts``); a state without one is not checked. A
     state with one has a layout that prints its election date, so a file in which the
     reader finds no year is refused too: otherwise one file of another year could ride in
@@ -409,6 +439,7 @@ def run(
                 fetched = state_fetchers.FETCHERS[state](work)
                 releases = fetched if isinstance(fetched, list) else [fetched]
             check_roles(state, releases)
+            supports = supported_files(state, releases) if from_inbox else {}
             labels = {r.labelled for r in releases}
             if state in certified and "unofficial" in labels:
                 raise ValueError(f"{state}: release labels itself unofficial; refusing --certified")
@@ -416,18 +447,20 @@ def run(
             # file it came from; a later release (e.g. a recount) replaces the same race.
             parts: list[pd.DataFrame] = []
             records = []
-            support: list[Path] = []
+            support: list[tuple[str, Path]] = []
             preserved = []
             for release in releases:
                 manifest = preserve_once(release, evidence_dir)
                 record = json.loads(manifest.read_text())
                 records.append((manifest, record))
                 if release.role == "support":
-                    support.append(Path(record["raw_path"]))
+                    support.append((release.path.name, Path(record["raw_path"])))
                 else:
                     preserved.append((release, record))
             for release, record in preserved:
-                paths = [Path(record["raw_path"]), *support]
+                name = release.path.name
+                beside = [path for its_name, path in support if supports.get(its_name, name) == name]
+                paths = [Path(record["raw_path"]), *beside]
                 check_printed_facts(state, release, paths)
                 part = se.extract(state, paths)
                 part = part.assign(_url=record["source_url"], _retrieved_on=record["retrieved_on"])
