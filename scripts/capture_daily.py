@@ -13,7 +13,9 @@ preserves it with its retrieval time and checksum (``results_sources.preserve_so
 extracts every U.S. House and Senate race, checks the state's races against the frozen
 universe, and compiles ONE snapshot for the UTC day. The ledger takes one observation per
 UTC day, so all states go into the same capture; the run refuses before fetching if the
-day's slot is already taken.
+day's slot is already taken. Where a state's layout has a reader for what the file prints
+about itself, a file that prints another election year, or a status other than the one
+recorded for it, is refused before it is read.
 
 Certification is never inferred. A state is marked certified only when the operator
 passes ``--certified STATE=<URL of the certification evidence>``, and never when the
@@ -56,6 +58,8 @@ from election_prediction.data import state_extraction as se  # noqa: E402
 from election_prediction.data.manifest import sha256_file  # noqa: E402
 
 UNIVERSE = Path("reports/refresh_2026-10-29/projection_seats.csv")
+#: The election the frozen universe describes: a release that prints another year is refused.
+ELECTION_YEAR = 2026
 REPORT_DIR = Path("reports/captures")
 ATTESTATIONS = Path("data/reference/certifications_2026.csv")
 ATTESTATION_COLUMNS = ["state_po", "certification_evidence", "first_captured_on"]
@@ -63,6 +67,11 @@ UNRESOLVED = Path("data/reference/unresolved_seats_2026.csv")
 UNOPPOSED = Path("data/reference/unopposed_seats_2026.csv")
 UNOPPOSED_COLUMNS = ["state_po", "office", "district_num", "winner_party", "evidence_url"]
 INBOX = Path("data/raw/manual_inbox")
+#: States whose parser reads a file that carries no results of its own beside each results
+#: file: Alaska's ranked-choice round report, the Arkansas and North Dakota contest and
+#: party lookups, Connecticut's name lookup, Idaho's election record. Every other parser
+#: reads each path it is given as results, so a ``support`` role there is refused.
+SUPPORT_FILE_STATES = frozenset({"AK", "AR", "CT", "ID", "ND"})
 
 
 def load_unopposed(path: Path | None) -> pd.DataFrame:
@@ -119,7 +128,10 @@ def inbox_releases(inbox: Path | None, state: str) -> list[state_fetchers.Fetche
 
     ``<inbox>/<STATE>/<file>`` must sit beside ``<file>.source.json`` holding ``source_url``
     (https), ``retrieved_at`` (with a time zone) and ``labelled`` (official, unofficial or
-    unknown): the operator's record of where and when the file was downloaded.
+    unknown): the operator's record of where and when the file was downloaded. An optional
+    ``role`` of ``support`` marks a file that carries no results of its own and is passed
+    alongside every results file of the state (a name lookup, a ranked-choice round report);
+    only a state in ``SUPPORT_FILE_STATES`` may have one (``check_roles``).
     """
     folder = inbox / state if inbox else None
     if folder is None or not folder.is_dir():
@@ -134,14 +146,69 @@ def inbox_releases(inbox: Path | None, state: str) -> list[state_fetchers.Fetche
         meta = json.loads(sidecar.read_text())
         if not str(meta.get("source_url", "")).startswith("https://"):
             raise ValueError(f"{state}: {sidecar.name} needs an https source_url")
-        if meta.get("labelled") not in {"official", "unofficial", "unknown"}:
+        labelled = meta.get("labelled")
+        if not isinstance(labelled, str) or labelled not in {"official", "unofficial", "unknown"}:
             raise ValueError(f"{state}: {sidecar.name} labelled must be official, unofficial or unknown")
+        role = meta.get("role", "results")
+        if not isinstance(role, str) or role not in {"results", "support"}:
+            raise ValueError(f"{state}: {sidecar.name} role must be results or support")
         out.append(
             state_fetchers.FetchedRelease(
-                state, path, meta["source_url"], meta["retrieved_at"], meta["labelled"]
+                state, path, meta["source_url"], meta["retrieved_at"], meta["labelled"], role
             )
         )
     return out
+
+
+def check_roles(state: str, releases: list[state_fetchers.FetchedRelease]) -> None:
+    """Refuse a support file where the parser takes none, and a state left without results.
+
+    ``support`` only groups files: it relies on the state's parser telling the support
+    file apart from the results file beside it, which the parsers of
+    ``SUPPORT_FILE_STATES`` do. Any other parser would read a file so marked as results,
+    under the source of the file it was passed with.
+    """
+    support = [r.path.name for r in releases if r.role == "support"]
+    if support and state not in SUPPORT_FILE_STATES:
+        raise ValueError(
+            f"{state}: {', '.join(support)} has role support, but the {state} parser takes no support "
+            f"file (only {', '.join(sorted(SUPPORT_FILE_STATES))} do)"
+        )
+    if len(support) == len(releases):
+        held = f"only support files ({', '.join(support)})" if support else "no file"
+        raise ValueError(f"{state}: {held}; no results file to read")
+
+
+def check_printed_facts(state: str, release: state_fetchers.FetchedRelease, paths: list[Path]) -> None:
+    """Refuse a results file that prints another election year or another status than recorded.
+
+    ``paths`` are the files the parser gets: the results file first, then the state's
+    support files. This relies on the state's printed-facts reader
+    (``state_extraction.register_printed_facts``); a state without one is not checked. A
+    state with one has a layout that prints its election date, so a file in which the
+    reader finds no year is refused too: otherwise one file of another year could ride in
+    beside a good one. A file that prints no status word is not checked for its label. The
+    recorded label is the inbox sidecar's ``labelled`` or, for a fetched release, the label
+    its fetcher read.
+    """
+    facts = se.printed_facts(state, paths)
+    years = facts.get("election_years")
+    if years is None and state in se.PRINTED_FACTS:
+        raise ValueError(
+            f"{state}: {release.path.name} prints no election year where this layout normally does; "
+            f"the capture takes only a file that prints {ELECTION_YEAR}"
+        )
+    if years is not None and years != {ELECTION_YEAR}:
+        printed = ", ".join(str(y) for y in sorted(years))
+        raise ValueError(
+            f"{state}: {release.path.name} prints election year {printed}; the capture takes only a "
+            f"file that prints {ELECTION_YEAR} and no other year"
+        )
+    label = facts.get("label")
+    if label is not None and label != release.labelled:
+        raise ValueError(
+            f"{state}: {release.path.name} prints {label} results, but its record says {release.labelled}"
+        )
 
 
 def preserve_once(release: state_fetchers.FetchedRelease, evidence_dir: Path | None) -> Path:
@@ -335,8 +402,13 @@ def run(
             releases = inbox_releases(inbox, state) if state in manual else []
             from_inbox = bool(releases)
             if not from_inbox:
+                if state not in state_fetchers.FETCHERS:
+                    raise ValueError(
+                        f"{state}: the inbox folder holds no file to read and the state has no fetcher"
+                    )
                 fetched = state_fetchers.FETCHERS[state](work)
                 releases = fetched if isinstance(fetched, list) else [fetched]
+            check_roles(state, releases)
             labels = {r.labelled for r in releases}
             if state in certified and "unofficial" in labels:
                 raise ValueError(f"{state}: release labels itself unofficial; refusing --certified")
@@ -353,9 +425,11 @@ def run(
                 if release.role == "support":
                     support.append(Path(record["raw_path"]))
                 else:
-                    preserved.append(record)
-            for record in preserved:
-                part = se.extract(state, [Path(record["raw_path"]), *support])
+                    preserved.append((release, record))
+            for release, record in preserved:
+                paths = [Path(record["raw_path"]), *support]
+                check_printed_facts(state, release, paths)
+                part = se.extract(state, paths)
                 part = part.assign(_url=record["source_url"], _retrieved_on=record["retrieved_on"])
                 keys = ["office", "district_num"]
                 parts = [
