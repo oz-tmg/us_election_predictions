@@ -17,6 +17,10 @@ Acquisition notes (verified against the live endpoints, 2026-07-31):
   manual acquisition (see ``acquire.ManualAcquisitionRequired``) rather than by
   silently substituting synthetic data.
 
+Some rows file a cross-endorsement line under the name of the party instead of the
+candidate. ``data/reference/party_line_corrections.csv`` says from official documents whose
+votes those are; see ``_apply_party_line_corrections``.
+
 Source (Tier 0, public aggregate; attribution required):
   President 1976-2024  doi:10.7910/DVN/42MVDX
   Senate    1976-2024  doi:10.7910/DVN/PEJ5QU
@@ -26,6 +30,7 @@ Source (Tier 0, public aggregate; attribution required):
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -81,6 +86,68 @@ OFFICE_CANON = {
 # ('pre'/'pri') in some series; modelling like-for-like requires general only
 # (CLAUDE.md §6 "equivalent election type").
 GENERAL_STAGES = {"gen", "gen runoff", "runoff", "general"}
+
+# Source rows whose candidate is the name of a party, each reviewed against an official
+# document. ``second_line`` rows are credited to the candidate they belong to; ``own_line``
+# rows stand as the source files them.
+PARTY_LINE_CORRECTIONS = Path(__file__).resolve().parents[3] / "data/reference/party_line_corrections.csv"
+SECOND_LINE = "second_line"
+OWN_LINE = "own_line"
+PARTY_LINE_COLUMNS = [
+    "year",
+    "state_po",
+    "office",
+    "district",
+    "source_candidate",
+    "source_party",
+    "source_votes",
+    "treatment",
+    "candidate",
+    "party",
+    "votes",
+    "evidence_url",
+    "evidence_page",
+    "evidence_sha256",
+    "second_evidence_url",
+    "second_evidence_page",
+    "added_on",
+]
+
+# Party names that always count as such, whatever labels the file at hand carries. The
+# labels in the file's own party column are added to these.
+KNOWN_PARTY_NAMES = {
+    "COMMON SENSE",
+    "CONSERVATIVE",
+    "DEMOCRAT",
+    "DEMOCRATIC",
+    "GREEN",
+    "INDEPENDENCE",
+    "INDEPENDENT",
+    "LIBERAL",
+    "LIBERTARIAN",
+    "MODERATE",
+    "REPUBLICAN",
+    "WORKING FAMILIES",
+}
+
+# One-word entries of the candidate column that are neither a person nor a party: ballots for
+# nobody, write-ins and other counts reported without names.
+TALLY_NAMES = {
+    "BLANK",
+    "BLANKS",
+    "MISCELLANEOUS",
+    "OTHER",
+    "OTHERS",
+    "OVERVOTES",
+    "SCATTER",
+    "SCATTERING",
+    "SPOILED",
+    "UNDERVOTES",
+    "VOID",
+    "WRITE IN",
+    "WRITEIN",
+}
+_NO_VALUE = {"", "NA", "NAN", "NONE"}
 
 
 @dataclass(frozen=True)
@@ -466,17 +533,147 @@ def _collapse_fusion(out: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     return combined, len(merged)
 
 
+class PartyLineError(ValueError):
+    """A candidate row is named after a party and nothing says whose votes it holds."""
+
+
+def _plain(name: object) -> str:
+    """A party or candidate name without case, punctuation or a closing "Party"."""
+    text = " ".join(re.sub(r"[^A-Z0-9]+", " ", str(name).upper()).split())
+    text = text.removesuffix(" PARTY")
+    return "" if text in _NO_VALUE else text
+
+
+def load_party_line_corrections(path: str | Path = PARTY_LINE_CORRECTIONS) -> pd.DataFrame:
+    """Read and check the reviewed party-named source rows."""
+    df = pd.read_csv(path, dtype=str, comment="#", keep_default_na=False)
+    if missing := [c for c in PARTY_LINE_COLUMNS if c not in df.columns]:
+        raise PartyLineError(f"{Path(path).name} lacks the columns {missing}")
+    df = df[PARTY_LINE_COLUMNS].apply(lambda s: s.str.strip())
+    optional = {"district", "source_party", "second_evidence_url", "second_evidence_page"}
+    for i, row in df.iterrows():
+        where = f"{Path(path).name}, entry {int(str(i)) + 1}"
+        if blank := [c for c in PARTY_LINE_COLUMNS if c not in optional and not row[c]]:
+            raise PartyLineError(f"{where}: {blank} must be filled in")
+        if row["treatment"] not in {SECOND_LINE, OWN_LINE}:
+            raise PartyLineError(f"{where}: unknown treatment {row['treatment']!r}")
+        if row["office"] not in MEDSL_SOURCES or (row["office"] == "us_house") != bool(row["district"]):
+            raise PartyLineError(f"{where}: a district belongs to a us_house row and to no other office")
+        if not row["evidence_url"].startswith("https://"):
+            raise PartyLineError(f"{where}: evidence_url must be the https address of the document")
+    for col in ("year", "source_votes", "votes"):
+        df[col] = pd.to_numeric(df[col]).astype("Int64")
+    df["district"] = pd.to_numeric(df["district"]).astype("Int64")
+    key = ["year", "state_po", "office", "district", "source_candidate", "source_votes"]
+    if df.duplicated(key).any():
+        raise PartyLineError(f"{Path(path).name} lists the same source row twice")
+    return df
+
+
+def _apply_party_line_corrections(out: pd.DataFrame, corrections: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Credit reviewed party-named rows to their candidate; refuse any that are not reviewed.
+
+    MEDSL normally repeats the candidate's name on every ballot line, which is what
+    ``_collapse_fusion`` merges on. Some rows carry the party's name in the candidate column
+    instead ("WORKING FAMILIES"), so the votes match nobody and end up as other votes. The
+    data does not say whose line it is (a contest can hold two such rows), so nothing is
+    guessed: each row needs an entry backed by an official document.
+
+    Every entry must match exactly one source row, and its candidate must be on the ballot in
+    that contest. An entry that no longer matches means the source changed, and is an error.
+    """
+    out = out.copy()
+    names, parties = out["candidate"].map(_plain), out["party"].map(_plain)
+    reviewed = pd.Series(False, index=out.index)
+    problems = []
+    n_corrected = 0
+    for c in corrections.itertuples(index=False):
+        contest = f"{c.year} {c.state_po} {c.office}" + ("" if pd.isna(c.district) else f" {c.district}")
+        label = f"{contest}, {c.source_candidate!r} with {c.source_votes:,} votes"
+        race = (out["cycle"] == c.year) & (out["state_po"] == c.state_po)
+        if not pd.isna(c.district):
+            race &= out["district_num"] == c.district
+        hit = (
+            race
+            & names.eq(_plain(c.source_candidate))
+            & parties.eq(_plain(c.source_party))
+            & out["candidatevotes"].eq(c.source_votes).fillna(False).astype(bool)
+        )
+        if hit.sum() != 1:
+            problems.append(f"{label}: matches {int(hit.sum())} source rows, expected exactly one")
+            continue
+        if (hit & reviewed).any():
+            problems.append(f"{label}: another entry already describes this source row")
+            continue
+        if c.treatment == SECOND_LINE:
+            same_race = out["race_id"] == out.loc[hit, "race_id"].iloc[0]
+            if not (same_race & ~hit & out["candidate"].eq(c.candidate)).any():
+                problems.append(f"{label}: {c.candidate!r} is not a candidate in that contest")
+                continue
+            party, simplified = _canon_party(pd.Series({"party": c.party}))
+            columns = ["candidate", "party", "party_simplified", "candidatevotes"]
+            out.loc[hit, columns] = [c.candidate, party, simplified, c.votes]
+            n_corrected += 1
+        reviewed |= hit
+    if problems:
+        raise PartyLineError(
+            f"{PARTY_LINE_CORRECTIONS.name} has entries that do not fit the source:\n  "
+            + "\n  ".join(problems)
+        )
+
+    # Independents are sometimes filed under a "party" that is their own name, so a label
+    # counts as a party only where some other candidate carries it.
+    labels = (set(parties[parties.ne(names)]) | KNOWN_PARTY_NAMES) - {""}
+    # A party name this file never uses as a label still shows up as a single word with no
+    # party beside it (New York's "MODERATE" in 2022).
+    lone_word = parties.eq("") & names.ne("") & ~names.str.contains(" ")
+    flagged = (names.isin(labels) | lone_word) & ~names.isin(TALLY_NAMES)
+    unknown = out[flagged & ~out["writein"] & ~reviewed]
+    if len(unknown):
+        rows = [
+            f"{r.race_id}: {r.candidate!r}, party {_plain(r.party) or 'blank'}, {r.candidatevotes} votes"
+            for r in unknown.itertuples()
+        ]
+        raise PartyLineError(
+            f"{len(rows)} candidate row(s) are named after a party, so their votes would count as other "
+            "votes even if they are a second ballot line of a major-party candidate:\n  "
+            + "\n  ".join(rows)
+            + "\nLook each one up in the official results and add it to "
+            + f"data/reference/{PARTY_LINE_CORRECTIONS.name}."
+        )
+    return out, {
+        "party_lines_corrected": n_corrected,
+        "party_named_rows_kept": int(reviewed.sum()) - n_corrected,
+    }
+
+
+def _corrections_for(bronze: pd.DataFrame, office: str) -> pd.DataFrame:
+    """The tracked entries for ``office`` when ``bronze`` is the published file, else none.
+
+    The entries describe rows of the published file, and all of them must match it. A
+    synthetic fixture or a hand-made frame has no such rows; only the check applies to it.
+    """
+    corrections = load_party_line_corrections()
+    files = set(bronze["source_file"]) if "source_file" in bronze.columns else set()
+    if files != {MEDSL_SOURCES[office].filename}:
+        return corrections.iloc[:0]
+    return corrections[corrections["office"] == office]
+
+
 def standardize_silver(bronze: pd.DataFrame, office: str) -> pd.DataFrame:
     """Map a bronze MEDSL frame to the conformed silver election-returns schema."""
     df, _ = standardize_silver_with_stats(bronze, office)
     return df
 
 
-def standardize_silver_with_stats(bronze: pd.DataFrame, office: str) -> tuple[pd.DataFrame, dict]:
+def standardize_silver_with_stats(
+    bronze: pd.DataFrame, office: str, *, corrections: pd.DataFrame | None = None
+) -> tuple[pd.DataFrame, dict]:
     """As ``standardize_silver``, also returning what the transform dropped/merged.
 
     The stats feed the data-quality report so that filtering decisions (primaries
-    removed, fusion lines merged) are visible rather than silent.
+    removed, fusion lines merged) are visible rather than silent. ``corrections`` defaults
+    to the tracked party-line corrections for this office (see ``_corrections_for``).
     """
     from ..geography.canonical import geography_id
 
@@ -537,6 +734,10 @@ def standardize_silver_with_stats(bronze: pd.DataFrame, office: str) -> tuple[pd
     out["snapshot_date"] = b["snapshot_date"] if "snapshot_date" in b.columns else pd.NaT
 
     out["race_id"] = _race_id(out)
+    if corrections is None:
+        corrections = _corrections_for(bronze, office)
+    out, party_line_stats = _apply_party_line_corrections(out, corrections)
+    stats.update(party_line_stats)
     out, n_fusion = _collapse_fusion(out)
     stats["fusion_candidates_merged"] = n_fusion
 
