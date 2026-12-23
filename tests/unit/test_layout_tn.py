@@ -16,6 +16,12 @@ HOUSE = "United States House of Representatives District 4"
 SENATE = "United States Senate"
 
 
+@pytest.fixture(autouse=True)
+def two_counties(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The synthetic state has two counties, Alpha and Beta."""
+    monkeypatch.setattr(tn, "COUNTIES", 2)
+
+
 def _row(
     county: str, seq: str, office: str, group: str, *candidates: tuple[str, str, str | None, int]
 ) -> list:
@@ -54,6 +60,23 @@ ROWS = [
 ]
 
 
+def _rows_2024() -> list[list]:
+    """The sheet as printed for 2024: no ``CANDGROUP`` column, one row per precinct and office."""
+    county, number, precinct, group, office, date, kind = range(len(KEYS))
+    out: list[list] = [
+        ["COUNTY", "PRCTSEQ", "PRECINCT", "BALSEQID", "JURISID", "SECJURISID", *HEADER[office:]]
+    ]
+    for row in ROWS[1:]:
+        if row[group] == "2":
+            continue
+        places = [*row[len(KEYS) : -4], *[None] * 4]  # two candidates: a row that is full is refused
+        out.append(
+            [row[county], row[number], row[precinct], "0007", "0", "0", row[office], "2024-11-05", row[kind]]
+            + places
+        )
+    return out
+
+
 def _by_race(rows: list[dict]) -> dict:
     return {(r["office"], r["district_num"]): r for r in rows}
 
@@ -76,6 +99,10 @@ def test_the_workbook_is_read_through_the_registered_parser(tmp_path: Path) -> N
     out = se.extract("TN", [path])
     assert list(out["district_num"].astype("Int64").fillna(-1)) == [4, -1]
     assert list(out["rep_votes"]) == [190, 200]
+    book.create_sheet("More")
+    book.save(path)
+    with pytest.raises(ValueError, match="20261103ResultsbyPrecinct.xlsx: 2 sheets, not one"):
+        se.extract("TN", [path])
 
 
 def test_a_ballot_position_that_changes_candidate_is_refused() -> None:
@@ -87,9 +114,137 @@ def test_a_ballot_position_that_changes_candidate_is_refused() -> None:
         tn.tennessee_rows(rows)
 
 
+def test_the_2024_sheet_without_the_candidate_group_is_read() -> None:
+    sheet = _rows_2024()
+    assert "CANDGROUP" not in sheet[0] and len(sheet) == 6
+    # Another office is passed over, the presidential contest by its exact title.
+    president = list(sheet[1])
+    president[sheet[0].index("OFFICENAME")] = "President and Vice President of the United States"
+    races = _by_race(tn.tennessee_rows([*sheet, president], source="book.xlsx"))
+    house, senate = races[("us_house", 4)], races[("us_senate", None)]
+    assert len(races) == 2
+    assert (house["dem_votes"], house["rep_votes"], house["other_votes"]) == (180, 190, 0)
+    assert (senate["dem_votes"], senate["rep_votes"], senate["other_votes"]) == (155, 200, 0)
+
+
+def test_what_the_2024_sheet_cannot_tell_apart_is_refused() -> None:
+    sheet = _rows_2024()
+    # A second row for a precinct and office: a repeated row, or candidates after the last place.
+    second = [*sheet[4][:-12], "3", "Ind Ee", "Independent", 7, *[None] * 8]
+    for extra in (sheet[4], second):
+        with pytest.raises(ValueError, match="Senate: a precinct appears twice, and without CANDGROUP"):
+            tn.tennessee_rows([*sheet, extra], source="book.xlsx")
+    # Every place taken: the contest may go on where the row ends.
+    full = [[*row[:-4], "3", "Ind Ee", "Independent", 7] if SENATE in row else row for row in sheet]
+    with pytest.raises(ValueError, match="all 3 candidate places are taken, and without CANDGROUP"):
+        tn.tennessee_rows(full, source="book.xlsx")
+    # The column under another name is not the 2024 sheet.
+    renamed = [["CANDGRP" if cell == "CANDGROUP" else cell for cell in ROWS[0]], *ROWS[1:]]
+    with pytest.raises(ValueError, match="no CANDGROUP column and is not the 2024 one either .*'CANDGRP'"):
+        tn.tennessee_rows(renamed, source="book.xlsx")
+
+
+def test_columns_are_found_by_their_heading() -> None:
+    assert tn.tennessee_rows([row[::-1] for row in ROWS]) == tn.tennessee_rows(ROWS)
+    assert tn.tennessee_rows([row[::-1] for row in _rows_2024()]) == tn.tennessee_rows(_rows_2024())
+    twice = [["RNAME1" if cell == "RNAME3" else cell for cell in ROWS[0]], *ROWS[1:]]
+    with pytest.raises(ValueError, match="missing \\['RNAME3'\\]"):
+        tn.tennessee_rows(twice)
+    with pytest.raises(ValueError, match="a column heading appears twice"):
+        tn.tennessee_rows([[*row, row[0]] for row in ROWS])
+    # A candidate place that has lost one of its headings is not passed over.
+    for lost in ("PVTALLY3", "COL3HDG"):
+        with pytest.raises(ValueError, match=f"missing \\['{lost}'\\]"):
+            tn.tennessee_rows([[None if cell == lost else cell for cell in ROWS[0]], *ROWS[1:]])
+    with pytest.raises(ValueError, match="a cell under no column heading"):
+        tn.tennessee_rows([ROWS[0], *([*row, 5] for row in ROWS[1:])])
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "United States Senator",
+        "United States Senate - Unexpired Term",
+        "United States House of Representatives District 4 - Unexpired Term",
+        "United States House of Representatives",
+        "U.S. House District 4",
+        "House of Representatives District 4",
+        "Representative in Congress",
+        "President of the United States",
+    ],
+)
+def test_a_federal_title_in_other_words_is_refused(title: str) -> None:
+    row = _row("Alpha", "0001", title, "0", ("1", "Arr Ee", "Republican", 5))
+    with pytest.raises(ValueError, match="not a federal office title the workbook is known to use"):
+        tn.tennessee_rows([*ROWS, row])
+
+
+def test_the_offices_of_the_state_are_passed_over() -> None:
+    state = [
+        _row("Alpha", "0001", title, "0", ("1", "Arr Ee", "Republican", 5))
+        for title in (
+            "Tennessee Senate District 5",
+            "Tennessee House of Representatives District 4",
+            "Governor",
+        )
+    ]
+    assert tn.tennessee_rows([*ROWS, *state]) == tn.tennessee_rows(ROWS)
+    with pytest.raises(ValueError, match="a row without an office"):
+        tn.tennessee_rows([*ROWS, _row("Alpha", "0001", "", "0", ("1", "Arr Ee", "Republican", 5))])
+
+
+def test_a_row_or_a_candidate_that_is_missing_is_refused() -> None:
+    # The second candidate group of one precinct.
+    with pytest.raises(ValueError, match="us_senate: a precinct does not list every candidate"):
+        tn.tennessee_rows(ROWS[:-1])
+    # A candidate missing in every row leaves a gap in the ballot positions.
+    with pytest.raises(ValueError, match="us_senate: the ballot positions are not 1 to 4"):
+        tn.tennessee_rows([["5" if cell == "4" else cell for cell in row] for row in ROWS])
+    # A candidate in one precinct only.
+    short = [*ROWS[:3], _row("Beta", "0001", HOUSE, "0", ("1", "Arr Ee", "Republican", 90)), *ROWS[4:]]
+    with pytest.raises(ValueError, match="us_house 4: a precinct does not list every candidate"):
+        tn.tennessee_rows(short)
+    # A precinct's House row, its Senate rows, and a county.
+    with pytest.raises(ValueError, match="1 precincts have no us_house row"):
+        tn.tennessee_rows([*ROWS[:3], *ROWS[4:]])
+    with pytest.raises(ValueError, match="1 precincts have no us_senate row"):
+        tn.tennessee_rows(ROWS[:-2])
+    with pytest.raises(ValueError, match="1 counties, not 2"):
+        tn.tennessee_rows([row for row in ROWS if row[0] != "Beta"])
+
+
+def test_a_candidate_group_missing_in_every_precinct_is_refused() -> None:
+    """The ballot positions still run from 1 without a gap; only the group number tells."""
+    group = HEADER.index("CANDGROUP")
+    with pytest.raises(ValueError, match="us_senate: the CANDGROUP numbers are \\['1'\\]"):
+        tn.tennessee_rows([row for row in ROWS if row[group] != "2"], source="book.xlsx")
+    skipped = [[*row[:group], "3" if row[group] == "2" else row[group], *row[group + 1 :]] for row in ROWS]
+    with pytest.raises(ValueError, match="us_senate: the CANDGROUP numbers are \\['1', '3'\\]"):
+        tn.tennessee_rows(skipped)
+    mixed = [[*row[:group], "1" if row[4] == HOUSE else row[group], *row[group + 1 :]] for row in ROWS]
+    with pytest.raises(ValueError, match="us_house 4: the CANDGROUP numbers are \\['1'\\]"):
+        tn.tennessee_rows(mixed)
+
+
+def test_a_sheet_without_a_senate_contest_is_read() -> None:
+    rows = [row for row in ROWS if SENATE not in row]
+    (house,) = tn.tennessee_rows(rows)
+    assert (house["office"], house["rep_votes"]) == ("us_house", 190)
+
+
 def test_a_precinct_listed_twice_is_refused() -> None:
-    with pytest.raises(ValueError, match="appears twice"):
+    with pytest.raises(ValueError, match="appears twice for the same candidate group"):
         tn.tennessee_rows([*ROWS, ROWS[2]])
+    # A precinct is its county and number: another spelling of its name does not hide it.
+    respelled = list(ROWS[2])
+    respelled[KEYS.index("PRECINCT")] = "Precinct 1 North"
+    with pytest.raises(ValueError, match="appears twice for the same candidate group"):
+        tn.tennessee_rows([*ROWS, respelled])
+    # Nor does another candidate group.
+    regrouped = list(ROWS[2])
+    regrouped[KEYS.index("CANDGROUP")] = "1"
+    with pytest.raises(ValueError, match="ballot position 1 is listed twice in a precinct"):
+        tn.tennessee_rows([*ROWS, regrouped])
 
 
 def test_a_tally_that_is_not_a_whole_number_is_refused() -> None:

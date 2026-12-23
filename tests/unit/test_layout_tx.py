@@ -49,7 +49,39 @@ GOVERNOR = [
     "GOV DEE DEM 3,000 60.00 %",
     "Total 5,000",
 ]
-REPORT = [*FURNITURE, *SENATE, *GOVERNOR, *HOUSE_1, *HOUSE_12, "12/02/2026 09:21 AM Page 2 of 2"]
+REPORT = [
+    *FURNITURE,
+    *SENATE,
+    *GOVERNOR,
+    *HOUSE_1,
+    *HOUSE_12,
+    "Total Races 4",
+    "12/02/2026 09:21 AM Page 2 of 2",
+]
+#: The 2024 print: another election name and total wording, and percentages without trailing zeros.
+REPORT_2024 = [
+    "Texas Secretary of State",
+    "Official Canvass Report",
+    "2024 NOVEMBER 5TH GENERAL ELECTION",
+    "November 05, 2024",
+    *FURNITURE[4:],
+    "PRESIDENT/VICE-PRESIDENT 20,000 50 %",
+    "PRES ARR/VICE ARR REP 9,999 99.99 %",
+    "PRES INN/VICE INN WRI 1 0.01 %",
+    "Total Votes 10,000",
+    "U. S. SENATOR 20,000 50 %",
+    "SEN ARR (I) REP 5,000 50 %",
+    "SEN DEE DEM 4,860 48.6 %",
+    "LIB BEE LIB 140 1.4 %",
+    "WRIGHT INN WRI 0 0 %",
+    "Total Votes 10,000",
+    "U. S. REPRESENTATIVE DISTRICT 9 20,000 1.5 %",
+    "SOL OH (I) DEM 300 100 %",
+    "Total Votes 300",
+    "Page 1 of 1",
+    "01/07/2025 10:42 AM",
+]
+REPORT_2024.insert(-2, "Total Offices = 3")
 
 
 def _by_race(rows: list[dict]) -> dict:
@@ -98,7 +130,7 @@ def test_a_special_election_for_the_same_seat_is_skipped() -> None:
         "SPE SHALL REP 60 60.00 %",
         "SOL OH DEM 40 40.00 %",
         "Total 100",
-        "SPECIAL ELECTION U. S. SENATOR 10,000 1.00 %",
+        "U. S. SENATOR - UNEXPIRED TERM 10,000 1.00 %",
         "SPE SHALL REP 9 100.00 %",
         "Total 9",
     ]
@@ -106,6 +138,112 @@ def test_a_special_election_for_the_same_seat_is_skipped() -> None:
     assert len(races) == 3
     assert _votes(races[("us_house", 12)]) == (100, 0, 0)
     assert _votes(races[("us_senate", None)]) == (2400, 2600, 200)
+    # The ending on a second row would leave the first row reading as the regular contest.
+    wrapped = ["U. S. REPRESENTATIVE DISTRICT 7 10,000 1.00 %", "UNEXPIRED TERM", *special[1:4]]
+    with pytest.raises(
+        ValueError, match="'U. S. REPRESENTATIVE DISTRICT 7 10,000 1.00 %' goes on in a second row, 'UNEXP"
+    ):
+        tx.texas_rows(wrapped)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "SPECIAL ELECTION U. S. SENATOR",
+        "U. S. SENATOR, UNEXPIRED TERM",
+        "U. S. REPRESENTATIVE DISTRICT 12 - UNEXPIRED",
+        "U. S. REPRESENTATIVE DISTRICT 12 A",
+        "U. S. REPRESENTATIVE",
+        "UNITED STATES SENATOR",
+        "UNITED STATES REPRESENTATIVE DISTRICT 12",
+        "US REPRESENTATIVE DISTRICT 12",
+        "REPRESENTATIVE DISTRICT 12",
+        "CONGRESSIONAL DISTRICT 12",
+        "United States Senator",
+        "Representative District 12",
+        "SENATE",
+        "HOUSE OF REPRESENTATIVES, DISTRICT 12",
+        "MEMBER, HOUSE DISTRICT 12",
+        "REP. DISTRICT 12",
+    ],
+)
+def test_a_federal_title_in_other_words_is_refused(title: str) -> None:
+    rows = [f"{title} 10,000 1.00 %", "SOL OH DEM 100 100.00 %", "Total 100"]
+    with pytest.raises(ValueError, match="is not a federal contest title the report is known to use"):
+        tx.texas_rows([*HOUSE_12, *rows], source="canvass.pdf")
+
+
+def test_the_contests_of_the_state_are_passed_over() -> None:
+    titles = [
+        "STATE SENATOR, DISTRICT 9 10,000 1.00 %",
+        "STATE REPRESENTATIVE DISTRICT 12 10,000 1.00 %",
+        "MEMBER, STATE BOARD OF EDUCATION, 10,000 1.00 %",
+    ]
+    state = [row for title in titles for row in (title, "SOL OH DEM 100 100.00 %", "Total 100")]
+    state.insert(7, "DISTRICT 13 - UNEXPIRED TERM")
+    assert tx.texas_rows([*state, *HOUSE_12]) == tx.texas_rows(HOUSE_12)
+
+
+def test_the_2024_wording_is_read() -> None:
+    races = _by_race(tx.texas_rows(REPORT_2024, source="canvass.pdf"))
+    assert set(races) == {("us_senate", None), ("us_house", 9)}
+    assert _votes(races[("us_senate", None)]) == (4860, 5000, 140)
+    assert _votes(races[("us_house", 9)]) == (300, 0, 0)
+    assert races[("us_house", 9)]["winner_party"] == "DEMOCRAT"
+    tx.check_complete(REPORT_2024)
+    assert tx.printed_rows(REPORT_2024) == ({2024}, {"official"})
+
+
+@pytest.mark.parametrize("total", ["Totals 300", "Total Vote 300", "Total votes 300", "300 Total Votes"])
+def test_a_total_row_in_other_words_is_not_taken_for_one(total: str) -> None:
+    with pytest.raises(ValueError, match="'U. S. REPRESENTATIVE DISTRICT 9 20,000 1.5 %' has no Total row"):
+        tx.texas_rows(_swap(REPORT_2024, "Total Votes 300", total))
+
+
+def test_votes_that_are_not_the_printed_percentage_are_refused() -> None:
+    # The votes of two candidates changed over still add up to the total.
+    rows = _swap(REPORT_2024, "SEN DEE DEM 4,860 48.6 %", "SEN DEE DEM 140 48.6 %")
+    rows = _swap(rows, "LIB BEE LIB 140 1.4 %", "LIB BEE LIB 4,860 1.4 %")
+    with pytest.raises(ValueError, match="us_senate: a candidate's votes are not the printed percentage"):
+        tx.texas_rows(rows, source="canvass.pdf")
+
+
+def test_a_candidate_row_that_has_lost_its_heading_is_refused() -> None:
+    rows = [row for row in REPORT if not row.startswith("U. S. REPRESENTATIVE DISTRICT 12")]
+    with pytest.raises(ValueError, match="candidate row outside a contest: 'SOL OH DEM 100 100.00 %'"):
+        tx.texas_rows(rows, source="canvass.pdf")
+
+
+def test_a_heading_that_has_lost_its_title_is_refused() -> None:
+    """On the rotated pages title and figures are two text runs: the figures alone still open a contest."""
+    for report, title in (
+        (REPORT, "U. S. REPRESENTATIVE DISTRICT 12 "),
+        (REPORT_2024, "U. S. REPRESENTATIVE DISTRICT 9 "),
+    ):
+        rows = [row.removeprefix(title) for row in report]
+        assert rows != report
+        with pytest.raises(ValueError, match="canvass.pdf: a contest heading has figures but no title: '"):
+            tx.texas_rows(rows, source="canvass.pdf")
+
+
+def test_the_pages_and_contests_must_be_as_many_as_the_report_prints() -> None:
+    tx.check_complete(REPORT)
+    first, last = PAGE_END, "12/02/2026 09:21 AM Page 2 of 2"
+    for lost in (first, last):
+        with pytest.raises(ValueError, match="canvass.pdf: the page footers do not run from the first"):
+            tx.check_complete([row for row in REPORT if row != lost], source="canvass.pdf")
+    for rows in ([*REPORT, last], _swap(REPORT, last, "12/02/2026 09:21 AM Page 2 of 3"), SENATE):
+        with pytest.raises(ValueError, match="the page footers do not run from the first page to the last"):
+            tx.check_complete(rows)
+    with pytest.raises(ValueError, match="4 contests were read, and the report counts \\[5\\]"):
+        tx.check_complete(_swap(REPORT, "Total Races 4", "Total Races 5"))
+    with pytest.raises(ValueError, match="2 contests were read, and the report counts \\[3\\]"):
+        tx.check_complete([row for row in REPORT_2024 if row != "Total Votes 300"])
+    with pytest.raises(ValueError, match="4 contests were read, and the report counts none"):
+        tx.check_complete([row for row in REPORT if row != "Total Races 4"])
+    # The count at the end does not hide a contest left open.
+    with pytest.raises(ValueError, match="has no Total row before 'Total Races 4'"):
+        tx.texas_rows([row for row in REPORT if row != "Total 100"])
 
 
 def test_candidates_that_do_not_add_up_to_the_total_row_are_refused() -> None:
@@ -272,6 +410,9 @@ PAGES = [
         (_rotated(184, 380), "30.00 %"),
         (_rotated(196, 20), "Total"),
         (_rotated(196, 300), "100"),
+        (_rotated(220, 20), "Total Races 2"),
+        (_rotated(560, 20), "12/02/2026 09:21 AM"),
+        (_rotated(560, 500), "Page 2 of 2"),
     ],
 ]
 
@@ -291,7 +432,142 @@ def test_visual_rows_rebuild_each_printed_row_from_the_rotated_runs(tmp_path: Pa
         "ARR EE REP 70 70.00 %",
         "DEE EM DEM 30 30.00 %",
         "Total 100",
+        "Total Races 2",
+        "12/02/2026 09:21 AM Page 2 of 2",
     ]
+
+
+def _upright(across: float, height: float) -> str:
+    """Text matrix of a run on the upright pages of 2024: rows run down the page."""
+    return f"10 0 0 10 {across} {height}"
+
+
+def _page_2024(number: int, of: int, *contests: list[tuple[float, float, str]]) -> list[tuple[str, str]]:
+    """An upright page; the runs arrive as in the real file, column headings before the page's title."""
+    runs = [
+        (20, 714.2, "OFFICE NAME"),
+        (292.78, 712.95, "CANVASS"),
+        (306.1, 701.45, "VOTES"),
+        (376.78, 712.95, "CANVASS"),
+        (376.22, 701.45, "PERCENT"),
+        (481.44, 718.7, "VOTER"),
+        (439.21, 707.2, "REGISTRATION"),
+        (480.89, 695.7, "COUNT"),
+        (525, 714.2, "TURNOUT"),
+        (235.35, 810.54, "Texas Secretary of State"),
+        (235.84, 776.54, "Official Canvass Report"),
+        (171.15, 759.54, "2024 NOVEMBER 5TH GENERAL ELECTION"),
+        (248.34, 742.54, "November 05, 2024"),
+        *(run for contest in contests for run in contest),
+        (266.34, 28.54, f"Page {number} of"),
+        (313, 28.54, str(of)),
+        (30, 25.44, "01/07/2025 10:42 AM"),
+    ]
+    return [(_upright(across, height), text) for across, height, text in runs]
+
+
+SENATE_2024 = [
+    (20, 666.45, "U. S. SENATOR"),
+    (472, 666.45, "20,000"),
+    (540, 666.45, "50 %"),
+    (20, 639.45, "SEN ARR"),
+    (202, 639.45, "REP"),
+    (307.5, 639.45, "5,140"),
+    (390.67, 639.45, "51.4 %"),
+    (20, 617.45, "SEN DEE"),
+    (202, 617.45, "DEM"),
+    (307.5, 617.45, "4,860"),
+    (390.67, 617.45, "48.6 %"),
+    (286, 587.94, "10,000"),  # the figure comes before the words of the total row
+    (173, 587.94, "Total Votes"),
+]
+HOUSE_2024 = [
+    (20, 666.45, "U. S. REPRESENTATIVE DISTRICT 9"),
+    (472, 666.45, "20,000"),
+    (545, 666.45, "1.5 %"),
+    (20, 639.45, "SOL OH (I)"),
+    (202, 639.45, "DEM"),
+    (307.5, 639.45, "300"),
+    (398.17, 639.45, "100 %"),
+    (301, 610.94, "300"),
+    (173, 610.94, "Total Votes"),
+    (20, 560, "Total Offices = 2"),
+]
+PAGES_2024 = [_page_2024(1, 2, SENATE_2024), _page_2024(2, 2, HOUSE_2024)]
+
+
+def test_the_upright_pages_of_2024_are_read(tmp_path: Path) -> None:
+    path = tmp_path / "OfficialCanvassReport.pdf"
+    _pdf(path, PAGES_2024)
+    rows = tx.visual_rows(path)
+    assert rows[:4] == [
+        "Texas Secretary of State",
+        "Official Canvass Report",
+        "2024 NOVEMBER 5TH GENERAL ELECTION",
+        "November 05, 2024",
+    ]
+    assert [row for row in rows if not tx._FURNITURE.match(row)] == [
+        "U. S. SENATOR 20,000 50 %",
+        "SEN ARR REP 5,140 51.4 %",
+        "SEN DEE DEM 4,860 48.6 %",
+        "Total Votes 10,000",
+        "U. S. REPRESENTATIVE DISTRICT 9 20,000 1.5 %",
+        "SOL OH (I) DEM 300 100 %",
+        "Total Votes 300",
+        "Total Offices = 2",
+    ]
+    out = se.extract("TX", [path])
+    assert list(out["dem_votes"]) == [300, 4860]
+    assert list(out["rep_votes"]) == [0, 5140]
+    assert se.printed_facts("TX", [path]) == {"election_years": {2024}, "label": "official"}
+
+
+def test_an_upright_page_that_is_missing_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "OfficialCanvassReport.pdf"
+    for pages in (PAGES_2024[:1], PAGES_2024[1:], [PAGES_2024[0], *PAGES_2024]):
+        _pdf(path, pages)
+        with pytest.raises(ValueError, match="page footers|appears twice"):
+            se.extract("TX", [path])
+    # A page without the report's titles is passed over, and then its number is missing.
+    bare = [run for run in PAGES_2024[1] if run[1] != "Official Canvass Report"]
+    _pdf(path, [PAGES_2024[0], bare])
+    with pytest.raises(ValueError, match="the page footers do not run from the first page to the last"):
+        se.extract("TX", [path])
+
+
+def _moved(page: list[tuple[str, str]], text: str, *places: str) -> list[tuple[str, str]]:
+    """``page`` with the runs reading ``text`` put, one after another, at other places."""
+    left = list(places)
+    out = [(left.pop(0) if run == text and left else matrix, run) for matrix, run in page]
+    assert not left
+    return out
+
+
+def test_figures_are_checked_against_the_column_headings(tmp_path: Path) -> None:
+    path = tmp_path / "OfficialCanvassReport.pdf"
+
+    def refused(page: list[tuple[str, str]], message: str) -> None:
+        _pdf(path, [page])
+        with pytest.raises(ValueError, match=f"OfficialCanvassReport.pdf: {message}"):
+            tx.visual_rows(path)
+
+    page = PAGES_2024[0]
+    refused([run for run in page if run[1] != "VOTES"], "the column headings of a page are not those")
+    refused([*page, (_upright(560, 690), "TURNOUT")], "the column headings of a page are not those")
+    # The percentage and the registration columns change places.
+    swapped = _moved(page, "REGISTRATION", _upright(376.22, 707.2))
+    swapped = _moved(swapped, "PERCENT", _upright(480, 701.45))
+    refused(
+        _moved(swapped, "CANVASS", _upright(292.78, 712.95), _upright(480, 712.95)), "the columns of a page"
+    )
+    # A candidate's votes under the registration count, an office's turnout under the percentage.
+    message = "the figures of 'SEN DEE DEM 48.6 % 4,860' are not under the headings expected"
+    refused(_moved(page, "4,860", _upright(472, 617.45)), message)
+    message = "the figures of 'U. S. SENATOR 50 % 20,000' are not under the headings expected"
+    refused(_moved(page, "50 %", _upright(390.67, 666.45)), message)
+    # An office whose last word is a party code is still an office.
+    office = [(matrix, "OFFICE REP" if text == "U. S. SENATOR" else text) for matrix, text in page]
+    refused(office, "the figures of 'OFFICE REP 20,000 50 %' are not under the headings expected")
 
 
 def test_the_pdf_is_read_through_the_registered_parser(tmp_path: Path) -> None:
