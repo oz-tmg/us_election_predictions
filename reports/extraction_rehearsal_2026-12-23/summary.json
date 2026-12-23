@@ -783,6 +783,40 @@
         "max_abs_share_diff": 0.0
       }
     },
+    "MI": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://mvic.sos.state.mi.us/votehistory/",
+      "release_page": "https://www.michigan.gov/sos/elections/election-results-and-data",
+      "official": "official (the last line prints 'RESULTS: OFFICIAL')",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The file came through chat without the browser's record of its address, so the state's results pages are cited. The 2026 file has the same layout.",
+      "preserved": [
+        {
+          "file": "2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt",
+          "sha256": "4378742b9214d6c05ba87bcdba867000951acb43a308537ae9e619947fc3d1eb",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MI/sha256=4378742b9214d6c05ba87bcdba867000951acb43a308537ae9e619947fc3d1eb/2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
     "OH": {
       "access": "automated_ok",
       "catalog_access": "blocked_manual_download",

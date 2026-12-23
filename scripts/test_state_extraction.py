@@ -570,6 +570,16 @@ STATES.update(
             "votes): the Allegany, Nassau and Yates corrections of the later amended workbook, which the "
             "certified reference holds. The amended workbook is refused: its District 4 sheet does not add up.",
         },
+        "MI": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt"],
+            "source": "https://mvic.sos.state.mi.us/votehistory/",
+            "release_page": "https://www.michigan.gov/sos/elections/election-results-and-data",
+            "official": "official (the last line prints 'RESULTS: OFFICIAL')",
+            "note": OPERATOR + "The file came through chat without the browser's record of its address, so "
+            "the state's results pages are cited. The 2026 file has the same layout.",
+        },
         "OH": {
             "access": "automated_ok",
             "catalog_access": "blocked_manual_download",

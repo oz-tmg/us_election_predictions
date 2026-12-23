@@ -1,0 +1,409 @@
+{
+  "states": {
+    "MI": {
+      "extraction_status": "parser_tested_2024",
+      "state": "MI",
+      "checked_at_utc": "2026-12-23T23:34:48.688033+00:00",
+      "parsed_file_url": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026 (the state's results page for this election; the file 2026STATE_GENERAL_MI_CENR_BY_COUNTY.txt was saved in a browser by the operator, and the download address was not recorded)",
+      "parsed_file_sha256": "312e18083f658fa2c376ee2bf69f4a76b1bf01e26c5bbfee6a077b2006f767ab",
+      "summary_source_url": "Eight county canvass reports, listed under cross_check_2026.counties. No second statewide document was on hand.",
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0,
+        "parsed_file_sha256": "4378742b9214d6c05ba87bcdba867000951acb43a308537ae9e619947fc3d1eb",
+        "also_equal_to": "Michigan Manual 2025-2026, Chapter IX (2024 general election): 1,088 county figures in the 14 contests, which are every printed candidate and every county total, and all printed contest totals",
+        "source_url": "https://www.legislature.mi.gov/documents/2025-2026/michiganmanual/Chapter%209.pdf",
+        "sha256": "b85be4dd4976216003531f7032fd9bf9fad5169e0d3aab9707b7ebe0ebaeef24"
+      },
+      "cross_check_2026": {
+        "covers_every_contest": false,
+        "races": 14,
+        "status_counts": {
+          "not_compared": 5,
+          "compared_in_some_counties_with_differences": 2,
+          "compared_in_some_counties_equal": 4,
+          "compared_in_every_county_with_differences": 1,
+          "compared_in_every_county_equal": 2
+        },
+        "counties_with_a_report": 8,
+        "counties_in_the_state": 83,
+        "county_contest_pairs": 25,
+        "candidate_figures_compared": 133,
+        "candidate_figures_equal": 127,
+        "named_write_in_figures_compared": 24,
+        "named_write_in_figures_equal": 24,
+        "max_abs_share_diff_in_complete_contests": 2.03e-05,
+        "differences": [
+          {
+            "county": "Midland",
+            "office": "us_senate",
+            "district_num": null,
+            "candidate": "El-Sayed",
+            "state_file": 18717,
+            "county_report": 18713,
+            "state_minus_county": 4
+          },
+          {
+            "county": "Midland",
+            "office": "us_senate",
+            "district_num": null,
+            "candidate": "Rogers",
+            "state_file": 22603,
+            "county_report": 22590,
+            "state_minus_county": 13
+          },
+          {
+            "county": "Midland",
+            "office": "us_house",
+            "district_num": 2,
+            "candidate": "Ambrose",
+            "state_file": 1352,
+            "county_report": 1350,
+            "state_minus_county": 2
+          },
+          {
+            "county": "Midland",
+            "office": "us_house",
+            "district_num": 8,
+            "candidate": "McDonald Rivet",
+            "state_file": 18635,
+            "county_report": 18634,
+            "state_minus_county": 1
+          },
+          {
+            "county": "Midland",
+            "office": "us_house",
+            "district_num": 8,
+            "candidate": "Smith",
+            "state_file": 18011,
+            "county_report": 17998,
+            "state_minus_county": 13
+          },
+          {
+            "county": "Midland",
+            "office": "us_house",
+            "district_num": 8,
+            "candidate": "Goodwin",
+            "state_file": 383,
+            "county_report": 382,
+            "state_minus_county": 1
+          }
+        ],
+        "reading_of_the_differences": "All six are in Midland County, and the state is higher each time. The state's voters-by-county file has 42,596 voters there and the county's site 42,579 ballots cast, 17 more. The Senate figures differ by 17 votes in all, and House districts 2 and 8 together by 17. The other contests that differ on the county's site differ in the same direction. The site calls its results official but says they were last updated on the morning after the election. This fits ballots added in the canvass and not entered on the site. No document on hand says so.",
+        "counties": [
+          {
+            "county": "Bay",
+            "documents": [
+              {
+                "file": "bay_2026-11-03_official_summary.pdf",
+                "url": "https://www.baycountymi.gov/Documents/Departments/Clerk/Elections/Election%20Results/November%203,%202026%20Official%20Summary%20Results.pdf?t=202611131134530",
+                "sha256": "68864c30ee37d33d0ab3187d8413f7d29264da2d3089a614cd6c1f79341c2820",
+                "retrieved_at": "2026-12-22T01:33:44Z"
+              }
+            ],
+            "status_and_date_printed": "OFFICIAL RESULTS; printed 11/12/2026 10:37 AM",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 8"
+            ],
+            "candidates_on_the_ballot_compared": 11,
+            "named_write_ins_compared": 0,
+            "different": 0
+          },
+          {
+            "county": "Genesee",
+            "documents": [
+              {
+                "file": "genesee_clarity_summary.json",
+                "url": "https://results.enr.clarityelections.com/MI/Genesee/127354/387315/json/en/summary.json",
+                "sha256": "3b8cce9e6bba3f44f813d2d0915dc650a9d1f8830412f2a7250aab978a439d39",
+                "retrieved_at": "2026-12-22T03:33:17Z"
+              },
+              {
+                "file": "genesee_clarity_electionsettings.json",
+                "url": "https://results.enr.clarityelections.com/MI/Genesee/127354/387315/json/en/electionsettings.json",
+                "sha256": "1867d404a975faee54bbdd98f732b9ea140d3e9fc260933ddf40c87849aecdb8",
+                "retrieved_at": "2026-12-22T03:33:19Z"
+              }
+            ],
+            "status_and_date_printed": "page header \"Official Results\"; site updated 11/20/2026 8:14:36 AM EST",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 7",
+              "U.S. House 8"
+            ],
+            "candidates_on_the_ballot_compared": 14,
+            "named_write_ins_compared": 3,
+            "different": 0
+          },
+          {
+            "county": "Macomb",
+            "documents": [
+              {
+                "file": "macomb_2026-11-03_official_summary.pdf",
+                "url": "https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf",
+                "sha256": "c1b2ae6914af0a92ba27b6d27037fb821f2b13d1854677b8873852725226f3a5",
+                "retrieved_at": "2026-12-22T01:27:44Z"
+              }
+            ],
+            "status_and_date_printed": "OFFICIAL ELECTION RESULTS; no date of printing on the page, the file was made on 2026-11-17",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 9",
+              "U.S. House 10"
+            ],
+            "candidates_on_the_ballot_compared": 17,
+            "named_write_ins_compared": 4,
+            "different": 0
+          },
+          {
+            "county": "Midland",
+            "documents": [
+              {
+                "file": "midland_ev_ballot_items.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/midland-county-mi/November_3_2026/ballot-items",
+                "sha256": "2f6925eb70cbc738ba7b8b09b2806949e8c86aefdf3a0327dbe4b15afc6c18fd",
+                "retrieved_at": "2026-12-22T01:33:51Z"
+              },
+              {
+                "file": "midland_ev_election.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/midland-county-mi/November_3_2026",
+                "sha256": "a6e26d58e9f4621b71c4ba340fc5469a6155f65e8811ccf57000feebfec2fd35",
+                "retrieved_at": "2026-12-22T01:33:49Z"
+              }
+            ],
+            "status_and_date_printed": "isOfficialResults true; results last updated 2026-11-04T06:56:20Z, published 2026-11-17T13:23:31Z",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 2",
+              "U.S. House 8"
+            ],
+            "candidates_on_the_ballot_compared": 15,
+            "named_write_ins_compared": 0,
+            "different": 6
+          },
+          {
+            "county": "Oakland",
+            "documents": [
+              {
+                "file": "oakland_clarity_summary.json",
+                "url": "https://results.enr.clarityelections.com/MI/Oakland/127284/387200/json/en/summary.json",
+                "sha256": "d2bb5603d8e6379e6a9b2adf522cd402702eb29e56fdd317f3181ec13cfcc54d",
+                "retrieved_at": "2026-12-22T01:24:08Z"
+              },
+              {
+                "file": "oakland_clarity_electionsettings.json",
+                "url": "https://results.enr.clarityelections.com/MI/Oakland/127284/387200/json/en/electionsettings.json",
+                "sha256": "f68203a0a8b10b1c420b2501a21ec5f0d1469ecb8ca1167465e30dbf1cb73e57",
+                "retrieved_at": "2026-12-22T01:24:10Z"
+              }
+            ],
+            "status_and_date_printed": "page header \"Official Results\"; site updated 11/18/2026 8:30:12 AM EST",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 6",
+              "U.S. House 7",
+              "U.S. House 9",
+              "U.S. House 10",
+              "U.S. House 11",
+              "U.S. House 12"
+            ],
+            "candidates_on_the_ballot_compared": 36,
+            "named_write_ins_compared": 5,
+            "different": 0
+          },
+          {
+            "county": "Saginaw",
+            "documents": [
+              {
+                "file": "saginaw_ev_ballot_items.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/saginaw-county-mi/_20261016111322/ballot-items",
+                "sha256": "ad1dc49f630ff2837868d2aaee2f5b0dfd989cce892f90431f64b9bdc0231f66",
+                "retrieved_at": "2026-12-22T03:35:02Z"
+              },
+              {
+                "file": "saginaw_ev_election.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/saginaw-county-mi/_20261016111322",
+                "sha256": "c10edebf2de319fff792c4f805676be1aede29426d1020f83976e736bab96138",
+                "retrieved_at": "2026-12-22T03:34:59Z"
+              }
+            ],
+            "status_and_date_printed": "isOfficialResults true; results last updated 2026-11-13T14:44:05Z, published 2026-11-18T21:34:32Z",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 8"
+            ],
+            "candidates_on_the_ballot_compared": 11,
+            "named_write_ins_compared": 4,
+            "different": 0
+          },
+          {
+            "county": "St. Clair",
+            "documents": [
+              {
+                "file": "stclair_ev_ballot_items.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/st.-clair-county-mi/November2026GeneralElection_20260928112331/ballot-items",
+                "sha256": "6baeac87d0f46fad393fcde74b6b1479b6f61a808df4d040d20b556c471afb4e",
+                "retrieved_at": "2026-12-22T01:28:55Z"
+              },
+              {
+                "file": "stclair_ev_election.json",
+                "url": "https://app.enhancedvoting.com/results/public/api/elections/st.-clair-county-mi/November2026GeneralElection_20260928112331",
+                "sha256": "e35008cb9239403892300c0158df5edfad3541f23bc298aaae82b8ea6c8eb9c6",
+                "retrieved_at": "2026-12-22T01:28:41Z"
+              }
+            ],
+            "status_and_date_printed": "isOfficialResults true; results last updated 2026-11-17T20:24:39Z, published 2026-12-01T13:48:42Z",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 9"
+            ],
+            "candidates_on_the_ballot_compared": 12,
+            "named_write_ins_compared": 4,
+            "different": 0
+          },
+          {
+            "county": "Tuscola",
+            "documents": [
+              {
+                "file": "tuscola_2026-11-03_summary_official.pdf",
+                "url": "https://www.tuscolacounty.org/elections/2026/11/Tuscola%20County%20-%20Summary%20Report%20-%20Official.pdf",
+                "sha256": "3f8ff72639b7504adc90f11dde9a1b52b6be5956eca80a7f8b209c2a41975184",
+                "retrieved_at": "2026-12-22T01:33:47Z"
+              }
+            ],
+            "status_and_date_printed": "OFFICIAL; printed 11/13/2026 9:02:02 AM; a scan without text, read by eye",
+            "contests": [
+              "U.S. Senate",
+              "U.S. House 8",
+              "U.S. House 9"
+            ],
+            "candidates_on_the_ballot_compared": 17,
+            "named_write_ins_compared": 4,
+            "different": 0
+          }
+        ]
+      },
+      "candidate_list_2026": {
+        "file": "miboe_candidate_listing_2026GEN.html",
+        "url": "https://mi-boe.entellitrak.com/etk-mi-boe-prod/page.request.do?electionType=GEN&electionYear=2026&page=page.miboePublicReport",
+        "sha256": "18a1127c905c10ee606e96e38095192aa3ae8880f88a29604553a9cef3b075e4",
+        "retrieved_at": "2026-12-22T01:22:46Z",
+        "status_and_date_printed": "Official Candidate Listing, as of Tue Oct 27",
+        "names_listed": 72,
+        "in_the_results_file_with_the_same_name_and_party": 68,
+        "listed_but_not_in_the_results_file": 4,
+        "reading": "The four are marked DISQ in the listing: one in House district 7 and three in district 13. No other listed candidate is missing. The nine names in the results file that the listing does not have are marked as write-ins there."
+      },
+      "own_count_2026": "A count that shares no code with the reader gives the reader's Democratic, Republican and other votes in all 14 contests. Every candidate has one row in each county of the contest.",
+      "notes": "The county reports are separate publications of the county canvasses that the state file collects, so this checks that the state file carries the counties' figures and that they are read rightly. It does not check the count. House districts 8, 10 and 11 were compared in every county: 10 and 11 are equal and 8 differs by the 15 votes in Midland listed above. The Senate and House districts 2, 6, 7, 9 and 12 were compared only in the counties listed. House districts 1, 3, 4, 5 and 13 were not compared at all for 2026. All county reports but St. Clair's were published before the state canvass of 2026-11-23. Write-in votes that a county report gives to no named person are not in the state file and were left out. The Genesee County PDF named in the December 21 download list is only a redirect page and was not used. Clare and St. Joseph, where the state's voters-by-county file lists far more voters than votes, are not among the eight counties.",
+      "races_2026": [
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "status": "not_compared",
+          "counties_compared": 0,
+          "counties_in_the_contest": 36
+        },
+        {
+          "office": "us_house",
+          "district_num": 2,
+          "status": "compared_in_some_counties_with_differences",
+          "counties_compared": 1,
+          "counties_in_the_contest": 20,
+          "net_votes_different": 2
+        },
+        {
+          "office": "us_house",
+          "district_num": 3,
+          "status": "not_compared",
+          "counties_compared": 0,
+          "counties_in_the_contest": 3
+        },
+        {
+          "office": "us_house",
+          "district_num": 4,
+          "status": "not_compared",
+          "counties_compared": 0,
+          "counties_in_the_contest": 6
+        },
+        {
+          "office": "us_house",
+          "district_num": 5,
+          "status": "not_compared",
+          "counties_compared": 0,
+          "counties_in_the_contest": 10
+        },
+        {
+          "office": "us_house",
+          "district_num": 6,
+          "status": "compared_in_some_counties_equal",
+          "counties_compared": 1,
+          "counties_in_the_contest": 4
+        },
+        {
+          "office": "us_house",
+          "district_num": 7,
+          "status": "compared_in_some_counties_equal",
+          "counties_compared": 2,
+          "counties_in_the_contest": 7
+        },
+        {
+          "office": "us_house",
+          "district_num": 8,
+          "status": "compared_in_every_county_with_differences",
+          "counties_compared": 5,
+          "counties_in_the_contest": 5,
+          "net_votes_different": 15
+        },
+        {
+          "office": "us_house",
+          "district_num": 9,
+          "status": "compared_in_some_counties_equal",
+          "counties_compared": 4,
+          "counties_in_the_contest": 7
+        },
+        {
+          "office": "us_house",
+          "district_num": 10,
+          "status": "compared_in_every_county_equal",
+          "counties_compared": 2,
+          "counties_in_the_contest": 2
+        },
+        {
+          "office": "us_house",
+          "district_num": 11,
+          "status": "compared_in_every_county_equal",
+          "counties_compared": 1,
+          "counties_in_the_contest": 1
+        },
+        {
+          "office": "us_house",
+          "district_num": 12,
+          "status": "compared_in_some_counties_equal",
+          "counties_compared": 1,
+          "counties_in_the_contest": 2
+        },
+        {
+          "office": "us_house",
+          "district_num": 13,
+          "status": "not_compared",
+          "counties_compared": 0,
+          "counties_in_the_contest": 1
+        },
+        {
+          "office": "us_senate",
+          "district_num": null,
+          "status": "compared_in_some_counties_with_differences",
+          "counties_compared": 8,
+          "counties_in_the_contest": 83,
+          "net_votes_different": 17
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,7 @@
 | MO | automated_ok | passed: {'exact': 9} |
 | MT | automated_ok | passed: {'exact': 3} |
 | NC | automated_ok | passed: {'exact': 14} |
+| MI | automated_ok | passed: {'exact': 14} |
 | OH | automated_ok | passed: {'exact': 16} |
 | TN | automated_ok | passed: {'exact': 10} |
 | AK | automated_ok | passed: {'exact': 1} |
