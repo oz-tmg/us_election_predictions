@@ -489,7 +489,7 @@ STATES.update(
         },
         "OR": {
             "access": "automated_ok",
-            "catalog_access": "untested",
+            "catalog_access": "automated_ok",
             "files": ["OR_2024-11-05_general_election_abstract_of_votes.pdf"],
             "source": "https://digitalcollections.library.oregon.gov/assets/downloadwiz/1418465",
             "release_page": "https://digitalcollections.library.oregon.gov/nodes/view/292513",
@@ -501,7 +501,8 @@ STATES.update(
             "the research client no document link. Columns are matched to parties by position on "
             "the page, not by text order. There was no U.S. Senate contest in 2024, so the test "
             "covers the six House tables; the statewide table path is covered by unit tests only. "
-            "The 2026 abstract is a browser download whose exact link is not recorded.",
+            "The 2026 abstract is served to the research client at sos.oregon.gov/elections/Documents/"
+            "statistics/2026-November-General-Election-Official-Results.pdf.",
         },
     }
 )

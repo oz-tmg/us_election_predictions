@@ -388,7 +388,8 @@ cross-checks in `reports/extraction_cross_check_2026-12-21/`. Points to keep in 
 
 Later on December 21 the operator handed over browser downloads for six states (one, an
 Ohio county report, was rejected: see the last point), with the pages they came from for
-all but Oregon. Oregon was filed after the 2026-12-22 UTC capture had run, so the first
+all but Oregon (its address was read the next day from the browser's download record
+on the original file). Oregon was filed after the 2026-12-22 UTC capture had run, so the first
 observation that reads it is the next one. Each new reader was written, then reviewed the same
 evening by a second pass that re-tallied the file by another route and fed the reader
 doctored files; the reviews added refusals and changed no number read from a real file.
@@ -396,7 +397,7 @@ doctored files; the reviews added refusals and changed no number read from a rea
 
 | State | Seats | File the reader takes | Source page (browser download) | Recorded check | Release labels itself | Where it is |
 |---|---|---|---|---|---|---|
-| OR | 7 | General Election Abstract of Votes PDF | Secretary of State (exact link not recorded) | certified 2024 (6 of 6 exact) | unknown (the title property reads "Official Results") | `manual_inbox/OR/` |
+| OR | 7 | General Election Abstract of Votes PDF | `sos.oregon.gov/elections/Documents/statistics/2026-November-General-Election-Official-Results.pdf` | certified 2024 (6 of 6 exact) | unknown (the title property reads "Official Results") | `manual_inbox/OR/` |
 | MS | 5 | Statewide Recapitulation Report PDF | `sos.ms.gov/elections-voting/election-results/2026/2026-general-election-results` | independent re-tally of the 2026 file only (5 of 5) | official | `manual_inbox_held/MS/` |
 | OK | 6 | county results export (zip holding one CSV) | `results.okelections.gov/OKER/?elecDate=20261103` | independent re-tally of the 2026 file only (6 of 6) | unknown | `manual_inbox_held/OK/` |
 | ME | 2 of 3 | one workbook per contest (U.S. Senate, District 1) | `maine.gov/sos/elections-voting/election-results-data` | independent re-tally of the 2026 files only (2 of 2) | unknown | `manual_inbox_held/ME/` |
@@ -413,8 +414,9 @@ doctored files; the reviews added refusals and changed no number read from a rea
   total. The pages print the election date and **no status word**, so the sidecar says
   "unknown", as for the other files that print none. "Official" appears only in the
   document's title property ("2026 General Election Official Results") and in the file
-  name as handed over; the operator describes the file as the official results. The sidecar's `source_url` is the catalog's election-history
-  page, not the link the file came from.
+  name; the operator describes the file as the official results. The research client fetched the same address on
+  December 22 and received an identical file, so Oregon can have a fetcher; the matching
+  2024 name on that path does not exist (404).
 - **Mississippi, Oklahoma and Maine are held** for a different reason from the four above:
   Oklahoma's and Maine's sites refused the research client's first request and
   Mississippi's results list refused the second (the page around it answered); none was

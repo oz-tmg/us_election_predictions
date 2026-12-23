@@ -8,7 +8,7 @@
     {
       "receipt": "data/raw/source=state_canvass_evidence/state=OK/retrieved=20261222T052818000000Z/sha256=4a2fb74cadf79bd5c77c7425c0c6aa798767f00e83fb9bc8c444dec70e010a13/OK_2026GE_county_results_csv.zip.source.json",
       "source_url": "https://results.okelections.gov/OKER/?elecDate=20261103",
-      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "retrieved_at": "2026-12-21T18:50:27-07:00",
       "checksum_sha256": "4a2fb74cadf79bd5c77c7425c0c6aa798767f00e83fb9bc8c444dec70e010a13",
       "role": "parsed_release"
     }

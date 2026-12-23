@@ -7,8 +7,8 @@
   "source_receipts": [
     {
       "receipt": "data/raw/source=state_canvass_evidence/state=AZ/retrieved=20261222T012900000000Z/sha256=adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3/AZ_2026GE_all_results_statewide_and_county.xlsx.source.json",
-      "source_url": "https://azsos.gov/elections/results-data/election-results",
-      "retrieved_at": "2026-12-21T18:29:00-07:00",
+      "source_url": "https://app.enhancedvoting.com/cdn/results/01000000-0496-9e5d-0291-08dbda35db79/All%20Results_615b7b36-8aa0-4d53-b794-893ba26c4528.xlsx",
+      "retrieved_at": "2026-12-21T18:26:32-07:00",
       "checksum_sha256": "adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3",
       "raw_path": "data/raw/source=state_canvass_evidence/state=AZ/retrieved=20261222T012900000000Z/sha256=adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3/AZ_2026GE_all_results_statewide_and_county.xlsx",
       "role": "parsed_release_and_by_group_sheets"

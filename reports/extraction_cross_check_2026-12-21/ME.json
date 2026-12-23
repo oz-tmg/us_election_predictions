@@ -7,15 +7,15 @@
   "source_receipts": [
     {
       "receipt": "data/raw/source=state_canvass_evidence/state=ME/retrieved=20261222T052818000000Z/sha256=d2bdced144e80007dd32ed19ac206469d367b2fbec19cb56cedba3467fe80101/ME_2026GE_us_senate_final.xlsx.source.json",
-      "source_url": "https://www.maine.gov/sos/elections-voting/election-results-data",
-      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "source_url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/US%20Senate%20-%20FINAL.xlsx",
+      "retrieved_at": "2026-12-21T19:05:10-07:00",
       "checksum_sha256": "d2bdced144e80007dd32ed19ac206469d367b2fbec19cb56cedba3467fe80101",
       "role": "parsed_release"
     },
     {
       "receipt": "data/raw/source=state_canvass_evidence/state=ME/retrieved=20261222T052818000000Z/sha256=faf7a1011bdb3bcd64f4ad2f510b3d94be967cf05f54c9324cc4bd1b6dea995a/ME_2026GE_rep_to_congress_district_1_final.xlsx.source.json",
-      "source_url": "https://www.maine.gov/sos/elections-voting/election-results-data",
-      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "source_url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/Rep%20to%20Congress%20District%201%20-%20FINAL.xlsx",
+      "retrieved_at": "2026-12-21T19:05:56-07:00",
       "checksum_sha256": "faf7a1011bdb3bcd64f4ad2f510b3d94be967cf05f54c9324cc4bd1b6dea995a",
       "role": "parsed_release"
     }

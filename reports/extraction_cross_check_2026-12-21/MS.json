@@ -7,8 +7,8 @@
   "source_receipts": [
     {
       "receipt": "data/raw/source=state_canvass_evidence/state=MS/retrieved=20261222T052818000000Z/sha256=769b811e08e2fff7073b1bf59d2e0efcad196bf238fa2211cfe391c5bb24e49c/MS_2026GE_statewide_recapitulation_report.pdf.source.json",
-      "source_url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-results",
-      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "source_url": "https://www.sos.ms.gov/Content/documents/Elections/results/Statewide%20Recapitulation%20Report2026.pdf",
+      "retrieved_at": "2026-12-21T18:53:19-07:00",
       "checksum_sha256": "769b811e08e2fff7073b1bf59d2e0efcad196bf238fa2211cfe391c5bb24e49c",
       "role": "parsed_release"
     }
