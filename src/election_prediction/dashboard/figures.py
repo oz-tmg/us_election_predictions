@@ -41,6 +41,11 @@ DIVERGING = [
 Z_90 = 1.6448536269514722  # two-sided 90% normal interval
 FALLBACK_SOURCES = {"fallback_state_lean"}
 
+# The House has 435 voting seats, so control takes 218. Stated once here; the unit tests
+# check the frozen 2026 seat list against it.
+HOUSE_SEATS = 435
+HOUSE_MAJORITY = HOUSE_SEATS // 2 + 1
+
 
 def _base_layout(fig: go.Figure, *, height: int = 420) -> go.Figure:
     fig.update_layout(
@@ -151,14 +156,22 @@ def senate_map(seats: pd.DataFrame) -> go.Figure:
     return fig
 
 
-def history_map(results: pd.DataFrame, office: str, cycle: int) -> go.Figure:
-    """Certified two-party Democratic share by state for one office and cycle."""
-    r = results[
+def history_contests(results: pd.DataFrame, office: str, cycle: int) -> pd.DataFrame:
+    """The statewide general-election contests one history map shows."""
+    return results[
         (results["office"] == office)
         & (results["cycle"] == cycle)
         & (results["race_type"] == "gen")
         & (results["geography_id"].str.count(r"\|") == 0)
     ].copy()
+
+
+def history_map(results: pd.DataFrame, office: str, cycle: int) -> go.Figure:
+    """Two-party Democratic share by state for one office and cycle.
+
+    The hover says of each contest whether the source file marks it certified.
+    """
+    r = history_contests(results, office, cycle)
     contested = r[~r["uncontested_flag"].astype(bool)]
     uncontested = r[r["uncontested_flag"].astype(bool)]
     fig = go.Figure(
@@ -252,12 +265,12 @@ def house_strip(seats: pd.DataFrame) -> go.Figure:
             )
         )
     fig.add_hline(y=0.5, line=dict(color=AXIS, width=1, dash="dot"))
-    fig.add_vline(x=218, line=dict(color=AXIS, width=1))
+    fig.add_vline(x=HOUSE_MAJORITY, line=dict(color=AXIS, width=1))
     fig.add_annotation(
-        x=218,
+        x=HOUSE_MAJORITY,
         y=1.04,
         yref="y",
-        text="218th seat",
+        text=f"{HOUSE_MAJORITY}th seat",
         showarrow=False,
         font=dict(color=MUTED, size=11),
         xanchor="left",
@@ -305,14 +318,16 @@ def house_band_chart(band: Sequence[Mapping[str, Any]]) -> go.Figure:
         )
     )
     fig.add_hline(
-        y=218,
+        y=HOUSE_MAJORITY,
         line=dict(color=AXIS, width=1, dash="dot"),
-        annotation_text="218 for control",
+        annotation_text=f"{HOUSE_MAJORITY} for control",
         annotation_font_color=MUTED,
     )
     _base_layout(fig, height=360)
     fig.update_xaxes(type="category", title=dict(text="Shrinkage assumption", font=dict(color=INK_2)))
-    fig.update_yaxes(title=dict(text="Democratic House seats", font=dict(color=INK_2)), range=[0, 435])
+    fig.update_yaxes(
+        title=dict(text="Democratic House seats", font=dict(color=INK_2)), range=[0, HOUSE_SEATS]
+    )
     return fig
 
 

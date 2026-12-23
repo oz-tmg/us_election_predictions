@@ -132,12 +132,19 @@ def page_history(store: BundleStore, office: str, cycle: int | None) -> list[Any
     held = [int(c) for c in cycles if cycle is None or c <= cycle]
     cycle = held[-1] if held else int(cycles[0])
     office_name = {"president": "Presidential", "us_senate": "Senate"}[office]
+    # The source file still marks a few contests unofficial (five Senate general elections
+    # from 2018 to 2024). They are named, so that the card does not call them certified.
+    shown = figures.history_contests(results, office, cycle)
+    unofficial = sorted(shown.loc[~shown["certified_flag"].astype(bool), "state_po"])
+    basis = "Certified counts"
+    if unofficial:
+        basis += f", except {', '.join(unofficial)}, which the source file marks unofficial"
     caption = Caption(
         period=f"{cycle} general election",
         unit="State",
-        source="MIT Election Data and Science Lab certified returns; " + _sources_text(m),
+        source="MIT Election Data and Science Lab returns; " + _sources_text(m),
         snapshot=m.as_of,
-        uncertainty="Certified counts; no modelled uncertainty. Third-party votes excluded.",
+        uncertainty=f"{basis}; no modelled uncertainty. Third-party votes excluded.",
         summary=(
             f"{office_name} two-party Democratic share by state in {cycle}. Grey states "
             "had no contest that year or an uncontested race."
@@ -243,7 +250,8 @@ def page_overview(store: BundleStore, run_id: str, assumption: str) -> list[Any]
 def page_map(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
     m, seats, _ = _projection_frame(store, run_id, assumption)
     common = dict(period="2026 general election (November 3)", source=_sources_text(m), snapshot=m.as_of)
-    n_fallback = int((seats["office"].eq("us_house") & seats["source"].isin(figures.FALLBACK_SOURCES)).sum())
+    house = seats["office"].eq("us_house")
+    n_fallback = int((house & seats["source"].isin(figures.FALLBACK_SOURCES)).sum())
     return [
         _status_banner(m),
         chart_card(
@@ -266,7 +274,7 @@ def page_map(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
                     "from the correlated simulation, not from counting dots."
                 ),
                 summary=(
-                    f"All 435 seats, most Democratic-leaning first. {n_fallback} hollow "
+                    f"All {int(house.sum())} House seats, most Democratic-leaning first. {n_fallback} hollow "
                     "markers sit on redrawn lines with only a state-lean prior and are "
                     "the least informed seats."
                 ),
@@ -461,6 +469,16 @@ def page_results(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
         }
     ).sort_values(["Status", "Race"])
     states = ", ".join(f"{k} ({v})" for k, v in sorted(cov["states_observed"].items()))
+    # The total is whatever the exporter counted from its seat list. A bundle exported before
+    # the exporter read a seat list carries no such count, and none is supplied for it here.
+    total = cov.get("seats_in_universe")
+    observed = f"{cov['seats_observed']} of {total}" if total else f"{cov['seats_observed']}"
+    # An unresolved seat is never certified, so it is counted inside the unofficial seats. The
+    # ledger says only that no outcome is recorded, not whether the runoff, the recount or the
+    # ranked-choice count (a first round without a majority) is over.
+    unresolved = cov["seats_unresolved"]
+    why = "runoff, recount or ranked-choice count"
+    pending = f", of which {unresolved} recorded as unresolved ({why})" if unresolved else ""
     return [
         html.Div(
             className="status status-results",
@@ -474,9 +492,8 @@ def page_results(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
             children=[
                 html.H3("Coverage"),
                 html.P(
-                    f"{cov['seats_observed']} of {cov['seats_registered']} registered seats observed; "
-                    f"{cov['seats_certified']} certified, {cov['seats_observed'] - cov['seats_certified']} "
-                    f"unofficial, {cov['seats_unresolved']} unresolved (runoff pending). "
+                    f"{observed} House and Senate seats observed; {cov['seats_certified']} certified, "
+                    f"{cov['seats_observed'] - cov['seats_certified']} unofficial{pending}. "
                     f"Ledger snapshots: {len(cov['snapshots'])}, latest {cov['latest_observation']}.",
                     className="summary",
                 ),
@@ -799,8 +816,13 @@ def page_texas(store: BundleStore) -> list[Any]:
     return out
 
 
-ABOUT = dcc.Markdown(
-    """
+# Each statement below can be checked against a committed file: the registration's
+# ``registered_on`` (reports/preregistration_2026-11-03.json), the comparison set's
+# ``frozen_on`` (reports/comparison_set_2026-11-03.json), the publication line of
+# blog/posts/07-what-the-model-says-and-how-i-will-grade-it.md, and the attestation rule of
+# scripts/capture_daily.py (data/reference/certifications_2026.csv). The text says what each
+# site shows, so it differs by tier; it announces nothing that has not happened.
+_ABOUT_HEAD = """
 ### About
 
 A nonpartisan, reproducible, calibration-first look at U.S. elections by
@@ -808,15 +830,42 @@ A nonpartisan, reproducible, calibration-first look at U.S. elections by
 public, licensed data by code, and every chart states its period, unit, source, snapshot
 date and uncertainty.
 
-**Certified, unofficial and modelled numbers are labelled distinctly.** Modelled 2026
-numbers are not published here: the 2026 projection is held, and its pre-registered
-prediction will be scored against certified returns after November 3.
+**Certified, unofficial and modelled numbers are labelled distinctly.** The 2026 projection
+was fixed before the election of November 3, 2026: a registration sealed on 2026-09-30 and
+a final run frozen on 2026-10-29. The final run was published on 2026-11-03 as a band of
+assumptions, not a single figure. Both are scored on certified returns only.
+"""
 
-Results: MIT Election Data and Science Lab, *U.S. President 1976–2024*, *U.S. Senate
-1976–2024* (Harvard Dataverse).
+_ABOUT_SHOWS = {
+    Tier.PUBLIC: """
+This site shows results of past elections only. They are certified, except for the few
+contests that the source file marks unofficial, which are named under the chart. It does not
+show the 2026 projection or any 2026 result.
 """,
-    className="card",
-)
+    Tier.VAULT: """
+This private site shows the projection runs, their diagnostics and the 2026 results as
+observed. A 2026 result is labelled certified only where that state's certification has
+been attested, with a link to its evidence, in the project's certification record. Every
+other count is labelled unofficial; it is never shown as certified and never scored.
+""",
+}
+
+_ABOUT_SOURCES = {
+    Tier.PUBLIC: """
+Historical results: MIT Election Data and Science Lab, *U.S. President 1976–2024*, *U.S.
+Senate 1976–2024* (Harvard Dataverse).
+""",
+    Tier.VAULT: """
+Historical results: MIT Election Data and Science Lab, *U.S. President 1976–2024*, *U.S.
+Senate 1976–2024* (Harvard Dataverse). 2026 results: official state election releases.
+""",
+}
+
+
+def about(tier: Tier) -> dcc.Markdown:
+    """The About card for one audience: the same facts, and what that site shows."""
+    tier = Tier(tier)
+    return dcc.Markdown(_ABOUT_HEAD + _ABOUT_SHOWS[tier] + _ABOUT_SOURCES[tier], className="card")
 
 
 # --- app --------------------------------------------------------------------------------
@@ -998,7 +1047,7 @@ def create_app(
         if is_history:
             return page_history(public_store, office, cycle), hide, show
         if path == "/about":
-            return [ABOUT], hide, hide
+            return [about(tier)], hide, hide
         if tier is Tier.PUBLIC or vault_store is None:
             return [_empty("Page not found.")], hide, hide
         if path == "/diagnostics":

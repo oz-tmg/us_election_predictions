@@ -1,10 +1,13 @@
 """Dashboard: bundle contract, store isolation, Access verification and app wiring.
 
-All fixtures are synthetic (CLAUDE.md §4); no build artefact is read.
+All fixtures are synthetic (CLAUDE.md §4). Two tests read committed files: the frozen 2026 seat
+lists, to check the seat totals the dashboard shows, and the comparison set, to check which run
+is described as published.
 """
 
 from __future__ import annotations
 
+import ast
 import datetime as dt
 import json
 from pathlib import Path
@@ -399,6 +402,88 @@ def test_pages_render_from_bundles(bundles: Path) -> None:
     assert app_mod.page_runs([public, vault])
 
 
+def _open(app, path: str, run_id: str | None = None, assumption: str | None = None):
+    """Ask the app for one page the way a browser does: through its own routing callback."""
+    client = app.server.test_client()
+    spec = next(d for d in client.get("/_dash-dependencies").get_json() if "page.children" in d["output"])
+    values = {
+        "url.pathname": path,
+        "history-office.value": "president",
+        "history-cycle.value": 2024,
+        "run-select.value": run_id,
+        "assumption-select.value": assumption,
+    }
+    payload = {
+        "output": spec["output"],
+        "outputs": [
+            {"id": "page", "property": "children"},
+            {"id": "controls", "property": "style"},
+            {"id": "history-controls", "property": "style"},
+        ],
+        "inputs": [{**i, "value": values.get(f"{i['id']}.{i['property']}", "")} for i in spec["inputs"]],
+        "changedPropIds": ["url.pathname"],
+    }
+    resp = client.post("/_dash-update-component", json=payload)
+    assert resp.status_code == 200, (path, resp.status_code)
+    return json.dumps(resp.get_json()["response"]["page"]["children"])
+
+
+def test_every_route_is_served_by_the_running_app(bundles: Path, tmp_path: Path) -> None:
+    from election_prediction.dashboard.export import export_results
+
+    export_results(_ledger(tmp_path), bundles, as_of="2026-11-20", universe=_seat_list(tmp_path))
+    public, vault = BundleStore(bundles, Tier.PUBLIC), BundleStore(bundles, Tier.VAULT)
+    public_app = create_app(Tier.PUBLIC, public)
+    assert "Historical certified results" in _open(public_app, "/")
+    assert "This site shows results of past elections only. They are certified" in _open(public_app, "/about")
+    # The public site has no route to a projection or to 2026 results.
+    for path in ("/map", "/races", "/results", "/texas", "/runs", "/diagnostics"):
+        assert "Page not found." in _open(public_app, path), path
+
+    vault_app = create_app(Tier.VAULT, public, vault, insecure_local=True)
+    run = ("refresh_2026-10-22", "shrinkage=0.5")
+    expected = {
+        "/": "What this run says",
+        "/map": "House seats",
+        "/races": "Every race",
+        "/results": "4 of 6 House and Senate seats observed",
+        "/diagnostics": "Backtest scores",
+        "/history": "Historical certified results",
+        "/texas": "U.S. Senate: fundamentals across runs",
+        "/runs": "Run registry",
+        "/about": "This private site shows the projection runs",
+    }
+    for path, heading in expected.items():
+        assert heading in _open(vault_app, path, *run), path
+    assert "Page not found." in _open(vault_app, "/nope", *run)
+
+
+def test_map_page_counts_house_seats_from_the_run(bundles: Path) -> None:
+    from election_prediction.dashboard import app as app_mod
+
+    text = str(app_mod.page_map(BundleStore(bundles, Tier.VAULT), "refresh_2026-10-22", "shrinkage=0.5"))
+    assert "All 3 House seats" in text and "1 hollow" in text
+
+
+def test_about_states_only_what_is_true_for_its_audience() -> None:
+    from election_prediction.dashboard import app as app_mod
+
+    public = " ".join(app_mod.about(Tier.PUBLIC).children.split())
+    vault = " ".join(app_mod.about(Tier.VAULT).children.split())
+    for text in (public, vault):
+        assert "a registration sealed on 2026-09-30" in text
+        assert "published on 2026-11-03 as a band of assumptions" in text
+        assert "Both are scored on certified returns only." in text
+        # The band is published, the dashboard is not deployed and no final scorecard exists.
+        for stale_or_premature in ("is held", "not published", "will be scored", "final scorecard"):
+            assert stale_or_premature not in text, stale_or_premature
+    assert "It does not show the 2026 projection or any 2026 result." in public
+    assert "except for the few contests that the source file marks unofficial" in public
+    assert "labelled certified only where that state's certification has been attested" in vault
+    assert "never shown as certified" in vault
+    assert "2026 results as observed" not in public
+
+
 # --- figures ----------------------------------------------------------------------------
 
 
@@ -417,6 +502,24 @@ def test_history_map_never_colours_uncontested_races(race_results: Path) -> None
     assert len(fig.data) == 2
     assert len(fig.data[0].locations) == 0
     assert list(fig.data[1].locations) == ["KS"]
+
+
+def test_history_page_names_the_contests_its_source_marks_unofficial(
+    tmp_path: Path, race_results: Path
+) -> None:
+    """The card once said "Certified counts" of contests whose own hover said they were not."""
+    from election_prediction.dashboard import app as app_mod
+
+    export_history(race_results, tmp_path / "a")
+    page = str(app_mod.page_history(BundleStore(tmp_path / "a", Tier.PUBLIC), "president", 2024))
+    assert "Certified counts; no modelled uncertainty" in page and "unofficial" not in page
+
+    df = pd.read_parquet(race_results)
+    df.loc[df["race_id"] == "2024_president_va_gen", "certified_flag"] = False
+    df.to_parquet(race_results)
+    export_history(race_results, tmp_path / "b")
+    page = str(app_mod.page_history(BundleStore(tmp_path / "b", Tier.PUBLIC), "president", 2024))
+    assert "Certified counts, except VA, which the source file marks unofficial; no modelled" in page
 
 
 def test_interval_is_clipped() -> None:
@@ -646,10 +749,35 @@ def _ledger(tmp_path: Path) -> Path:
     return d
 
 
+def _seat_list(tmp_path: Path, *, with_louisiana: bool = True) -> Path:
+    """A synthetic seat list shaped like a projection file: each seat once per assumption.
+
+    Six seats in eighteen rows: the ledger's four and two it has not observed.
+    """
+    seats = _seats()
+    if with_louisiana:
+        la = seats[seats["state_po"] == "AL"].assign(
+            state_po="LA", district_num=5.0, geography_id="state:22|district:cong_05"
+        )
+        seats = pd.concat([seats, la], ignore_index=True)
+    path = tmp_path / "seat_list.csv"
+    seats.to_csv(path, index=False)
+    return path
+
+
+def _capture_universe() -> Path:
+    """The seat list ``scripts/capture_daily.py`` checks every state against, read unexecuted."""
+    for node in ast.parse(Path("scripts/capture_daily.py").read_text()).body:
+        if isinstance(node, ast.Assign) and [getattr(t, "id", None) for t in node.targets] == ["UNIVERSE"]:
+            assert isinstance(node.value, ast.Call)
+            return Path(ast.literal_eval(node.value.args[0]))
+    raise AssertionError("scripts/capture_daily.py no longer names its seat list as UNIVERSE")
+
+
 def test_results_bundle_labels_status_from_the_ledger_only(tmp_path: Path) -> None:
     from election_prediction.dashboard.export import export_results
 
-    out = export_results(_ledger(tmp_path), tmp_path / "b", as_of="2026-11-20")
+    out = export_results(_ledger(tmp_path), tmp_path / "b", as_of="2026-11-20", universe=_seat_list(tmp_path))
     m = RunManifest.read(out)
     assert m.kind is RunKind.RESULTS and m.tier is Tier.VAULT
     t = pd.read_parquet(out / "results_2026.parquet").set_index("state_po")
@@ -657,6 +785,132 @@ def test_results_bundle_labels_status_from_the_ledger_only(tmp_path: Path) -> No
     assert t.loc["LA", "winner_party"] == "" and not t.loc["LA", "outcome_resolved"]
     cov = json.loads((out / "coverage.json").read_text())
     assert (cov["seats_observed"], cov["seats_certified"], cov["seats_unresolved"]) == (4, 1, 1)
+
+
+def test_results_seat_total_is_counted_from_the_seat_list(tmp_path: Path) -> None:
+    """Distinct seats in the list given: not its rows, and not a figure typed in the code."""
+    from election_prediction.dashboard.export import export_results
+
+    ledger, seat_list = _ledger(tmp_path), _seat_list(tmp_path)
+    assert len(pd.read_csv(seat_list)) == 18
+    out = export_results(ledger, tmp_path / "b", as_of="2026-11-20", universe=seat_list)
+    cov = json.loads((out / "coverage.json").read_text())
+    assert (cov["seats_observed"], cov["seats_in_universe"]) == (4, 6)
+    assert cov["universe_source"] == "seat_list.csv" and "seats_registered" not in cov
+    m = RunManifest.read(out)
+    assert m.summary.startswith("4 of 6 House and Senate seats observed in 4 states; 1 certified")
+    assert "seat_list.csv" in m.sources  # the list is hashed with the ledger snapshots
+
+    # A longer list moves the total with it.
+    longer = pd.read_csv(seat_list)
+    extra = longer[longer["state_po"] == "KS"].assign(state_po="WY", geography_id="state:56")
+    pd.concat([longer, extra], ignore_index=True).to_csv(seat_list, index=False)
+    again = export_results(ledger, tmp_path / "c", as_of="2026-11-20", universe=seat_list)
+    assert json.loads((again / "coverage.json").read_text())["seats_in_universe"] == 7
+    assert RunManifest.read(again).summary.startswith("4 of 7 ")
+
+
+def test_results_export_refuses_a_seat_that_is_not_in_the_seat_list(tmp_path: Path) -> None:
+    """Otherwise "observed of total" would count seats the total does not contain."""
+    from election_prediction.dashboard.export import export_results
+
+    ledger = _ledger(tmp_path)
+    with pytest.raises(BundleError, match="not in the seat list"):
+        export_results(
+            ledger, tmp_path / "b", as_of="2026-11-20", universe=_seat_list(tmp_path, with_louisiana=False)
+        )
+    with pytest.raises(BundleError, match="seat list not found"):
+        export_results(ledger, tmp_path / "b", as_of="2026-11-20", universe=tmp_path / "missing.csv")
+    assert not (tmp_path / "b").exists()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"office": None, "geography_id": None},
+        {"geography_id": None},
+        {"office": "governor", "geography_id": "state:20"},
+        {"geography_id": "state:48|district:cong_02 "},
+        {"office": "us_senate", "geography_id": "state:48|district:cong_02"},
+    ],
+    ids=["blank row", "blank seat", "another office", "trailing space", "district as a Senate seat"],
+)
+def test_a_seat_list_row_that_is_not_a_seat_is_refused_not_counted(tmp_path: Path, extra: dict) -> None:
+    """Each of these once added one to the total printed as "House and Senate seats"."""
+    from election_prediction.dashboard.export import export_results, seat_universe
+
+    path = _seat_list(tmp_path)
+    assert len(seat_universe(path)) == 6
+    rows = pd.read_csv(path)
+    pd.concat([rows, rows.iloc[[0]].assign(**extra)], ignore_index=True).to_csv(path, index=False)
+    with pytest.raises(BundleError, match="not a House or Senate seat"):
+        seat_universe(path)
+    with pytest.raises(BundleError, match="not a House or Senate seat"):
+        export_results(_ledger(tmp_path), tmp_path / "b", as_of="2026-11-20", universe=path)
+
+
+def test_the_default_seat_list_is_the_frozen_2026_universe() -> None:
+    """The committed list the daily capture uses: 435 House and 35 Senate contests.
+
+    The registration sealed on 2026-09-30 lists 468 of these 470 (it has no row for the
+    Florida or Ohio special Senate election), so a total typed from one list is wrong for
+    the other. This is the test a typed 468 fails.
+    """
+    from election_prediction.dashboard.export import DEFAULT_UNIVERSE, seat_universe
+
+    assert DEFAULT_UNIVERSE == _capture_universe()
+    seats = seat_universe(DEFAULT_UNIVERSE)
+    assert seats.groupby("office").size().to_dict() == {"us_house": 435, "us_senate": 35}
+    assert len(seats) == 470 and not seats.duplicated().any()
+    assert len(pd.read_csv(DEFAULT_UNIVERSE)) == 5 * len(seats)  # rows are seats times assumptions
+    assert (figures.HOUSE_SEATS, figures.HOUSE_MAJORITY) == (435, 218)
+
+    sealed = seat_universe(Path("reports/preregistration_2026-11-03_seats.csv"))
+    missing = seats.merge(sealed, how="left", indicator=True).query("_merge == 'left_only'")
+    assert sorted(missing["geography_id"]) == ["state:12", "state:39"]
+    assert set(missing["office"]) == {"us_senate"} and len(sealed) == len(seats) - 2
+
+
+def test_only_the_final_run_is_labelled_published() -> None:
+    """The final run was published on 2026-11-03; no other run may claim it, nor it deny it."""
+    from election_prediction.dashboard.bundle import PUBLISHED_REFRESHES
+
+    def label(run_id: str, kind: RunKind = RunKind.REFRESH) -> str:
+        m = RunManifest(run_id=run_id, kind=kind, tier=Tier.VAULT, title="t", as_of="x", summary="s")
+        return m.status_label
+
+    frozen = json.loads(Path("reports/comparison_set_2026-11-03.json").read_text())
+    final = [r["run_id"] for r in frozen["runs"] if "final pre-election refresh" in r["role"]]
+    assert list(PUBLISHED_REFRESHES) == final == ["refresh_2026-10-29"]
+    assert "modelled projection, published as a band on 2026-11-03" in label("refresh_2026-10-29")
+    assert "not published" not in label("refresh_2026-10-29")
+    assert "not published as a forecast" in label("refresh_2026-10-22")
+    assert "not a forecast" in label("scenario_south_texas_2026-10-29", RunKind.SCENARIO)
+    # Published in the project's writing is not public on this site: the tier rule is unchanged.
+    with pytest.raises(BundleError, match="cannot be public"):
+        RunManifest(
+            run_id="refresh_2026-10-29",
+            kind=RunKind.REFRESH,
+            tier=Tier.PUBLIC,
+            title="t",
+            as_of="x",
+            summary="s",
+        )
+
+
+def test_the_published_run_name_cannot_be_given_to_another_run(refresh_dir: Path, tmp_path: Path) -> None:
+    """The status line goes by the run's name, which ``--run-id`` can otherwise replace."""
+    from election_prediction.dashboard.export import export_refresh
+
+    out = tmp_path / "b"
+    with pytest.raises(BundleError, match="keeps its own name"):
+        export_refresh(refresh_dir, out, run_id="refresh_2026-10-29")
+    final = refresh_dir.rename(refresh_dir.with_name("refresh_2026-10-29"))
+    with pytest.raises(BundleError, match="keeps its own name"):
+        export_refresh(final, out, run_id="another_name")
+    assert not out.exists()
+    m = RunManifest.read(export_refresh(final, out, run_id="refresh_2026-10-29"))
+    assert m.status_label.startswith("Final pre-election run")
 
 
 def test_results_cannot_be_public() -> None:
@@ -670,18 +924,29 @@ def test_results_page_renders_beside_a_run(bundles: Path, tmp_path: Path) -> Non
 
     vault = BundleStore(bundles, Tier.VAULT)
     assert "No 2026 results" in str(app_mod.page_results(vault, "refresh_2026-10-22", "shrinkage=0.5"))
-    export_results(_ledger(tmp_path), bundles, as_of="2026-11-20")
+    out = export_results(_ledger(tmp_path), bundles, as_of="2026-11-20", universe=_seat_list(tmp_path))
     vault = BundleStore(bundles, Tier.VAULT)
     text = str(app_mod.page_results(vault, "refresh_2026-10-22", "shrinkage=0.5"))
     for expected in (
         "Coverage",
+        "4 of 6 House and Senate seats observed",
         "1 certified",
+        "3 unofficial, of which 1 recorded as unresolved (runoff, recount or ranked-choice count)",
         "Observed against predicted",
         "unresolved",
         "VA-01",
         "KS Senate",
     ):
         assert expected in text, expected
+
+    # A bundle exported before the seat list was read carries a typed total under another
+    # key. The page prints no total for it, and never that figure.
+    cov = json.loads((out / "coverage.json").read_text())
+    del cov["seats_in_universe"], cov["universe_source"]
+    cov["seats_registered"] = 468
+    (out / "coverage.json").write_text(json.dumps(cov))
+    text = str(app_mod.page_results(vault, "refresh_2026-10-22", "shrinkage=0.5"))
+    assert "4 House and Senate seats observed" in text and "468" not in text
 
 
 def test_results_figure_separates_certified_from_unofficial() -> None:
