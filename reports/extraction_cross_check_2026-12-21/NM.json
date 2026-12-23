@@ -1,0 +1,52 @@
+{
+  "state_po": "NM",
+  "checked_at": "2026-12-22T05:32:30.179456+00:00",
+  "extraction_status": "parser_tested_2024",
+  "status_reason": "Unchanged. The state's status rests on the 2024 reconciliation recorded in reports/extraction_rehearsal_2026-12-21/summary.json; this file records an additional 2026 comparison and changes nothing in the catalog.",
+  "basis": "The registered parser reads the Secretary of State's federal results page saved in the capture inbox. The state also serves a separate download, 'Federal Election Results for the Media' (CSV, one row per candidate), which the operator downloaded in a browser. Read by a separate script that does not use the parser, the CSV gives the same Democratic, Republican and other totals as the parser for all four contests. In the CSV every contest shows all precincts reporting, each candidate's absentee, election-day and early votes add to the candidate total, and the printed shares add to one. The CSV prints no election date, year or status word, so it is evidence for the comparison only and is not read by the daily capture. The retrieval time recorded for it is when the operator handed the file over, not when it was downloaded.",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=NM/retrieved=20261222T052818000000Z/sha256=eb8ebff5820587e3c8a0c08d822a33e3bc0918d4a79a4f785660d9b12f36d214/NM_2026GE_federal_results_for_the_media.csv.source.json",
+      "source_url": "https://electionresults.sos.nm.gov/ResultsMedia.aspx",
+      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "checksum_sha256": "eb8ebff5820587e3c8a0c08d822a33e3bc0918d4a79a4f785660d9b12f36d214",
+      "role": "second_document_media_csv"
+    },
+    {
+      "receipt": "data/raw/manual_inbox/NM/nm_2026_general_federal_resultsSW_eid2917.html.source.json",
+      "source_url": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=FED&map=CTY&eid=2917",
+      "retrieved_at": "2026-12-21T22:26:45+00:00",
+      "checksum_sha256": "6cf400b7181f85330903bc8e0b89d18b2188a7fa2396faed1d581c05fb28832a",
+      "role": "parsed_release"
+    }
+  ],
+  "contests": 4,
+  "exact_matches": 4,
+  "cross_check_2026_passed": true,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "exact",
+      "candidates": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "exact",
+      "candidates": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "exact",
+      "candidates": 2
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "exact",
+      "candidates": 2
+    }
+  ]
+}

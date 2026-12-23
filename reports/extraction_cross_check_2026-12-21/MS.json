@@ -1,0 +1,48 @@
+{
+  "state_po": "MS",
+  "checked_at": "2026-12-22T06:17:10.369474+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The reader reads the 2026 file and an independent tally agrees with it, but the state's 2024 file in this layout could not be fetched, so the reader has not been run against certified 2024 returns. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The reader takes each candidate's TOTAL cell from the Statewide Recapitulation Report by position on the page and requires the 82 county cells to add to it. An independent tally, made with a different PDF text engine and by adding the county cells in text order without the TOTAL column, gives the same Democratic, Republican and other totals for all five contests; all 188 candidate rows in the report add to their TOTAL cell. This is a check of the reading, not of the figures: both readings are of one document, and they were not compared with a second document from the state. The report prints no contest totals or percentages. It prints 'Official Results' and 'Official Recapitulation'; the 2024 report could not be fetched (the results list embedded in the state's results page answers the project's client with HTTP 403; the page around it answers).",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=MS/retrieved=20261222T052818000000Z/sha256=769b811e08e2fff7073b1bf59d2e0efcad196bf238fa2211cfe391c5bb24e49c/MS_2026GE_statewide_recapitulation_report.pdf.source.json",
+      "source_url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-results",
+      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "checksum_sha256": "769b811e08e2fff7073b1bf59d2e0efcad196bf238fa2211cfe391c5bb24e49c",
+      "role": "parsed_release"
+    }
+  ],
+  "contests": 5,
+  "retally_matches": 5,
+  "retally_2026_agrees": true,
+  "second_document_compared": false,
+  "reconciliation_2024_run": false,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "retally_agrees"
+    }
+  ]
+}

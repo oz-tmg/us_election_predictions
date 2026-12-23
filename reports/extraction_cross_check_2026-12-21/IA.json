@@ -1,0 +1,66 @@
+{
+  "state_po": "IA",
+  "checked_at": "2026-12-22T01:27:06.160333+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The 2026 cross-check below passed, but the catalog's parser_cross_checked_2026 status also requires a 2024 reconciliation with certified returns, and no 2024 file in this layout was available. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The summary report (summary.zip, the file the parser reads with the shared clarity_summary reader that reproduced certified 2024 returns for other states) agrees, contest by contest, with the separately generated detail report (detail.txt), whose county rows were added up per candidate by an independent reader and equal its printed Totals rows. The detail report prints no party, so each candidate's party is taken from the summary. Iowa's 2024 release is no longer listed on the results host and the host began answering with a challenge on 2026-12-22 UTC, so this state's contest-name rules have not been run against certified 2024 returns.",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=IA/retrieved=20261221T222845000000Z/sha256=bc019d69384c582ff4d42772af6aaec3622ddb437bc3dd48ea8ee9a7a2eb5bb5/ia_127077_v387428_reports_summary.zip.source.json",
+      "source_url": "https://electionresults.iowa.gov/IA/127077/387428/reports/summary.zip",
+      "retrieved_at": "2026-12-21T22:28:45+00:00",
+      "checksum_sha256": "bc019d69384c582ff4d42772af6aaec3622ddb437bc3dd48ea8ee9a7a2eb5bb5",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=IA/retrieved=20261221T222845000000Z/sha256=bc019d69384c582ff4d42772af6aaec3622ddb437bc3dd48ea8ee9a7a2eb5bb5/ia_127077_v387428_reports_summary.zip",
+      "role": "parsed_release"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=IA/retrieved=20261221T223109000000Z/sha256=e9f8b95b6e5504ce1aa2adee5e91c553f257966a3c0406820228ce3d6deb1465/ia_127077_v387428_reports_detailtxt.zip.source.json",
+      "source_url": "https://electionresults.iowa.gov/IA/127077/387428/reports/detailtxt.zip",
+      "retrieved_at": "2026-12-21T22:31:09+00:00",
+      "checksum_sha256": "e9f8b95b6e5504ce1aa2adee5e91c553f257966a3c0406820228ce3d6deb1465",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=IA/retrieved=20261221T223109000000Z/sha256=e9f8b95b6e5504ce1aa2adee5e91c553f257966a3c0406820228ce3d6deb1465/ia_127077_v387428_reports_detailtxt.zip",
+      "role": "independent_detail_report"
+    }
+  ],
+  "contests": 5,
+  "exact_matches": 5,
+  "candidate_rows_checked": 19,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "exact",
+      "candidates": 4,
+      "counties_added_up": 20
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "exact",
+      "candidates": 5,
+      "counties_added_up": 22
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "exact",
+      "candidates": 3,
+      "counties_added_up": 21
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "exact",
+      "candidates": 3,
+      "counties_added_up": 36
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "exact",
+      "candidates": 4,
+      "counties_added_up": 99
+    }
+  ],
+  "cross_check_2026_passed": true
+}

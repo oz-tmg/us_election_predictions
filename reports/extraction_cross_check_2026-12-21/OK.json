@@ -1,0 +1,53 @@
+{
+  "state_po": "OK",
+  "checked_at": "2026-12-22T06:17:10.369474+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The reader reads the 2026 file and an independent tally agrees with it, but the state's 2024 file in this layout could not be fetched, so the reader has not been run against certified 2024 returns. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The reader adds each candidate's county totals in the State Election Board's county results export and requires, on every federal row, absentee, early and election-day votes to add to the total and every precinct to be reported. Two independent tallies (one with a different CSV reading, one splitting the zip member by hand and adding the three part columns instead of the total column) give the same totals for all six contests. This is a check of the reading, not of the figures: the export prints no contest totals and was not compared with a second document from the state. It prints the election date and no status word. The 2024 export could not be fetched (results.okelections.gov answers the project's client with HTTP 403).",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=OK/retrieved=20261222T052818000000Z/sha256=4a2fb74cadf79bd5c77c7425c0c6aa798767f00e83fb9bc8c444dec70e010a13/OK_2026GE_county_results_csv.zip.source.json",
+      "source_url": "https://results.okelections.gov/OKER/?elecDate=20261103",
+      "retrieved_at": "2026-12-21T22:28:18-07:00",
+      "checksum_sha256": "4a2fb74cadf79bd5c77c7425c0c6aa798767f00e83fb9bc8c444dec70e010a13",
+      "role": "parsed_release"
+    }
+  ],
+  "contests": 6,
+  "retally_matches": 6,
+  "retally_2026_agrees": true,
+  "second_document_compared": false,
+  "reconciliation_2024_run": false,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "retally_agrees"
+    }
+  ]
+}
