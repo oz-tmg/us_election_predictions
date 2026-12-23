@@ -177,18 +177,26 @@ def missouri(paths: Sequence[Path]) -> pd.DataFrame:
     ends at ``Total Votes N``; each candidate line ends ``<Party> <votes> <pct>%``, with a
     long name possibly wrapped onto the previous line. Candidate votes must sum exactly to
     the printed total, so a mis-read line fails loudly instead of skewing a share.
+
+    The "Results by County" PDF (``ActualResults-<date>.pdf``), which the state posts
+    months earlier, has none of those contest lines and is read by
+    ``state_layouts.mo_county.missouri_county_pages`` instead.
     """
     from pypdf import PdfReader
 
     rows = []
     for path in paths:
-        lines = [
-            ln.strip()
+        pages = [
+            [ln.strip() for ln in (page.extract_text() or "").splitlines() if ln.strip()]
             for page in PdfReader(path).pages
-            for ln in (page.extract_text() or "").splitlines()
-            if ln.strip()
         ]
-        rows.extend(missouri_lines(lines, source=path.name))
+        lines = [ln for page in pages for ln in page]
+        if any(_MO_HEAD.match(ln) for ln in lines):
+            rows.extend(missouri_lines(lines, source=path.name))
+        else:
+            from .state_layouts.mo_county import missouri_county_pages
+
+            rows.extend(missouri_county_pages(pages, source=path.name))
     return pd.DataFrame(rows)
 
 
@@ -299,7 +307,9 @@ def clarity_summary(
     ``senate`` and ``house`` are regexes on ``contest name``; ``house`` must capture the
     district number. Contests matching ``exclude`` (unexpired-term specials) are skipped,
     because the scored universe keys each seat to its regular race. Duplicate lines that
-    Clarity sometimes repeats for the same contest choice are collapsed, not summed.
+    Clarity sometimes repeats for the same contest choice are collapsed, not summed. In a
+    contest that is read, the same choice (name and party) printed with two different
+    totals is refused, and so is a ``total votes`` cell that is blank or not a number.
     """
     import zipfile
 
@@ -321,9 +331,12 @@ def clarity_summary(
             office, district = "us_house", int(m.group(1))
         else:
             continue
-        frame = pd.DataFrame(
-            {"party": group["party name"], "votes": pd.to_numeric(group["total votes"].str.replace(",", ""))}
-        )
+        if group.duplicated(["choice name", "party name"]).any():
+            raise ValueError(f"{state}: {contest!r} prints the same choice twice with different totals")
+        votes = pd.to_numeric(group["total votes"].str.replace(",", ""))
+        if votes.isna().any():
+            raise ValueError(f"{state}: {contest!r} has a blank 'total votes' cell")
+        frame = pd.DataFrame({"party": group["party name"], "votes": votes})
         rows.append(from_candidates(frame, state_po=state, office=office, district_num=district))
     return pd.DataFrame(rows)
 
