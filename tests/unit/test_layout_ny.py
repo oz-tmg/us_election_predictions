@@ -48,16 +48,49 @@ SENATE = [
     ("Total Votes by Candidate", 550, 570, None, None, None, None, None, None),
 ]
 
+# The wording and layout of the 2024 workbook.
+DATE_2024 = "November 5, 2024"
+SENATE_TITLE_2024 = f"US Senate - General Election - {DATE_2024}"
+DISTRICT_5_2024 = [
+    ("Dee Em (DEM)", 70, 30, 100),
+    ("Arr Ee (REP)", 40, 15, 62),
+    ("Arr Ee (CON, CS)", 5, 2, None),
+    ("Blank", 9, 1, None),
+    ("Void", 0, None, None),
+    ("Scattering", 3, 0, None),
+]
+SENATE_2024 = [
+    (SENATE_TITLE_2024, *[None] * 9),
+    (
+        "County",
+        "Sen Dee \n(DEM)",
+        "Sen Arr \n(REP)",
+        "Sen Arr\n(CON)",
+        "Sen Dee\n(WOR)",
+        *SENATE_HEAD[5:],
+        None,
+    ),
+    ("Alpha County ", *SENATE[2][1:], None),
+    ("Beta County ", *SENATE[3][1:], None),
+    (*SENATE[4], None),
+    # Blank and Void are printed again in this row in 2024.
+    ("Total Votes by Candidate", 550, 570, None, None, 10, 1, None, None, None),
+]
+
 
 def _house_title(district: int, election: str = "General Election") -> str:
     return f"Representative in Congress - District {district} - {election} - {DATE}"
 
 
+def _house_title_2024(ordinal: str) -> str:
+    return f"Representative in Congress {ordinal} Congressional District - General Election - {DATE_2024}"
+
+
 def _district(lines: list[tuple], *, district: int = 7, title: str | None = None) -> list[tuple]:
     """A district sheet: a row per party line, a column per county, then the two total columns."""
     head = ("Candidate Name (Party)", *COUNTIES, "Total Votes by Party", "Total Votes by Candidate")
-    body = [(label, a, b, a + b, by_candidate) for label, a, b, by_candidate in lines]
-    by_county = ("Total Votes by County", *(sum(row[i] for row in body) for i in (1, 2, 3)), None)
+    body = [(label, a, b, a + (b or 0), by_candidate) for label, a, b, by_candidate in lines]
+    by_county = ("Total Votes by County", *(sum(row[i] or 0 for row in body) for i in (1, 2, 3)), None)
     return [(title or _house_title(district), None, None, None, None), head, *body, by_county]
 
 
@@ -99,16 +132,62 @@ def _book(path: Path, sheets: dict[str, list[tuple]]) -> Path:
         ("Representative in Congress  -  District 3 - General Election", ("us_house", 3)),
         (SENATE_TITLE, ("us_senate", None)),
         ("U.S. Senator - General Election - " + DATE, ("us_senate", None)),
+        (SENATE_TITLE_2024, ("us_senate", None)),
+        (_house_title_2024("1st"), ("us_house", 1)),
+        (_house_title_2024("2nd").replace("- Nov", "-  Nov"), ("us_house", 2)),
+        (_house_title_2024("3rd"), ("us_house", 3)),
+        (_house_title_2024("5th"), ("us_house", 5)),
+        (_house_title_2024("11th"), ("us_house", 11)),
+        (_house_title_2024("12th"), ("us_house", 12)),
+        (_house_title_2024("13th"), ("us_house", 13)),
+        (_house_title_2024("21st"), ("us_house", 21)),
+        (_house_title_2024("22nd").replace("Election -", "Election  -"), ("us_house", 22)),
         (_house_title(7, "Special Election"), None),
         (_house_title(7) + " - To Fill Vacancy", None),
         (SENATE_TITLE + " (Unexpired Term)", None),
         ("State Senator - District 7 - General Election - " + DATE, None),
+        ("State Senator 7th Senate District - General Election - " + DATE_2024, None),
+        ("Member of Assembly 7th Assembly District - General Election - " + DATE_2024, None),
+        ("Presidential - General Election - " + DATE_2024, None),
         ("Governor and Lieutenant Governor - General Election - " + DATE, None),
+        ("Revision History", None),
         ("", None),
     ],
 )
 def test_a_contest_is_found_by_its_title(title: str, contest: tuple | None) -> None:
     assert ny.contest_of(title) == contest
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        _house_title_2024("1th"),
+        _house_title_2024("11st"),
+        _house_title_2024("01st"),
+        _house_title_2024("First"),
+        _house_title_2024("1"),
+        _house_title_2024("1st").replace("Congressional ", ""),
+        _house_title_2024("1st") + " (continued)",
+        _house_title(7, "Primary Election"),
+        _house_title(7).replace("District 7", "7th Congressional District"),
+        _house_title(7).replace("Representative in Congress", "US Representative"),
+        _house_title(7).replace("Representative in Congress", "House of Representatives"),
+        "CD 7 - General Election - " + DATE,
+        "U.S. Senate - General Election - " + DATE,
+        "United States Senate - General Election - " + DATE,
+        "US Senate",
+    ],
+)
+def test_a_federal_title_in_another_wording_is_refused(title: str, tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="unrecognised federal contest title"):
+        ny.contest_of(title)
+    book = _book(
+        tmp_path / "book.xlsx",
+        {"CD 12": _district(DISTRICT_12, district=12), "CD 7": _district(DISTRICT_7, title=title)},
+    )
+    for read in (se.extract, se.printed_facts):
+        with pytest.raises(ValueError, match="unrecognised federal contest title"):
+            read("NY", [book])
 
 
 def test_a_district_sheet_adds_fusion_lines_per_candidate() -> None:
@@ -173,6 +252,89 @@ def test_the_workbook_is_read_through_the_registered_parser(tmp_path: Path) -> N
     assert list(out["other_votes"]) == [10, 0, 3]
     assert list(out["winner_party"]) == ["DEMOCRAT", "DEMOCRAT", "REPUBLICAN"]
     assert set(out["state_po"]) == {"NY"}
+
+
+def test_the_2024_layout_is_read(tmp_path: Path) -> None:
+    sheets = {
+        "President": [("Presidential - General Election - " + DATE_2024,), ("County", "Pres Dee (DEM)")],
+        "US Senate": SENATE_2024,
+        "1st CD": _district(DISTRICT_12, title=_house_title_2024("1st")),
+        "5th CD": [*_district(DISTRICT_5_2024, title=_house_title_2024("5th")), (None,) * 5],
+        "7th SD": [("State Senator 7th Senate District - General Election - " + DATE_2024,)],
+    }
+    book = _book(tmp_path / "2024-ge-results.xlsx", sheets)
+    out = se.extract("NY", [book])
+    assert list(out["district_num"].astype("Int64").fillna(-1)) == [1, 5, -1]
+    assert list(out["dem_votes"]) == [100, 100, 550]
+    assert list(out["rep_votes"]) == [0, 62, 570]  # 55 on the REP line, 7 on the line for two parties
+    assert list(out["other_votes"]) == [0, 3, 3]
+    assert list(out["winner_party"]) == ["DEMOCRAT", "DEMOCRAT", "REPUBLICAN"]
+    assert se.printed_facts("NY", [book]) == {"election_years": {2024}}  # no status word is printed
+
+
+def test_a_line_for_two_parties_belongs_to_its_candidate() -> None:
+    title = _house_title_2024("5th")
+    lines, total = ny._lines_by_candidate_rows(_district(DISTRICT_5_2024, title=title), where="b / 5th CD")
+    assert lines["Arr Ee (CON, CS)"] == 7
+    frame = ny.candidates(lines, total, where="b / 5th CD")
+    assert frame["candidate"].tolist() == ["Dee Em", "Arr Ee", "Scattering"]
+    # The printed candidate total still decides: without the line the sheet does not add up.
+    alone = [row for row in DISTRICT_5_2024 if row[0] != "Arr Ee (CON, CS)"]
+    with pytest.raises(ValueError, match="Arr Ee's lines add up to 55, printed candidate total 62"):
+        ny._lines_by_candidate_rows(_district(alone, title=title), where="b / 5th CD")
+    both = [("Dee Em (DEM, REP)", 1, 1, 2)]
+    with pytest.raises(ValueError, match="Dee Em is on both major-party lines"):
+        _row(_district(both, title=title), ("us_house", 5))
+    for label in ("Arr Ee (CON,CS)", "Arr Ee (CON/CS)", "Arr Ee (CON, CS, WOR)", "Arr Ee (CON) (, CS)"):
+        with pytest.raises(ValueError, match="is not 'Name \\(PARTY\\)'"):
+            _row(_district([("Dee Em (DEM)", 9, 9, 18), (label, 1, 1, None)], title=title), ("us_house", 5))
+
+
+def test_only_an_empty_column_may_have_no_heading() -> None:
+    for i, cell in ((2, 5), (4, 0), (1, "Percent")):
+        sheet = list(SENATE_2024)
+        sheet[i] = (*sheet[i][:-1], cell)
+        with pytest.raises(ValueError, match="unexpected (header|candidate)|no heading over column 10|total"):
+            ny._lines_by_county_rows(sheet, where="book.xlsx / US Senate")
+    sheet = [row[:3] + (None,) + row[3:] for row in _district(DISTRICT_7)]
+    with pytest.raises(ValueError, match="book.xlsx / 7: unexpected header, no heading over column 4"):
+        ny._lines_by_candidate_rows(sheet, where="book.xlsx / 7")
+    wide = _district(DISTRICT_7)
+    wide[3] = (*wide[3], 12)
+    with pytest.raises(ValueError, match="no heading over column 6"):
+        ny._lines_by_candidate_rows(wide, where="book.xlsx / 7")
+
+
+def test_columns_are_found_by_heading() -> None:
+    sheet = [(row[0], row[4], row[2], row[3], row[1]) for row in _district(DISTRICT_7)]
+    assert ny._lines_by_candidate_rows(sheet, where="x") == ny._lines_by_candidate_rows(
+        _district(DISTRICT_7), where="x"
+    )
+    senate = [(row[0], row[8], *row[1:8]) for row in SENATE]
+    assert _votes(_row([SENATE[0], *senate[1:]], ("us_senate", None))) == (550, 570, 3)
+
+
+def test_a_row_with_votes_but_no_label_is_refused() -> None:
+    sheet = [*_district(DISTRICT_7), (None, 1, 0, 1, None)]
+    with pytest.raises(ValueError, match="book.xlsx / 7: a row without a label holds \\[1, 0, 1\\]"):
+        ny._lines_by_candidate_rows(sheet, where="book.xlsx / 7")
+    with pytest.raises(ValueError, match="a row without a label holds"):
+        ny._lines_by_county_rows([*SENATE[:3], (" ", *SENATE[3][1:]), *SENATE[4:]], where="x / senate")
+
+
+def test_a_sheet_without_a_title_or_without_rows_is_refused(tmp_path: Path) -> None:
+    good = _district(DISTRICT_12, district=12)
+    untitled = [(None,) * 5, *_district(DISTRICT_7)[1:]]
+    with pytest.raises(ValueError, match="book.xlsx / CD 7: no contest title in cell A1"):
+        se.extract("NY", [_book(tmp_path / "book.xlsx", {"CD 12": good, "CD 7": untitled})])
+    for name, headed in (("CD 7", _district(DISTRICT_7)[1:]), ("Senate", SENATE[1:])):  # title row taken away
+        with pytest.raises(ValueError, match=f"cut.xlsx / {name}: no contest title over the column headings"):
+            se.extract("NY", [_book(tmp_path / "cut.xlsx", {"CD 12": good, name: headed})])
+    bare = {"CD 12": good, "CD 7": [(_house_title(7),)]}
+    with pytest.raises(ValueError, match="bare.xlsx / CD 7: unexpected header, the sheet is empty"):
+        se.extract("NY", [_book(tmp_path / "bare.xlsx", bare)])
+    # A sheet with nothing in it holds no contest.
+    assert len(se.extract("NY", [_book(tmp_path / "empty.xlsx", {"CD 12": good, "Sheet1": []})])) == 1
 
 
 def test_a_workbook_without_a_federal_sheet_or_with_a_seat_twice_is_refused(tmp_path: Path) -> None:
@@ -251,7 +413,11 @@ def test_lines_must_add_up_to_the_printed_candidate_total() -> None:
 def test_rows_must_add_up_to_the_printed_contest_total() -> None:
     sheet = _district(DISTRICT_7)
     sheet[-1] = ("Total Votes by County", 245, 132, 377, None)
-    with pytest.raises(ValueError, match="book.xlsx / sheet: rows add up to 376, printed total 377"):
+    with pytest.raises(ValueError, match="book.xlsx / sheet: 'Beta County' adds up to 131, printed 132"):
+        _row(sheet, ("us_house", 7))
+    # The contest total is right, but one vote stands under the wrong county.
+    sheet[-1] = ("Total Votes by County", 244, 132, 376, None)
+    with pytest.raises(ValueError, match="'Alpha County' adds up to 245, printed 244"):
         _row(sheet, ("us_house", 7))
     with pytest.raises(ValueError, match="rows add up to 3, printed total 4"):
         ny.candidates({"Dee Em (DEM)": 2, "Blank": 1}, 4, where="book.xlsx / sheet")
@@ -259,7 +425,7 @@ def test_rows_must_add_up_to_the_printed_contest_total() -> None:
 
 def test_a_row_that_is_not_a_party_line_is_refused() -> None:
     for label in ("Dee Em", "Dee Em (Democratic)", "Dee Em (D)", "Total"):
-        with pytest.raises(ValueError, match="is not 'Name \\(PARTY\\)', Blank, Void or Scattering"):
+        with pytest.raises(ValueError, match="is not 'Name \\(PARTY\\)', .*Blank, Void or Scattering"):
             _row(_district([(label, 10, 10, None), ("Arr Ee (REP)", 5, 5, 10)]), ("us_house", 7))
 
 
@@ -351,6 +517,39 @@ def test_a_candidate_without_a_printed_candidate_total_is_refused() -> None:
     head = ("County", "Sen Dee (DEM)", "Sen Arr (REP)", "Sen A. Arr (CON)", *SENATE_HEAD[4:])
     with pytest.raises(ValueError, match="no printed candidate total for Sen A. Arr"):
         ny._lines_by_county_rows([SENATE[0], head, *SENATE[2:]], where="book.xlsx / senate")
+
+
+def test_every_printed_candidate_total_is_compared() -> None:
+    # A total printed beside each line of a candidate, one of them wrong.
+    sheet = _swap(
+        _district(DISTRICT_7), ("Dee Em (WOR)", 20, 10, 30, None), ("Dee Em (WOR)", 20, 10, 30, 181)
+    )
+    with pytest.raises(ValueError, match="Dee Em's lines add up to 180, printed candidate total 181"):
+        ny._lines_by_candidate_rows(sheet, where="book.xlsx / 7")
+    senate = _swap(SENATE_2024, SENATE_2024[5], (*SENATE_2024[5][:5], 11, *SENATE_2024[5][6:]))
+    with pytest.raises(ValueError, match="Blank's lines add up to 10, printed candidate total 11"):
+        ny._lines_by_county_rows(senate, where="book.xlsx / US Senate")
+    beside = [*_district(DISTRICT_7)[:-1], ("Total Votes by County", 245, 131, 376, 376)]
+    with pytest.raises(ValueError, match="unexpected candidate total 376 beside 'Total Votes by County'"):
+        ny._lines_by_candidate_rows(beside, where="book.xlsx / 7")
+
+
+def test_an_empty_total_is_not_read_as_zero() -> None:
+    # As in a workbook saved without the results of its formulas.
+    sheet = _district(DISTRICT_12, district=12)
+    empty = [sheet[0], sheet[1], *[(row[0], None, None, None, None) for row in sheet[2:]]]
+    empty[2] = ("Sol Oh (DEM)", None, None, None, 0)
+    with pytest.raises(ValueError, match="book.xlsx / 12 Sol Oh \\(DEM\\): no printed total"):
+        ny._lines_by_candidate_rows(empty, where="book.xlsx / 12")
+    senate = _swap(SENATE, SENATE[2], (*SENATE[2][:-1], None))
+    with pytest.raises(ValueError, match="book.xlsx / senate Alpha County: no printed total"):
+        ny._lines_by_county_rows(senate, where="book.xlsx / senate")
+
+
+def test_a_repeated_statewide_row_is_refused() -> None:
+    for i in (2, 4):
+        with pytest.raises(ValueError, match=f"repeated row '{SENATE[i][0]}'"):
+            ny._lines_by_county_rows([*SENATE[: i + 1], SENATE[i], *SENATE[i + 1 :]], where="x / senate")
 
 
 def test_the_printed_election_year_is_read_from_the_sheet_titles(tmp_path: Path) -> None:
