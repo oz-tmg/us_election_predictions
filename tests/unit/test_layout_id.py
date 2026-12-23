@@ -97,6 +97,8 @@ def test_ballot_items_fails_loudly():
     good = [_option("R", 30, "REP"), _option("D", 20, "DEM")]
     with pytest.raises(ValueError, match="do not add up to voteTotal"):
         idaho.ballot_item_races(_payload([_item(CD1, good, 51)]), source="x")
+    with pytest.raises(ValueError, match="do not add up to voteTotal None"):
+        idaho.ballot_item_races(_payload([_item(CD1, good[:1], None)]), source="x")
     truncated = {**_payload([_item(CD1, good, 50)]), "totalRecordCount": 145}
     with pytest.raises(ValueError, match="holds 1 of 145"):
         idaho.ballot_item_races(truncated, source="x")

@@ -27,6 +27,7 @@ def _fake_ma(labelled: str = "unknown"):
         path.write_text(
             'City/Town,,,"Ann A","Bob B","All Others",Blanks,"Total Votes Cast"\n'
             ",,,Democratic,Republican\n"
+            'Abington,,,"60,000","40,000",10,500,"100,510"\n'
             'TOTALS,,,"60,000","40,000",10,500,"100,510"\n'
         )
         return state_fetchers.FetchedRelease(
@@ -132,7 +133,8 @@ def test_a_later_release_replaces_the_same_race_and_keeps_its_own_source(
             path.write_text(
                 'City/Town,,,"Ann A","Bob B","All Others",Blanks,"Total Votes Cast"\n'
                 ",,,Democratic,Republican\n"
-                f'TOTALS,,,"{dem}","40,000",10,500,"1"\n'
+                f'Abington,,,"{dem}","40,000",10,500,"{dem + 40_510}"\n'
+                f'TOTALS,,,"{dem}","40,000",10,500,"{dem + 40_510}"\n'
             )
             out.append(
                 state_fetchers.FetchedRelease(

@@ -13,6 +13,8 @@
   "independent_certified_house_PDF_url": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.pdf",
   "independent_certified_house_PDF_sha256": "e37a42149ae4e78c0dcbfc5ba2d28cb9492eccb40cf88c02e27f0923cfc68f3b",
   "reviewed_on": "2026-12-16",
+  "labelled": "unknown",
+  "label_basis": "The workbook prints the election date and office only, no status word; the certificate is a separate document.",
   "review_report": "reports/captures/CA_certification_review_2026-12-16.json",
   "review_basis": "All 104 workbook candidate totals independently reconcile to the separate certified PDF and all county sums reconcile to the printed district totals. All candidate names and parties match the earlier JSON; the certified workbook adds two votes for Eric Jones in district 4. Certificate and all 12 House PDF pages visually reviewed.",
   "new_path_status": "parser_cross_checked_2026",

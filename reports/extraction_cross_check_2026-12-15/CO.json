@@ -25,7 +25,7 @@
         ],
         "report": "reports/captures/CO_certification_review_2026-12-15.json",
         "source_PDF_sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
-        "candidate_reference_sha256": "27584794c5367486e31a2aa075023f8c99b7f3dd2e78acac095094729d7e3a11",
+        "candidate_reference_sha256": "8e9b34cecac234172c9aa4b376bdcf72582c430ae2cf2c3b750a27ce8693c3d2",
         "method": "Weaker current-cycle visual source check with immutable PDF/transcription byte guards; not a 2024 test of the new PDF path."
       }
     }

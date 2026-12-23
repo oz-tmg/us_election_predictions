@@ -125,6 +125,7 @@ def test_massachusetts_reads_the_totals_row_and_drops_blanks(tmp_path: Path) -> 
         'City/Town,,,"Ann A","Bob B","All Others",Blanks,"Total Votes Cast"\n'
         ",,,Democratic,Republican\n"
         'Abington,,,"1,000",900,3,50,"1,953"\n'
+        'Acushnet,,,"250,931","192,922",117,"8,950","452,920"\n'
         'TOTALS,,,"251,931","193,822",120,"9,000","454,873"\n'
     )
     row = state_parsers.massachusetts([f]).iloc[0]
@@ -207,6 +208,9 @@ def test_vermont_excludes_the_state_total_row_and_checks_it(tmp_path: Path) -> N
             "tid": tid,
             "rc": [{"cn": "A", "pn": "DEMOCRATIC", "vc": d}, {"cn": "B", "pn": "REP/LBRT", "vc": r}],
             "wc": [],
+            "sc": d + r + 3,
+            "sv": 1,
+            "bv": 2,
         }
 
     office = {"on": "REPRESENTATIVE TO CONGRESS", "cs": [town(1, 10, 5), town(2, 20, 5), town(0, 30, 10)]}
@@ -223,20 +227,26 @@ def test_vermont_excludes_the_state_total_row_and_checks_it(tmp_path: Path) -> N
 def test_delaware_drops_verbatim_duplicate_rows(tmp_path: Path) -> None:
     f = tmp_path / "de.csv"
     f.write_text(
-        '"office","candidatename","partyname","totalvotessum"\n'
-        '"U.S. Senator","A","Democratic Party","100"\n'
-        '"U.S. Senator","A","Democratic Party","100"\n'
-        '"U.S. Senator","B","Republican Party","90"\n'
+        '"office","candidatename","partyname","electiondate","machinevotessum","absenteevotessum",'
+        '"earlyvotessum","totalvotessum","totalvotespercentage"\n'
+        '"U.S. Senator","A","Democratic Party","2026-11-03","70","10","20","100","52.6316"\n'
+        '"U.S. Senator","A","Democratic Party","2026-11-03","70","10","20","100","52.6316"\n'
+        '"U.S. Senator","B","Republican Party","2026-11-03","60","10","20","90","47.3684"\n'
     )
     row = se.extract("DE", [f]).iloc[0]
     assert (row.dem_votes, row.rep_votes) == (100, 90)
 
 
 def test_hawaii_reads_utf16_with_a_trailing_delimiter(tmp_path: Path) -> None:
-    header = "#Contest ID,Contest Title,Candidate Name,Total Votes"
+    header = (
+        "#Contest ID,Contest Title,Mail Blank Votes,In-Person Blank Votes,Mail Over Votes,"
+        "In-Person Over Votes,Mail Invalid Votes,In-Person Invalid Votes,Candidate Name,"
+        "Mail Votes,In-Person Votes,Total Votes"
+    )
     rows = [
-        '"30","U.S. Representative, Dist II","(D) X, A","70",',
-        '"30","U.S. Representative, Dist II","(R) Y, B","30",',
+        '"30","U.S. Representative, Dist II","5","1","2","0","0","0","(D) X, A","60","10","70",',
+        '"30","U.S. Representative, Dist II","5","1","2","0","0","0","(R) Y, B","25","5","30",',
+        '"43","Governor and Lieutenant Governor","3","0","0","0","0","0","(D) Z, C","100","5","105",',
     ]
     f = tmp_path / "summary.txt"
     f.write_bytes("\n".join(["Format#1", header, *rows]).encode("utf-16"))
@@ -248,10 +258,12 @@ def test_indiana_ordinal_districts_and_locality_rows(tmp_path: Path) -> None:
     f = tmp_path / "AllOfficeResults.csv"
     off = "United States Representative, Seventh District"
     f.write_text(
-        '"Office","DataEntryLevelName","NameonBallot","PoliticalParty","TotalVotes"\n'
-        f'"{off}","Precinct","A","Democratic","10"\n'
-        f'"{off}","Locality","A","Democratic","5"\n'
-        f'"{off}","Precinct","B","Republican","12"\n'
+        '"ReportingCountyName","DataEntryJurisdictionName","Office","DataEntryLevelName","NameonBallot",'
+        '"PoliticalParty","Winner","TotalVotes"\n'
+        f'"Adams","Berne A","{off}","Precinct","A","Democratic","Yes","10"\n'
+        f'"Clay","Clay","{off}","Locality","A","Democratic","Yes","5"\n'
+        f'"Adams","Berne A","{off}","Precinct","B","Republican","No","12"\n'
+        f'"Clay","Clay","{off}","Locality","B","Republican","No","0"\n'
     )
     row = se.extract("IN", [f]).iloc[0]
     assert (row.district_num, row.dem_votes, row.rep_votes) == (7, 15, 12)
@@ -260,8 +272,9 @@ def test_indiana_ordinal_districts_and_locality_rows(tmp_path: Path) -> None:
 def _clarity_zip(path: Path, rows: list[tuple[str, str, str, int]]) -> Path:
     import zipfile
 
-    lines = ['"line number","contest name","choice name","party name","total votes"']
-    lines += [f'{i},"{c}","{n}","{p}",{v}' for i, (c, n, p, v) in enumerate(rows, 1)]
+    total = sum(v for *_, v in rows)
+    lines = ['"line number","contest name","choice name","party name","total votes","percent of votes"']
+    lines += [f'{i},"{c}","{n}","{p}",{v},{100 * v / total:.2f}' for i, (c, n, p, v) in enumerate(rows, 1)]
     with zipfile.ZipFile(path, "w") as zf:
         zf.writestr("summary.csv", "\n".join(lines) + "\n")
     return path
@@ -308,12 +321,14 @@ def _fl_row(party: str, code: str, contest: str, county: str, juris: str, last: 
 def test_florida_extract_sums_counties_and_skips_other_offices(tmp_path: Path) -> None:
     house = "Representative in Congress, District 2"
     path = tmp_path / "20261103_ElecResultsFL.txt"
+    senate = {"Moody": ("REP", 10, 5), "Nixon": ("DEM", 12, 0), "Gillespie": ("NPA", 1, 0)}
     path.write_text(
         _FL_HEADER.format(name="RaceName")
-        + _fl_row("REP", "USS", "United States Senator", "ALA", "   ", "Moody", 10)
-        + _fl_row("REP", "USS", "United States Senator", "BAK", "   ", "Moody", 5)
-        + _fl_row("DEM", "USS", "United States Senator", "ALA", "   ", "Nixon", 12)
-        + _fl_row("NPA", "USS", "United States Senator", "ALA", "   ", "Gillespie", 1)
+        + "".join(  # 67 counties; the first two hold all the votes
+            _fl_row(party, "USS", "United States Senator", f"C{i:02d}", "   ", last, [*votes, 0][min(i, 2)])
+            for last, (party, *votes) in senate.items()
+            for i in range(67)
+        )
         + _fl_row("DEM", "USR", house, "BAY", "002", "Green", 7)
         + _fl_row("REP", "USR", house, "BAY", "002", "Rogers", 9)
         + _fl_row("WRI", "USR", house, "BAY", "002", "Someone", 2)

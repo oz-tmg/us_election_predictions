@@ -167,10 +167,55 @@ def summary_rows(rows: Sequence[Sequence[object]], *, source: str = "") -> pd.Da
     return _races(records)
 
 
+def check_county_rows(
+    summary: Sequence[Sequence[object]], county: Sequence[Sequence[object]], *, source: str = ""
+) -> None:
+    """The ``Precinct Results`` sheet repeats every summary line per county (its first
+    column). For the federal contests each line's counties must add up to the summary, and
+    in each county the votes, over votes and under votes to ``Ballots Cast``. King County
+    prints no over or under votes, so there only an excess of votes can be noticed.
+    """
+    if not county or tuple(str(c or "").strip() for c in county[0][:7]) != ("Precinct", *_HEADER_2026):
+        raise ValueError(f"{source}: unexpected Precinct Results header")
+
+    def lines(rows: Sequence[Sequence[object]], first: int) -> dict[tuple[str, ...], int]:
+        out: dict[tuple[str, ...], int] = {}
+        for row in rows[1:]:
+            if len(row) < first + 6 or _contest(row[first] or "") is None:
+                continue
+            key = tuple(" ".join(str(c or "").split()) for c in row[: first + 4])
+            total = row[first + 5]
+            if key in out or isinstance(total, bool) or not isinstance(total, int | float):
+                raise ValueError(f"{source}: repeated line or bad count {key} {total!r}")
+            out[key] = int(total)
+        return out
+
+    by_county = lines(county, 1)
+    added: dict[tuple[str, ...], int] = {}
+    for key, votes in by_county.items():
+        added[key[1:]] = added.get(key[1:], 0) + votes
+    printed = lines(summary, 0)
+    if differ := [k for k in {**printed, **added} if printed.get(k) != added.get(k)]:
+        raise ValueError(f"{source}: counties do not add up to the summary for {differ[:3]}")
+    balance: dict[tuple[str, ...], dict[str, int]] = {}
+    for (area, office, contest_id, name, choice), votes in by_county.items():
+        contest = balance.setdefault((area, office, contest_id), {})
+        line = "VOTES" if choice else name.upper()
+        contest[line] = contest.get(line, 0) + votes
+    for where, counts in balance.items():
+        missing = _NOT_VOTES - set(counts)
+        if missing:
+            raise ValueError(f"{source}: {where} has no {sorted(missing)} line")
+        not_votes = counts["OVER VOTES"] + counts["UNDER VOTES"]
+        gap = counts["BALLOTS CAST"] - not_votes - counts.get("VOTES", 0)
+        if gap < 0 or (gap and not_votes):
+            raise ValueError(f"{source}: {where}: votes, over and under votes miss ballots cast by {gap}")
+
+
 @register("WA")
 def washington(paths: Sequence[Path]) -> pd.DataFrame:
-    """``results.votewa.gov`` "All Results Excel" workbook, ``Summary Results`` sheet
-    (statewide totals per contest; the ``Precinct Results`` sheet is not read)."""
+    """``results.votewa.gov`` "All Results Excel" workbook: statewide totals per contest from
+    the ``Summary Results`` sheet, checked against the ``Precinct Results`` sheet."""
     import openpyxl
 
     frames = []
@@ -179,9 +224,13 @@ def washington(paths: Sequence[Path]) -> pd.DataFrame:
         try:
             if "Summary Results" not in workbook.sheetnames:
                 raise ValueError(f"{path.name}: no 'Summary Results' sheet ({workbook.sheetnames})")
+            if "Precinct Results" not in workbook.sheetnames:
+                raise ValueError(f"{path.name}: no 'Precinct Results' sheet ({workbook.sheetnames})")
             rows = [row[:6] for row in workbook["Summary Results"].iter_rows(values_only=True)]
+            county = [row[:7] for row in workbook["Precinct Results"].iter_rows(values_only=True)]
         finally:
             workbook.close()
+        check_county_rows(rows, county, source=path.name)
         frames.append(summary_rows(rows, source=path.name))
     if not frames:
         raise ValueError("WA: no workbook given")

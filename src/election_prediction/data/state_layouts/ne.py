@@ -180,6 +180,9 @@ def nebraska(paths: Sequence[Path]) -> pd.DataFrame:
     row ends with a comma, so it has one empty field more than the header. A candidate
     listed twice in a contest (e.g. county rows instead of totals) is refused rather
     than summed. ``PartyCode`` is ``REP``/``DEM``/…; ``PET`` (by petition) is other.
+
+    No contest total is printed, but ``CandidatePercentage`` is each candidate's share of it
+    in full precision, so every share is compared: a missing candidate changes them all.
     """
     records: list[dict[str, object]] = []
     for path in paths:
@@ -209,6 +212,7 @@ def nebraska(paths: Sequence[Path]) -> pd.DataFrame:
                     "candidate": field["CandidateID"].strip(),
                     "party": field["PartyCode"].strip(),
                     "votes": int(votes),
+                    "share": field["CandidatePercentage"].strip(),
                 }
             )
     if not records:
@@ -220,6 +224,12 @@ def nebraska(paths: Sequence[Path]) -> pd.DataFrame:
     for (office, district), group in data.groupby(["office", "district"], dropna=False):
         if group["race_id"].nunique() != 1:
             raise ValueError(f"NE: {office} {district} spans RaceIDs {sorted(group['race_id'].unique())}")
+        total = int(group["votes"].sum())
+        for votes, share in zip(group["votes"], group["share"], strict=True):
+            if total and not abs(votes / total - float(share or "nan")) <= 1e-9:
+                raise ValueError(
+                    f"NE: {office} {district}: {votes} of {total} votes is not the share {share!r}"
+                )
         rows.append(
             from_candidates(
                 group[["party", "votes"]],

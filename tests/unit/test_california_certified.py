@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -75,11 +74,6 @@ def test_revised_workbook_bytes_require_review(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("body", [None, b"<html>unavailable</html>"])
 def test_no_fallback_to_stale_media_on_source_failure(tmp_path: Path, monkeypatch, body) -> None:
-    class ReviewedDate(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return datetime(2026, 12, 16, 22, tzinfo=UTC)
-
     calls = []
 
     def get(opener, url):
@@ -88,9 +82,38 @@ def test_no_fallback_to_stale_media_on_source_failure(tmp_path: Path, monkeypatc
             raise OSError("unreadable")
         return body
 
-    monkeypatch.setattr(layout, "datetime", ReviewedDate)
     monkeypatch.setattr(layout.state_fetchers, "_get", get)
     monkeypatch.setattr(ca, "reviewed_manifest", lambda: {"checksum_sha256": "unused"})
     with pytest.raises((OSError, RuntimeError)):
         layout.fetch_california(tmp_path)
     assert calls == [ca.WORKBOOK_URL]
+
+
+@pytest.mark.parametrize(("revised", "label"), [(b"", "unknown"), (b" revised", "unknown")])
+def test_workbook_label_is_the_recorded_reading_of_these_bytes(
+    tmp_path: Path, monkeypatch, revised: bytes, label: str
+) -> None:
+    """The workbook prints no status word, so even the reviewed bytes are not "official"."""
+    body = b"PK synthetic workbook"
+    meta = {**ca.reviewed_manifest(), "checksum_sha256": hashlib.sha256(body).hexdigest()}
+    monkeypatch.setattr(ca, "reviewed_manifest", lambda: meta)
+    monkeypatch.setattr(layout.state_fetchers, "_get", lambda opener, url: body + revised)
+    release = layout.fetch_california(tmp_path)
+    assert release.labelled == label
+    assert release.source_url == ca.WORKBOOK_URL
+
+
+def test_the_older_media_file_is_not_a_capture_source(tmp_path: Path) -> None:
+    path = tmp_path / "us-rep.json"
+    path.write_text("[]")
+    with pytest.raises(ValueError, match="superseded"):
+        layout.california([path])
+
+
+def test_repeated_district_and_unknown_party_are_refused(table: pd.DataFrame) -> None:
+    twice = pd.concat([table, table.iloc[:8]], ignore_index=True)
+    with pytest.raises(ValueError, match="duplicate"):
+        ca.workbook_races(twice)
+    table.iloc[3, 1] = "XYZ"
+    with pytest.raises(ValueError, match="party columns"):
+        ca.workbook_races(table)

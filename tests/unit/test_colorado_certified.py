@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import UTC, datetime
+import zipfile
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from election_prediction.data import colorado_certified as co
+from election_prediction.data import state_extraction as se
 from election_prediction.data import state_fetchers as sf
 
 
@@ -75,11 +76,6 @@ def test_explicit_winner_cannot_conflict_with_counts(reviewed: tuple[Path, Path,
 def test_certified_fetch_never_silently_falls_back_to_xml(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, response: bytes | None
 ) -> None:
-    class ReviewedDate(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return datetime(2026, 12, 15, 22, tzinfo=UTC)
-
     requests = []
 
     def get(opener, url):
@@ -88,8 +84,52 @@ def test_certified_fetch_never_silently_falls_back_to_xml(
             raise OSError("unreadable certified source")
         return response
 
-    monkeypatch.setattr(sf, "datetime", ReviewedDate)
     monkeypatch.setattr(sf, "_get", get)
     with pytest.raises((OSError, RuntimeError)):
         sf.colorado(tmp_path)
     assert requests == [co.PDF_URL]
+
+
+def test_every_contest_total_as_reviewed_on_the_page_images(reviewed: tuple[Path, Path, Path]) -> None:
+    """All nine contests, so that no digit can change with only the checksum updated."""
+    pdf, manifest, _ = reviewed
+    rows = co.extract(pdf, manifest_path=manifest)
+    got = {
+        (r.office, None if pd.isna(r.district_num) else int(r.district_num)): (
+            r.dem_votes,
+            r.rep_votes,
+            r.other_votes,
+        )
+        for r in rows.itertuples()
+    }
+    assert got == {
+        ("us_senate", None): (1629604, 942168, 121956),
+        ("us_house", 1): (239087, 43070, 22971),
+        ("us_house", 2): (278547, 87372, 7078),
+        ("us_house", 3): (159516, 165502, 11049),
+        ("us_house", 4): (187752, 184314, 12742),
+        ("us_house", 5): (157803, 141986, 11687),
+        ("us_house", 6): (195047, 92314, 9364),
+        ("us_house", 7): (230042, 136990, 11883),
+        ("us_house", 8): (160955, 117709, 11268),
+    }
+
+
+@pytest.mark.parametrize(("revised", "label"), [(b"", "official"), (b" revised", "unknown")])
+def test_label_belongs_to_the_reviewed_bytes_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, revised: bytes, label: str
+) -> None:
+    body = b"%PDF- synthetic"
+    meta, candidates = co.reviewed_manifest()
+    meta = {**meta, "pdf_sha256": hashlib.sha256(body).hexdigest()}
+    monkeypatch.setattr(co, "reviewed_manifest", lambda: (meta, candidates))
+    monkeypatch.setattr(sf, "_get", lambda opener, url: body + revised)
+    assert sf.colorado(tmp_path).labelled == label
+
+
+def test_the_2026_clarity_export_is_not_a_capture_source(tmp_path: Path) -> None:
+    path = tmp_path / "detailxml.zip"
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("detail.xml", "<ElectionResult><ElectionDate>11/3/2026</ElectionDate></ElectionResult>")
+    with pytest.raises(ValueError, match="superseded"):
+        se.extract("CO", [path])

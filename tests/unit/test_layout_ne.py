@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import pandas as pd
@@ -120,13 +121,25 @@ SENATE = "For United States Senator - 6  Year Term"
 def _line(race_id: int, race: str, party: str, area_type: str, area: str, cand: int, votes: int) -> str:
     return (
         f'{race_id},"{race}","{party}","{area_type}","{area}",103,,{cand},"Some  Name ",'
-        f'11/12/2026 4:51:26 AM,1,{votes},0.5,="438/438",'
+        f'11/12/2026 4:51:26 AM,1,{votes},SHARE,="438/438",'
     )
+
+
+def _shares(lines: list[str]) -> list[str]:
+    """Fill in each candidate's share of the contest, in the full precision the state prints."""
+    rows = [next(csv.reader([ln])) for ln in lines]
+    totals: dict[tuple[str, str], int] = {}
+    for row in rows:
+        totals[row[0], row[4]] = totals.get((row[0], row[4]), 0) + int(row[11])
+    return [
+        ln.replace("SHARE", str(int(row[11]) / totals[row[0], row[4]]))
+        for ln, row in zip(lines, rows, strict=True)
+    ]
 
 
 def _csv(tmp_path: Path, name: str, lines: list[str]) -> Path:
     path = tmp_path / name
-    path.write_text("\r\n".join([HEADER, *lines]) + "\r\n")
+    path.write_text("\r\n".join([HEADER, *_shares(lines)]) + "\r\n")
     return path
 
 
@@ -166,6 +179,23 @@ def test_2026_csv_districts_senate_and_skipped_contests(tmp_path: Path) -> None:
     senate = out.iloc[2]  # petition candidate is other; no Democrat on the ballot
     assert (senate["dem_votes"], senate["rep_votes"], senate["other_votes"]) == (0, 378244, 331250)
     assert len(se.extract("NE", [sw])) == 1  # each file also extracts on its own (daily capture)
+
+
+def test_2026_csv_refuses_a_contest_that_lost_a_candidate(tmp_path: Path) -> None:
+    lines = [
+        _line(1, HOUSE, "REP", "CG", "District 01", 11, 127001),
+        _line(1, HOUSE, "DEM", "CG", "District 01", 12, 118135),
+        _line(1, HOUSE, "LIB", "CG", "District 01", 13, 4611),
+    ]
+    path = _csv(tmp_path, "whole.csv", lines)
+    assert ne.nebraska([path]).iloc[0]["rep_votes"] == 127001
+    for lost in range(1, 4):
+        kept = path.read_text().splitlines()
+        del kept[lost]
+        damaged = tmp_path / f"lost_{lost}.csv"
+        damaged.write_text("\r\n".join(kept) + "\r\n")
+        with pytest.raises(ValueError, match="is not the share"):
+            ne.nebraska([damaged])
 
 
 def test_2026_csv_refuses_county_rows_and_unexpected_structure(tmp_path: Path) -> None:
