@@ -1,0 +1,368 @@
+{
+  "states": {
+    "AL": {
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 7,
+        "status_counts": {
+          "exact": 7
+        },
+        "max_abs_share_diff": 0.0,
+        "note": "Taken over from reports/extraction_cross_check_2026-11-13/summary.json. It tests the reader of the 2024 precinct workbooks, not the certified canvass, and was not run again: the 2024 file is not on hand."
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "contests": 8,
+        "candidate_columns": 24,
+        "county_rows": 420,
+        "county_sums_reconciled": true,
+        "winners_match_certificates_of_election": true,
+        "contests_different_from_the_2026-11-04_export": 8,
+        "county_cells_equal_to_the_export": 180,
+        "county_cells_different_from_the_export": 240,
+        "county_cells_lower_than_in_the_export": [
+          {
+            "district_num": null,
+            "candidate": "Barry Moore",
+            "county": "Jefferson",
+            "certified": 83624,
+            "export": 84815
+          },
+          {
+            "district_num": null,
+            "candidate": "Everett Wess",
+            "county": "Jefferson",
+            "certified": 159436,
+            "export": 161139
+          },
+          {
+            "district_num": null,
+            "candidate": "Everett Wess",
+            "county": "Walker",
+            "certified": 3961,
+            "export": 4020
+          },
+          {
+            "district_num": null,
+            "candidate": "Write-In",
+            "county": "Jefferson",
+            "certified": 389,
+            "export": 397
+          },
+          {
+            "district_num": 7,
+            "candidate": "Ammie Akin",
+            "county": "Jefferson",
+            "certified": 28330,
+            "export": 29583
+          },
+          {
+            "district_num": 7,
+            "candidate": "Terri Sewell",
+            "county": "Jefferson",
+            "certified": 100606,
+            "export": 102467
+          },
+          {
+            "district_num": 7,
+            "candidate": "Write-In",
+            "county": "Jefferson",
+            "certified": 68,
+            "export": 71
+          }
+        ],
+        "contests_compared": [
+          {
+            "office": "us_senate",
+            "district_num": null,
+            "counties": 67,
+            "printed_totals": {
+              "Everett Wess": 759018,
+              "Barry Moore": 918207,
+              "Write-In": 2042
+            },
+            "county_sums": {
+              "Everett Wess": 759018,
+              "Barry Moore": 918207,
+              "Write-In": 2042
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 759018,
+              "rep_votes": 918207,
+              "other_votes": 2042
+            },
+            "export_2026-11-04": {
+              "dem_votes": 758465,
+              "rep_votes": 917860,
+              "other_votes": 2047
+            },
+            "certified_minus_export": {
+              "dem_votes": 553,
+              "rep_votes": 347,
+              "other_votes": -5
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 1,
+            "counties": 4,
+            "printed_totals": {
+              "Clyde Jones": 95812,
+              "Jerry Carl": 137578,
+              "Write-In": 191
+            },
+            "county_sums": {
+              "Clyde Jones": 95812,
+              "Jerry Carl": 137578,
+              "Write-In": 191
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 95812,
+              "rep_votes": 137578,
+              "other_votes": 191
+            },
+            "export_2026-11-04": {
+              "dem_votes": 94925,
+              "rep_votes": 137016,
+              "other_votes": 190
+            },
+            "certified_minus_export": {
+              "dem_votes": 887,
+              "rep_votes": 562,
+              "other_votes": 1
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 2,
+            "counties": 16,
+            "printed_totals": {
+              "Shomari C. Figures": 124822,
+              "Rhett Marques": 107209,
+              "Write-In": 339
+            },
+            "county_sums": {
+              "Shomari C. Figures": 124822,
+              "Rhett Marques": 107209,
+              "Write-In": 339
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 124822,
+              "rep_votes": 107209,
+              "other_votes": 339
+            },
+            "export_2026-11-04": {
+              "dem_votes": 124422,
+              "rep_votes": 107049,
+              "other_votes": 338
+            },
+            "certified_minus_export": {
+              "dem_votes": 400,
+              "rep_votes": 160,
+              "other_votes": 1
+            },
+            "winner_party_certified": "DEMOCRAT",
+            "winner_party_export": "DEMOCRAT"
+          },
+          {
+            "office": "us_house",
+            "district_num": 3,
+            "counties": 11,
+            "printed_totals": {
+              "Lee McInnis": 80124,
+              "Mike Rogers": 141964,
+              "Write-In": 306
+            },
+            "county_sums": {
+              "Lee McInnis": 80124,
+              "Mike Rogers": 141964,
+              "Write-In": 306
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 80124,
+              "rep_votes": 141964,
+              "other_votes": 306
+            },
+            "export_2026-11-04": {
+              "dem_votes": 79926,
+              "rep_votes": 141800,
+              "other_votes": 306
+            },
+            "certified_minus_export": {
+              "dem_votes": 198,
+              "rep_votes": 164,
+              "other_votes": 0
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 4,
+            "counties": 13,
+            "printed_totals": {
+              "Amanda N. Pusczek": 53740,
+              "Robert B. Aderholt": 160203,
+              "Write-In": 271
+            },
+            "county_sums": {
+              "Amanda N. Pusczek": 53740,
+              "Robert B. Aderholt": 160203,
+              "Write-In": 271
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 53740,
+              "rep_votes": 160203,
+              "other_votes": 271
+            },
+            "export_2026-11-04": {
+              "dem_votes": 53633,
+              "rep_votes": 160008,
+              "other_votes": 271
+            },
+            "certified_minus_export": {
+              "dem_votes": 107,
+              "rep_votes": 195,
+              "other_votes": 0
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 5,
+            "counties": 6,
+            "printed_totals": {
+              "Andrew Sneed": 125311,
+              "Dale W. Strong": 142386,
+              "Write-In": 294
+            },
+            "county_sums": {
+              "Andrew Sneed": 125311,
+              "Dale W. Strong": 142386,
+              "Write-In": 294
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 125311,
+              "rep_votes": 142386,
+              "other_votes": 294
+            },
+            "export_2026-11-04": {
+              "dem_votes": 124763,
+              "rep_votes": 142080,
+              "other_votes": 293
+            },
+            "certified_minus_export": {
+              "dem_votes": 548,
+              "rep_votes": 306,
+              "other_votes": 1
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 6,
+            "counties": 8,
+            "printed_totals": {
+              "Maurice Mercer": 111203,
+              "Gary Palmer": 150107,
+              "Write-In": 258
+            },
+            "county_sums": {
+              "Maurice Mercer": 111203,
+              "Gary Palmer": 150107,
+              "Write-In": 258
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 111203,
+              "rep_votes": 150107,
+              "other_votes": 258
+            },
+            "export_2026-11-04": {
+              "dem_votes": 110957,
+              "rep_votes": 149921,
+              "other_votes": 257
+            },
+            "certified_minus_export": {
+              "dem_votes": 246,
+              "rep_votes": 186,
+              "other_votes": 1
+            },
+            "winner_party_certified": "REPUBLICAN",
+            "winner_party_export": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 7,
+            "counties": 15,
+            "printed_totals": {
+              "Terri Sewell": 173034,
+              "Ammie Akin": 75872,
+              "Write-In": 170
+            },
+            "county_sums": {
+              "Terri Sewell": 173034,
+              "Ammie Akin": 75872,
+              "Write-In": 170
+            },
+            "county_sums_equal_totals": true,
+            "certified": {
+              "dem_votes": 173034,
+              "rep_votes": 75872,
+              "other_votes": 170
+            },
+            "export_2026-11-04": {
+              "dem_votes": 174823,
+              "rep_votes": 77085,
+              "other_votes": 173
+            },
+            "certified_minus_export": {
+              "dem_votes": -1789,
+              "rep_votes": -1213,
+              "other_votes": -3
+            },
+            "winner_party_certified": "DEMOCRAT",
+            "winner_party_export": "DEMOCRAT"
+          }
+        ],
+        "source_PDF_url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf",
+        "source_PDF_sha256": "d256dc456d30698722642dbfcaf6acf819528eb4bbd7d54982453bf850579c79",
+        "candidate_reference_sha256": "bc3582b9aed6dc81a6a46be4b19756e2954c6f4efa36aad3b4d46ac3bae66098",
+        "county_reference_sha256": "8ea631c3cfb7eb7cb6f60189a3ea6ae5923eb2e5093722f3b768918b2abd7ab5",
+        "export_sha256": "ba9250ef6794911fe7dedfb3fd83cf403ba4f60386de6fccb43041adc2249da8",
+        "export_last_updated": "2026-11-04 11:16:06",
+        "federal_PDF_pages_read": [
+          7,
+          8,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "method": "Visual transcription of an image-only certified PDF, bound to the checksums of the PDF and of both transcription files. Passed means that the county rows add up to every printed total and that the winners are those of the certificates of election and of the export. The votes are not expected to equal the export, which was last updated on November 4. The PDF layout has not been tested on a 2024 document."
+      }
+    }
+  }
+}

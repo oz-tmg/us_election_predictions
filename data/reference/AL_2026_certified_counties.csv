@@ -1,0 +1,421 @@
+office,district_num,candidate,county,votes,pdf_page
+us_senate,,Everett Wess,Autauga,7466,7
+us_senate,,Barry Moore,Autauga,12727,7
+us_senate,,Write-In,Autauga,24,7
+us_senate,,Everett Wess,Baldwin,23934,7
+us_senate,,Barry Moore,Baldwin,61975,7
+us_senate,,Write-In,Baldwin,81,7
+us_senate,,Everett Wess,Barbour,3735,7
+us_senate,,Barry Moore,Barbour,3718,7
+us_senate,,Write-In,Barbour,8,7
+us_senate,,Everett Wess,Bibb,1662,7
+us_senate,,Barry Moore,Bibb,4490,7
+us_senate,,Write-In,Bibb,5,7
+us_senate,,Everett Wess,Blount,3097,7
+us_senate,,Barry Moore,Blount,14710,7
+us_senate,,Write-In,Blount,29,7
+us_senate,,Everett Wess,Bullock,2782,7
+us_senate,,Barry Moore,Bullock,844,7
+us_senate,,Write-In,Bullock,,7
+us_senate,,Everett Wess,Butler,3119,7
+us_senate,,Barry Moore,Butler,3616,7
+us_senate,,Write-In,Butler,6,7
+us_senate,,Everett Wess,Calhoun,12518,7
+us_senate,,Barry Moore,Calhoun,19919,7
+us_senate,,Write-In,Calhoun,33,7
+us_senate,,Everett Wess,Chambers,4835,7
+us_senate,,Barry Moore,Chambers,5485,7
+us_senate,,Write-In,Chambers,11,7
+us_senate,,Everett Wess,Cherokee,1420,7
+us_senate,,Barry Moore,Cherokee,7037,7
+us_senate,,Write-In,Cherokee,8,7
+us_senate,,Everett Wess,Chilton,2896,7
+us_senate,,Barry Moore,Chilton,10113,7
+us_senate,,Write-In,Chilton,13,7
+us_senate,,Everett Wess,Choctaw,2374,7
+us_senate,,Barry Moore,Choctaw,2928,7
+us_senate,,Write-In,Choctaw,2,7
+us_senate,,Everett Wess,Clarke,4854,7
+us_senate,,Barry Moore,Clarke,4643,7
+us_senate,,Write-In,Clarke,6,7
+us_senate,,Everett Wess,Clay,922,7
+us_senate,,Barry Moore,Clay,3602,7
+us_senate,,Write-In,Clay,5,7
+us_senate,,Everett Wess,Cleburne,585,7
+us_senate,,Barry Moore,Cleburne,3846,7
+us_senate,,Write-In,Cleburne,5,7
+us_senate,,Everett Wess,Coffee,4655,7
+us_senate,,Barry Moore,Coffee,11701,7
+us_senate,,Write-In,Coffee,18,7
+us_senate,,Everett Wess,Colbert,6950,7
+us_senate,,Barry Moore,Colbert,11516,7
+us_senate,,Write-In,Colbert,10,7
+us_senate,,Everett Wess,Conecuh,2396,7
+us_senate,,Barry Moore,Conecuh,2440,7
+us_senate,,Write-In,Conecuh,2,7
+us_senate,,Everett Wess,Coosa,1400,7
+us_senate,,Barry Moore,Coosa,2420,7
+us_senate,,Write-In,Coosa,2,7
+us_senate,,Everett Wess,Covington,2173,7
+us_senate,,Barry Moore,Covington,8988,7
+us_senate,,Write-In,Covington,9,7
+us_senate,,Everett Wess,Crenshaw,1373,7
+us_senate,,Barry Moore,Crenshaw,3357,7
+us_senate,,Write-In,Crenshaw,1,7
+us_senate,,Everett Wess,Cullman,4273,7
+us_senate,,Barry Moore,Cullman,22809,7
+us_senate,,Write-In,Cullman,35,7
+us_senate,,Everett Wess,Dale,4282,7
+us_senate,,Barry Moore,Dale,9367,7
+us_senate,,Write-In,Dale,19,7
+us_senate,,Everett Wess,Dallas,9821,7
+us_senate,,Barry Moore,Dallas,3718,7
+us_senate,,Write-In,Dallas,15,7
+us_senate,,Everett Wess,DeKalb,4522,7
+us_senate,,Barry Moore,DeKalb,14497,7
+us_senate,,Write-In,DeKalb,28,7
+us_senate,,Everett Wess,Elmore,9851,7
+us_senate,,Barry Moore,Elmore,20957,7
+us_senate,,Write-In,Elmore,34,7
+us_senate,,Everett Wess,Escambia,3356,7
+us_senate,,Barry Moore,Escambia,6360,7
+us_senate,,Write-In,Escambia,7,7
+us_senate,,Everett Wess,Etowah,9943,7
+us_senate,,Barry Moore,Etowah,20934,7
+us_senate,,Write-In,Etowah,67,7
+us_senate,,Everett Wess,Fayette,1107,7
+us_senate,,Barry Moore,Fayette,4791,7
+us_senate,,Write-In,Fayette,6,7
+us_senate,,Everett Wess,Franklin,2002,7
+us_senate,,Barry Moore,Franklin,5967,7
+us_senate,,Write-In,Franklin,7,7
+us_senate,,Everett Wess,Geneva,1435,7
+us_senate,,Barry Moore,Geneva,7562,7
+us_senate,,Write-In,Geneva,9,7
+us_senate,,Everett Wess,Greene,2958,7
+us_senate,,Barry Moore,Greene,583,7
+us_senate,,Write-In,Greene,5,7
+us_senate,,Everett Wess,Hale,3711,7
+us_senate,,Barry Moore,Hale,2311,7
+us_senate,,Write-In,Hale,8,7
+us_senate,,Everett Wess,Henry,2059,8
+us_senate,,Barry Moore,Henry,4745,8
+us_senate,,Write-In,Henry,6,8
+us_senate,,Everett Wess,Houston,11122,8
+us_senate,,Barry Moore,Houston,21076,8
+us_senate,,Write-In,Houston,36,8
+us_senate,,Everett Wess,Jackson,3236,8
+us_senate,,Barry Moore,Jackson,11049,8
+us_senate,,Write-In,Jackson,13,8
+us_senate,,Everett Wess,Jefferson,159436,8
+us_senate,,Barry Moore,Jefferson,83624,8
+us_senate,,Write-In,Jefferson,389,8
+us_senate,,Everett Wess,Lamar,746,8
+us_senate,,Barry Moore,Lamar,3763,8
+us_senate,,Write-In,Lamar,5,8
+us_senate,,Everett Wess,Lauderdale,10250,8
+us_senate,,Barry Moore,Lauderdale,19568,8
+us_senate,,Write-In,Lauderdale,28,8
+us_senate,,Everett Wess,Lawrence,2908,8
+us_senate,,Barry Moore,Lawrence,7178,8
+us_senate,,Write-In,Lawrence,5,8
+us_senate,,Everett Wess,Lee,24621,8
+us_senate,,Barry Moore,Lee,29523,8
+us_senate,,Write-In,Lee,76,8
+us_senate,,Everett Wess,Limestone,15703,8
+us_senate,,Barry Moore,Limestone,24208,8
+us_senate,,Write-In,Limestone,40,8
+us_senate,,Everett Wess,Lowndes,3487,8
+us_senate,,Barry Moore,Lowndes,1286,8
+us_senate,,Write-In,Lowndes,2,8
+us_senate,,Everett Wess,Macon,5360,8
+us_senate,,Barry Moore,Macon,1184,8
+us_senate,,Write-In,Macon,8,8
+us_senate,,Everett Wess,Madison,87854,8
+us_senate,,Barry Moore,Madison,71817,8
+us_senate,,Write-In,Madison,210,8
+us_senate,,Everett Wess,Marengo,4401,8
+us_senate,,Barry Moore,Marengo,3480,8
+us_senate,,Write-In,Marengo,10,8
+us_senate,,Everett Wess,Marion,1222,8
+us_senate,,Barry Moore,Marion,6948,8
+us_senate,,Write-In,Marion,6,8
+us_senate,,Everett Wess,Marshall,6248,8
+us_senate,,Barry Moore,Marshall,20565,8
+us_senate,,Write-In,Marshall,36,8
+us_senate,,Everett Wess,Mobile,66659,8
+us_senate,,Barry Moore,Mobile,61160,8
+us_senate,,Write-In,Mobile,113,8
+us_senate,,Everett Wess,Monroe,3328,8
+us_senate,,Barry Moore,Monroe,4134,8
+us_senate,,Write-In,Monroe,6,8
+us_senate,,Everett Wess,Montgomery,58449,8
+us_senate,,Barry Moore,Montgomery,21341,8
+us_senate,,Write-In,Montgomery,86,8
+us_senate,,Everett Wess,Morgan,12438,8
+us_senate,,Barry Moore,Morgan,24391,8
+us_senate,,Write-In,Morgan,44,8
+us_senate,,Everett Wess,Perry,3102,8
+us_senate,,Barry Moore,Perry,947,8
+us_senate,,Write-In,Perry,2,8
+us_senate,,Everett Wess,Pickens,3047,8
+us_senate,,Barry Moore,Pickens,3832,8
+us_senate,,Write-In,Pickens,6,8
+us_senate,,Everett Wess,Pike,4677,8
+us_senate,,Barry Moore,Pike,5506,8
+us_senate,,Write-In,Pike,8,8
+us_senate,,Everett Wess,Randolph,1745,8
+us_senate,,Barry Moore,Randolph,5442,8
+us_senate,,Write-In,Randolph,3,8
+us_senate,,Everett Wess,Russell,8960,8
+us_senate,,Barry Moore,Russell,5932,8
+us_senate,,Write-In,Russell,15,8
+us_senate,,Everett Wess,Shelby,34724,8
+us_senate,,Barry Moore,Shelby,51520,8
+us_senate,,Write-In,Shelby,114,8
+us_senate,,Everett Wess,St. Clair,8622,8
+us_senate,,Barry Moore,St. Clair,22550,8
+us_senate,,Write-In,St. Clair,50,8
+us_senate,,Everett Wess,Sumter,3396,8
+us_senate,,Barry Moore,Sumter,1028,8
+us_senate,,Write-In,Sumter,2,8
+us_senate,,Everett Wess,Talladega,11042,8
+us_senate,,Barry Moore,Talladega,13318,8
+us_senate,,Write-In,Talladega,22,8
+us_senate,,Everett Wess,Tallapoosa,4744,8
+us_senate,,Barry Moore,Tallapoosa,9933,8
+us_senate,,Write-In,Tallapoosa,14,8
+us_senate,,Everett Wess,Tuscaloosa,32939,8
+us_senate,,Barry Moore,Tuscaloosa,30519,8
+us_senate,,Write-In,Tuscaloosa,95,8
+us_senate,,Everett Wess,Walker,3961,8
+us_senate,,Barry Moore,Walker,14690,8
+us_senate,,Write-In,Walker,15,8
+us_senate,,Everett Wess,Washington,1721,8
+us_senate,,Barry Moore,Washington,4513,8
+us_senate,,Write-In,Washington,5,8
+us_senate,,Everett Wess,Wilcox,3452,8
+us_senate,,Barry Moore,Wilcox,1531,8
+us_senate,,Write-In,Wilcox,45,8
+us_senate,,Everett Wess,Winston,952,8
+us_senate,,Barry Moore,Winston,5975,8
+us_senate,,Write-In,Winston,9,8
+us_house,1,Clyde Jones,Baldwin,23962,21
+us_house,1,Jerry Carl,Baldwin,61887,21
+us_house,1,Write-In,Baldwin,81,21
+us_house,1,Clyde Jones,Covington,2068,21
+us_house,1,Jerry Carl,Covington,7890,21
+us_house,1,Write-In,Covington,9,21
+us_house,1,Clyde Jones,Escambia,3336,21
+us_house,1,Jerry Carl,Escambia,6381,21
+us_house,1,Write-In,Escambia,8,21
+us_house,1,Clyde Jones,Mobile,66446,22
+us_house,1,Jerry Carl,Mobile,61420,22
+us_house,1,Write-In,Mobile,93,22
+us_house,2,Shomari C. Figures,Barbour,3896,23
+us_house,2,Rhett Marques,Barbour,3566,23
+us_house,2,Write-In,Barbour,11,23
+us_house,2,Shomari C. Figures,Bullock,2883,23
+us_house,2,Rhett Marques,Bullock,772,23
+us_house,2,Write-In,Bullock,3,23
+us_house,2,Shomari C. Figures,Butler,3261,23
+us_house,2,Rhett Marques,Butler,3475,23
+us_house,2,Write-In,Butler,6,23
+us_house,2,Shomari C. Figures,Coffee,4913,23
+us_house,2,Rhett Marques,Coffee,11424,23
+us_house,2,Write-In,Coffee,42,23
+us_house,2,Shomari C. Figures,Covington,135,23
+us_house,2,Rhett Marques,Covington,994,23
+us_house,2,Write-In,Covington,2,23
+us_house,2,Shomari C. Figures,Crenshaw,1547,23
+us_house,2,Rhett Marques,Crenshaw,3181,23
+us_house,2,Write-In,Crenshaw,6,23
+us_house,2,Shomari C. Figures,Dale,4494,23
+us_house,2,Rhett Marques,Dale,9112,23
+us_house,2,Write-In,Dale,43,23
+us_house,2,Shomari C. Figures,Elmore,4995,23
+us_house,2,Rhett Marques,Elmore,8867,23
+us_house,2,Write-In,Elmore,24,23
+us_house,2,Shomari C. Figures,Geneva,1631,23
+us_house,2,Rhett Marques,Geneva,7324,23
+us_house,2,Write-In,Geneva,24,23
+us_house,2,Shomari C. Figures,Henry,2156,24
+us_house,2,Rhett Marques,Henry,4631,24
+us_house,2,Write-In,Henry,11,24
+us_house,2,Shomari C. Figures,Houston,11587,24
+us_house,2,Rhett Marques,Houston,20595,24
+us_house,2,Write-In,Houston,55,24
+us_house,2,Shomari C. Figures,Lowndes,3640,24
+us_house,2,Rhett Marques,Lowndes,1184,24
+us_house,2,Write-In,Lowndes,3,24
+us_house,2,Shomari C. Figures,Macon,5500,24
+us_house,2,Rhett Marques,Macon,1078,24
+us_house,2,Write-In,Macon,9,24
+us_house,2,Shomari C. Figures,Montgomery,60153,24
+us_house,2,Rhett Marques,Montgomery,19935,24
+us_house,2,Write-In,Montgomery,73,24
+us_house,2,Shomari C. Figures,Pike,4920,24
+us_house,2,Rhett Marques,Pike,5282,24
+us_house,2,Write-In,Pike,11,24
+us_house,2,Shomari C. Figures,Russell,9111,24
+us_house,2,Rhett Marques,Russell,5789,24
+us_house,2,Write-In,Russell,16,24
+us_house,3,Lee McInnis,Calhoun,12314,25
+us_house,3,Mike Rogers,Calhoun,20121,25
+us_house,3,Write-In,Calhoun,54,25
+us_house,3,Lee McInnis,Chambers,4795,25
+us_house,3,Mike Rogers,Chambers,5536,25
+us_house,3,Write-In,Chambers,20,25
+us_house,3,Lee McInnis,Cherokee,1384,25
+us_house,3,Mike Rogers,Cherokee,7103,25
+us_house,3,Write-In,Cherokee,13,25
+us_house,3,Lee McInnis,Clay,896,25
+us_house,3,Mike Rogers,Clay,3638,25
+us_house,3,Write-In,Clay,5,25
+us_house,3,Lee McInnis,Cleburne,556,25
+us_house,3,Mike Rogers,Cleburne,3891,25
+us_house,3,Write-In,Cleburne,6,25
+us_house,3,Lee McInnis,Etowah,9808,25
+us_house,3,Mike Rogers,Etowah,21101,25
+us_house,3,Write-In,Etowah,36,25
+us_house,3,Lee McInnis,Lee,24565,26
+us_house,3,Mike Rogers,Lee,29618,26
+us_house,3,Write-In,Lee,87,26
+us_house,3,Lee McInnis,Randolph,1745,26
+us_house,3,Mike Rogers,Randolph,5452,26
+us_house,3,Write-In,Randolph,6,26
+us_house,3,Lee McInnis,St. Clair,8504,26
+us_house,3,Mike Rogers,St. Clair,22695,26
+us_house,3,Write-In,St. Clair,37,26
+us_house,3,Lee McInnis,Talladega,10841,26
+us_house,3,Mike Rogers,Talladega,12860,26
+us_house,3,Write-In,Talladega,19,26
+us_house,3,Lee McInnis,Tallapoosa,4716,26
+us_house,3,Mike Rogers,Tallapoosa,9949,26
+us_house,3,Write-In,Tallapoosa,23,26
+us_house,4,Amanda N. Pusczek,Blount,3004,27
+us_house,4,Robert B. Aderholt,Blount,14816,27
+us_house,4,Write-In,Blount,19,27
+us_house,4,Amanda N. Pusczek,Colbert,6842,27
+us_house,4,Robert B. Aderholt,Colbert,11629,27
+us_house,4,Write-In,Colbert,21,27
+us_house,4,Amanda N. Pusczek,Cullman,4095,27
+us_house,4,Robert B. Aderholt,Cullman,23017,27
+us_house,4,Write-In,Cullman,29,27
+us_house,4,Amanda N. Pusczek,DeKalb,4472,27
+us_house,4,Robert B. Aderholt,DeKalb,14515,27
+us_house,4,Write-In,DeKalb,42,27
+us_house,4,Amanda N. Pusczek,Fayette,1067,27
+us_house,4,Robert B. Aderholt,Fayette,4851,27
+us_house,4,Write-In,Fayette,10,27
+us_house,4,Amanda N. Pusczek,Franklin,1974,27
+us_house,4,Robert B. Aderholt,Franklin,6019,27
+us_house,4,Write-In,Franklin,10,27
+us_house,4,Amanda N. Pusczek,Lamar,743,28
+us_house,4,Robert B. Aderholt,Lamar,3776,28
+us_house,4,Write-In,Lamar,3,28
+us_house,4,Amanda N. Pusczek,Lauderdale,8747,28
+us_house,4,Robert B. Aderholt,Lauderdale,15086,28
+us_house,4,Write-In,Lauderdale,21,28
+us_house,4,Amanda N. Pusczek,Marion,1149,28
+us_house,4,Robert B. Aderholt,Marion,7013,28
+us_house,4,Write-In,Marion,15,28
+us_house,4,Amanda N. Pusczek,Marshall,5957,28
+us_house,4,Robert B. Aderholt,Marshall,20867,28
+us_house,4,Write-In,Marshall,41,28
+us_house,4,Amanda N. Pusczek,Tuscaloosa,10887,28
+us_house,4,Robert B. Aderholt,Tuscaloosa,17721,28
+us_house,4,Write-In,Tuscaloosa,23,28
+us_house,4,Amanda N. Pusczek,Walker,3863,28
+us_house,4,Robert B. Aderholt,Walker,14904,28
+us_house,4,Write-In,Walker,26,28
+us_house,4,Amanda N. Pusczek,Winston,940,28
+us_house,4,Robert B. Aderholt,Winston,5989,28
+us_house,4,Write-In,Winston,11,28
+us_house,5,Andrew Sneed,Jackson,3346,30
+us_house,5,Dale W. Strong,Jackson,11026,30
+us_house,5,Write-In,Jackson,10,30
+us_house,5,Andrew Sneed,Lauderdale,1295,30
+us_house,5,Dale W. Strong,Lauderdale,4694,30
+us_house,5,Write-In,Lauderdale,7,30
+us_house,5,Andrew Sneed,Lawrence,2980,30
+us_house,5,Dale W. Strong,Lawrence,7157,30
+us_house,5,Write-In,Lawrence,4,30
+us_house,5,Andrew Sneed,Limestone,15902,30
+us_house,5,Dale W. Strong,Limestone,24120,30
+us_house,5,Write-In,Limestone,44,30
+us_house,5,Andrew Sneed,Madison,89062,30
+us_house,5,Dale W. Strong,Madison,71173,30
+us_house,5,Write-In,Madison,203,30
+us_house,5,Andrew Sneed,Morgan,12726,30
+us_house,5,Dale W. Strong,Morgan,24216,30
+us_house,5,Write-In,Morgan,26,30
+us_house,6,Maurice Mercer,Autauga,7384,31
+us_house,6,Gary Palmer,Autauga,12752,31
+us_house,6,Write-In,Autauga,19,31
+us_house,6,Maurice Mercer,Bibb,1641,31
+us_house,6,Gary Palmer,Bibb,4511,31
+us_house,6,Write-In,Bibb,6,31
+us_house,6,Maurice Mercer,Chilton,2884,31
+us_house,6,Gary Palmer,Chilton,10121,31
+us_house,6,Write-In,Chilton,8,31
+us_house,6,Maurice Mercer,Coosa,1390,31
+us_house,6,Gary Palmer,Coosa,2430,31
+us_house,6,Write-In,Coosa,,31
+us_house,6,Maurice Mercer,Elmore,5042,31
+us_house,6,Gary Palmer,Elmore,11841,31
+us_house,6,Write-In,Elmore,16,31
+us_house,6,Maurice Mercer,Jefferson,58378,32
+us_house,6,Gary Palmer,Jefferson,55965,32
+us_house,6,Write-In,Jefferson,108,32
+us_house,6,Maurice Mercer,Shelby,34371,32
+us_house,6,Gary Palmer,Shelby,51924,32
+us_house,6,Write-In,Shelby,101,32
+us_house,6,Maurice Mercer,Talladega,113,32
+us_house,6,Gary Palmer,Talladega,563,32
+us_house,6,Write-In,Talladega,,32
+us_house,7,Terri Sewell,Choctaw,2492,33
+us_house,7,Ammie Akin,Choctaw,2855,33
+us_house,7,Write-In,Choctaw,1,33
+us_house,7,Terri Sewell,Clarke,4993,33
+us_house,7,Ammie Akin,Clarke,4519,33
+us_house,7,Write-In,Clarke,4,33
+us_house,7,Terri Sewell,Conecuh,2484,33
+us_house,7,Ammie Akin,Conecuh,2333,33
+us_house,7,Write-In,Conecuh,,33
+us_house,7,Terri Sewell,Dallas,10193,33
+us_house,7,Ammie Akin,Dallas,3431,33
+us_house,7,Write-In,Dallas,6,33
+us_house,7,Terri Sewell,Greene,3022,33
+us_house,7,Ammie Akin,Greene,556,33
+us_house,7,Write-In,Greene,5,33
+us_house,7,Terri Sewell,Hale,3899,33
+us_house,7,Ammie Akin,Hale,2197,33
+us_house,7,Write-In,Hale,4,33
+us_house,7,Terri Sewell,Jefferson,100606,34
+us_house,7,Ammie Akin,Jefferson,28330,34
+us_house,7,Write-In,Jefferson,68,34
+us_house,7,Terri Sewell,Marengo,4545,34
+us_house,7,Ammie Akin,Marengo,3371,34
+us_house,7,Write-In,Marengo,4,34
+us_house,7,Terri Sewell,Monroe,3416,34
+us_house,7,Ammie Akin,Monroe,4044,34
+us_house,7,Write-In,Monroe,1,34
+us_house,7,Terri Sewell,Perry,3131,34
+us_house,7,Ammie Akin,Perry,970,34
+us_house,7,Write-In,Perry,,34
+us_house,7,Terri Sewell,Pickens,3210,34
+us_house,7,Ammie Akin,Pickens,3718,34
+us_house,7,Write-In,Pickens,2,34
+us_house,7,Terri Sewell,Sumter,3450,34
+us_house,7,Ammie Akin,Sumter,986,34
+us_house,7,Write-In,Sumter,2,34
+us_house,7,Terri Sewell,Tuscaloosa,22185,34
+us_house,7,Ammie Akin,Tuscaloosa,12765,34
+us_house,7,Write-In,Tuscaloosa,27,34
+us_house,7,Terri Sewell,Washington,1850,34
+us_house,7,Ammie Akin,Washington,4349,34
+us_house,7,Write-In,Washington,2,34
+us_house,7,Terri Sewell,Wilcox,3558,34
+us_house,7,Ammie Akin,Wilcox,1448,34
+us_house,7,Write-In,Wilcox,44,34
