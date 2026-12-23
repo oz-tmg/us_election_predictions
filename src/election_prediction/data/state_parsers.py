@@ -79,11 +79,19 @@ def wisconsin(paths: Sequence[Path]) -> pd.DataFrame:
     a special election, not the regular race, and is skipped: the scored universe keys
     each House seat to its regular race. Contests are found by title, never by sheet
     number, because WEC numbers sheets differently each election.
+
+    The "County by County Report" workbook of the same canvass has another layout and is
+    read by ``state_layouts.wi_county.wisconsin_county_report`` instead.
     """
     import openpyxl
 
+    from .state_layouts import wi_county
+
     rows = []
     for path in paths:
+        if wi_county.is_county_report_file(path):
+            rows.extend(wi_county.wisconsin_county_report(path))
+            continue
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
         try:
             for ws in wb.worksheets:
