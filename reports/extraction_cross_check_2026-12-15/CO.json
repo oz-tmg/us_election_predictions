@@ -1,0 +1,33 @@
+{
+  "states": {
+    "CO": {
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 8,
+        "status_counts": {
+          "exact": 7,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 5.7039442419304365e-05
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "contests": 9,
+        "candidate_rows": 47,
+        "standard_candidate_rows_independently_match_XML": 39,
+        "supplemental_write_in_rows_manually_verified_in_signed_PDF": 8,
+        "complete_federal_PDF_pages_visually_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "report": "reports/captures/CO_certification_review_2026-12-15.json",
+        "source_PDF_sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
+        "candidate_reference_sha256": "27584794c5367486e31a2aa075023f8c99b7f3dd2e78acac095094729d7e3a11",
+        "method": "Weaker current-cycle visual source check with immutable PDF/transcription byte guards; not a 2024 test of the new PDF path."
+      }
+    }
+  }
+}

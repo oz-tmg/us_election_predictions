@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "election_date": "2026-11-03",
+  "source_url": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx",
+  "checksum_sha256": "e3ca742ac8d7ed5278106142b30c3147a11e3d7ab86538b921d917814543891a",
+  "original_workbook_retrieved_at": "2026-12-16T22:06:35.750990+00:00",
+  "sheet": "Representative in Congress",
+  "federal_contests": 52,
+  "candidate_rows": 104,
+  "certification_evidence_url": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/19-sov-certificate.pdf",
+  "certificate_sha256": "b56edd8ce85689e9312547a0878a4e9d656c4c8d1cdbe35484d8f7d801dc4f9c",
+  "authority_certification_date_printed": "2026-12-11",
+  "independent_certified_house_PDF_url": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.pdf",
+  "independent_certified_house_PDF_sha256": "e37a42149ae4e78c0dcbfc5ba2d28cb9492eccb40cf88c02e27f0923cfc68f3b",
+  "reviewed_on": "2026-12-16",
+  "review_report": "reports/captures/CA_certification_review_2026-12-16.json",
+  "review_basis": "All 104 workbook candidate totals independently reconcile to the separate certified PDF and all county sums reconcile to the printed district totals. All candidate names and parties match the earlier JSON; the certified workbook adds two votes for Eric Jones in district 4. Certificate and all 12 House PDF pages visually reviewed.",
+  "new_path_status": "parser_cross_checked_2026",
+  "no_historical_test_claim_for_new_workbook_layout": true,
+  "source_receipts": [
+    "data/raw/source=state_canvass_evidence/state=CA/retrieved=20261216T220523319105Z/sha256=75902ad8fe6f0160dbc4769c529b2fdabaa7db4c5279539d7e5e5858b43418e6/CA_statement_index.html.source.json",
+    "data/raw/source=state_canvass_evidence/state=CA/retrieved=20261216T220523415444Z/sha256=b56edd8ce85689e9312547a0878a4e9d656c4c8d1cdbe35484d8f7d801dc4f9c/CA_certificate.pdf.source.json",
+    "data/raw/source=state_canvass_evidence/state=CA/retrieved=20261216T220635750990Z/sha256=e3ca742ac8d7ed5278106142b30c3147a11e3d7ab86538b921d917814543891a/CA_certified_house_workbook.xlsx.source.json",
+    "data/raw/source=state_canvass_evidence/state=CA/retrieved=20261216T220635876003Z/sha256=e37a42149ae4e78c0dcbfc5ba2d28cb9492eccb40cf88c02e27f0923cfc68f3b/CA_certified_house_pdf.pdf.source.json"
+  ]
+}

@@ -707,7 +707,13 @@ def clarity_detail(
 
 @register("CO")
 def colorado(paths: Sequence[Path]) -> pd.DataFrame:
-    """Colorado SOS Clarity ``detailxml.zip`` (its summary report is not published)."""
+    """Reviewed certified PDF, or legacy Clarity XML for historical reconciliation."""
+    if any(path.suffix.lower() == ".pdf" for path in paths):
+        from . import colorado_certified
+
+        if len(paths) != 1:
+            raise ValueError("CO: the certified PDF cannot be mixed with another results release")
+        return colorado_certified.extract(paths[0])
     return clarity_detail(
         paths,
         state="CO",

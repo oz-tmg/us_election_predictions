@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -171,7 +172,13 @@ def media_races(records: object, *, source: str) -> pd.DataFrame:
 
 @register("CA")
 def california(paths: Sequence[Path]) -> pd.DataFrame:
-    """Secretary of State media file ``us-rep.json`` (districtwide and county results)."""
+    """Reviewed certified workbook, or legacy media JSON for historical checks."""
+    if any(path.suffix.lower() == ".xlsx" for path in paths):
+        from .. import california_certified
+
+        if len(paths) != 1:
+            raise ValueError("CA: certified workbook cannot be mixed with another results release")
+        return california_certified.extract(paths[0])
     if len(paths) != 1:
         raise ValueError(f"CA: expected the one us-rep.json file, got {len(paths)} files")
     return media_races(json.loads(paths[0].read_text(encoding="utf-8-sig")), source=paths[0].name)
@@ -184,9 +191,20 @@ CA_URL = "https://media.sos.ca.gov/media/us-rep.json"
 
 @state_fetchers.register("CA")
 def fetch_california(dest: Path) -> FetchedRelease:
-    """The U.S. Representative JSON listed in the Secretary of State's media-file index
-    (``json-endpoints.csv``). The file carries a reporting time but no statement of
-    whether the count is official, so its status is reported as unknown."""
+    """Use the reviewed certified workbook from December 16, without media fallback."""
+    if datetime.now(UTC).date().isoformat() >= "2026-12-16":
+        from .. import california_certified
+        from ..manifest import sha256_file
+
+        meta = california_certified.reviewed_manifest()
+        body = state_fetchers._get(state_fetchers._opener(), california_certified.WORKBOOK_URL)
+        retrieved = state_fetchers._now()
+        if not body.startswith(b"PK"):
+            raise RuntimeError("CA certified source did not return a workbook; no media fallback")
+        path = dest / "CA_2026GE_certified_house.xlsx"
+        path.write_bytes(body)
+        label = "official" if sha256_file(path) == meta["checksum_sha256"] else "unknown"
+        return FetchedRelease("CA", path, california_certified.WORKBOOK_URL, retrieved, label)
     retrieved = state_fetchers._now()
     body = state_fetchers._get(state_fetchers._opener(), CA_URL)
     path = dest / "CA_2026GE_us-rep.json"

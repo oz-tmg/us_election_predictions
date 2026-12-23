@@ -397,7 +397,25 @@ def _clarity(state: str, base: str, report: str, filename_prefix: str, dest: Pat
 
 @register("CO")
 def colorado(dest: Path) -> FetchedRelease:
-    """Colorado SOS on Clarity (election 127407): detailxml.zip (no summary report)."""
+    """Use the reviewed certified PDF from December 15; never fall back to Clarity.
+
+    Its image-only abstract includes qualified write-ins missing from the XML.
+    Source selection does not attest certification; the operator still must do so.
+    The parser refuses a changed PDF or altered reviewed transcription.
+    """
+    if datetime.now(UTC).date().isoformat() >= "2026-12-15":
+        from . import colorado_certified
+        from .manifest import sha256_file
+
+        meta, _ = colorado_certified.reviewed_manifest()
+        body = _get(_opener(), colorado_certified.PDF_URL)
+        retrieved = _now()
+        if not body.startswith(b"%PDF-"):
+            raise RuntimeError("CO certified abstract did not return a PDF; no XML fallback")
+        path = dest / "CO_2026GE_certified_abstract.pdf"
+        path.write_bytes(body)
+        label = "official" if sha256_file(path) == meta["pdf_sha256"] else "unknown"
+        return FetchedRelease("CO", path, colorado_certified.PDF_URL, retrieved, label)
     return _clarity(
         "CO", "https://results.enr.clarityelections.com/CO/127407", "detailxml.zip", "CO_2026GE", dest
     )

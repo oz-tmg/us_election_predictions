@@ -1,0 +1,48 @@
+office,district_num,candidate,party,votes,pdf_page,write_in,winner
+us_senate,,Mark Baisley,REP,942159,2,0,0
+us_senate,,John Hickenlooper,DEM,1629604,2,0,1
+us_senate,,Bob Chew,FWD,70802,2,0,0
+us_senate,,Christopher Baum,APV,4269,2,0,0
+us_senate,,Blake Huber,LBR,33143,2,0,0
+us_senate,,Adam Withrow,UNI,13717,2,0,0
+us_senate,,Donald Willoughby,UAF,25,2,1,0
+us_senate,,Will Powers,REP,4,2,1,0
+us_senate,,Ryan Appelbaum,REP,5,2,1,0
+us_house,1,Melat Kiros,DEM,239082,3,0,1
+us_house,1,Christy Peterson,REP,43070,3,0,0
+us_house,1,Critter Milton,UNI,1136,3,0,0
+us_house,1,Chad Humphrey,LBR,5172,3,0,0
+us_house,1,Shimon Blau,UAF,16650,3,0,0
+us_house,1,Kevin Schair,DEM,2,3,1,0
+us_house,1,John Wren,DEM,3,3,1,0
+us_house,1,Stephen Replin,UAF,13,3,1,0
+us_house,2,Joe Neguse,DEM,278547,3,0,1
+us_house,2,Kelley Anne Dennison,REP,87372,3,0,0
+us_house,2,Gaylon Kent,LBR,7078,3,0,0
+us_house,3,Dwayne L. Romero,DEM,159516,3,0,0
+us_house,3,Jeff Hurd,REP,165502,3,0,1
+us_house,3,Cory Robertson,LBR,5648,3,0,0
+us_house,3,Clifton Brown,UAF,5401,3,0,0
+us_house,4,Lauren Boebert,REP,184226,4,0,0
+us_house,4,Eileen Laubacher,DEM,187752,4,0,1
+us_house,4,Douglas Mangeris,LBR,12742,4,0,0
+us_house,4,Luis Galvan,REP,88,4,1,0
+us_house,5,Jeff Crank,REP,141986,4,0,0
+us_house,5,Jessica Killin,DEM,157803,4,0,1
+us_house,5,Christopher Mitchell,ACN,5397,4,0,0
+us_house,5,"Mark ""Marky Jr"" Elworth",LBR,6088,4,0,0
+us_house,5,Steven Fuller,UAF,202,4,1,0
+us_house,6,Jason Crow,DEM,195047,4,0,1
+us_house,6,Jason Clark,REP,92314,4,0,0
+us_house,6,Patty McMahon,LBR,4687,4,0,0
+us_house,6,Meredith Ryan,UNI,1916,4,0,0
+us_house,6,Samir Witta,UAF,2761,4,0,0
+us_house,7,Tim Bennett,REP,136990,5,0,0
+us_house,7,Brittany Pettersen,DEM,230042,5,0,1
+us_house,7,Susan Hall,UNI,1802,5,0,0
+us_house,7,Lawrence Kyle Clark,ACN,1323,5,0,0
+us_house,7,"Dan ""Kilo"" Sallis",LBR,4218,5,0,0
+us_house,7,Joe Krzeczkowski,UAF,4540,5,0,0
+us_house,8,Gabe Evans,REP,117709,5,0,0
+us_house,8,Manny Rutinel,DEM,160955,5,0,1
+us_house,8,Dave Wood,LBR,11268,5,0,0

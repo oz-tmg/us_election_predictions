@@ -1,0 +1,24 @@
+{
+  "states": {
+    "CA": {
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 53,
+        "status_counts": {
+          "exact": 53
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 52,
+        "candidate_rows": 104,
+        "county_sums_reconciled": true,
+        "independent_certified_PDF_totals_match": true,
+        "report": "reports/captures/CA_certification_review_2026-12-16.json",
+        "workbook_sha256": "e3ca742ac8d7ed5278106142b30c3147a11e3d7ab86538b921d917814543891a",
+        "method": "Current-cycle certified-workbook parsing cross-checked against separate certified PDF; no claim that this new workbook layout was historically tested."
+      }
+    }
+  }
+}
