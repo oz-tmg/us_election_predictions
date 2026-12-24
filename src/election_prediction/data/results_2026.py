@@ -78,6 +78,13 @@ RANKED_LAST_ROUND = "rcv_final"
 ELECTION_ROUNDS = frozenset({"general", "first_round", "runoff", RANKED_FIRST_CHOICE, RANKED_LAST_ROUND})
 
 
+#: Contests with only one large party on the ballot, each looked up in the state's own file:
+#: was anybody else printed there? ``uncontested`` follows the backtest's flag
+#: (``medsl._uncontested``): fewer than two candidates other than write-ins had votes.
+UNCONTESTED_REVIEW = Path("data/reference/uncontested_seats_2026.csv")
+UNCONTESTED_COLUMNS = ["state_po", "office", "district_num", "uncontested", "opponents", "evidence_url"]
+
+
 class SnapshotRejected(ValueError):
     """A compiled snapshot is missing provenance or is internally inconsistent."""
 
@@ -347,8 +354,45 @@ def to_actual(ledger: pd.DataFrame, *, state_fips: dict[str, str]) -> pd.DataFra
     if (ambiguous & winner.eq("") & out["certified_on"].notna()).any():
         raise SnapshotRejected("a possible third-party winner needs explicit winner_party")
     out["actual_dem_win"] = (out["dem_votes"] > out["rep_votes"]).where(winner.eq(""), winner.eq("DEMOCRAT"))
+    # No votes and no named winner: nothing says who won, so the flag is blank, not False.
+    nothing_known = ~(two_party > 0) & ~(out["other_votes"] > 0) & winner.eq("")
+    if nothing_known.any():
+        out["actual_dem_win"] = out["actual_dem_win"].astype(object).where(~nothing_known, None)
     out["geography_id"] = [
         geography_id(state_fips.get(str(s), "00"), d, o)
         for s, d, o in zip(out["state_po"], out["district_num"], out["office"], strict=True)
     ]
     return out.reindex(columns=[*ACTUAL_COLUMNS, "actual_dem_win", "state_po", "district_num"])
+
+
+def mark_uncontested(actual: pd.DataFrame, path: Path | None = None) -> pd.DataFrame:
+    """Add ``uncontested``, ``one_large_party`` and ``one_party_unreviewed`` to ``to_actual``'s frame.
+
+    The ledger holds party totals, so it cannot say whether a seat with votes for one large
+    party was uncontested, a contest of two members of that party, or a contest with a minor
+    party. ``path`` answers that seat by seat, with evidence. A one-party seat that is not
+    listed is scored as contested and named in the scorecard, so it is never lost silently.
+    """
+    path = path or UNCONTESTED_REVIEW
+    review = pd.read_csv(path, dtype=str)
+    missing = set(UNCONTESTED_COLUMNS) - set(review)
+    if missing:
+        raise SnapshotRejected(f"{path} is missing column(s) {sorted(missing)}")
+    if review["evidence_url"].isna().any() or not review["evidence_url"].str.startswith("https://").all():
+        raise SnapshotRejected(f"{path}: every row needs an https evidence_url")
+    review["uncontested"] = _boolean(review["uncontested"], "uncontested")
+    review["geography_id"] = [
+        geography_id(reference.by_postal(s).fips, d, o)
+        for s, d, o in zip(review["state_po"], review["district_num"], review["office"], strict=True)
+    ]
+    if review.duplicated(["geography_id", "office"]).any():
+        raise SnapshotRejected(f"{path} lists a seat twice")
+    key = ["geography_id", "office"]
+    listed = review[[*key, "uncontested"]].assign(_reviewed=True)
+    out = actual.merge(listed, on=key, how="left", validate="one_to_one")
+    share = pd.to_numeric(out["actual_dem_share"], errors="coerce")
+    one_party = share.isin([0.0, 1.0]) | (share.isna() & out["certified_on"].notna())
+    out["one_party_unreviewed"] = one_party & out["_reviewed"].isna()
+    out["uncontested"] = out["uncontested"].eq(True)
+    out["one_large_party"] = out["_reviewed"].eq(True)
+    return out.drop(columns="_reviewed")

@@ -862,6 +862,33 @@ ep-export-dashboard results "data/raw/source=state_canvass/dataset=us_house_2026
   selected. Only **certified, resolved** seats count; chamber error and the failure
   condition stay `not_evaluable` until all 435 House seats are scoreable. Output goes to
   `reports/scorecards/scorecard_asof_<date>.{json,md}` and is never overwritten.
+- **What was missing until December 24, 2026.** The scorecards before this date hold correct
+  figures (a second grader, written separately, got the same number for all 600 of them), but
+  not every figure the registration and post 7 promise. Added after the election, from the
+  words of those texts: the two seat-level comparators, the treatment of uncontested seats, the directional claim, the Senate seat
+  error, the failure condition for the October runs, and Texas apart from the other redrawn
+  seats for the sealed run too. The old scorecards stay as they are. The new scorer and the
+  second grader were then compared on 675 figures, with no difference.
+  *Order of events:* both graders wrote down how they read the rules before they opened a 2026
+  score. They differed on Arizona 3, whose only Republican was a write-in. Provisional scores
+  were known when that was settled: the seat keeps its share as a contested one and is left out
+  of the "both parties" figures, as the backtest's flag says. It moves an error by 0.0004.
+- **One-party seats** are looked up one by one in `data/reference/uncontested_seats_2026.csv`:
+  was anybody else printed on the ballot? The rule is the backtest's own flag (fewer than two
+  candidates other than write-ins). An uncontested seat has a winner and no share: it counts
+  in the House total and in the winner measures, never as 100-0. A contest with only one large
+  party keeps its share, as in the backtest, and every share figure is also given without
+  such seats. A one-party seat that is not on the list is named under "To review": look at the
+  state's file, add the row with its address, and run the scorecard again on the next day.
+- **Comparators** are in `reports/registered_comparators_2026-11-03/`, with checksums. They use
+  no 2026 result. `scripts/build_registered_comparators.py` made them once and refuses to
+  write unless it reproduces the frozen runs. The same folder holds the fitted coefficients
+  with standard errors that post 7 promised. The 2024 shares are the corrected ones of
+  December 23; four seats differ from the file of October 29, by up to 0.019, and no
+  comparison changes in the first four decimals.
+- **Still open before a final grade:** all 435 House seats certified, and one sourced line per
+  state that the maps of Alabama, Louisiana, Missouri and Tennessee did not change after the
+  seal (`void_geographies` is empty until somebody shows otherwise).
 - A seat becomes certified in the ledger only through `capture_daily.py --certified
   STATE=<evidence URL>`. Dates to expect are in `data/reference/certification_calendar_2026.csv`.
 - `ep-export-dashboard results` writes the vault's Results bundle: every observed seat

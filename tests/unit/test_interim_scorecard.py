@@ -59,3 +59,99 @@ def test_a_changed_frozen_run_is_refused() -> None:
     run["sha256"] = {k: "0" * 64 for k in run["sha256"]}
     with pytest.raises(card_mod.FrozenRunChanged):
         card_mod.load_run(run)
+
+
+def _card(tmp_path: Path, frame: pd.DataFrame | None = None) -> dict:
+    results_2026.write_snapshot(
+        _snapshot(True) if frame is None else frame, observed_on="2026-11-20", directory=tmp_path
+    )
+    return card_mod.build(as_of="2026-11-20", ledger_dir=tmp_path)
+
+
+def test_the_registered_plan_and_its_failure_condition_bind_every_run(tmp_path: Path) -> None:
+    card = _card(tmp_path)
+    declared = {run["failure_condition"]["declared"] for run in card["runs"].values()}
+    assert len(declared) == 1 and "outside the 90% interval under every" in declared.pop()
+    information = {k for k, run in card["runs"].items() if run["information_only"]}
+    assert information == {"scenario_south_texas_2026-10-29"}
+
+
+def test_every_run_reports_the_registered_comparators_on_the_same_seats(tmp_path: Path) -> None:
+    card = _card(tmp_path)
+    for run in card["runs"].values():
+        assert run["audit"]["registered_comparators_supplied"] is True
+        for entry in run["results"].values():
+            c = entry["comparators"]
+            assert c["naive_persistence"]["n"] == c["state_lean_all_seats"]["n"] == 2
+            assert c["naive_persistence"]["mae"] > 0 and c["state_lean_all_seats"]["mae"] > 0
+            assert c["backtest_reference_house_mae"] == 0.078694
+            assert set(entry["comparators_by_source"]) == {"model"}
+
+
+def test_the_page_shows_every_assumption_the_split_and_the_comparators(tmp_path: Path) -> None:
+    text = card_mod.to_markdown(_card(tmp_path))
+    assert text.startswith("# Interim scorecard")
+    for run in text.split("\n## ")[1:5]:
+        for words in (
+            "own history",
+            "State lean MAE",
+            "uncontested excluded",
+            "95% cov.",
+            "failure condition",
+        ):
+            assert words in run
+        assert run.count("| shrinkage=0.33 | own history |") == 2  # metrics, comparators
+        assert run.count("| House, all |") == run.count("| Senate |") == 5
+
+
+def test_an_uncontested_seat_from_the_reviewed_list_never_adds_to_the_share_error(tmp_path: Path) -> None:
+    frame = _snapshot(True).iloc[:1].assign(state_po="MA", district_num=2, dem_votes=234345, rep_votes=0)
+    card = _card(tmp_path, frame.assign(other_votes=5409))
+    assert card["coverage"]["one_party_seats_to_review"] == []
+    for run in card["runs"].values():
+        for entry in run["results"].values():
+            assert (entry["overall"]["n"], entry["overall"]["n_vote_share"]) == (1, 0)
+            assert entry["uncontested"]["excluded"]["n"] == 0
+    assert "| uncontested alone | 1 | 0 | - |" in card_mod.to_markdown(card)
+
+
+def test_a_one_party_seat_nobody_looked_up_is_named(tmp_path: Path) -> None:
+    frame = _snapshot(True).iloc[:1].assign(rep_votes=0, other_votes=9)
+    card = _card(tmp_path, frame)
+    assert card["coverage"]["one_party_seats_to_review"] == ["state:30|district:cong_01"]
+    assert "**To review:**" in card_mod.to_markdown(card)
+
+
+def test_the_texas_poll_average_waits_for_a_certified_result(tmp_path: Path) -> None:
+    frame = _snapshot(True).iloc[2:].assign(state_po="TX", dem_votes=49, rep_votes=51, other_votes=0)
+    frame["winner_party"] = "REPUBLICAN"
+    polls = _card(tmp_path / "a", frame)["texas_poll_cross_check"]
+    assert polls["absolute_error"]["half_life_21d_all"] == pytest.approx(0.5127035 - 0.49, abs=1e-6)
+    waiting = _card(tmp_path / "b", frame.assign(certified=False))["texas_poll_cross_check"]
+    assert waiting["status"] == "not certified yet" and waiting["absolute_error"] is None
+    assert waiting["actual_dem_share"] is None
+
+
+def test_a_scorecard_is_never_overwritten(tmp_path: Path) -> None:
+    results_2026.write_snapshot(_snapshot(True), observed_on="2026-11-20", directory=tmp_path / "ledger")
+    args = ["--as-of", "2026-11-20", "--ledger-dir", str(tmp_path / "ledger"), "--out-dir", str(tmp_path)]
+    assert card_mod.main(args) == 0
+    before = (tmp_path / "scorecard_asof_2026-11-20.json").read_bytes()
+    with pytest.raises(FileExistsError):
+        card_mod.main(args)
+    assert (tmp_path / "scorecard_asof_2026-11-20.json").read_bytes() == before
+
+
+def test_the_page_shows_texas_apart_for_the_sealed_run_too(tmp_path: Path) -> None:
+    rows = [("TX", 1, 40, 60), ("AL", 1, 40, 60), ("NE", 1, 45, 55)]
+    frame = pd.concat(
+        [
+            _snapshot(True).iloc[:1].assign(state_po=s, district_num=d, dem_votes=dem, rep_votes=rep)
+            for s, d, dem, rep in rows
+        ]
+    )
+    sections = card_mod.to_markdown(_card(tmp_path, frame)).split("\n## ")[1:4]
+    for section in sections:
+        sealed = section.startswith("preregistration")
+        assert section.count("| shrinkage=1 | - of which Texas |") == (2 if sealed else 0)
+        assert section.count("| shrinkage=1 | transferred |") == (0 if sealed else 2)
