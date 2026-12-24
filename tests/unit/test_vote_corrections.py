@@ -210,3 +210,22 @@ def test_the_republican_of_virginia_9_in_2002_was_on_the_ballot(tracked):
         "J KATZEN": False,
         "WRITEIN": True,
     }
+
+
+def test_the_contests_whose_printed_candidates_the_source_calls_write_ins(tracked):
+    """Four contests read as unopposed because of this mark alone."""
+    marks = tracked[tracked["field"].eq("write_in")]
+    assert set(marks["value"]) == {"false"}
+    contests = marks.groupby(["year", "state_po", "office"])["candidate"].apply(list).to_dict()
+    assert contests == {
+        (1998, "PA", "us_house"): ["CHARLES F DOUGHERTY"],
+        (2002, "VA", "us_house"): ["J KATZEN"],
+        (2006, "AZ", "us_house"): ["JASON M BLAIR"],
+        (2020, "DC", "president"): [
+            "BIDEN, JOSEPH R. JR",
+            "HAWKINS, HOWIE",
+            "JORGENSEN, JO",
+            "LA RIVA, GLORIA ESTELLA",
+            "TRUMP, DONALD J.",
+        ],
+    }
