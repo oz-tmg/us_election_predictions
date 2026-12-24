@@ -11,7 +11,7 @@ Election data is full of cases where a correct-looking figure means something el
 - **Hidden votes are not zero.** Nevada and other states hide or join counts where very few people voted. In 2026 Nevada hides Lincoln County's votes in U.S. House District 2 and leaves them out of the district total.
 - **Totals can include blank ballots.** In 725 past races the history counts blank and spoiled ballots as votes, so totals and winners' shares are off. The two-party share is right.
 - **Ranked choice gives two results.** Alaska and Maine have first choices and a last round. Do not mix them.
-- **The easiest file can be the old one.** Nevada's 2026 figures are the unofficial count of November 4, and Alabama's first file was replaced by the certified canvass.
+- **The easiest file can be the old one.** Alabama's first 2026 file was up to 1,789 votes off, and a Nevada page of November 4 was 11 percent short. Both were replaced by the certified documents.
 - **The same district number can mean another area.** Nine states voted on another House map in 2026 than in 2024.
 
 Whoever finds a new case adds it to that page on the same day.

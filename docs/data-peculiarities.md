@@ -48,25 +48,24 @@ and not filled in** ([checklist][checklist], [dataset registry][registry]).
   but less than 10", "as required by Nevada Law". The law is not named. In the files of 2020 to 2024 the whole
   contest is then hidden, never one candidate alone.
 - *Our reading:* the rules found do not order this hiding, and none speaks of a county's part of a district,
-  which is what the 2026 results page hides. A [news site][ban] says that the law allows it for "ten or fewer
+  which is what the state's 2026 results hide. A [news site][ban] says that the law allows it for "ten or fewer
   voters inside an area", without naming the law. "Nevada law hides county results under 10 votes" is therefore
   not a safe sentence.
 
 <a id="nv-lincoln"></a>**Nevada: Lincoln County in U.S. House District 2** (2026). Only a tiny corner of the
-county is in District 2. There a results page of the Secretary of State (an [early count](#old-files)) prints
+county is in District 2. There the state's official abstract of votes, the certified document, prints
 "Data Hidden *" for all three candidates, with the note "Insufficient Turnout, Data Hidden to Protect Voter
-Privacy". Above the table it says "Totals and percentages exclude hidden county votes".
+Privacy". Above the table it says "Totals and percentages exclude hidden county votes". The state's results page
+of November 4 did the same.
 
 - *Effect:* the district total leaves these votes out, and the counties cannot all be checked. If the practice
   for precincts applies here (our reading), at most 9 votes are missing. That moves the two-party share by less
-  than 0.002 points and cannot change the winner. The later [published total][wp-nv] (324,866 votes, a lead of
-  20,437) leaves Lincoln out too.
-- *Not uniform:* the same page shows other county parts with fewer than ten votes.
+  than 0.002 points and cannot change the winner. The certified total (324,866 votes, a lead of 20,437) is
+  therefore not every vote that was cast.
+- *Not uniform:* the same documents show other county parts with fewer than ten votes.
 - *What the project does:* handled in code. The [Nevada reader][nv] accepts a hidden county only for the two
-  small county parts it knows, leaves the votes out and names the county in a warning. On December 23 this page
-  was admitted to the ledger as a recorded exception, as an unofficial count that is not scored
-  ([check][nv-check]; [runbook][runbook], "Work of December 23"). Better sources are the counties' own result
-  files and the state's official abstract of votes. Whether the abstract holds these votes is not known.
+  small county parts it knows, leaves the votes out and names the county in a warning ([check][nv-check];
+  [runbook][runbook], "Work of December 23"). Do not look for the missing number.
 
 <a id="nv-2024"></a>**Nevada: the same corner in 2024.** The official 2024 page printed 0 there for every
 candidate, without a mark, although votes were cast. They are inside the district total, which is higher than
@@ -258,12 +257,12 @@ of them in North Carolina in 2018. Watch for it: the study of past poll errors l
 <a id="old-files"></a>**The easiest file can be the old one** (Alabama, Nevada, North Carolina, South Dakota).
 Alabama's download stopped on November 4. The canvass of November 23 differs in all eight contests, by up to
 1,789 votes for one candidate, and some county figures are lower, not higher. Nevada's older results page is the
-unofficial count of November 4, 119,979 votes (11 percent) short of the final count. North Carolina's precinct
+unofficial count of November 4, 119,979 votes (11 percent) short of the certified abstract. North Carolina's precinct
 file differs from the certified document in 9 of 15 contests, and South Dakota's 2024 page was never brought up
 to the canvass. No winner changed. But an early count is not a fair sample of the rest: Nevada's two-party shares
 moved by up to 0.55 points. Handled in code for Alabama and North Carolina, which are now read only from the
-certified document; the daily records up to December 23 still hold Alabama's old figures. Nevada is a recorded
-exception ([check][nv-check], [runbook][runbook]).
+certified document; the daily records up to December 23 still hold Alabama's old figures. Nevada's old page was
+replaced by the abstract before it entered a daily record ([check][nv-check], [runbook][runbook]).
 
 <a id="ms-pike"></a>**A report made before a county's correction** (Mississippi). The "official" 2024 report
 misses the corrected sheet that Pike County signed on December 3, 2024: 1,232 and 1,486 votes for Senate and
@@ -466,8 +465,7 @@ By name, so that each can become a task. The first six change numbers that the m
 16. [Old figures in the project's own texts](#old-texts).
 
 Not settled, so not to be stated as fact: which law Nevada means when it hides a whole contest, and which rule
-covers a county's part of a district there; whether Nevada's official abstract holds the hidden votes; why Maine
-2 has so many exhausted ballots in 2022; what caused the voter figures of the two Michigan counties.
+covers a county's part of a district there; why Maine 2 has so many exhausted ballots in 2022; what caused the voter figures of the two Michigan counties.
 
 [runbook]: results-2026-runbook.md
 [confirm]: results-2026-runbook.md#operator-confirmation-of-certification-rows-2026-12-22
@@ -500,7 +498,6 @@ covers a county's part of a district there; whether Nevada's official abstract h
 [nac358]: https://www.law.cornell.edu/regulations/nevada/NAC-293-358
 [nrs]: https://www.leg.state.nv.us/nrs/nrs-293.html
 [ban]: https://ballot-access.org/2026/11/15/nevada-secretary-of-state-withholds-election-returns-for-u-s-house-2nd-district-that-is-inside-lincoln-county/
-[wp-nv]: https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nevada
 [nm-paper]: https://arxiv.org/html/2308.04100v3
 [swdb]: https://www.statewidedatabase.org/d20/g24.html
 [ksa]: https://ksrevisor.gov/statutes/chapters/ch25/025_027_0001.html

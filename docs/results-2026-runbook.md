@@ -185,8 +185,7 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
     Alabama is read from the certified canvass of November 23 by a reviewed transcription
     bound to the PDF; a changed PDF is refused until it is reviewed again.
   - `operator_exception` (since December 23): the operator accepted the state although it fails
-    the rule above (MS), or although its only document is not the final count (NV). Its report
-    must name the date, the rule that was not met, the reason, the limits and what was compared
+    the rule above (MS). Its report must name the date, the rule that was not met, the reason, the limits and what was compared
     instead. It is not a passed test, and not a certification.
   - As of December 23 the ledger can take all 50 states and 470 seats. The status table
     below is the position of November 13; see "Work of December 23" for the present one.
@@ -516,7 +515,7 @@ On December 22 the operator asked for the missing files to be collected over a U
 States VPN connection. The project's client asked each official address once, stated what it
 is, and stopped at every refusal. The operator then saved the refused files in a browser on
 December 23. Sixteen more states now have a 2026 file in the inbox and a reader with a recorded
-check. Two of them, Mississippi and Nevada, are recorded exceptions. The next daily capture can
+check. One of them, Mississippi, is a recorded exception. The next daily capture can
 hold all 470 seats (307 before). **None of the sixteen is attested certified.**
 
 | State | Seats | 2024 test (`reports/extraction_rehearsal_2026-12-23/`) | 2026 file compared with a second document |
@@ -529,7 +528,7 @@ hold all 470 seats (307 before). **None of the sixteen is attested certified.**
 | MI | 14 | 14 of 14 exact | in part: eight county reports, 127 of 133 figures |
 | MS | 5 | **not passed**: 3 of 5 exact; an exception the operator accepted, see below | no |
 | NH | 3 | 2 of 2 House seats exact; the Senate table on the 2022 file, exact | no |
-| NV | 4 | 5 of 5 exact, but the 2026 page is the **unofficial count of November 4**; an exception the operator accepted, see below | final county documents and published figures: 4 of 4 winners, 0 of 4 vote totals |
+| NV | 4 | 5 of 5 exact, but on the other layout (results page) | official abstract against the final documents of 12 counties, 54 of 54 figures (`parser_cross_checked_2026`) |
 | NY | 26 | 26 House seats exact, Senate within tolerance | no |
 | OH | 16 | 16 of 16 exact | certified canvass of December 6, 16 of 16 |
 | OK | 6 | 4 of 4 exact; District 3 was unopposed and not on the ballot | no |
@@ -541,8 +540,7 @@ hold all 470 seats (307 before). **None of the sixteen is attested certified.**
 The same run repeated the 2024 test for the 27 other states with a 2024 file on hand,
 because most readers were tightened that day. With New Hampshire and Nevada, all 41 pass.
 
-No state is left outside the ledger. Nevada's four seats hold an early count and need a better
-document, see below.
+No state is left outside the ledger.
 
 **Cross-endorsement lines in the certified history.** Connecticut and New York let one
 candidate appear on several party lines. The academic source behind the certified history
@@ -729,36 +727,40 @@ file, which also gives the certified result exactly.
 - The files for Governor and President, and the 2022 ones, are kept for later in
   `data/raw/source=state_past_results/`, outside the inbox and outside git.
 
-**Nevada** (`state_layouts/nv.py`), an exception. The state shows its final results on a site that
-has no download and refuses the project's client. The operator's file is a browser print of an
-older page of the Secretary of State. It says "Unofficial results" and "Prepared Nov 4, 2026", the
-day after the election. The operator asked for it to be compared with the results as now known,
-and accepted if the final results do not change.
+**Nevada** (`state_layouts/nv.py`). The operator handed over the state's official abstract of votes on
+December 23 ("2026 Official General Election Returns", PDF, 37 sheets), saved in a browser because
+the site refuses the project's client. It is the certified document: the cover says that the Justices
+of the Supreme Court canvassed the votes on November 24.
 
-| District | Winner, page and final count | Votes on the page | Final count | Two-party share of the Democrat |
-|---|---|---|---|---|
-| 1 | Titus (D) | 215,390 | 239,488 | 60.82, final 61.21 |
-| 2 | Benitez-Thompson (D) | 283,775 | 324,866 | 53.53, final 53.33 |
-| 3 | Lee (D) | 248,325 | 272,539 | 60.51, final 61.06 |
-| 4 | Horsford (D) | 223,099 | 253,675 | 61.64, final 61.66 |
+| District | Winner | Votes in the abstract | Checked with final county documents |
+|---|---|---|---|
+| 1 | Titus (D) | 239,488 | all of them (Clark) |
+| 2 | Benitez-Thompson (D) | 324,866 | 296,207, from 9 of 13 counties |
+| 3 | Lee (D) | 272,539 | all of them (Clark) |
+| 4 | Horsford (D) | 253,675 | 250,028, from 5 of 7 counties |
 
-- **No winner changed, but the votes did.** The page lacks 119,979 votes, 11 percent of the final
-  count. In Elko County it has less than half. The condition was read as "the winners stay the
-  same", and the operator was told so.
-- The final count of Districts 1 and 3 is Clark County's page "Official Results" of November 13. For
-  Districts 2 and 4 it is the published total; final documents of nine of 13 and five of seven
-  counties agree with it, and with the page they are enough to prove both winners.
-- **Do not use these votes as final and do not attest Nevada from this file.** It is labelled
-  unofficial, so the capture does not certify it and the scorecards do not count it.
-- The page hides the votes of Lincoln County in District 2 to protect voters' privacy, and leaves
-  them out of the totals. The published final total does the same. What is known of the rule is in
-  [Data peculiarities](data-peculiarities.md#nv-rule).
-- What would replace it: the state's "Official Abstract of Votes" of November 24, cited at
-  `https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000` (not seen, and not
-  known to list the House), or prints of the four House pages of `silverstateelection.nv.gov`.
-  Both have to come from a browser. The prints need an addition to the reader.
-- Neither year's page prints parties. Those of 2026 are in `data/reference/NV_2026_house_candidates.csv`
-  with a county document and the campaign-finance record for each candidate.
+- All 54 figures that a county gives for a candidate in its own final document are the same in the
+  abstract. The county figures had been written down before the abstract was on hand. For Carson City,
+  Lander, Pershing, Lincoln and Mineral no document with figures by candidate was found.
+- The status is `parser_cross_checked_2026`. The reader's other layout, a browser's print of the
+  state's results page, gives certified 2024 exactly (5 of 5). The abstract is another layout, and
+  that of 2024 is not on file.
+- **Lincoln County stays hidden.** The abstract hides the county's votes in District 2 to protect
+  voters' privacy, and leaves them out of the totals. The certified total of the district is therefore
+  a few votes short. What is known of the rule is in [Data peculiarities](data-peculiarities.md#nv-rule).
+- *To attest Nevada:* the abstract would be the document to cite. Two of its sheets are scans, which
+  the reader cannot see. Read by eye, they are the signed certificate of the Secretary of State and that of the
+  Justices as the State Board of Canvassers, dated November 24, 2026, with six signatures over seven
+  names. The file came without the browser's record of its address. The address on record is
+  `https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000`; open it in a browser
+  and compare before citing it. Nobody has attested Nevada yet.
+- The abstract prints the parties. They agree with `data/reference/NV_2026_house_candidates.csv`, which
+  gives a county document and the campaign-finance record for each candidate.
+- *Earlier on the same day* only an older page of the state was on hand: "Unofficial results",
+  prepared on November 4 and 119,979 votes (11 percent) short, with the same four winners. The
+  operator accepted it as an exception. The abstract replaced it before any daily record was made, and
+  the page is kept outside the inbox, in `data/raw/source=state_past_results/`. The reader still
+  reads that layout.
 - The details are in `reports/extraction_cross_check_2026-12-23/NV.json`.
 
 **One request that should not have been made.** The Kentucky results host
@@ -2619,7 +2621,7 @@ its own 2024 official release and reconciled race by race with certified 2024 re
 | ME | not run | **blocked** (CloudFront) | Manual town-level Excel; CD2 RCV rounds separately. |
 
 *Update, December 23:* OH, TN, AK and ME now pass the 2024 test from files saved in a browser
-or fetched over a United States connection. Nevada's is an early count, kept as an exception.
+or fetched over a United States connection.
 
 What this does and does not settle: four states now have a parser proven against a past
 certified result, so their certified 2026 releases can be parsed rather than retyped. The
