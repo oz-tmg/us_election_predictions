@@ -78,7 +78,7 @@ publishing.
 
 Their numbers and figures 1 to 5 come from `reports/p1_results.json` as it stood on October 1, 2026 (commit `5645a78`),
 for example 7.87 points for the House model's error on past elections. The file has been rebuilt since then, last on
-December 24, 2026, after fifteen [corrections of the history](../reports/history_corrections_2026-12-24.md); the same
+December 24, 2026, after sixteen [corrections of the history](../reports/history_corrections_2026-12-24.md); the same
 error is now 7.48. The posts stay as they were published. Do not run the figure script for them on the present file: the
 pictures would no longer match the text. To make them again, check out that commit.
 

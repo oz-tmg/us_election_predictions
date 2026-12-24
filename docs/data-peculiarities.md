@@ -16,7 +16,7 @@ smallest area with a count of its own.
 and the reason is written down. *Known, not handled*: numbers are still affected or at risk; [listed at the
 end](#open). *Watch for it*: the project is not affected, but a reader can be misled.
 
-Errors of the history were corrected on December 24, 2026, in fifteen steps. The [report][history-report] shows
+Errors of the history were corrected on December 24, 2026, in sixteen steps. The [report][history-report] shows
 what each step changed, before and after. The sealed forecast was made before and stays as it is.
 
 ## The Ones That Change a Number
@@ -212,9 +212,11 @@ Arizona counties give "Ballots Cast" as zero. Handled in code: these fields are 
   in code since December 24, 2026: a [table with evidence][vote-corrections] gives the printed numbers. A search
   for equal numbers in two contests found 20 pairs above 1,000 votes; this is the only one that is proven wrong.
 - *Wyoming's Senate contest of 1978:* the MIT file gives Raymond Whitaker (D) 82,908 votes and Alan Simpson (R)
-  50,456, and the Clerk's book prints the same. But Simpson held the seat afterwards. So the two numbers look
-  exchanged in the book itself. The history names the wrong winner for 1978, and in 1984 the seat reads as open
-  although Simpson ran. Known, not handled: a second official document is needed.
+  50,456, and the Clerk's book prints the same. The two numbers are exchanged in the book itself. The Congressional
+  Directory of 1979 ([printed pages 197 and 383][directory79]) gives the Democrat 50,456 and the Republican 82,908 and
+  says that Simpson was elected; the Statistical Abstract of 1979 ([printed page 502][abstract79]) has the same
+  numbers. The history named the wrong winner, and in 1984 the seat read as open although Simpson ran. Handled in code
+  since December 24, 2026, by the same [table][vote-corrections].
 - *New York 7 in 2012:* every row is about 2 percent lower than in the book of the Federal Election Commission
   (the winner has 132,456 votes against 134,802). Known, not handled. No Republican ran there, so the two-party
   share is 1 either way.
@@ -497,7 +499,7 @@ measured advantage of sitting members. Handled in code since then, in three step
 
 - *The written rule* ([`same_person.py`][same-person]): a middle initial, a suffix, a nickname in quotes and
   punctuation do not matter. This finds the member in 392 races.
-- *A table of cases that were looked up* ([decisions][sitting-decisions]), 483 lines. In 372 races the first name, an initial or
+- *A table of cases that were looked up* ([decisions][sitting-decisions]), 484 lines. In 373 races the first name, an initial or
   a suffix differs (BOB and ROBERT), and in 73 the surname is misspelled, damaged or changed (PERCY and PEREY). They are decided by the number that
   the Federal Election Commission gives each candidate; one of 1978 (Dan Quayle) by the page of the House
   historian. In 37 races the candidate with the same surname is somebody else: a son, a widow, another relative or
@@ -515,19 +517,20 @@ Wellstone died on October 25, 2002, and Walter F. Mondale became the nominee of 
 book][fec02], PDF page 24). The returns still hold 11,381 votes for Wellstone, so the history counted him as a
 sitting member who ran and lost. Handled in code since December 24, 2026: the table of decisions marks him
 `not_running`, and the seat reads as open. His votes still count for his party. The names alone do not show such a
-case. In 7,809 seats, his included, a member was said to run; a comparison with a public list of terms found no
-second one, but that list does not know every resignation ([Mario Biaggi](#party-changers)).
+case. In 7,809 seats a member is said to run; a comparison with a public list of terms finds no second one, but that
+list does not know every resignation ([Mario Biaggi](#party-changers)).
 
 <a id="party-changers"></a>**Members who changed party** (12 contests, 1984 to 2020). Rodney Alexander won
 Louisiana 5 as a Democrat in 2002 and ran as a Republican in 2004. The history counted him as a sitting Democrat,
 so the model's advantage went to the wrong side. Handled in code since December 24, 2026: a member who runs for
 the other large party counts for the party on today's ballot; the column `last_win_party` keeps the old one. A
 member who runs as an independent keeps the party of the last win. By this rule Mario Biaggi (New York 19 in 1988)
-counts as a sitting Republican, although he had resigned from the House before the election. The resignation was
-not checked in a document.
+counts as a sitting Republican, although he had resigned from the House on August 5, 1988, before the election
+([Congressional Record, printed page 21026][record88]). He did stand, and the rule asks only whether the last winner
+runs. Known, not handled: a decision for the owner.
 
 <a id="open-means"></a>**"Open" means that the last regular winner does not run** (House and Senate history). In
-161 of the 1,128 open seats another person already held the seat, by a special election or an appointment, and
+161 of the 1,127 open seats another person already held the seat, by a special election or an appointment, and
 ran. The table does not count them as sitting members. That is its definition, not an error. What it does to the
 measured advantage of sitting members was not tested. Known, not handled: a decision for the owner.
 
@@ -592,25 +595,24 @@ elections][transcribe] gives an average of +18.8 points and an old account of Ge
 <a id="open"></a>
 ## Known and Not Handled
 
-By name, so that each can become a task. The first six change numbers that the models or readers use.
+By name, so that each can become a task. The first five change numbers that the models or readers use.
 
 1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
-2. [Wyoming's Senate contest of 1978](#wrong-rows) names the wrong winner, and 1984 reads as open.
-3. [Contests with only one of the large parties](#one-party), in the House model and the averages.
-4. [Members who came by a special election or an appointment](#open-means) read as open seats, in 161 races.
-5. [Older new maps are not in the register](#old-lines).
-6. [Maine 2 in 2018](#me02-2018) is set aside, although the certified count is known.
-7. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
-8. [The table of governor and county votes holds more than votes](#governor-more), and has to be [built
-   again](#governor-table).
-9. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
-10. [Independents in the place of a large party](#independents), in the history.
-11. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
-12. [Georgia's write-ins may be missing](#georgia).
-13. [The same money under two candidate numbers](#fec-double), and [wrong numbers](#crosswalk) in the project's table.
-14. [For most seats nobody checked whether the member runs again](#unknown-running).
-15. [Census survey figures](#acs) without margins of error.
-16. [Old figures in the project's own texts](#old-texts).
+2. [Contests with only one of the large parties](#one-party), in the House model and the averages.
+3. [Members who came by a special election or an appointment](#open-means) read as open seats, in 161 races. One who
+   had [resigned](#party-changers) counts as sitting (Mario Biaggi, 1988).
+4. [Older new maps are not in the register](#old-lines).
+5. [Maine 2 in 2018](#me02-2018) is set aside, although the certified count is known.
+6. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
+7. [The table of governor and county votes holds more than votes](#governor-more).
+8. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
+9. [Independents in the place of a large party](#independents), in the history.
+10. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
+11. [Georgia's write-ins may be missing](#georgia).
+12. [The same money under two candidate numbers](#fec-double), and [wrong numbers](#crosswalk) in the project's table.
+13. [For most seats nobody checked whether the member runs again](#unknown-running).
+14. [Census survey figures](#acs) without margins of error.
+15. [Old figures in the project's own texts](#old-texts).
 
 Not settled, so not to be stated as fact: which law Nevada means when it hides a whole contest, and which rule
 covers a county's part of a district there; whether 27,852 blank ballots are right for both New York 18 and 21 in
@@ -635,6 +637,9 @@ covers a county's part of a district there; whether 27,852 blank ballots are rig
 [label-corrections]: ../data/reference/party_label_corrections.csv
 [vote-corrections]: ../data/reference/vote_corrections.csv
 [sitting-decisions]: ../data/reference/sitting_member_decisions.csv
+[directory79]: https://www.govinfo.gov/content/pkg/CDIR-1979-03-23/pdf/CDIR-1979-03-23.pdf
+[abstract79]: https://www2.census.gov/library/publications/1979/compendia/statab/100ed/1979-08.pdf
+[record88]: https://www.govinfo.gov/content/pkg/GPO-CRECB-1988-pt15/pdf/GPO-CRECB-1988-pt15-1-2.pdf
 [fec02]: https://www.fec.gov/documents/1557/federalelections02.pdf
 [one-name-list]: ../reports/history_corrections_2026-12-24_one_name_races.csv
 [me22]: https://lldc.mainelegislature.org/Open/Elections/Returns/2022/20221108/elec_20221108v.pdf

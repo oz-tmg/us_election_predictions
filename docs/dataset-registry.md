@@ -310,9 +310,9 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   `reports/history_corrections_2026-12-24_one_name_races.csv` ([data
 >   peculiarities](data-peculiarities.md#one-name)).
 > - **Wrong vote figures and write-in marks are corrected from official documents** (since
->   2026-12-24): `data/reference/vote_corrections.csv`, 16 lines for six contests (California
->   36 in 1992, Pennsylvania 3 in 1998, Virginia 9 in 2002, Arizona 6 in 2006, President in the
->   District of Columbia in 2020, Maine 2 in 2022), read by `data/vote_corrections.py`. Each
+>   2026-12-24): `data/reference/vote_corrections.csv`, 18 lines for seven contests (Senate
+>   in Wyoming in 1978, California 36 in 1992, Pennsylvania 3 in 1998, Virginia 9 in 2002,
+>   Arizona 6 in 2006, President in the District of Columbia in 2020, Maine 2 in 2022), read by `data/vote_corrections.py`. Each
 >   line holds the value of the source, the printed value, document, page and checksum. The
 >   build stops if the source no longer holds the old value ([data
 >   peculiarities](data-peculiarities.md#wrong-rows)).
@@ -330,8 +330,8 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   git and no address is copied. A strong candidate without a party who is not listed stops
 >   the build ([data peculiarities](data-peculiarities.md#labels)).
 > - **Sitting members are found under another name** (since 2026-12-24) by the written rule in
->   `features/same_person.py` and by `data/reference/sitting_member_decisions.csv`, 483 cases
->   that were looked up: 445 the same person, 37 another one, and one member who had died before
+>   `features/same_person.py` and by `data/reference/sitting_member_decisions.csv`, 484 cases
+>   that were looked up: 446 the same person, 37 another one, and one member who had died before
 >   the election (Paul Wellstone, 2002). The evidence is the candidate number in the stored
 >   files of the Federal Election Commission (`source=fec_api`); one case of 1978 rests on a
 >   page of the House historian, and that of 2002 on the books of the commission and of the
@@ -591,7 +591,7 @@ this project can make, and CLAUDE.md §5 forbids presenting anything as certifie
    One race of 12,392 is already excluded and the exclusion is now explained rather than
    merely labelled. Costs nothing and asserts nothing. *Recommended as the default.*
 2. **Carry a registered override.** Since December 24, 2026 the place for it exists:
-   `data/reference/vote_corrections.csv` corrects six other contests in this way, with the source's
+   `data/reference/vote_corrections.csv` corrects seven other contests in this way, with the source's
    value, the printed value, document, page and checksum, and is reversible by deleting the lines.
    Two lines would make this race usable.
 3. Ask MEDSL to correct the row upstream. Right in the long run, useless on this timescale.

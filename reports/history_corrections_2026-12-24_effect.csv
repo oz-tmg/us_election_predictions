@@ -4115,6 +4115,65 @@ correction,section,office_or_model,item,measure,before,after,change
 15 a member who had died before the election,sitting_member,us_senate,all races,incumbent_running_rate,0.756868,0.755495,-0.001374
 15 a member who had died before the election,sitting_member,us_senate,all races,open_seat_rate,0.243132,0.244505,0.001374
 15 a member who had died before the election,sitting_member,us_senate,all races,incumbent_win_rate,0.894737,0.896364,0.001627
+16 two exchanged numbers in Wyoming 1978,race,us_senate,1978_us_senate_wy_gen,winner,RAYMOND B. WHITAKER,ALAN KOOI SIMPSON,
+16 two exchanged numbers in Wyoming 1978,race,us_senate,1978_us_senate_wy_gen,winner_party,DEMOCRAT,REPUBLICAN,
+16 two exchanged numbers in Wyoming 1978,race,us_senate,1978_us_senate_wy_gen,runner_up,ALAN KOOI SIMPSON,RAYMOND B. WHITAKER,
+16 two exchanged numbers in Wyoming 1978,race,us_senate,1978_us_senate_wy_gen,runner_up_party,REPUBLICAN,DEMOCRAT,
+16 two exchanged numbers in Wyoming 1978,race,us_senate,1978_us_senate_wy_gen,two_party_dem_share,0.621667,0.378333,-0.243334
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_name,RAYMOND B. WHITAKER,ALAN KOOI SIMPSON,
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_party,DEMOCRAT,REPUBLICAN,
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_running,False,True,
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,1984_us_senate_wy_gen,open_seat,True,False,
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_won,False,True,
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,mae_vote_share,0.080431,0.080163,-0.000268
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,rmse_vote_share,0.118849,0.118488,-0.000361
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,winner_accuracy,0.822093,0.823256,0.001163
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,coverage_90,0.924419,0.926744,0.002326
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,brier,0.131813,0.131068,-0.000744
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,log_score,0.415644,0.413701,-0.001943
+16 two exchanged numbers in Wyoming 1978,loco,senate,all races,naive_persistence_mae,0.101032,0.100803,-0.000229
+16 two exchanged numbers in Wyoming 1978,loco,senate,races in both,mae_vote_share,0.080431,0.080163,-0.000268
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,mae_vote_share,0.080272,0.080053,-0.000219
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,rmse_vote_share,0.118457,0.118142,-0.000316
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,winner_accuracy,0.824419,0.825581,0.001163
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,coverage_95,0.944186,0.945349,0.001163
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,brier,0.130002,0.129213,-0.000789
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,log_score,0.411299,0.409206,-0.002092
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,all races,naive_persistence_mae,0.101032,0.100803,-0.000229
+16 two exchanged numbers in Wyoming 1978,loco,senate_v1_open_seat_holder,races in both,mae_vote_share,0.080272,0.080053,-0.000219
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,mae_vote_share,0.062551,0.062679,0.000128
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,rmse_vote_share,0.079796,0.079854,0.000059
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,coverage_90,0.937031,0.935532,-0.001499
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,coverage_95,0.974513,0.971514,-0.002999
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,brier,0.114124,0.11391,-0.000214
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,log_score,0.361555,0.360721,-0.000835
+16 two exchanged numbers in Wyoming 1978,chronological,senate,all races,open_seat_mae,0.058843,0.058911,0.000068
+16 two exchanged numbers in Wyoming 1978,chronological,senate,races in both,mae_vote_share,0.062551,0.062679,0.000128
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,mae_vote_share,0.062247,0.06213,-0.000118
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,rmse_vote_share,0.079875,0.079716,-0.000158
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,coverage_90,0.937031,0.935532,-0.001499
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,coverage_95,0.970015,0.968516,-0.001499
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,brier,0.112238,0.111371,-0.000868
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,log_score,0.356912,0.354616,-0.002297
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,all races,open_seat_mae,0.057045,0.056358,-0.000687
+16 two exchanged numbers in Wyoming 1978,chronological,senate_v1_open_seat_holder,races in both,mae_vote_share,0.062247,0.06213,-0.000118
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,intercept,0.511541,0.511609,0.000068
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,state_pres_lean,0.585662,0.586653,0.000992
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,incumbent_dem,0.10017,0.100012,-0.000158
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,incumbent_rep,-0.104233,-0.104707,-0.000474
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,midterm_penalty,0.015586,0.0162,0.000613
+16 two exchanged numbers in Wyoming 1978,coefficient,senate,,resid_sigma,0.117368,0.117025,-0.000343
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,intercept,0.529809,0.5282,-0.001609
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,state_pres_lean,0.553397,0.553399,0.000001
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,incumbent_dem,0.082214,0.083754,0.001541
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,incumbent_rep,-0.124681,-0.123546,0.001135
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,midterm_penalty,0.016562,0.01711,0.000547
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,open_dem_held,-0.01135,-0.007007,0.004342
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,open_rep_held,-0.056194,-0.054522,0.001672
+16 two exchanged numbers in Wyoming 1978,coefficient,senate_v1_open_seat_holder,,resid_sigma,0.116656,0.116333,-0.000323
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,all races,incumbent_running_rate,0.755495,0.756868,0.001374
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,all races,open_seat_rate,0.244505,0.243132,-0.001374
+16 two exchanged numbers in Wyoming 1978,sitting_member,us_senate,all races,incumbent_win_rate,0.896364,0.896552,0.000188
 all corrections together,race,us_house,1978_us_house_ma_01_gen,uncontested_flag,False,True,
 all corrections together,race,us_house,1978_us_house_ma_04_gen,uncontested_flag,False,True,
 all corrections together,race,us_house,1978_us_house_ma_12_gen,uncontested_flag,False,True,
@@ -4228,13 +4287,16 @@ all corrections together,race,us_house,2024_us_house_ma_04_gen,uncontested_flag,
 all corrections together,race,us_house,2024_us_house_ma_05_gen,uncontested_flag,False,True,
 all corrections together,race,us_house,2024_us_house_ma_06_gen,uncontested_flag,False,True,
 all corrections together,race,us_house,2024_us_house_ma_07_gen,uncontested_flag,False,True,
+all corrections together,race,us_senate,1978_us_senate_wy_gen,winner,RAYMOND B. WHITAKER,ALAN KOOI SIMPSON,
 all corrections together,race,us_house,2022_us_house_me_02_gen,winner,EXHAUSTED BALLOT,JARED F GOLDEN,
+all corrections together,race,us_senate,1978_us_senate_wy_gen,winner_party,DEMOCRAT,REPUBLICAN,
 all corrections together,race,us_senate,2010_us_senate_ak_gen,winner_party,OTHER,REPUBLICAN,
 all corrections together,race,us_senate,2020_us_senate_wy_gen,winner_party,OTHER,REPUBLICAN,
 all corrections together,race,us_house,2022_us_house_me_02_gen,winner_party,OTHER,DEMOCRAT,
 all corrections together,race,us_senate,2022_us_senate_ak_gen,winner_party,OTHER,REPUBLICAN,
 all corrections together,race,us_senate,2022_us_senate_il_gen,winner_party,OTHER,DEMOCRAT,
 all corrections together,race,us_senate,2022_us_senate_md_gen,winner_party,OTHER,DEMOCRAT,
+all corrections together,race,us_senate,1978_us_senate_wy_gen,runner_up,ALAN KOOI SIMPSON,RAYMOND B. WHITAKER,
 all corrections together,race,us_house,2014_us_house_ma_01_gen,runner_up,BLANK VOTE,OTHER,
 all corrections together,race,us_house,2014_us_house_ma_02_gen,runner_up,BLANK VOTE,OTHER,
 all corrections together,race,us_house,2014_us_house_ma_04_gen,runner_up,BLANK VOTE,OTHER,
@@ -4263,6 +4325,7 @@ all corrections together,race,us_house,2024_us_house_ma_04_gen,runner_up,BLANKS,
 all corrections together,race,us_house,2024_us_house_ma_05_gen,runner_up,BLANKS,ALL OTHERS,
 all corrections together,race,us_house,2024_us_house_ma_06_gen,runner_up,BLANKS,ALL OTHERS,
 all corrections together,race,us_house,2024_us_house_ma_07_gen,runner_up,BLANKS,ALL OTHERS,
+all corrections together,race,us_senate,1978_us_senate_wy_gen,runner_up_party,REPUBLICAN,DEMOCRAT,
 all corrections together,race,us_house,1998_us_house_in_03_gen,runner_up_party,OTHER,REPUBLICAN,
 all corrections together,race,us_senate,2000_us_senate_ga_gen_special,runner_up_party,OTHER,REPUBLICAN,
 all corrections together,race,us_house,2002_us_house_va_09_gen,runner_up_party,OTHER,REPUBLICAN,
@@ -4273,6 +4336,7 @@ all corrections together,race,us_house,2016_us_house_ny_15_gen,runner_up_party,O
 all corrections together,race,us_senate,2020_us_senate_wy_gen,runner_up_party,OTHER,DEMOCRAT,
 all corrections together,race,us_house,2022_us_house_me_02_gen,runner_up_party,DEMOCRAT,REPUBLICAN,
 all corrections together,race,us_senate,2022_us_senate_ak_gen,runner_up_party,OTHER,REPUBLICAN,
+all corrections together,race,us_senate,1978_us_senate_wy_gen,two_party_dem_share,0.621667,0.378333,-0.243334
 all corrections together,race,us_house,1998_us_house_in_03_gen,two_party_dem_share,1,0.580952,-0.419048
 all corrections together,race,us_senate,2000_us_senate_ga_gen_special,two_party_dem_share,1,0.605572,-0.394428
 all corrections together,race,us_house,2002_us_house_va_09_gen,two_party_dem_share,1,0.657735,-0.342265
@@ -7296,6 +7360,8 @@ all corrections together,sitting_member,us_house,2024_us_house_ri_02_gen,incumbe
 all corrections together,sitting_member,us_house,2024_us_house_tn_05_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_house,2024_us_house_va_02_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_house,2024_us_house_wy_00_gen,incumbent_won,False,True,
+all corrections together,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_name,RAYMOND B. WHITAKER,ALAN KOOI SIMPSON,
+all corrections together,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_party,DEMOCRAT,REPUBLICAN,
 all corrections together,sitting_member,us_senate,1998_us_senate_al_gen,incumbent_party,DEMOCRAT,REPUBLICAN,
 all corrections together,sitting_member,us_senate,1998_us_senate_co_gen,incumbent_party,DEMOCRAT,REPUBLICAN,
 all corrections together,sitting_member,us_senate,2016_us_senate_ak_gen,incumbent_party,OTHER,REPUBLICAN,
@@ -7314,6 +7380,7 @@ all corrections together,sitting_member,us_senate,1984_us_senate_ok_gen,incumben
 all corrections together,sitting_member,us_senate,1984_us_senate_or_gen,incumbent_running,False,True,
 all corrections together,sitting_member,us_senate,1984_us_senate_ri_gen,incumbent_running,False,True,
 all corrections together,sitting_member,us_senate,1984_us_senate_va_gen,incumbent_running,False,True,
+all corrections together,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_running,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_nh_gen,incumbent_running,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_ut_gen,incumbent_running,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_vt_gen,incumbent_running,False,True,
@@ -7402,6 +7469,7 @@ all corrections together,sitting_member,us_senate,1984_us_senate_ok_gen,open_sea
 all corrections together,sitting_member,us_senate,1984_us_senate_or_gen,open_seat,True,False,
 all corrections together,sitting_member,us_senate,1984_us_senate_ri_gen,open_seat,True,False,
 all corrections together,sitting_member,us_senate,1984_us_senate_va_gen,open_seat,True,False,
+all corrections together,sitting_member,us_senate,1984_us_senate_wy_gen,open_seat,True,False,
 all corrections together,sitting_member,us_senate,1986_us_senate_nh_gen,open_seat,True,False,
 all corrections together,sitting_member,us_senate,1986_us_senate_ut_gen,open_seat,True,False,
 all corrections together,sitting_member,us_senate,1986_us_senate_vt_gen,open_seat,True,False,
@@ -7486,6 +7554,7 @@ all corrections together,sitting_member,us_senate,1984_us_senate_ok_gen,incumben
 all corrections together,sitting_member,us_senate,1984_us_senate_or_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_senate,1984_us_senate_ri_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_senate,1984_us_senate_va_gen,incumbent_won,False,True,
+all corrections together,sitting_member,us_senate,1984_us_senate_wy_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_nh_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_ut_gen,incumbent_won,False,True,
 all corrections together,sitting_member,us_senate,1986_us_senate_vt_gen,incumbent_won,False,True,
@@ -7588,25 +7657,25 @@ all corrections together,loco,house,all races,log_score,0.229379,0.212494,-0.016
 all corrections together,loco,house,all races,naive_persistence_mae,0.090593,0.089237,-0.001356
 all corrections together,loco,house,races in both,mae_vote_share,0.076402,0.07479,-0.001612
 all corrections together,loco,senate,all races,n,858,860,2
-all corrections together,loco,senate,all races,mae_vote_share,0.085226,0.080431,-0.004795
-all corrections together,loco,senate,all races,rmse_vote_share,0.129428,0.118849,-0.010579
-all corrections together,loco,senate,all races,winner_accuracy,0.800699,0.822093,0.021394
-all corrections together,loco,senate,all races,coverage_90,0.927739,0.924419,-0.00332
+all corrections together,loco,senate,all races,mae_vote_share,0.085226,0.080163,-0.005063
+all corrections together,loco,senate,all races,rmse_vote_share,0.129428,0.118488,-0.01094
+all corrections together,loco,senate,all races,winner_accuracy,0.800699,0.823256,0.022557
+all corrections together,loco,senate,all races,coverage_90,0.927739,0.926744,-0.000995
 all corrections together,loco,senate,all races,coverage_95,0.94289,0.945349,0.002458
-all corrections together,loco,senate,all races,brier,0.147928,0.131813,-0.016115
-all corrections together,loco,senate,all races,log_score,0.459716,0.415644,-0.044072
-all corrections together,loco,senate,all races,naive_persistence_mae,0.103084,0.101032,-0.002052
-all corrections together,loco,senate,races in both,mae_vote_share,0.085226,0.08022,-0.005006
+all corrections together,loco,senate,all races,brier,0.147928,0.131068,-0.01686
+all corrections together,loco,senate,all races,log_score,0.459716,0.413701,-0.046015
+all corrections together,loco,senate,all races,naive_persistence_mae,0.103084,0.100803,-0.002281
+all corrections together,loco,senate,races in both,mae_vote_share,0.085226,0.079954,-0.005272
 all corrections together,loco,senate_v1_open_seat_holder,all races,n,858,860,2
-all corrections together,loco,senate_v1_open_seat_holder,all races,mae_vote_share,0.084696,0.080272,-0.004424
-all corrections together,loco,senate_v1_open_seat_holder,all races,rmse_vote_share,0.127287,0.118457,-0.00883
-all corrections together,loco,senate_v1_open_seat_holder,all races,winner_accuracy,0.80303,0.824419,0.021388
+all corrections together,loco,senate_v1_open_seat_holder,all races,mae_vote_share,0.084696,0.080053,-0.004643
+all corrections together,loco,senate_v1_open_seat_holder,all races,rmse_vote_share,0.127287,0.118142,-0.009146
+all corrections together,loco,senate_v1_open_seat_holder,all races,winner_accuracy,0.80303,0.825581,0.022551
 all corrections together,loco,senate_v1_open_seat_holder,all races,coverage_90,0.925408,0.925581,0.000173
-all corrections together,loco,senate_v1_open_seat_holder,all races,coverage_95,0.941725,0.944186,0.002461
-all corrections together,loco,senate_v1_open_seat_holder,all races,brier,0.138008,0.130002,-0.008005
-all corrections together,loco,senate_v1_open_seat_holder,all races,log_score,0.435459,0.411299,-0.024161
-all corrections together,loco,senate_v1_open_seat_holder,all races,naive_persistence_mae,0.103084,0.101032,-0.002052
-all corrections together,loco,senate_v1_open_seat_holder,races in both,mae_vote_share,0.084696,0.080099,-0.004597
+all corrections together,loco,senate_v1_open_seat_holder,all races,coverage_95,0.941725,0.945349,0.003624
+all corrections together,loco,senate_v1_open_seat_holder,all races,brier,0.138008,0.129213,-0.008795
+all corrections together,loco,senate_v1_open_seat_holder,all races,log_score,0.435459,0.409206,-0.026253
+all corrections together,loco,senate_v1_open_seat_holder,all races,naive_persistence_mae,0.103084,0.100803,-0.002281
+all corrections together,loco,senate_v1_open_seat_holder,races in both,mae_vote_share,0.084696,0.079881,-0.004815
 all corrections together,loco,presidential_lag_national,all races,mae_vote_share,0.041655,0.04165,-0.000005
 all corrections together,loco,presidential_lag_national,all races,rmse_vote_share,0.053416,0.053411,-0.000005
 all corrections together,loco,presidential_lag_national,all races,brier,0.106025,0.106013,-0.000012
@@ -7627,25 +7696,25 @@ all corrections together,chronological,house,all races,log_score,0.237119,0.2240
 all corrections together,chronological,house,all races,naive_mae,0.079588,0.07942,-0.000168
 all corrections together,chronological,house,races in both,mae_vote_share,0.065329,0.064323,-0.001007
 all corrections together,chronological,senate,all races,n,661,667,6
-all corrections together,chronological,senate,all races,mae_vote_share,0.064538,0.062551,-0.001987
-all corrections together,chronological,senate,all races,rmse_vote_share,0.083752,0.079796,-0.003956
-all corrections together,chronological,senate,all races,coverage_90,0.934947,0.937031,0.002084
-all corrections together,chronological,senate,all races,coverage_95,0.972769,0.974513,0.001744
-all corrections together,chronological,senate,all races,brier,0.127239,0.114124,-0.013115
-all corrections together,chronological,senate,all races,log_score,0.398041,0.361555,-0.036486
+all corrections together,chronological,senate,all races,mae_vote_share,0.064538,0.062679,-0.001859
+all corrections together,chronological,senate,all races,rmse_vote_share,0.083752,0.079854,-0.003898
+all corrections together,chronological,senate,all races,coverage_90,0.934947,0.935532,0.000585
+all corrections together,chronological,senate,all races,coverage_95,0.972769,0.971514,-0.001254
+all corrections together,chronological,senate,all races,brier,0.127239,0.11391,-0.013329
+all corrections together,chronological,senate,all races,log_score,0.398041,0.360721,-0.037321
 all corrections together,chronological,senate,all races,naive_mae,0.083803,0.084077,0.000274
-all corrections together,chronological,senate,all races,open_seat_mae,0.066337,0.058843,-0.007494
-all corrections together,chronological,senate,races in both,mae_vote_share,0.064538,0.062321,-0.002217
+all corrections together,chronological,senate,all races,open_seat_mae,0.066337,0.058911,-0.007426
+all corrections together,chronological,senate,races in both,mae_vote_share,0.064538,0.062455,-0.002083
 all corrections together,chronological,senate_v1_open_seat_holder,all races,n,661,667,6
-all corrections together,chronological,senate_v1_open_seat_holder,all races,mae_vote_share,0.063803,0.062247,-0.001555
-all corrections together,chronological,senate_v1_open_seat_holder,all races,rmse_vote_share,0.081896,0.079875,-0.002021
-all corrections together,chronological,senate_v1_open_seat_holder,all races,coverage_90,0.944024,0.937031,-0.006993
-all corrections together,chronological,senate_v1_open_seat_holder,all races,coverage_95,0.972769,0.970015,-0.002754
-all corrections together,chronological,senate_v1_open_seat_holder,all races,brier,0.115405,0.112238,-0.003166
-all corrections together,chronological,senate_v1_open_seat_holder,all races,log_score,0.367665,0.356912,-0.010753
+all corrections together,chronological,senate_v1_open_seat_holder,all races,mae_vote_share,0.063803,0.06213,-0.001673
+all corrections together,chronological,senate_v1_open_seat_holder,all races,rmse_vote_share,0.081896,0.079716,-0.002179
+all corrections together,chronological,senate_v1_open_seat_holder,all races,coverage_90,0.944024,0.935532,-0.008492
+all corrections together,chronological,senate_v1_open_seat_holder,all races,coverage_95,0.972769,0.968516,-0.004253
+all corrections together,chronological,senate_v1_open_seat_holder,all races,brier,0.115405,0.111371,-0.004034
+all corrections together,chronological,senate_v1_open_seat_holder,all races,log_score,0.367665,0.354616,-0.013049
 all corrections together,chronological,senate_v1_open_seat_holder,all races,naive_mae,0.083803,0.084077,0.000274
-all corrections together,chronological,senate_v1_open_seat_holder,all races,open_seat_mae,0.063801,0.057045,-0.006756
-all corrections together,chronological,senate_v1_open_seat_holder,races in both,mae_vote_share,0.063803,0.062056,-0.001747
+all corrections together,chronological,senate_v1_open_seat_holder,all races,open_seat_mae,0.063801,0.056358,-0.007443
+all corrections together,chronological,senate_v1_open_seat_holder,races in both,mae_vote_share,0.063803,0.061941,-0.001861
 all corrections together,chronological,presidential,all races,mae_vote_share,0.046742,0.046741,-0.000001
 all corrections together,chronological,presidential,all races,rmse_vote_share,0.059359,0.059358,0
 all corrections together,chronological,presidential,all races,brier,0.128121,0.128124,0.000003
@@ -7657,20 +7726,20 @@ all corrections together,coefficient,house,,national_dem_share,0.893273,0.834565
 all corrections together,coefficient,house,,incumbent_dem,0.084523,0.086824,0.002301
 all corrections together,coefficient,house,,incumbent_rep,-0.073663,-0.084097,-0.010434
 all corrections together,coefficient,house,,resid_sigma,0.112084,0.105651,-0.006434
-all corrections together,coefficient,senate,,intercept,0.51712,0.511541,-0.005579
-all corrections together,coefficient,senate,,state_pres_lean,0.600962,0.585662,-0.015301
-all corrections together,coefficient,senate,,incumbent_dem,0.082336,0.10017,0.017834
-all corrections together,coefficient,senate,,incumbent_rep,-0.109748,-0.104233,0.005514
-all corrections together,coefficient,senate,,midterm_penalty,0.020607,0.015586,-0.005021
-all corrections together,coefficient,senate,,resid_sigma,0.128276,0.117368,-0.010908
-all corrections together,coefficient,senate_v1_open_seat_holder,,intercept,0.528463,0.529809,0.001346
-all corrections together,coefficient,senate_v1_open_seat_holder,,state_pres_lean,0.528944,0.553397,0.024454
-all corrections together,coefficient,senate_v1_open_seat_holder,,incumbent_dem,0.072015,0.082214,0.010199
-all corrections together,coefficient,senate_v1_open_seat_holder,,incumbent_rep,-0.126192,-0.124681,0.001511
-all corrections together,coefficient,senate_v1_open_seat_holder,,midterm_penalty,0.021418,0.016562,-0.004856
-all corrections together,coefficient,senate_v1_open_seat_holder,,open_dem_held,0.028938,-0.01135,-0.040288
-all corrections together,coefficient,senate_v1_open_seat_holder,,open_rep_held,-0.071022,-0.056194,0.014828
-all corrections together,coefficient,senate_v1_open_seat_holder,,resid_sigma,0.125417,0.116656,-0.008761
+all corrections together,coefficient,senate,,intercept,0.51712,0.511609,-0.005511
+all corrections together,coefficient,senate,,state_pres_lean,0.600962,0.586653,-0.014309
+all corrections together,coefficient,senate,,incumbent_dem,0.082336,0.100012,0.017676
+all corrections together,coefficient,senate,,incumbent_rep,-0.109748,-0.104707,0.005041
+all corrections together,coefficient,senate,,midterm_penalty,0.020607,0.0162,-0.004408
+all corrections together,coefficient,senate,,resid_sigma,0.128276,0.117025,-0.011251
+all corrections together,coefficient,senate_v1_open_seat_holder,,intercept,0.528463,0.5282,-0.000263
+all corrections together,coefficient,senate_v1_open_seat_holder,,state_pres_lean,0.528944,0.553399,0.024455
+all corrections together,coefficient,senate_v1_open_seat_holder,,incumbent_dem,0.072015,0.083754,0.01174
+all corrections together,coefficient,senate_v1_open_seat_holder,,incumbent_rep,-0.126192,-0.123546,0.002646
+all corrections together,coefficient,senate_v1_open_seat_holder,,midterm_penalty,0.021418,0.01711,-0.004309
+all corrections together,coefficient,senate_v1_open_seat_holder,,open_dem_held,0.028938,-0.007007,-0.035946
+all corrections together,coefficient,senate_v1_open_seat_holder,,open_rep_held,-0.071022,-0.054522,0.0165
+all corrections together,coefficient,senate_v1_open_seat_holder,,resid_sigma,0.125417,0.116333,-0.009084
 all corrections together,coefficient,presidential,,intercept,-0.21979,-0.219932,-0.000142
 all corrections together,coefficient,presidential,,lag_dem_share,0.871635,0.87163,-0.000006
 all corrections together,coefficient,presidential,,national_dem_share,0.561277,0.561595,0.000319
@@ -7680,9 +7749,9 @@ all corrections together,sitting_member,us_house,all races,races_with_prior,8209
 all corrections together,sitting_member,us_house,all races,incumbent_running_rate,0.793032,0.884259,0.091227
 all corrections together,sitting_member,us_house,all races,open_seat_rate,0.206968,0.115741,-0.091227
 all corrections together,sitting_member,us_house,all races,incumbent_win_rate,0.956375,0.954946,-0.001429
-all corrections together,sitting_member,us_senate,all races,incumbent_running_rate,0.637363,0.755495,0.118132
-all corrections together,sitting_member,us_senate,all races,open_seat_rate,0.362637,0.244505,-0.118132
-all corrections together,sitting_member,us_senate,all races,incumbent_win_rate,0.900862,0.896364,-0.004498
+all corrections together,sitting_member,us_senate,all races,incumbent_running_rate,0.637363,0.756868,0.119505
+all corrections together,sitting_member,us_senate,all races,open_seat_rate,0.362637,0.243132,-0.119505
+all corrections together,sitting_member,us_senate,all races,incumbent_win_rate,0.900862,0.896552,-0.00431
 all corrections together,sitting_member,us_house,2004_us_house_la_05_gen,rows of this contest in the table of sitting members and in the House model,2,1,-1
 all corrections together,sitting_member,us_house,2004_us_house_la_05_gen,prior_race_id,2002_us_house_la_05_gen and 2002_us_house_la_05_gen_runoff,2002_us_house_la_05_gen_runoff,
 all corrections together,governor_table,governor,2020_NC,votes DEMOCRAT,5669743,2834790,-2834953
