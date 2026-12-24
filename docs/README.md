@@ -4,6 +4,18 @@ A nonpartisan analytics project for forecasting, explaining, and auditing U.S. e
 
 The project combines public election returns, district geography, Census demographics, polling, campaign-finance data, historical race context, and carefully governed licensed data sources when available. The intended result is a reproducible election analytics platform that can produce forecasts, district profiles, source-quality assessments, and post-election diagnostics without becoming a black-box partisan targeting system.
 
+## Before You Use a Number
+
+Election data is full of cases where a correct-looking figure means something else. They are listed, with their effect and what the project does about each, in **[Data peculiarities](data-peculiarities.md)**. The ones that mislead most often:
+
+- **Hidden votes are not zero.** Nevada and other states hide or join counts where very few people voted. In 2026 Nevada hides Lincoln County's votes in U.S. House District 2 and leaves them out of the district total.
+- **Totals can include blank ballots.** In 725 past races the history counts blank and spoiled ballots as votes, so totals and winners' shares are off. The two-party share is right.
+- **Ranked choice gives two results.** Alaska and Maine have first choices and a last round. Do not mix them.
+- **The easiest file can be the old one.** Nevada's 2026 figures are the unofficial count of November 4, and Alabama's first file was replaced by the certified canvass.
+- **The same district number can mean another area.** Nine states voted on another House map in 2026 than in 2024.
+
+Whoever finds a new case adds it to that page on the same day.
+
 ## Intended Use
 
 This project is intended for:
