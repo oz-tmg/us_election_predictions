@@ -1,0 +1,169 @@
+"""Single figures of the history that an official document proves wrong.
+
+All votes and names here are invented, except in the tests of the tracked table.
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+import pytest
+
+from election_prediction.data import medsl, quarantine, vote_corrections
+from election_prediction.data.vote_corrections import VoteCorrectionError
+from election_prediction.features.race_table import build_race_table
+
+
+def _line(candidate, party, votes, *, writein="FALSE", total="1700", district="2"):
+    return {
+        "year": "2022",
+        "state_po": "ME",
+        "office": "US HOUSE",
+        "district": district,
+        "stage": "GEN",
+        "special": "FALSE",
+        "runoff": "FALSE",
+        "candidate": candidate,
+        "party": party,
+        "writein": writein,
+        "mode": "TOTAL",
+        "candidatevotes": str(votes),
+        "totalvotes": total,
+        "source_id": "synthetic",
+        "snapshot_date": "2026-01-01",
+    }
+
+
+# Two rounds mixed in one contest: the first two rows are of the last round, CARL COLE of the
+# first, and the row of exhausted ballots holds the number of all ballots.
+RACE = [
+    _line("ANN ABLE", "DEMOCRAT", 440),
+    _line("BOB BAKER", "REPUBLICAN", 360),
+    _line("CARL COLE", "INDEPENDENT", 100),
+    _line("EXHAUSTED BALLOT", None, 800),
+]
+ENTRY = {
+    "year": 2022,
+    "state_po": "ME",
+    "office": "us_house",
+    "district": 2,
+    "special": "false",
+    "candidate": "CARL COLE",
+    "field": "votes",
+    "source_value": 100,
+    "value": 0,
+    "evidence_url": "https://example.gov/results.pdf",
+    "evidence_page": "page 1",
+    "evidence_sha256": "0" * 64,
+    "second_evidence_url": "",
+    "second_evidence_page": "",
+    "second_evidence_sha256": "",
+    "note": "why",
+    "added_on": "2026-01-01",
+}
+LAST_ROUND = [
+    {},
+    {"candidate": "EXHAUSTED BALLOT", "source_value": 800, "value": 20},
+    {"candidate": "", "field": "total_votes", "source_value": 1700, "value": 820},
+]
+
+
+def _table(tmp_path, *entries):
+    path = tmp_path / "votes.csv"
+    path.write_text("# a comment line\n" + pd.DataFrame([ENTRY | e for e in entries]).to_csv(index=False))
+    return vote_corrections.load_vote_corrections(path)
+
+
+def _silver(rows, corrections):
+    return medsl.standardize_silver_with_stats(pd.DataFrame(rows), "us_house", figure_corrections=corrections)
+
+
+def test_the_corrected_contest_holds_one_round_only(tmp_path):
+    silver, stats = _silver(RACE, _table(tmp_path, *LAST_ROUND))
+    race = build_race_table(silver).iloc[0]
+    assert (race["total_votes"], race["other_votes"], race["no_vote_ballots"]) == (800, 0, 20)
+    assert race["winner_share"] == pytest.approx(0.55)
+    assert race["two_party_dem_share"] == pytest.approx(0.55)
+    assert race["n_candidates"] == 2
+    assert stats["vote_figures_corrected"] == 3
+    # The printed total is corrected in every row, so the contest passes the check of totals.
+    assert set(silver["totalvotes"]) == {820}
+    assert quarantine.find_reconciliation_failures(silver).empty
+
+
+def test_the_mark_of_a_write_in_can_be_corrected(tmp_path):
+    rows = [RACE[0], _line("BOB BAKER", "REPUBLICAN", 360, writein="TRUE")]
+    entry = {"candidate": "BOB BAKER", "field": "write_in", "source_value": "true", "value": "false"}
+    before, _ = _silver(rows, _table(tmp_path, entry).iloc[:0])
+    after, _ = _silver(rows, _table(tmp_path, entry))
+    assert build_race_table(before).iloc[0]["uncontested_flag"]
+    assert not build_race_table(after).iloc[0]["uncontested_flag"]
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"source_value": 101},
+        {"candidate": "DEE DUNN"},
+        {"district": 1},
+        {"special": "true"},
+        {"year": 2020},
+        {"candidate": "", "field": "total_votes", "source_value": 1600, "value": 820},
+    ],
+)
+def test_an_entry_that_does_not_fit_the_source_stops_the_build(tmp_path, entry):
+    with pytest.raises(VoteCorrectionError, match="do not fit the source"):
+        _silver(RACE, _table(tmp_path, entry))
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"evidence_sha256": ""}, "must be filled in"),
+        ({"note": ""}, "must be filled in"),
+        ({"field": "party"}, "unknown field"),
+        ({"candidate": ""}, "a total belongs to no candidate"),
+        ({"field": "total_votes"}, "a total belongs to no candidate"),
+        ({"value": 100}, "two different, valid values"),
+        ({"value": "1,000"}, "two different, valid values"),
+        ({"field": "write_in"}, "two different, valid values"),
+        ({"special": "no"}, "true or false"),
+        ({"district": ""}, "a district belongs"),
+        ({"evidence_url": "http://example.gov"}, "https address"),
+    ],
+)
+def test_an_incomplete_entry_is_refused(tmp_path, entry, message):
+    with pytest.raises(VoteCorrectionError, match=message):
+        _table(tmp_path, entry)
+
+
+def test_a_figure_can_be_corrected_only_once(tmp_path):
+    with pytest.raises(VoteCorrectionError, match="twice"):
+        _table(tmp_path, {}, {"value": 1})
+
+
+def test_a_hand_made_frame_is_not_measured_against_the_tracked_table():
+    """The entries describe the published file; a fixture has no such rows."""
+    silver, stats = _silver(RACE, None)
+    assert stats["vote_figures_corrected"] == 0
+    assert silver.set_index("candidate").loc["CARL COLE", "candidatevotes"] == 100
+
+
+@pytest.fixture
+def tracked():
+    return vote_corrections.load_vote_corrections()
+
+
+def test_maine_2_in_2022_holds_the_second_round(tracked):
+    """Maine's report of November 16, 2022: 311,278 votes in round 2 and 322,778 ballots in all."""
+    rows = [
+        _line("BRUCE POLIQUIN", "REPUBLICAN", 146142, total="656104"),
+        _line("JARED F GOLDEN", "DEMOCRAT", 165136, total="656104"),
+        _line("TIFFANY BOND", "INDEPENDENT", 21655, total="656104"),
+        _line("EXHAUSTED BALLOT", None, 322778, total="656104"),
+        _line("WRITEIN", None, 393, total="656104", writein="TRUE"),
+    ]
+    silver, _ = _silver(rows, tracked[tracked["state_po"].eq("ME")])
+    race = build_race_table(silver).iloc[0]
+    assert (race["total_votes"], race["dem_votes"], race["rep_votes"]) == (311278, 165136, 146142)
+    assert (race["no_vote_ballots"], race["other_votes"]) == (11500, 0)
+    assert quarantine.find_reconciliation_failures(silver).empty

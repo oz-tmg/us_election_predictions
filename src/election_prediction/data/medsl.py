@@ -19,7 +19,8 @@ Acquisition notes (verified against the live endpoints, 2026-07-31):
 
 Some rows file a cross-endorsement line under the name of the party instead of the
 candidate. ``data/reference/party_line_corrections.csv`` says from official documents whose
-votes those are; see ``_apply_party_line_corrections``.
+votes those are; see ``_apply_party_line_corrections``. Single figures that an official
+document proves wrong are corrected first, see ``vote_corrections``.
 
 Source (Tier 0, public aggregate; attribution required):
   President 1976-2024  doi:10.7910/DVN/42MVDX
@@ -38,7 +39,7 @@ import pandas as pd
 
 from ..features.candidate_crosswalk import is_person
 from ..geography import reference as ref
-from . import acquire, ballot_labels, party_labels
+from . import acquire, ballot_labels, party_labels, vote_corrections
 from .privacy import PrivacyTier
 
 DATAVERSE_ACCESS = "https://dataverse.harvard.edu/api/access/datafile"
@@ -673,13 +674,15 @@ def standardize_silver_with_stats(
     *,
     corrections: pd.DataFrame | None = None,
     label_corrections: pd.DataFrame | None = None,
+    figure_corrections: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """As ``standardize_silver``, also returning what the transform dropped/merged.
 
     The stats feed the data-quality report so that filtering decisions (primaries
     removed, fusion lines merged) are visible rather than silent. ``corrections`` defaults
-    to the tracked party-line corrections for this office (see ``_corrections_for``), and
-    ``label_corrections`` to the tracked party labels (see ``party_labels``).
+    to the tracked party-line corrections for this office (see ``_corrections_for``),
+    ``label_corrections`` to the tracked party labels (see ``party_labels``), and
+    ``figure_corrections`` to the tracked single figures (see ``vote_corrections``).
     """
     from ..geography.canonical import geography_id
 
@@ -740,6 +743,10 @@ def standardize_silver_with_stats(
     out["snapshot_date"] = b["snapshot_date"] if "snapshot_date" in b.columns else pd.NaT
 
     out["race_id"] = _race_id(out)
+    if figure_corrections is None:
+        figure_corrections = _corrections_for(bronze, office, vote_corrections.load_vote_corrections())
+    out, figure_stats = vote_corrections.apply_vote_corrections(out, figure_corrections)
+    stats.update(figure_stats)
     ballot_labels.refuse_unknown_labels(out)
     out["ballot_kind"] = ballot_labels.ballot_kind(out)
     if corrections is None:

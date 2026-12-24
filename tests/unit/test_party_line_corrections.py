@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from election_prediction.data import medsl
+from election_prediction.data import medsl, vote_corrections
 from election_prediction.features.race_table import build_race_table
 
 
@@ -223,6 +223,8 @@ def test_the_tracked_file_applies_to_the_published_file_and_to_nothing_else():
     bronze["source_file"] = medsl.MEDSL_SOURCES["us_house"].filename
     entries = medsl._corrections_for(bronze, "us_house")
     assert len(entries) == int((tracked["office"] == "us_house").sum()) > 0
-    # Every tracked entry has to be found, so a source without those rows is refused.
+    # Every tracked entry has to be found, so a source without those rows is refused. The single
+    # figures come first and have a test of their own.
+    no_figures = vote_corrections.load_vote_corrections().iloc[:0]
     with pytest.raises(medsl.PartyLineError, match="matches 0 source rows"):
-        medsl.standardize_silver(bronze, "us_house")
+        medsl.standardize_silver_with_stats(bronze, "us_house", figure_corrections=no_figures)
