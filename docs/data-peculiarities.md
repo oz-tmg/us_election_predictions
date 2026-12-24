@@ -156,6 +156,15 @@ Kansas and Mississippi print none. Colorado's feed leaves out eight candidates w
 reads the certified document. Other votes cannot be compared between states. Handled in code for Arizona and
 Colorado ([runbook][runbook]).
 
+<a id="party-sum"></a>**A party's votes are all votes under its name, not only the nominee's** (2026). Where a
+state prints a party beside a write-in candidate, those votes count for the party. In Arizona 3 no Republican was
+on the ballot, and the 2,020 Republican votes in the ledger belong to a write-in candidate. The seat has the
+Democratic share of a landslide (0.985) and is not marked as unopposed. In Wisconsin 1 the rule moves 6 votes. In
+Alaska's Senate contest two Republicans stood in November, so the 138,129 Republican votes are 132,022 and 6,107;
+a third candidate has no party in the report and counts as other. The winner always comes from the single
+candidate with the most votes. Handled in code (`from_candidates` in `state_extraction.py`); that Arizona 3 was
+in effect a race of [one large party](#one-party) is known, not handled.
+
 <a id="georgia"></a>**Georgia's write-ins may be missing** (2026). All 15 Georgia contests in the ledger have
 zero other votes, while a preview of a state document shows write-ins in five of them. The original could not be
 opened. Known, not handled: read it before calling the state certified ([runbook][runbook]).
@@ -332,7 +341,9 @@ where they take away 2,567 Democratic and 625 Republican votes for President. A 
 2024 a total stands beside its parts (early, mail, election day), so adding every row counts votes twice; other
 states print only the parts. Handled in code, as are these cases in the files of 2026: repeated rows in Delaware,
 the state total among Vermont's towns, write-ins listed twice in Utah. A Wisconsin row can be a group of wards, so
-the number of rows is not the number of places.
+the number of rows is not the number of places. In Wisconsin's file for 2026 two rows of Clark County look
+exchanged in the House sheet (Pine Valley wards 1-2 has 128 votes and Reseburg ward 1 has 582; the statewide
+contests have about 580 and 130). Both are in House 7, so no total changes: known, not handled.
 
 <a id="at-large"></a>**States with one House seat are numbered in different ways.** The project calls the seat
 0; the source files write 000, 1, "STATEWIDE" or "AT-LARGE". Such a change once dropped six states and the

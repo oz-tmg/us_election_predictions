@@ -662,6 +662,14 @@ candidate, so each reader now compares its votes with the totals, percentages or
 the file prints. A refusal that names a sum means the file or its layout changed: keep the
 file, compare it with the state's page, and do not loosen the check.
 
+The new rows got the same recount after their first capture, that of December 24. Three separate programs,
+written without sight of the project's readers or ledger, counted the 159 seats of the new states other than
+Nevada and Alaska's two: 151 of 161 rows are equal in every figure. The other ten differ only by rule. For
+Arizona's nine seats the recount took in the two tally lines that the canvass leaves out, and it gave the
+votes of a Republican write-in candidate (2,020 in Arizona 3, 6 in Wisconsin 1) to other votes instead of the
+party ([rule](data-peculiarities.md#party-sum)). No winner differs. Nevada's four seats had been read a second
+time before. A recount shows that the file was read correctly, not that the state's file is right.
+
 - *Still open:* some files print nothing to compare with. In FL, IN, MT, NC, PA, UT, VA and
   two Washington districts a candidate who is absent from the whole file is not noticed,
   which could change the winner in up to 79 seats if a state ever published such a file. The
