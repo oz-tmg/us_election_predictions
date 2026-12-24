@@ -4,11 +4,13 @@ The steps are kept apart so that nobody sees a score while the inputs are still 
 
     python -m election_prediction.build_economics_2028 inputs --data data --work build/economics
     python -m election_prediction.build_economics_2028 run --data data --gold data/gold --date 2026-12-24
+    python -m election_prediction.build_economics_2028 run ... --number 2 --reason "..." --earlier <folder>
     python -m election_prediction.build_economics_2028 page
 
 ``inputs`` reads the stored files, checks them and writes the input tables. It opens no election
 result except the Clerk comparison of 1976 to 1984. ``run`` does the whole test once. It stops
 when the plan or the code is not committed, and when a report of that date is there already.
+A later run needs a number, a reason and the folder of the run before it, with which it is compared.
 ``page`` writes the text and the figure again from the stored results; it calculates nothing.
 """
 
@@ -25,19 +27,23 @@ from .data import economics_2028 as read
 from .data.manifest import sha256_file
 from .evaluation import chronological
 from .evaluation import economics_2028 as test
+from .evaluation import economics_2028_description as description
 from .features import economics_2028 as features
 from .models.baseline import house, presidential, senate
 from .reporting import economics_2028 as reporting
 
 PLAN = "docs/economics-2028-plan.md"
 CLERK = Path("data/reference/house_clerk_national_totals.csv")
+PRICES = Path("data/reference/cpi_known_on_august_15.csv")
 CODE = [
     "src/election_prediction/build_economics_2028.py",
     "src/election_prediction/data/economics_2028.py",
     "src/election_prediction/features/economics_2028.py",
     "src/election_prediction/evaluation/economics_2028.py",
+    "src/election_prediction/evaluation/economics_2028_description.py",
     "src/election_prediction/reporting/economics_2028.py",
 ]
+RULES = "src/election_prediction/evaluation/economics_2028.py"
 CLERK_LIMIT_POINTS = 0.5
 
 
@@ -108,7 +114,7 @@ def _git(*words: str) -> str:
 
 def committed() -> dict[str, str]:
     """Commits of the plan and of the code. Stops when one of the files has open changes."""
-    open_changes = _git("status", "--porcelain", "--", PLAN, *CODE, str(CLERK))
+    open_changes = _git("status", "--porcelain", "--", PLAN, *CODE, str(CLERK), str(PRICES))
     if open_changes:
         raise SystemExit(f"commit these files before the run:\n{open_changes}")
     return {
@@ -116,6 +122,7 @@ def committed() -> dict[str, str]:
         "plan_first_commit": _git("log", "--diff-filter=A", "--format=%H", "--", PLAN).split("\n")[-1],
         "plan_commit_time": _git("log", "-1", "--format=%cI", "--", PLAN),
         "code_commit": _git("log", "-1", "--format=%H", "--", *CODE),
+        "rules_commit": _git("log", "-1", "--format=%H", "--", RULES),
         "branch_commit": _git("rev-parse", "HEAD"),
     }
 
@@ -169,6 +176,8 @@ def evaluate(
                 for name, column in test.national_gains(predictions).items()
             },
             "without_2020_information_only": test.national_scores(without_2020),
+            "direction_information_only": description.direction(predictions),
+            "all_elections_information_only": description.all_elections(panel),
         },
         "states": {
             "decision": test.state_decision(by_state),
@@ -186,11 +195,64 @@ def evaluate(
     return results, predictions, pd.concat(by_state.values(), ignore_index=True)
 
 
-def run(data: Path, gold: Path, day: str, reports: Path) -> Path:
+def against_earlier(
+    earlier: Path, national: pd.DataFrame, targets: pd.DataFrame, states: pd.DataFrame
+) -> dict:
+    """What the run before this one had scored, and every input that is different now."""
+    before = json.loads((earlier / f"{reporting.STEM}.json").read_text())
+    changed = []
+    for name, now in (("inputs_national.csv", national), ("targets_national.csv", targets)):
+        table = pd.read_csv(earlier / name).set_index("cycle")
+        current = now.set_index("cycle")
+        for column in [c for c in table if pd.api.types.is_numeric_dtype(table[c])]:
+            both = pd.DataFrame({"before": table[column], "now": current[column]}).astype(float).dropna()
+            for item in both[(both["before"] - both["now"]).abs() > 1e-9].itertuples():
+                changed.append({"cycle": item.Index, "input": column, "before": item.before, "now": item.now})
+    old_states = pd.read_csv(earlier / "inputs_states.csv")
+    columns = [c for c in old_states if c not in ("data_vintage", "known_by_date")]
+    pd.testing.assert_frame_equal(old_states[columns], states[columns].reset_index(drop=True))
+    decision = before["national"]["decision"]["formulas"]
+    return {
+        "folder": earlier.name,
+        "run_date": before["run_date"],
+        "branch_commit": before["branch_commit"],
+        "changed_national_inputs": changed,
+        "state_releases_changed": False,
+        "result_tables": before["result_tables"],
+        "average_error": {
+            office: {name: m["all"]["average_error"] for name, m in methods.items()}
+            for office, methods in before["national"]["scores"].items()
+        },
+        "conditions_met": {n: sum(row.get("conditions", {}).values()) for n, row in decision.items()},
+        "states": {
+            name: {
+                "present": row["present"]["average_error_within"],
+                "corrected": row["corrected"]["average_error_within"],
+                "relative_gain_within": row["relative_gain_within"],
+            }
+            for name, row in before["states"]["decision"].items()
+        },
+        "promoted": before["national"]["decision"]["promoted"],
+        "states_promoted": [k for k, row in before["states"]["decision"].items() if row["promoted"]],
+    }
+
+
+def run(
+    data: Path,
+    gold: Path,
+    day: str,
+    reports: Path,
+    *,
+    number: int = 1,
+    reason: str = "",
+    earlier: Path | None = None,
+) -> Path:
     commits = committed()
-    folder = reports / f"economics_2028_{day}"
+    folder = reports / (f"economics_2028_{day}" + (f"_run{number}" if number > 1 else ""))
     if folder.exists():
-        raise SystemExit(f"{folder} is there already. A second run needs a new date and a stated reason.")
+        raise SystemExit(f"{folder} is there already. A second run needs a number and a stated reason.")
+    if number > 1 and (not reason or earlier is None):
+        raise SystemExit("a later run needs --reason and --earlier")
     races = pd.read_parquet(gold / "race_results.parquet")
     clerk = pd.read_csv(CLERK)
     gaps = features.clerk_gap_points(races, clerk)
@@ -203,6 +265,10 @@ def run(data: Path, gold: Path, day: str, reports: Path) -> Path:
     document = {
         "title": "Economic data in the 2028 forecast: held-out test",
         "run_date": day,
+        "run_number": number,
+        "reason_for_this_run": reason,
+        "folder": folder.name,
+        "earlier_run": against_earlier(earlier, national, targets, states) if earlier else None,
         "plan": PLAN,
         **commits,
         "information_date": "August 15 of each election year",
@@ -210,6 +276,9 @@ def run(data: Path, gold: Path, day: str, reports: Path) -> Path:
         "elections_of_2026_used": False,
         "units": "points of vote share; coverage and shares of estimates between 0 and 1",
         "gaps": missing,
+        "proof_of_the_prices": {
+            str(k): int(v) for k, v in pd.read_csv(PRICES)["evidence"].value_counts().items()
+        },
         "clerk_comparison_1976_1984": gaps.to_dict("records"),
         **results,
         "input_files": {
@@ -247,6 +316,9 @@ def main() -> int:
     parser.add_argument("--work", type=Path, default=Path("build/economics_2028"))
     parser.add_argument("--reports", type=Path, default=Path("reports"))
     parser.add_argument("--date", help="date of the run, YYYY-MM-DD")
+    parser.add_argument("--number", type=int, default=1, help="2 for a second run after a corrected error")
+    parser.add_argument("--reason", default="", help="why the test runs again")
+    parser.add_argument("--earlier", type=Path, help="folder of the run before this one")
     args = parser.parse_args()
     if args.step == "inputs":
         write_inputs(args.data, args.work)
@@ -256,7 +328,8 @@ def main() -> int:
         return 0
     if not args.date:
         parser.error("run needs --date")
-    print(f"wrote {run(args.data, args.gold, args.date, args.reports)}")
+    more = {"number": args.number, "reason": args.reason, "earlier": args.earlier}
+    print(f"wrote {run(args.data, args.gold, args.date, args.reports, **more)}")
     return 0
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 NAMES = {
     "last_time": "Same as last time",
     "midterm_rule": "Midterm rule only",
-    "present_rule": "Present rule",
+    "present_rule": "Stand-in of the backtests",
     "E1": "E1 real income, one year",
     "E2": "E2 inflation, one year (not new)",
     "E3": "E3 unemployment, one year (not new)",
@@ -26,6 +26,10 @@ OFFICES = {"us_senate": "Senate", "us_house": "House", "president": "President"}
 BENCHMARKS = ("last_time", "midterm_rule", "present_rule")
 FORMULAS = ("E1", "E2", "E3", "E4", "E5", "E6")
 STEM = "economics_2028_backtest"
+SECOND_WAY = (
+    "second_calculation.json"  # written by scripts/check_economics_2028.py into the folder of the run
+)
+RUN_NAMES = {1: "First run", 2: "Second run", 3: "Third run"}
 
 
 def _points(value: float) -> str:
@@ -170,14 +174,15 @@ def _stands_out(document: dict) -> list[str]:
     if unsteady:
         listed = ", ".join(f"{n} in {_percent(signs[n])}" for n in unsteady)
         out.append(
-            f"- Unsteady direction: the expected sign appeared for {listed} of the estimates. Whether the number counted "
-            "for or against the president's party depended on the elections used."
+            f"- Unsteady direction on the House vote: the expected sign appeared for {listed} of the estimates. When it "
+            "appeared, and what the presidential vote shows, stands below under 'In Which Direction'."
         )
     if steady:
         out.append(
-            f"- Steady direction: {', '.join(steady)}. A steady direction alone did not make the predictions better."
+            f"- Steady direction on the House vote: {', '.join(steady)}. A steady direction alone did not make the "
+            "predictions better."
             if not any(table[n].get("passed") for n in steady)
-            else f"- Steady direction: {', '.join(steady)}."
+            else f"- Steady direction on the House vote: {', '.join(steady)}."
         )
     if all(house[n]["all"]["coverage_90"] > 0.94 for n in table):
         out.append(
@@ -187,14 +192,226 @@ def _stands_out(document: dict) -> list[str]:
     rule, simple = (house[m]["all"]["average_error"] for m in ("present_rule", "midterm_rule"))
     if rule > simple:
         out.append(
-            f"- The present rule of the project ({_points(rule)}) was farther off than the midterm rule ({_points(simple)}). "
-            "It was only a benchmark here. This test does not decide about it."
+            f"- On the House vote the stand-in of the backtests ({_points(rule)}) was farther off than the midterm rule "
+            f"({_points(simple)}). It was only a benchmark here. This test does not decide about it, and it says nothing "
+            "about the national number of the live forecast."
         )
     changes = [100 * abs(r["relative_gain_within"]) for r in states.values() if not r.get("description_only")]
+    president_changes = [
+        f"{name} {abs(size):.1f} percent {'larger' if size > 0 else 'smaller'}"
+        for name in ("S1", "S2")
+        for size in [-100 * states[f"{name}_president"]["relative_gain_within"]]
+    ]
     out.append(
-        f"- The state formulas changed the error of the present models by at most {max(changes):.1f} percent."
+        f"- The state formulas changed the error of the Senate and House models by at most {max(changes):.1f} percent. For "
+        f"President, where nothing can be promoted, they made it {' and '.join(president_changes)}."
     )
     return out
+
+
+def _range(row: dict) -> str:
+    return f"{row['estimate']:+.2f} ({row['low_90']:+.2f} to {row['high_90']:+.2f})"
+
+
+def _direction(document: dict) -> list[str]:
+    """In which direction each number counted. Information; only the first share enters the rule."""
+    signs = document["national"]["direction_information_only"]
+    whole = document["national"]["all_elections_information_only"]
+    house, president = signs["us_house"], signs["president"]
+    names = [n for n in FORMULAS if n in house]
+    expected = {"E1": "plus", "E2": "minus", "E3": "minus", "E4": "minus", "E5": "plus"}
+
+    def since(row: dict) -> str:
+        if not row["elections_with_the_other_sign"]:
+            return "always"
+        return f"since {row['steady_since']}" if row["steady_since"] else "not steady"
+
+    out = [
+        "### In Which Direction Did the Numbers Count?",
+        "",
+        "The rule counts the expected sign on the House vote only. The plan promised the share for the presidential vote "
+        "too. The estimates over all elections are information; no rule uses them. They are in points of vote share for "
+        "one percentage point more, with the 90 percent range in brackets.",
+        "",
+        *_table(
+            [
+                "Formula",
+                "Expected sign",
+                "House: seen in",
+                "House: steady",
+                f"House: all {whole['us_house'][names[0]]['n']} elections",
+                "President: seen in",
+                f"President: all {whole['president'][names[0]]['n']} elections",
+            ],
+            [
+                [
+                    NAMES[n],
+                    expected[n],
+                    f"{house[n]['expected']} of {house[n]['n']}",
+                    since(house[n]),
+                    _range(whole["us_house"][n]),
+                    f"{president[n]['expected']} of {president[n]['n']}",
+                    _range(whole["president"][n]),
+                ]
+                for n in names
+            ],
+        ),
+    ]
+    if "E2" in house and "E4" in house:
+        inside = [
+            f"{n} on the {label}"
+            for office, label in (("us_house", "House vote"), ("president", "presidential vote"))
+            for n in ("E2", "E4")
+            if whole[office][n]["zero_inside"]
+        ]
+        outside = [
+            f"{n} on the {label}"
+            for office, label in (("us_house", "House vote"), ("president", "presidential vote"))
+            for n in ("E2", "E4")
+            if not whole[office][n]["zero_inside"]
+        ]
+        out += [
+            "**Inflation.** 'Expected sign' means here: more inflation, fewer votes for the president's party.",
+            "",
+            f"- House vote: seen in {_percent(house['E2']['expected'] / house['E2']['n'])} of the estimates for E2 and "
+            f"{_percent(house['E4']['expected'] / house['E4']['n'])} for E4. The other sign came in the earlier elections. "
+            + " ".join(
+                f"For {n} the sign was the expected one in every estimate since {house[n]['steady_since']}."
+                for n in ("E2", "E4")
+                if house[n]["elections_with_the_other_sign"] and house[n]["steady_since"]
+            ),
+            f"- Presidential vote: seen in {president['E2']['expected']} of {president['E2']['n']} estimates for E2 and "
+            f"{president['E4']['expected']} of {president['E4']['n']} for E4.",
+            "- These estimates overlap. Each one uses all elections before it, so neighbours share nearly all their data. "
+            "Many equal signs in a row are not as many separate proofs.",
+        ]
+        if inside:
+            out.append(
+                f"- Over all elections the effect cannot be told from zero for {', '.join(inside)}: the range reaches from "
+                "a loss of votes to a gain."
+            )
+        if outside:
+            out.append(
+                f"- The range does not include zero for {', '.join(outside)}. This describes elections that are already "
+                f"known, and it is one of {2 * len(names)} ranges in the table, not corrected for looking at so many."
+            )
+        out += [
+            "- So the test does not show that inflation cost the president's party votes, and it does not show that it cost "
+            "none. As a forecast, neither inflation formula beat the simple rules.",
+            "",
+        ]
+    return out
+
+
+def _runs(document: dict) -> list[str]:
+    """The run before this one beside this one, and what changed between them."""
+    earlier = document.get("earlier_run")
+    if not earlier:
+        return []
+    national, states = document["national"], document["states"]["decision"]
+    page = f"./{earlier['folder']}/{STEM}.md"
+    scores, before = national["scores"], earlier["average_error"]
+    met = {n: sum(r.get("conditions", {}).values()) for n, r in national["decision"]["formulas"].items()}
+    names = {
+        "dem_us_house": "Democratic share of the House vote",
+        "dem_president": "Democratic share for President",
+    }
+    shown = []
+    for item in earlier["changed_national_inputs"]:
+        if item["input"] in ("E1", "E2", "E3", "E4", "E5"):
+            shown.append(f"{item['input']} in {item['cycle']} from {item['before']:.3f} to {item['now']:.3f}")
+        elif item["input"] in names:
+            shown.append(
+                f"{names[item['input']]} in {item['cycle']} from {100 * item['before']:.2f} to {100 * item['now']:.2f} percent"
+            )
+    out = [
+        "## First Run and Second Run",
+        "",
+        f"The [first run]({page}) used two prices that BLS had corrected later (June 1974 and June 2016) and past results "
+        "with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. "
+        f"What changed in the national inputs: {'; '.join(shown)}. The figures from the state releases did not change. The "
+        "past results behind the state formulas changed in many races (section 12 of the "
+        "[plan](../docs/economics-2028-plan.md)).",
+        "",
+        *_table(
+            [
+                "Average error in points",
+                "House vote, first",
+                "House vote, second",
+                "President, first",
+                "President, second",
+                "Conditions met, first",
+                "Conditions met, second",
+            ],
+            [
+                [
+                    NAMES[n],
+                    f"{before['us_house'][n]:.3f}",
+                    f"{scores['us_house'][n]['all']['average_error']:.3f}",
+                    f"{before['president'][n]:.3f}",
+                    f"{scores['president'][n]['all']['average_error']:.3f}",
+                    f"{earlier['conditions_met'][n]} of 6" if n in FORMULAS else "-",
+                    f"{met[n]} of 6" if n in FORMULAS else "-",
+                ]
+                for n in (*BENCHMARKS, *FORMULAS)
+                if n in before["us_house"] and n in scores["us_house"]
+            ],
+        ),
+        *_table(
+            [
+                "State formulas: error within each election",
+                "Present model, first",
+                "Present model, second",
+                "With the formula, first",
+                "With the formula, second",
+                "Change, first",
+                "Change, second",
+            ],
+            [
+                [
+                    f"{NAMES[key.split('_', 1)[0]]}, {OFFICES[key.split('_', 1)[1]]}",
+                    f"{old['present']:.3f}",
+                    f"{states[key]['present']['average_error_within']:.3f}",
+                    f"{old['corrected']:.3f}",
+                    f"{states[key]['corrected']['average_error_within']:.3f}",
+                    f"{-100 * old['relative_gain_within']:+.1f}%",
+                    f"{-100 * states[key]['relative_gain_within']:+.1f}%",
+                ]
+                for key, old in earlier["states"].items()
+            ],
+        ),
+        "A plus in the last two columns means: the formula made the error larger.",
+        "",
+    ]
+    return out
+
+
+def _prices(document: dict) -> list[str]:
+    """What is proven about the consumer prices, from data/reference/cpi_known_on_august_15.csv."""
+    proof = document.get("proof_of_the_prices")
+    if not proof:
+        return []
+    late, unknown = proof.get("later print", 0), proof.get("open", 0)
+    return [
+        f"- Consumer prices: {sum(proof.values())} values, three for each election, from today's file of BLS. Three of "
+        "them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test "
+        f"uses the value printed first. For {sum(proof.values()) - late - unknown} values a print of the time or a "
+        f"statement of BLS shows that they were known then. {late} were read in a print half a year later. {unknown} are "
+        "open (June 1971, June 1972, January 1973). "
+        "[List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).",
+    ]
+
+
+def _second_way(found: dict | None) -> list[str]:
+    """What the calculation with other software covered. Its results stand in the folder of the run."""
+    if not found:
+        return ["- A second calculation with other software has not been stored for this run."]
+    return [
+        f"- **Second calculation** with other software ({found['tools']}): the largest difference is "
+        f"{found['largest_difference_points']:.0e} points.",
+        f"  - It covered: {'; '.join(found['covered'])}.",
+        f"  - It did not cover: {'; '.join(found['not_covered'])}.",
+    ]
 
 
 def _short(document: dict) -> list[str]:
@@ -205,7 +422,7 @@ def _short(document: dict) -> list[str]:
     lines = []
     if national["promoted"]:
         lines.append(
-            f"**{NAMES[national['promoted']]}** passed all six conditions and is used as the plan says. "
+            f"**{NAMES[national['promoted']]}** passed all six conditions. Nothing uses it before the owner has decided. "
             f"{len(FORMULAS) - len(national['passed'])} of the six national formulas failed."
         )
     else:
@@ -223,28 +440,57 @@ def _short(document: dict) -> list[str]:
             "So nothing is promoted. In the 2028 forecast the economy stays a side figure. That is a full result, "
             "not a missing one."
         )
+    earlier = document.get("earlier_run")
+    if earlier:
+        same = earlier["promoted"] == national["promoted"] and earlier["states_promoted"] == won
+        lines.append(
+            "This is the second run, with corrected inputs. "
+            + ("It leads to the same decision as the first." if same else "**It changes the decision.**")
+        )
     return [" ".join(lines), ""]
 
 
-def text(document: dict, folder_name: str) -> str:
+def _head(document: dict) -> str:
+    """The line under the title: which run, and where the rules were fixed."""
+    first, last = document["plan_first_commit"][:7], document["plan_commit"][:7]
+    plan, earlier = "[plan](../docs/economics-2028-plan.md)", document.get("earlier_run")
+    if not earlier:
+        return (
+            f"_Run once on {document['run_date']}. The formulas, the data and the rule were fixed before in the {plan} (first "
+            f"commit `{first}`, last commit before the run `{last}`). No result of 2026 was used._"
+        )
+    run = RUN_NAMES[document["run_number"]]
+    return (
+        f"_{run}, {document['run_date']}, with corrected inputs. The [first run](./{earlier['folder']}/{STEM}.md) is kept. The "
+        f"formulas and the rule were fixed in the {plan} before the first run (commit `{first}`) and did not change; its "
+        f"section 12 lists the corrections (commit `{last}`, before this run). This order can be seen only in the git "
+        "history of the project, not by an outsider. No result of 2026 was used._"
+    )
+
+
+def text(document: dict, folder_name: str, second_way: dict | None = None) -> str:
     national, states = document["national"], document["states"]
     scores, decision = national["scores"], national["decision"]
     n_house = scores["us_house"]["midterm_rule"]["all"]["n"]
     n_president = scores["president"]["midterm_rule"]["all"]["n"]
-    first, last = document["plan_first_commit"][:7], document["plan_commit"][:7]
     out = [
         "# Economic Data in the 2028 Forecast: Result of the Test",
         "",
-        f"_Run once on {document['run_date']}. The formulas, the data and the rule were fixed before in the "
-        f"[plan](../docs/economics-2028-plan.md) (first commit `{first}`, last commit before the run `{last}`). No result of 2026 was used._",
+        _head(document),
         "",
         "## In Short",
         "",
         *_short(document),
         "## What Failed",
         "",
-        "National formulas. The error is the average distance from the result, in points of vote share. A formula that "
-        "does not beat the midterm rule at all also fails point 5 of the rule; this is not repeated here.",
+        "National formulas. The error is the average distance from the result, in points of vote share. They had to beat "
+        "three simple rules: 'same as last time'; 'midterm rule only', which knows just whether it is a midterm; and the "
+        "'stand-in of the backtests'. That last one is the number that the project's tests on past elections use for the "
+        "national vote: the last result, plus, in a midterm, the average change in earlier midterms under a president of "
+        "the same party. The plan calls it 'the present rule'. It is **not** the national number of the live forecast; in "
+        "2026 that was a band made from special elections.",
+        "",
+        "A formula that does not beat the midterm rule at all also fails point 5 of the rule; this is not repeated here.",
         "",
         *[_failed_national(n, r) for n, r in decision["formulas"].items() if not r.get("passed")],
         "",
@@ -262,6 +508,7 @@ def text(document: dict, folder_name: str) -> str:
         "",
         *_stands_out(document),
         "",
+        *_runs(document),
         "## National Formulas",
         "",
         f"What is predicted: the share of the president's party in the two-party vote. House vote: {n_house} elections, "
@@ -283,9 +530,9 @@ def text(document: dict, folder_name: str) -> str:
         "**Presidential vote**",
         "",
         *_table(SCORE_HEAD, _score_rows(scores["president"], "all")),
-        "For the presidential vote 'midterm rule only' means the average of earlier elections, and the present rule "
-        "gives the same numbers as 'same as last time'. In all tables the ranges of 'same as last time' and of the "
-        "present rule come from their own earlier errors and are shown as information.",
+        "For the presidential vote 'midterm rule only' means the average of earlier elections, and the stand-in of the "
+        "backtests gives the same numbers as 'same as last time'. In all tables the ranges of these two come from their "
+        "own earlier errors and are shown as information.",
         "",
         "### The Rule, Point by Point",
         "",
@@ -336,6 +583,7 @@ def text(document: dict, folder_name: str) -> str:
                 if r["ran"]
             ],
         ),
+        *_direction(document),
         "## State Formulas",
         "",
         "Each formula corrects the present model of the office. Every election counts the same. 'Within' means that "
@@ -424,13 +672,16 @@ def text(document: dict, folder_name: str) -> str:
         "",
         "## Data and Checks",
         "",
-        "- Every economic value is the one known on August 15 of its election year. The file or release is named in "
-        "each row of the input tables.",
+        "- Income, the price index of consumer spending, unemployment and the state figures were read in the files or "
+        "releases of the summer of each election year. Each row of the input tables names them.",
+        *_prices(document),
         f"- Gaps in the national inputs: {len(document['gaps'])}. State releases: 16, each with 51 rows.",
         "- National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the "
         f"Clerk and the project's returns differ by at most "
         f"{max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']):.2f} points (limit 0.5).",
-        "- Points where the plan could not be followed word for word stand in its section 'Deviations', written before the run.",
+        "- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the "
+        "run.",
+        *_second_way(second_way),
         f"- All predictions and inputs: [{folder_name}](./{folder_name}/). All numbers: [{STEM}.json](./{STEM}.json).",
         "",
         "Sources: Bureau of Economic Analysis and Bureau of Labor Statistics, through the Real-Time Data Set of the "
@@ -442,7 +693,7 @@ def text(document: dict, folder_name: str) -> str:
     return "\n".join(out)
 
 
-def figure(scores: dict, path: Path, *, day: str) -> None:
+def figure(scores: dict, path: Path, *, day: str, run: str = "First run") -> None:
     """Average error of every method, House vote on the left, presidential vote on the right."""
     import matplotlib
 
@@ -498,7 +749,7 @@ def figure(scores: dict, path: Path, *, day: str) -> None:
             0.012, 0.012, "* Close to formulas whose scores were seen before. House vote 1986-2024, presidential vote "
             "1996-2024, national. Values as known on August 15 of each year.\n"
             f"Sources: BEA, BLS, Philadelphia Fed, Clerk of the House, MIT Election Lab. Historical test, not a forecast. "
-            f"Run {day}.",
+            f"{run}, {day}.",
             fontsize=7.8, color=muted, va="bottom", linespacing=1.4,
         )  # fmt: skip
         fig.savefig(path, dpi=160, facecolor=surface)
@@ -508,8 +759,15 @@ def figure(scores: dict, path: Path, *, day: str) -> None:
 def write_page(reports: Path) -> None:
     """The page and the figure from the stored results. No number is calculated again."""
     document = json.loads((reports / f"{STEM}.json").read_text())
-    (reports / f"{STEM}.md").write_text(text(document, f"economics_2028_{document['run_date']}"))
-    figure(document["national"]["scores"], reports / f"{STEM}.png", day=document["run_date"])
+    stored = reports / document["folder"] / SECOND_WAY
+    second_way = json.loads(stored.read_text()) if stored.exists() else None
+    (reports / f"{STEM}.md").write_text(text(document, document["folder"], second_way))
+    figure(
+        document["national"]["scores"],
+        reports / f"{STEM}.png",
+        day=document["run_date"],
+        run=RUN_NAMES[document["run_number"]],
+    )
 
 
 def write(document: dict, reports: Path) -> None:

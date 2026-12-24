@@ -78,7 +78,10 @@ def _document(effect=0.0):
         national.drop(columns="midterm").assign(midterm=national["midterm"]), targets, _states(), _present()
     )
     document = {
-        "run_date": "2000-01-01", "plan_commit": "0123456789", "plan_first_commit": "abcdef0123", "gaps": [],
+        "run_date": "2000-01-01", "run_number": 1, "folder": "economics_2028_2000-01-01", "earlier_run": None,
+        "branch_commit": "0123", "result_tables": {},
+        "proof_of_the_prices": {"print of the election year": 80, "later print": 1, "open": 3},
+        "plan_commit": "0123456789", "plan_first_commit": "abcdef0123", "gaps": [],
         "clerk_comparison_1976_1984": [{"gap_points": -0.3}, {"gap_points": 0.1}], **results,
     }  # fmt: skip
     return document, predictions, by_state
@@ -144,6 +147,82 @@ def test_observations_follow_the_numbers():
     assert f"is {row['house_average_error']:.2f} (E1)" in page
     assert "points better" in page
     assert "alone did not make the predictions better" not in page
+
+
+def _stored_first_run(document, folder):
+    """An invented first run on disk, and the same inputs again for the second."""
+    targets, national = _targets_and_inputs(0.0)
+    folder.mkdir(parents=True)
+    (folder / f"{reporting.STEM}.json").write_text(json.dumps(document))
+    national.to_csv(folder / "inputs_national.csv", index=False)
+    targets.to_csv(folder / "targets_national.csv", index=False)
+    _states().to_csv(folder / "inputs_states.csv", index=False)
+    return targets, national
+
+
+def test_second_run_shows_both_runs_and_what_changed(nothing, tmp_path):
+    document, _, _ = nothing
+    folder = tmp_path / "economics_2028_2000-01-01"
+    targets, national = _stored_first_run(document, folder)
+    national.loc[national["cycle"].eq(1974), "E2"] += 0.25
+    earlier = build.against_earlier(folder, national, targets, _states())
+    assert [(i["cycle"], i["input"]) for i in earlier["changed_national_inputs"]] == [(1974, "E2")]
+    second = {**document, "run_number": 2, "folder": "economics_2028_2000-01-01_run2", "earlier_run": earlier}
+    page = reporting.text(second, second["folder"])
+    assert "_Second run, 2000-01-01, with corrected inputs." in page
+    assert "It leads to the same decision as the first." in page
+    assert "(./economics_2028_2000-01-01/economics_2028_backtest.md)" in page
+    assert "What changed in the national inputs: E2 in 1974 from" in page
+    assert page.count("## First Run and Second Run") == 1
+    changed = {**second, "earlier_run": {**earlier, "promoted": "E2"}}
+    assert "**It changes the decision.**" in reporting.text(changed, "x")
+
+
+def test_a_changed_state_figure_stops_the_comparison(nothing, tmp_path):
+    document, _, _ = nothing
+    targets, national = _stored_first_run(document, tmp_path / "first")
+    states = _states()
+    states.loc[3, "jobs_june"] += 1
+    with pytest.raises(AssertionError):
+        build.against_earlier(tmp_path / "first", national, targets, states)
+
+
+def test_the_error_for_president_is_not_hidden(nothing):
+    """The first report said 'at most 0.7 percent' and left out the presidential error."""
+    document, _, _ = nothing
+    line = next(x for x in reporting._stands_out(document) if "state formulas" in x)
+    for name in ("S1", "S2"):
+        size = -100 * document["states"]["decision"][f"{name}_president"]["relative_gain_within"]
+        assert f"{name} {abs(size):.1f} percent {'larger' if size > 0 else 'smaller'}" in line
+
+
+def test_the_stand_in_is_explained_at_its_first_use(nothing):
+    document, _, _ = nothing
+    page = reporting.text(document, "x")
+    assert "present rule" not in page.replace("The plan calls it 'the present rule'", "").lower()
+    assert "**not** the national number of the live forecast" in page[: page.index("## What Stands Out")]
+
+
+def test_the_page_names_what_the_second_calculation_left_out(nothing):
+    document, _, _ = nothing
+    assert "has not been stored for this run" in reporting.text(document, "x")
+    found = {
+        "tools": "other tools",
+        "largest_difference_points": 2e-9,
+        "covered": ["the scores"],
+        "not_covered": ["the scans"],
+    }
+    page = reporting.text(document, "x", found)
+    assert "It covered: the scores." in page and "It did not cover: the scans." in page
+
+
+def test_a_later_run_needs_a_reason_and_the_run_before(monkeypatch, tmp_path):
+    monkeypatch.setattr(build, "committed", dict)
+    with pytest.raises(SystemExit, match="needs --reason and --earlier"):
+        build.run(tmp_path, tmp_path, "2000-01-01", tmp_path, number=2)
+    (tmp_path / "economics_2028_2000-01-01_run2").mkdir()
+    with pytest.raises(SystemExit, match="there already"):
+        build.run(tmp_path, tmp_path, "2000-01-01", tmp_path, number=2, reason="x", earlier=tmp_path)
 
 
 def test_no_run_with_open_changes(monkeypatch):
