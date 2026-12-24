@@ -326,6 +326,7 @@ _(This sentence and the table are not exact. See the last part of this section.)
   January 1973 (election 1974). They were compared only with a print of 2000. If one proves wrong, it is corrected and
   the test runs again. The list with document, page and checksum is
   [`data/reference/cpi_known_on_august_15.csv`](../data/reference/cpi_known_on_august_15.csv).
+  _(The three are no longer open: they were read in prints of the time and are right. See the end of this section.)_
 - **The base of 1970.** Until the end of 1970 BLS printed the index with 1957-59 = 100. The plan names the series with
   1967 = 100, and that stays. The print of February 1971 is on this base (Economic Report of the President, table C-45).
 - **A wrong label.** The input table of the first run says "release of July" beside each price. The values came from
@@ -379,6 +380,38 @@ above was left as it stood before the run._
 4. **A limit in deviation 4 was rounded down.** The largest difference between the two job tables, South Dakota aside,
    is 0.93 points (Maine, 1994), not "at most 0.9". These numbers, like the formula S2, use `100*ln`. In plain percent
    it is 0.94, and South Dakota has 4.7 percent more jobs in the adjusted table, not 4.6.
+
+### Added Before the Third Run
+
+_Written 2026-12-24, after the second run and before the third. The scores of the first two runs were known. The rules
+did not change: the formulas, the benchmarks, the thresholds and sections 4, 5 and 10 hold word for word. Apart from one
+note in brackets, the text above was left as it stood._
+
+One past result behind S1 and S2 was still wrong. A second official document was found for it, so it is corrected, and
+the test runs once more, as section 5 says.
+
+| Input | Second run | Third run | What it enters | Document |
+|---|---:|---:|---|---|
+| Senate, Wyoming 1978, Democratic share | 62.2% | 37.8% | The present Senate model: this race, and the race of 1984, where the Republican Alan Simpson now counts as the sitting member and the seat no longer counts as open | Congressional Directory 1979, printed pages 197 and 383; Statistical Abstract 1979, printed page 502 (step 16 of the [corrected history][history]) |
+
+- **How small the change is.** Four numbers change in the table of Senate races, in two races. The tables for the House
+  and for President are the same, byte for byte. So are all economic values, all state figures and the national votes.
+  The nine national methods and the House and presidential lines of S1 and S2 must therefore come out as in the second
+  run. Only the Senate lines can move. S1 and S2 use elections from 1994 on; the two races enter only through the
+  estimate of the present Senate model.
+- **The three open prices are proven, and none changes.** June 1971 (121.5) and June 1972 (125.0) stand in the Economic
+  Indicators of July 1972 (file page 28). January 1973 (127.7) stands in the Economic Report of the President of
+  February 1974 (file page 306), which also prints June 1973 (132.4). The first prints of BLS show the same three values.
+  So 81 of the 84 prices are shown to have been known on August 15 of their year. The other three, all for the election
+  of 1970, were read in the print of February 1971.
+- **What was known about the effect.** The report on the history shows what step 16 does to the present Senate model
+  over all past elections, always predicting later from earlier ones: its average error goes from 6.225 to 6.213 points.
+  The effect on S1 and S2 was not calculated before this was written.
+- **Which run decides.** The third one, by the same rule. All three are published. If a formula passes now, that is
+  reported first and the owner is asked before anything uses it.
+- **The doubtful case of step 12.** Mario Biaggi's resignation of August 5, 1988 (New York 19) was now read in the
+  Congressional Record. He still stood in November, and the rule asks who stands. So nothing changes here, and the
+  question goes to the owner.
 
 [cpi1974]: https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf
 [cpi2016]: https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_201606.pdf
