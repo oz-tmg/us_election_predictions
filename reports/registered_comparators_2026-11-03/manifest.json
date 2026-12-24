@@ -1,0 +1,24 @@
+{
+  "files": {
+    "state_lean_all_house_seats.csv": "1c1d149dd3c65be5f93a9d9bc335b9ffd1467bfe8a395bdf687202741b90a122",
+    "own_2024_house_share.csv": "8654a847b32b0ab127e81759042b19e75ddd5bf6e545c734c06d886881d29a6a",
+    "model_coefficients.json": "f97ecf5a704724ae4ee201c0618145bd832ac3ca1c4aa0ce6083f13e94551455"
+  },
+  "inputs": {
+    "sealed_house_panel": "a303c13400418017256ee76ead9ad5300f0c3ca1c24477eb15cc13a4e05626d4",
+    "sealed_senate_panel": "cc2e3ccb469491c11c4a5fa864cfc122182b6e730e4c62615784b87f6e8c9877",
+    "october_house_panel": "d52aacfd5d46d54753fbedaf31aa160134577bcaa47fe58778bb9d5eca837306",
+    "october_senate_panel": "6391fcb64f037f79e1c0acbb56723e5d41de3ac43d69775a9b955e146d9c5882",
+    "presidential_panel": "82caddb1c17e3213e675ef72aecbdfa601780156067356a77b809d42eb94122f",
+    "texas_transfer": "674d0f4ed839f7abfbe7c082953136a02ec115e96ee8ad7bc7268adf458ce6fe",
+    "race_results_corrected": "e25f997fd90827acc835104bcfbef57e92adac347e278961ddaa0d52e7c32571",
+    "election_returns_corrected": "b0eab13ffce76f92216c3507d5a16d2326688949cc54ca411889ff352c59f8b8"
+  },
+  "largest_gap_to_the_frozen_fallback_seats": {
+    "preregistration_2026-11-03": 2.220446049250313e-16,
+    "refresh_2026-10-22": 1.1102230246251565e-16,
+    "refresh_2026-10-29": 1.1102230246251565e-16
+  },
+  "reads_2026_results": false,
+  "seats_without_a_2024_share": 22
+}

@@ -1,0 +1,188 @@
+{
+  "what_this_is": "Ordinary least squares fits behind the frozen runs. Associations in past results, not effects.",
+  "standard_errors": "standard_error: classical, as the published model is written. standard_error_clustered_by_cycle: allows seats of one election to miss together.",
+  "house": {
+    "preregistration_2026-11-03": {
+      "n_races": 7638,
+      "n_cycles": 19,
+      "residual_sigma": 0.11214528266032361,
+      "terms": {
+        "intercept": {
+          "coefficient": 0.05690481666414733,
+          "standard_error": 0.02552712117488886,
+          "standard_error_clustered_by_cycle": 0.07747696383153818
+        },
+        "district_lean": {
+          "coefficient": 0.5397189749560073,
+          "standard_error": 0.007786928535805924,
+          "standard_error_clustered_by_cycle": 0.021765985130397906
+        },
+        "national_dem_share": {
+          "coefficient": 0.8829072088898773,
+          "standard_error": 0.04924683675866469,
+          "standard_error_clustered_by_cycle": 0.14922156310609158
+        },
+        "incumbent_dem": {
+          "coefficient": 0.08516507693568984,
+          "standard_error": 0.0037691478418278384,
+          "standard_error_clustered_by_cycle": 0.005600378354048997
+        },
+        "incumbent_rep": {
+          "coefficient": -0.07362635526361311,
+          "standard_error": 0.003764962893180649,
+          "standard_error_clustered_by_cycle": 0.006419388222252278
+        }
+      },
+      "national_house_share": {
+        "2022": 0.49198676879375763,
+        "2024": 0.4922235333284813
+      },
+      "national_presidential_2024": 0.487989344196226
+    },
+    "refresh_2026-10-22 and refresh_2026-10-29": {
+      "n_races": 7671,
+      "n_cycles": 19,
+      "residual_sigma": 0.11208520213401078,
+      "terms": {
+        "intercept": {
+          "coefficient": 0.05159054994656484,
+          "standard_error": 0.025674989482180503,
+          "standard_error_clustered_by_cycle": 0.07754138396062858
+        },
+        "district_lean": {
+          "coefficient": 0.540677452086175,
+          "standard_error": 0.0077704497823688845,
+          "standard_error_clustered_by_cycle": 0.02150566733175744
+        },
+        "national_dem_share": {
+          "coefficient": 0.8932582358237054,
+          "standard_error": 0.04952198412198373,
+          "standard_error_clustered_by_cycle": 0.14939945708260052
+        },
+        "incumbent_dem": {
+          "coefficient": 0.08452104154896858,
+          "standard_error": 0.003756083001649915,
+          "standard_error_clustered_by_cycle": 0.005518035661058433
+        },
+        "incumbent_rep": {
+          "coefficient": -0.07365792253996604,
+          "standard_error": 0.003754997482536366,
+          "standard_error_clustered_by_cycle": 0.006352958599901997
+        }
+      },
+      "national_house_share": {
+        "2022": 0.49198676879375763,
+        "2024": 0.49744898673350363
+      },
+      "national_presidential_2024": 0.4929990797630647
+    }
+  },
+  "senate": {
+    "preregistration_2026-11-03": {
+      "n_races": 858,
+      "n_cycles": 26,
+      "residual_sigma": 0.12833967999474297,
+      "terms": {
+        "intercept": {
+          "coefficient": 0.5169490720334,
+          "standard_error": 0.006576981933750421,
+          "standard_error_clustered_by_cycle": 0.010580514052002197
+        },
+        "state_pres_lean": {
+          "coefficient": 0.598345918887573,
+          "standard_error": 0.05525269936107572,
+          "standard_error_clustered_by_cycle": 0.0775587251491185
+        },
+        "incumbent_dem": {
+          "coefficient": 0.08235614667927998,
+          "standard_error": 0.010903533302051386,
+          "standard_error_clustered_by_cycle": 0.014968440580293531
+        },
+        "incumbent_rep": {
+          "coefficient": -0.10986521620544722,
+          "standard_error": 0.011103178266265229,
+          "standard_error_clustered_by_cycle": 0.01402444078918378
+        },
+        "midterm_penalty": {
+          "coefficient": 0.020611193694114155,
+          "standard_error": 0.006387032213316994,
+          "standard_error_clustered_by_cycle": 0.008583082070143713
+        }
+      }
+    },
+    "refresh_2026-10-22": {
+      "n_races": 858,
+      "n_cycles": 26,
+      "residual_sigma": 0.12827574759679364,
+      "terms": {
+        "intercept": {
+          "coefficient": 0.5171199672105882,
+          "standard_error": 0.006575632431008483,
+          "standard_error_clustered_by_cycle": 0.010523846445057201
+        },
+        "state_pres_lean": {
+          "coefficient": 0.6009622085265335,
+          "standard_error": 0.055266809025896785,
+          "standard_error_clustered_by_cycle": 0.07706105820540185
+        },
+        "incumbent_dem": {
+          "coefficient": 0.08233572973642002,
+          "standard_error": 0.01089720225518448,
+          "standard_error_clustered_by_cycle": 0.01495340886290313
+        },
+        "incumbent_rep": {
+          "coefficient": -0.10974750568414358,
+          "standard_error": 0.011097832662040069,
+          "standard_error_clustered_by_cycle": 0.014032397064264105
+        },
+        "midterm_penalty": {
+          "coefficient": 0.020607019588375183,
+          "standard_error": 0.00638385208466656,
+          "standard_error_clustered_by_cycle": 0.00859272867395238
+        }
+      }
+    },
+    "refresh_2026-10-29 (v1_open_seat_holder)": {
+      "n_races": 858,
+      "n_cycles": 26,
+      "residual_sigma": 0.12541659858366325,
+      "terms": {
+        "intercept": {
+          "coefficient": 0.5284628797651969,
+          "standard_error": 0.010738465377249788,
+          "standard_error_clustered_by_cycle": 0.02355037082057462
+        },
+        "state_pres_lean": {
+          "coefficient": 0.5289436814339167,
+          "standard_error": 0.05518529811107317,
+          "standard_error_clustered_by_cycle": 0.07499501018558422
+        },
+        "incumbent_dem": {
+          "coefficient": 0.07201457418354892,
+          "standard_error": 0.013711545054222552,
+          "standard_error_clustered_by_cycle": 0.024717932644331152
+        },
+        "incumbent_rep": {
+          "coefficient": -0.12619156917773558,
+          "standard_error": 0.014010982376883188,
+          "standard_error_clustered_by_cycle": 0.0258912230172724
+        },
+        "midterm_penalty": {
+          "coefficient": 0.021418320436526823,
+          "standard_error": 0.006266613270193879,
+          "standard_error_clustered_by_cycle": 0.008180792766776853
+        },
+        "open_dem_held": {
+          "coefficient": 0.028938286541972825,
+          "standard_error": 0.015253825718222563,
+          "standard_error_clustered_by_cycle": 0.028008719769598726
+        },
+        "open_rep_held": {
+          "coefficient": -0.07102184140259239,
+          "standard_error": 0.01565024127219876,
+          "standard_error_clustered_by_cycle": 0.025982886619402915
+        }
+      }
+    }
+  }
+}
