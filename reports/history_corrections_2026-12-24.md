@@ -230,8 +230,14 @@ party lines). By itself that one moves four House seats by up to 1.0 points and 
 
 The corrected tables have been in use there since December 24, 2026: 25 files in `data/gold` and `data/silver`. They
 were not built in that folder. The build ran in separate folders, from the stored source files and without network. Its
-files were copied in, and their checksums were compared with the expected ones. After that all 2,484 tests passed on
-them and none was skipped.
+files were copied in, and their checksums were compared with the expected ones. This was done twice on that day: first
+with steps 1 to 15, then with step 16. Before the second copy all 2,503 tests passed on these files in a separate
+folder, and none was skipped.
+
+Step 16 changes 6 of the 25 files: `race_results` and `election_returns` (each as `.parquet` and `.csv`),
+`senate_panel.parquet` and `incumbency_us_senate.parquet`. The other 19 are the same, byte for byte. The economic test
+reads four of these tables. Copies are kept in `data/raw/_backups/gold_of_the_second_economics_run_2026-12-24` (steps 1
+to 15) and `data/raw/_backups/gold_of_the_third_economics_run_2026-12-24` (step 16).
 
 To build them again, run in the main folder:
 
