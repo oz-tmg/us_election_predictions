@@ -2,10 +2,14 @@
 
 import json
 from datetime import date
+from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from election_prediction.data import economics_2028 as read
+
+REFERENCE = Path(__file__).resolve().parents[2] / "data/reference"
 
 
 def test_vintage_column_is_the_third_quarter_of_the_election_year():
@@ -59,6 +63,29 @@ def test_prices_use_the_value_first_printed_for_june_2000(tmp_path):
     assert prices[read.CPI_NEW_BASE, 2000, 6] == 172.3
     assert prices[read.CPI_NEW_BASE, 1999, 6] == 166.2
     assert len(prices) == 2  # no yearly average, nothing after 2024
+
+
+def test_the_three_corrected_prices_are_those_of_the_list():
+    table = pd.read_csv(REFERENCE / "cpi_known_on_august_15.csv")
+    changed = table[table["value_in_bls_file"].ne(table["value_used"])]
+    listed = {
+        (series, *map(int, month.split("-"))): value
+        for series, month, value in zip(
+            changed["series"], changed["month"], changed["value_used"], strict=True
+        )
+    }
+    assert listed == read.CPI_AS_FIRST_PRINTED
+    # Each of them enters one election only, so one value for each month is enough.
+    assert table[table["month"].isin(changed["month"])].groupby("month")["cycle"].nunique().eq(1).all()
+
+
+def test_the_label_of_the_prices_says_what_was_compared():
+    table = pd.read_csv(REFERENCE / "cpi_known_on_august_15.csv")
+    for cycle, rows in table.groupby("cycle"):
+        label = read.cpi_label(int(cycle))
+        assert ("not compared" in label) == rows["evidence"].eq("open").any()
+        assert ("as printed at the time" in label) == rows["value_in_bls_file"].ne(rows["value_used"]).any()
+        assert "release of July" not in label
 
 
 def test_prices_stop_when_two_files_disagree(tmp_path):

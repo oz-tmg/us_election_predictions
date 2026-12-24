@@ -17,6 +17,7 @@ from ..data.economics_2028 import (
     STATES,
     EconomicInputError,
     check_cycle,
+    cpi_label,
     information_date,
     need,
 )
@@ -89,7 +90,7 @@ def national_row(
         "income_vintage": income[0],
         "price_index_vintage": prices[0],
         "unemployment_vintage": jobless[0],
-        "cpi_vintage": f"release of July {cycle}",
+        "cpi_vintage": cpi_label(cycle),
         "data_vintage": information_date(cycle).isoformat(),
     }
 

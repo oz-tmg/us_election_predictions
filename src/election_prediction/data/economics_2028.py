@@ -6,8 +6,9 @@ on August 15 of the election year, and they stop when a needed value is missing 
 
 * Philadelphia Fed files: one column per quarter. The third-quarter column shows what was
   known in the middle of August.
-* Consumer prices: final when issued, with one known exception (June 2000), which is replaced
-  by the value printed at the time.
+* Consumer prices: the file of BLS holds today's values. Three of the months used were corrected
+  after August 15 of the election year; they are replaced by the value printed at the time. The
+  proof of every price is in ``data/reference/cpi_known_on_august_15.csv``.
 * State releases for June: June and June of the year before, from the same release. Two
   readings of each page must agree, and two sums inside the release must fit.
 """
@@ -100,9 +101,12 @@ SOURCES: dict[str, dict[str, str]] = {
 CPI_NEW_BASE = "CUUR0000SA0"  # 1982-84 = 100
 CPI_OLD_BASE = "CUUR0000AA0"  # 1967 = 100
 
-# BLS corrected January to August 2000 on September 28, 2000, after the information date.
-# The value known on August 15, 2000 stands in the CPI Detailed Report of June 2000, table 24.
-CPI_AS_FIRST_PRINTED = {(CPI_NEW_BASE, 2000, 6): 172.3}
+# BLS corrected these months after the information date. The values stand in its report of that month.
+CPI_AS_FIRST_PRINTED = {
+    (CPI_OLD_BASE, 1974, 6): 147.1,  # April to October 1974 were recalculated in December 1974
+    (CPI_NEW_BASE, 2000, 6): 172.3,  # January to August 2000 were corrected on September 28, 2000
+    (CPI_NEW_BASE, 2016, 6): 241.038,  # May to August 2016 were corrected on October 18, 2016
+}
 
 # Published on this day; each is checked against the first page of the file.
 STATE_RELEASE_DATES = {
@@ -252,7 +256,7 @@ def need(values: dict, key: object, what: str) -> float:
 
 # ---------------------------------------------------------------- consumer prices
 def read_cpi(paths: list[Path]) -> dict[tuple[str, int, int], float]:
-    """Monthly index values by (series, year, month), as known in August of that year."""
+    """Monthly index values by (series, year, month). Corrected months get the value printed first."""
     out: dict[tuple[str, int, int], float] = {}
     for path in paths:
         document = json.loads(path.read_text())
@@ -271,6 +275,23 @@ def read_cpi(paths: list[Path]) -> dict[tuple[str, int, int], float]:
                     raise EconomicInputError(f"two values for {key}")
     out.update({k: v for k, v in CPI_AS_FIRST_PRINTED.items() if k in out})
     return out
+
+
+def cpi_label(cycle: int) -> str:
+    """What is known about the three prices of one election (data/reference/cpi_known_on_august_15.csv)."""
+    check_cycle(cycle)
+    replaced = {1974: "June 1974", 2000: "June 2000", 2016: "June 2016"}
+    if cycle in replaced:
+        text = f"{replaced[cycle]} as printed at the time, the others from the BLS file of today"
+        return text + ("; January 1973 not compared with a print of the time" if cycle == 1974 else "")
+    text = "BLS file of today; "
+    if cycle == 1970:
+        return text + "equal in a print of February 1971"
+    if cycle == 1972:
+        return text + "June 1971 and June 1972 not compared with a print of the time"
+    if cycle < 2000:
+        return text + "BLS states no correction between December 1974 and September 2000"
+    return text + "equal in the prints of the time"
 
 
 # ------------------------------------------------------------------ state releases
