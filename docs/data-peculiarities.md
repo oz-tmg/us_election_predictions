@@ -443,10 +443,17 @@ Handled in code: `src/election_prediction/data/fec.py`, and `filings.py` and `fu
 74 names have more than one number, and 20 of them show the same receipts twice, about $4.3 million. The ratio
 the project uses takes each party's top fundraiser and is right; the party sums are too high. Known, not handled.
 
-<a id="incumbents"></a>**Sitting members are found by an exact match of names** (House history). Of 1,699 races
-marked "open", about 710 have a candidate with the last winner's surname, 80 in 2018 and 94 in 2020. Most seem
-to be the same person with or without a middle initial. This blurs the measured advantage of sitting members.
-Known, not handled: `src/election_prediction/features/incumbency.py`. For 2026 official rosters are used.
+<a id="incumbents"></a>**A sitting member can hide behind another spelling** (House and Senate history). The returns do
+not say who holds the seat, so the project looks for the name of the last winner. Until December 24, 2026 the
+letters had to be the same. "SAM GIBBONS" and "SAM M GIBBONS" were two people, and the seat read as open. This blurs
+the measured advantage of sitting members. Handled in code since then for a middle initial, a suffix, a nickname in
+quotes and punctuation, by a [written rule][same-person]: 353 House and 39 Senate races now have a sitting
+member. All changes were compared with a list of the members' terms. One was wrong: in California 52 in 2008 the
+son followed the father. It is now an exception. A new "Jr." is not taken for the father either (Tennessee 9 in
+1996). *Known, not handled*: another first name (BOB and ROBERT), a full middle name, and different initials. Of
+the 1,570 seats that still read as open, the winner was the sitting member in at least 354. The
+[list][names-list] shows every change and every case left alone. The sealed forecast was made before; it used
+official rosters for 2026, but its advantage of sitting members was measured with the old match.
 
 <a id="unknown-running"></a>**For most seats nobody checked whether the member runs again** (forecast of 2026).
 203 of 470 were checked. For the other 267 the projection assumed it. Known, not handled: the count is printed
@@ -504,7 +511,7 @@ By name, so that each can become a task. The first five change numbers that the 
 1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
 2. [The write-in rival of Texas 22 in 2006 has no party](#labels), so the share reads 1.
 3. [Contests with only one of the large parties](#one-party), in the House model and the averages.
-4. [Sitting members are found by an exact match of names](#incumbents).
+4. [Sitting members under another first name](#incumbents) still read as open seats, in at least 354 races.
 5. [Older new maps are not in the register](#old-lines).
 6. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
 7. [The table of governor and county votes holds more than votes](#governor-more), and has to be [built
@@ -521,6 +528,8 @@ By name, so that each can become a task. The first five change numbers that the 
 Not settled, so not to be stated as fact: which law Nevada means when it hides a whole contest, and which rule
 covers a county's part of a district there; why Maine 2 has so many exhausted ballots in 2022; what caused the voter figures of the two Michigan counties.
 
+[same-person]: ../src/election_prediction/features/same_person.py
+[names-list]: ../reports/history_corrections_2026-12-24_names.csv
 [runbook]: results-2026-runbook.md
 [confirm]: results-2026-runbook.md#operator-confirmation-of-certification-rows-2026-12-22
 [interpretation]: results-2026-runbook.md#interpretation

@@ -278,6 +278,13 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   Congressional Election" and the Federal Election Commission's "Federal Elections", both
 >   works of the United States government. A strong candidate without a party who is not listed
 >   stops the build ([data peculiarities](data-peculiarities.md#labels)).
+> - **Sitting members are found under another spelling** (since 2026-12-24) by the written rule in
+>   `features/same_person.py`. `incumbent_match` in the incumbency tables says `exact` or
+>   `by_rule`; `data/gold/open_seats_to_check.parquet` lists the open seats with a candidate of
+>   the same surname. The rule was checked against the public list of members of Congress at
+>   `unitedstates.github.io/congress-legislators` (public domain; two files fetched 2026-12-24,
+>   SHA-256 `fe721d14f7a1...` and `bb62b4e82121...`). That list is a check, not an input
+>   ([data peculiarities](data-peculiarities.md#incumbents)).
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.

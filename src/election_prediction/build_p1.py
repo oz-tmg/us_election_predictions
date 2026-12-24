@@ -314,6 +314,11 @@ def build(base: Path, *, allow_network: bool = True, require_live: bool = False)
     }
     for office, table in incumbency_tables.items():
         table.to_parquet(gold_dir / f"incumbency_{office}.parquet", index=False)
+    # Open seats with a candidate of the same surname: the rule does not decide them, a person can.
+    pd.concat(
+        [incumbency_features.open_seats_to_check(p0["returns"], t) for t in incumbency_tables.values()],
+        ignore_index=True,
+    ).to_parquet(gold_dir / "open_seats_to_check.parquet", index=False)
     incumbency_stats = {o: incumbency_features.incumbency_summary(t) for o, t in incumbency_tables.items()}
 
     # ---- Senate fundamentals baseline (P1-003) --------------------------
