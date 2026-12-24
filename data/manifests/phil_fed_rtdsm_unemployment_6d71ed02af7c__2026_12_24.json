@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T07:19:19+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "6d71ed02af7c0615104702115554c99f52e470a022c461b6acb56d5c8c5c4072",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "rucQvMd.xlsx",
+  "election_cycle": "1970-2024",
+  "file_format": "xlsx",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "One column per quarter of publication. Only the third-quarter column of an election year is used. The file also holds later columns; they are not read.",
+  "license_or_terms": "Site content is for information, education and research; no endorsement by the bank.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=phil_fed_rtdsm_unemployment/retrieved=2026-12-24/rucQvMd.xlsx",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS; Philadelphia Fed Real-Time Data Set; Croushore and Stark (2001).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "phil_fed_rtdsm_unemployment_6d71ed02af7c",
+  "source_owner": "U.S. Bureau of Labor Statistics; Federal Reserve Bank of Philadelphia",
+  "source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/rucQvMd.xlsx",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

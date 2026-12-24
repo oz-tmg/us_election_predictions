@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T08:29:38+00:00",
+  "acquisition_method": "api",
+  "checksum_sha256": "320461b222f250a1950c7c4dc9fe0b09f371a9fcbb8c96ec1e66d795084354cf",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_1979_1988.json",
+  "election_cycle": "1979-1988",
+  "file_format": "json",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Series CUUR0000SA0 and CUUR0000AA0, no registration key. BLS corrected January to August 2000 on September 28, 2000; June 2000 is taken from the report of that month.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and the date of access.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_u_unadjusted/retrieved=2026-12-24/cpi_1979_1988.json",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, CPI-U, series CUUR0000SA0 and CUUR0000AA0.",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_u_unadjusted_320461b222f2",
+  "source_owner": "U.S. Bureau of Labor Statistics",
+  "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}
