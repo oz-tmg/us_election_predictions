@@ -27,7 +27,15 @@ sitting member (``normalize_name``). If there is none, the written rule of
 ``features.same_person`` decides: the names may differ in a middle initial, a suffix, a
 nickname in quotes or punctuation, and the candidate must carry the party of the last
 winner. If two candidates fit, nobody is chosen. ``incumbent_match`` says which way a member
-was found. ``open_seats_to_check`` lists the seats that stay open although a candidate has
+was found.
+
+**Which party.** A sitting member counts for the large party he or she stands for in this
+contest, not for the one of the last win: Jeff Van Drew won New Jersey 2 in 2018 as a Democrat
+and stood in 2020 as a Republican. Whoever stands for neither large party, or for both, keeps
+the party of the last win; Joseph Lieberman stays a Democrat in 2006. ``last_win_party`` always
+holds the party of the last win, and so does ``incumbent_party`` where the seat is open.
+
+``open_seats_to_check`` lists the seats that stay open although a candidate has
 the last winner's surname; the rule leaves those alone, and only a person can settle them.
 """
 
@@ -41,7 +49,7 @@ if TYPE_CHECKING:
 import pandas as pd
 
 from . import same_person
-from .candidate_crosswalk import is_person, split_name
+from .candidate_crosswalk import MAJOR_PARTIES, is_person, split_name
 from .winners import winner_rows, with_deciding_round
 
 INCUMBENCY_COLUMNS = [
@@ -60,6 +68,7 @@ INCUMBENCY_COLUMNS = [
     "redistricting_break",
     "prior_available",
     "incumbent_match",
+    "last_win_party",
 ]
 
 # How a sitting member was found among the candidates.
@@ -195,6 +204,15 @@ class _Candidates:
         }
         return (found.pop(), BY_RULE) if len(found) == 1 else (None, None)
 
+    def party_now(self, race_id: str, member: str, last_win: str) -> str:
+        """The large party the member stands for in this contest, else the party of the last win."""
+        rows = self.rows(race_id)
+        if rows is None:
+            return last_win
+        lines = rows.loc[rows["candidate"].map(normalize_name) == member, "party_simplified"]
+        large = set(lines) & set(MAJOR_PARTIES)
+        return str(large.pop()) if len(large) == 1 else last_win
+
 
 def build_incumbency(
     returns: pd.DataFrame, office: str, *, plans: PlanVersions | None = None
@@ -264,7 +282,12 @@ def build_incumbency(
     merged["incumbent_won"] = merged["incumbent_running"] & (
         merged["winner"].map(normalize_name) == member_key.fillna("")
     )
-    merged.loc[~usable, ["incumbent_name", "incumbent_party", "prior_race_id"]] = pd.NA
+    merged["last_win_party"] = merged["incumbent_party"]
+    for i in merged.index[merged["incumbent_running"]]:
+        merged.loc[i, "incumbent_party"] = candidates.party_now(
+            merged.loc[i, "race_id"], member_key[i], merged.loc[i, "last_win_party"]
+        )
+    merged.loc[~usable, ["incumbent_name", "incumbent_party", "last_win_party", "prior_race_id"]] = pd.NA
 
     return merged[INCUMBENCY_COLUMNS].sort_values(["cycle", "state_po", "race_id"]).reset_index(drop=True)
 

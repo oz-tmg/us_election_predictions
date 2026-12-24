@@ -206,6 +206,30 @@ def test_an_exact_match_does_not_need_the_party():
     assert seats.loc[2016, "incumbent_running"] and seats.loc[2016, "incumbent_match"] == "exact"
 
 
+@pytest.mark.parametrize(
+    ("won_as", "lines", "counts_as"),
+    [
+        ("DEMOCRAT", ["REPUBLICAN"], "REPUBLICAN"),  # New Jersey 2 in 2020, Jeff Van Drew
+        ("OTHER", ["REPUBLICAN"], "REPUBLICAN"),  # Virginia 5 in 2002, Virgil Goode
+        ("DEMOCRAT", ["REPUBLICAN", "OTHER"], "REPUBLICAN"),
+        ("DEMOCRAT", ["OTHER"], "DEMOCRAT"),  # Connecticut in 2006, Joseph Lieberman
+        ("REPUBLICAN", ["REPUBLICAN", "DEMOCRAT"], "REPUBLICAN"),  # both lines
+        ("OTHER", ["OTHER"], "OTHER"),
+    ],
+)
+def test_a_member_counts_for_the_large_party_of_this_ballot(won_as, lines, counts_as):
+    rows = [(2014, "ANN ABLE", won_as, 60), (2014, "BOB BAKER", "REPUBLICAN", 40)]
+    rows += [(2016, "ANN ABLE", party, 30) for party in lines] + [(2016, "CARL COLE", "OTHER", 10)]
+    seats, _ = _seats(rows)
+    assert seats.loc[2016, "incumbent_running"]
+    assert (seats.loc[2016, "last_win_party"], seats.loc[2016, "incumbent_party"]) == (won_as, counts_as)
+
+
+def test_an_open_seat_keeps_the_party_of_the_last_win():
+    seats, _ = _seats([(2014, "ANN ABLE", "DEMOCRAT", 60), (2016, "BOB BAKER", "REPUBLICAN", 60)])
+    assert seats.loc[2016, "open_seat"] and seats.loc[2016, "incumbent_party"] == "DEMOCRAT"
+
+
 def test_two_candidates_who_fit_leave_the_seat_open():
     seats, returns = _seats(
         [
