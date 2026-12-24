@@ -12,9 +12,9 @@ the proof. Changes are allowed only until the first score is seen. This plan con
 > [first run](../reports/economics_2028_2026-12-24/economics_2028_backtest.md), the
 > [second run](../reports/economics_2028_2026-12-24_run2/economics_2028_backtest.md) and the
 > [model card](../reports/model_cards/economics_2028.md). Since the first run, only section 12 and one note in
-> deviation 2 were added below. The last three parts of section 12, and the notes in brackets that point there, came
-> after the second run. The order of plan and runs stands only in the git history of the project; nobody outside can
-> check it.
+> deviation 2 were added below. In section 12 the part [Added After the Second Run](#added-after-the-second-run)
+> and all that follows it came after the second run, and so did the notes in brackets that point there. The order of plan
+> and runs stands only in the git history of the project; nobody outside can check it.
 
 **In short.** Six national formulas and two state formulas are fixed here. They are tested on past
 elections, always predicting a later election from earlier ones. The rule for using one of them in
@@ -291,7 +291,7 @@ _Written 2026-12-24, before any formula was run on real numbers._
    table 2.9 percent. In both tables the printed industries stay below the total by nearly the same amount in every
    month (mining is not shown), so it is not a misprint of one digit. The adjusted figure is used, as planned. In all
    other 815 rows the two tables differ by at most 0.9 points.
-   _(Exactly: 0.93. See the last part of section 12.)_
+   _(Exactly: 0.93. See [Added After the Second Run](#added-after-the-second-run) in section 12.)_
 5. **The Clerk's print does not always add up.** The printed total of the House vote differs from the sum of the
    parties by 800 votes in 1974 and by 144,430 votes (0.2 percent) in 1976. The votes of the two parties are used as
    printed. The Clerk counts votes by the party line on the ballot.
@@ -310,7 +310,7 @@ not change: the formulas, the benchmarks, the thresholds and sections 4, 5 and 1
 
 Section 5 says: "If an error is found later, it is corrected, the test runs again, and both versions stay." Checks of
 the first run found errors in the inputs. Each correction follows from a document, not from its effect on a score.
-_(This sentence and the table are not exact. See the last part of this section.)_
+_(This sentence and the table are not exact. See [Added After the Second Run](#added-after-the-second-run).)_
 
 | Input | First run | Second run | What it enters | Document |
 |---|---:|---:|---|---|
@@ -329,7 +329,8 @@ _(This sentence and the table are not exact. See the last part of this section.)
   January 1973 (election 1974). They were compared only with a print of 2000. If one proves wrong, it is corrected and
   the test runs again. The list with document, page and checksum is
   [`data/reference/cpi_known_on_august_15.csv`](../data/reference/cpi_known_on_august_15.csv).
-  _(The three are no longer open: they were read in prints of the time and are right. See the end of this section.)_
+  _(The three are no longer open: they were read in prints of the time and are right. See
+  [Added Before the Third Run](#added-before-the-third-run).)_
 - **The base of 1970.** Until the end of 1970 BLS printed the index with 1957-59 = 100. The plan names the series with
   1967 = 100, and that stays. The print of February 1971 is on this base (Economic Report of the President, table C-45).
 - **A wrong label.** The input table of the first run says "release of July" beside each price. The values came from
@@ -418,8 +419,8 @@ the test runs once more, as section 5 says.
 
 ### Added After the Third Run
 
-_Written 2026-12-24, after the third run. No input and no rule changed after it. The text above was left as it stood
-before the run._
+_Written 2026-12-24, after the third run. No input and no rule changed after it. Apart from three notes in brackets, the
+text above was left as it stood before the run._
 
 - **Result.** The same decision as in the first two runs: no formula passed, and nothing is promoted. Every number of the
   nine national methods is the same as in the second run.
@@ -432,6 +433,8 @@ before the run._
 - **One sentence above was not exact.** It said that the House lines must come out as in the second run. All of them did,
   except one number: the adjusted p of S1 for the House went from 0.782 to 0.776 (both are 0.78 in the report). It is
   calculated for all four state formulas together, so the Senate has a part in it. The limit is 0.10.
+- **Three notes in brackets now name the part they mean.** They stand in deviation 4 and at two places of this section.
+  They said "the last part" or "the end" of the section. That was right until other parts followed.
 
 [cpi1974]: https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf
 [cpi2016]: https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_201606.pdf

@@ -218,7 +218,7 @@ def test_third_run_shows_all_three_runs_and_what_changed_when(nothing, tmp_path)
         "and the [second run](./economics_2028_2000-01-01_run2/economics_2028_backtest.md) are kept." in page
     )
     assert "It leads to the same decision as the two runs before it." in page
-    assert "The last part of section 12 was added after it." in page
+    assert "The part 'Added After the Third Run' of section 12 was added after it." in page
     assert page.count("## The Three Runs Side by Side") == 1 and "## First Run and Second Run" not in page
     assert "What changed in the national inputs: E2 in 1974 from" in page
     assert "Texas 22, and it is a judgement" in page

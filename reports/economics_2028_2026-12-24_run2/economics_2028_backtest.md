@@ -1,10 +1,11 @@
 # Economic Data in the 2028 Forecast: Result of the Test
 
 > **This is the second run. It is kept, but a third run replaces it.** One past result was still wrong, the Senate
-> contest of Wyoming in 1978; the [plan](../../docs/economics-2028-plan.md) names it at the end of section 12. The current
-> page is [economics_2028_backtest.md](../economics_2028_backtest.md). Below, only links were adapted to this folder. One
-> sentence is out of date: the three prices that are called open here, also under the picture, have since been read in
-> prints of the time. They were right.
+> contest of Wyoming in 1978; the [plan](../../docs/economics-2028-plan.md) names it in section 12, under "Added Before the
+> Third Run". The current page is [economics_2028_backtest.md](../economics_2028_backtest.md). Below, only links were
+> adapted to this folder. Two things are out of date. The three prices that are called open here, also under the picture,
+> have since been read in prints of the time. They were right. And "the last part of section 12" is no longer the last
+> one: it is the part "Added After the Second Run".
 
 _Second run, 2026-12-24, with corrected inputs. The [first run](../economics_2028_2026-12-24/economics_2028_backtest.md) is kept. The formulas and the rule were fixed in the [plan](../../docs/economics-2028-plan.md) before the first run (commit `cf403a2`) and did not change; its section 12 lists the corrections (commit `ddafc2c`, before this run). This order can be seen only in the git history of the project, not by an outsider. No result of 2026 was used._
 

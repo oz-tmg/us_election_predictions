@@ -102,6 +102,19 @@ def test_page_says_what_the_results_say():
     assert page == reporting.text(CURRENT, CURRENT["folder"], second_way)
 
 
+def test_pointers_into_section_12_of_the_plan_name_a_part_that_is_there():
+    """A part that is added later must not lead a reader to the wrong place."""
+    plan = REPORTS.parent / "docs/economics-2028-plan.md"
+    parts = set(re.findall(r"^### (Added .*)$", plan.read_text(), flags=re.MULTILINE))
+    assert len(parts) == 3
+    pages = [plan, *(REPORTS / name for name in (f"{reporting.STEM}.md", "model_cards/economics_2028.md"))]
+    for page in pages:
+        words = " ".join(page.read_text().split())
+        assert not re.search(r"(last|last \w+) parts? of |end of (this section|section 12)", words), page.name
+        named = set(re.findall(r"Added (?:Before|After) the [A-Z][a-z]+ Run", words))
+        assert named and named <= parts, page.name
+
+
 def test_the_model_card_has_the_numbers_of_the_third_run():
     card = (REPORTS / "model_cards/economics_2028.md").read_text()
     scores, decision = CURRENT["national"]["scores"], CURRENT["national"]["decision"]["formulas"]
