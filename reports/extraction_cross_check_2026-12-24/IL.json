@@ -1,0 +1,152 @@
+{
+  "states": {
+    "IL": {
+      "extraction_status": "parser_tested_2024",
+      "state": "IL",
+      "checked_at_utc": "2026-12-24T07:29:25.523487+00:00",
+      "parsed_file_url": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+      "parsed_file_sha256": "8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b",
+      "parsed_file_retrieved_at": "2026-12-21T22:31:05+00:00",
+      "summary_source_url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+      "summary_sha256_or_note": "48741541a5de884d8da946b95034dbe5c56a4d4eae11521404d7bc64faae7c87",
+      "summary_retrieved_at": "2026-12-24T06:36:28.153099+00:00",
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 17,
+        "status_counts": {
+          "exact": 17
+        },
+        "max_abs_share_diff": 0.0,
+        "source_url": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+        "sha256": "29d14130213472e0c9e5a4c829ccb295d7c9001e75ae001970e1fc4d02b93512"
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 18,
+        "status_counts": {
+          "exact": 18
+        },
+        "max_abs_share_diff": 0.0,
+        "other_votes_equal": true,
+        "winners_equal": true,
+        "candidates_compared": 50,
+        "candidates_equal": 50,
+        "write_in_candidates_among_them": 11,
+        "contest_totals_of_the_page_equal": 18,
+        "contests_where_the_county_rows_of_the_book_add_up": 18,
+        "county_figures_in_those_rows": 864
+      },
+      "notes": "Parsed file = the State Board of Elections' canvass book for the general election of November 3, 2026 (PDF; its cover prints 'OFFICIAL CANVASS'). Summary = the Board's own web page of vote totals for the same election, fetched on December 24, 2026. The page prints no word such as official or certified beside the figures. Every candidate of the 18 federal contests, write-in candidates included, has the same name, the same party group and the same votes in both. The page's printed total of each contest equals the sum of the book's candidates. The comparison was made twice: once with the project's reader for the book, and once with a script that shares no code with it and reads both documents. That script also added up the book's county rows, which the project's reader does not read. Both documents are publications of one count, so this checks the reading and the agreement of the two publications, not the count. This record does not certify the state.",
+      "races_2026": [
+        {
+          "office": "us_senate",
+          "district_num": null,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 2,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 3,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 4,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 5,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 6,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 7,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 8,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 9,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 10,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 11,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 12,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 13,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 14,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 15,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 16,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 17,
+          "status": "exact",
+          "share_diff": 0.0
+        }
+      ]
+    }
+  }
+}

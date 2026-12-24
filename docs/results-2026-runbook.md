@@ -790,6 +790,33 @@ challenge and not a file. The daily captures up to that day had no such answer. 
 stores nothing, so the ledger keeps the last observation of both states. If the scheduled
 capture gets the same answer without the VPN, move both to a browser download.
 
+### Work of December 24: Illinois and Kansas compared with a second document
+
+Both states already had a tested reader, but no cross-check record covered their 2026 figures. (For
+Illinois, the note of December 5 below tells of a comparison by eye, with the same outcome.) Two
+comparisons were made by script on December 24 from the stored files. They are in
+`reports/extraction_cross_check_2026-12-24/`.
+
+- **Illinois.** The Board's canvass book (the file the reader takes) against the Board's own web page
+  of vote totals. All 18 federal contests are equal, and so are all 50 candidates, 11 write-in
+  candidates among them. The county rows of the book also add up to its totals in every contest.
+- **Kansas.** The official totals PDF (the file the reader takes) against the sum of the state's
+  precinct workbooks for Senate and House. Four of the five contests are equal. In House District 2
+  one candidate has one vote more in the precinct file (Coover, 112,473) than in the PDF (112,472).
+  No document on hand explains it. The ledger keeps the figure of the PDF, and the winner is the same.
+- In Johnson and Shawnee counties the Kansas workbooks leave out the figures of some precincts. The
+  comparison takes the totals row of each county's sheet and works nothing out about those precincts.
+
+In each state both documents come from one count. A comparison shows that the figures were read
+correctly and that the two publications agree. It does not check the count, and it does not certify
+a state. The certification register is unchanged.
+
+On the same day, supporting documents for 23 states were filed in the evidence store: certification
+notices, status pages, a few laws and county reports. Beside each file and its usual record there is a
+note named `<file>.filing.json`. It says how the file was fetched, what status words it prints, and
+what it does and does not show. The daily capture does not read these files. It takes a results file
+only from the inbox or from a fetcher.
+
 ### Operator confirmation of certification rows (2026-12-22)
 
 Every row of `data/reference/certifications_2026.csv` was first written by an automated job.

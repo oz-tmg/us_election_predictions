@@ -1,0 +1,93 @@
+{
+  "states": {
+    "KS": {
+      "extraction_status": "parser_tested_2024",
+      "state": "KS",
+      "checked_at_utc": "2026-12-24T07:29:28.993219+00:00",
+      "parsed_file_url": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "parsed_file_sha256": "6cffb7f75c94fa090a0680c4ac1c324177542488c190d9bae9a19c558f674b5b",
+      "parsed_file_retrieved_at": "2026-12-21T22:28:53+00:00",
+      "summary_source_url": "https://sos.ks.gov/elections/26elec/2026-General-Election-United-States-Senate-Precinct-Level-Results.xlsx and https://sos.ks.gov/elections/26elec/2026-General-Election-United-States-House-of-Representatives-Precinct-Level-Results.xlsx",
+      "summary_sha256_or_note": "d1b029e9a709b23a996c19d4dc8e5bc3e3f33a46f3524b9a4c5b6d26a9d65beb (Senate) and 92fc78cf4e1477bcce516c1066a56c502f2cb98ecd3ac1108c8a9c3557cfc2c2 (House)",
+      "summary_retrieved_at": [
+        "2026-12-21T22:29:09+00:00",
+        "2026-12-21T22:29:13+00:00"
+      ],
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0,
+        "source_url": "https://sos.ks.gov/elections/24elec/2024-General-Election-Official-Vote-Totals.pdf",
+        "sha256": "0f0d5cdf0f6a03dbc2557cf2cb820fbd729cadc1ef484e85986fe41771cc2813"
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 5,
+        "status_counts": {
+          "exact": 4,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 2.214384365317734e-06,
+        "rule": "The project's reconciliation rule: every contest within max(10 votes, 0.1%). Four contests are exact; House District 2 is within the limit, not exact.",
+        "other_votes_equal": true,
+        "winners_equal": true,
+        "candidates_compared": 15,
+        "candidates_equal": 14,
+        "differences": [
+          {
+            "office": "us_house",
+            "district_num": 2,
+            "candidate": "Don Coover",
+            "totals_pdf": 112472,
+            "sum_of_the_precinct_file": 112473,
+            "pdf_minus_precinct_file": -1
+          }
+        ],
+        "counties_read": 105,
+        "counties_read_from_precinct_rows": 101,
+        "counties_read_from_their_printed_totals_row": [
+          "Johnson",
+          "Sedgwick",
+          "Shawnee",
+          "Wyandotte"
+        ]
+      },
+      "notes": "Parsed file = the Secretary of State's totals PDF for the general election of November 3, 2026 (it prints 'Official Vote Totals'). Summary = the state's two workbooks of precinct results for the United States Senate and the United States House, added up over all 105 counties by a script that shares no code with the reader. The first sheet of the Senate workbook is named 'OfficialPrecinctLevelResults'; the House workbook prints no status word. In 101 counties the script adds up the precinct rows. Four counties have a sheet of their own, and there it takes the county's printed totals row, because the Johnson and Shawnee sheets leave out the figures of some precincts (the Shawnee sheet cites state law, KSA 25-2701(a)(2)). Nothing was worked out about those precincts. In Sedgwick and Wyandotte the precinct rows add up to the totals row. All 15 candidates are equal except one: in House District 2, Don Coover has one vote more in the precinct file than in the totals PDF. No document on hand explains it. The capture keeps the figure of the totals PDF, and no winner depends on it. The comparison was made twice: with the project's reader for the PDF, and with a separate script that reads the PDF too. Both documents are publications of one count, so this checks the reading and the agreement of the two publications, not the count. This record does not certify the state.",
+      "races_2026": [
+        {
+          "office": "us_senate",
+          "district_num": null,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 2,
+          "status": "within_tolerance",
+          "share_diff": -2.214384365317734e-06
+        },
+        {
+          "office": "us_house",
+          "district_num": 3,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 4,
+          "status": "exact",
+          "share_diff": 0.0
+        }
+      ]
+    }
+  }
+}
