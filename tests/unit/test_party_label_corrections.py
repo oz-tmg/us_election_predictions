@@ -163,6 +163,13 @@ def test_the_tracked_table_holds_the_known_races():
     assert set(zip(differs["year"], differs["state_po"], strict=True)) == {(2022, "AK")}
 
 
+def test_every_document_of_the_tracked_table_has_its_checksum():
+    table = party_labels.load_party_label_corrections()
+    second = table[table["second_evidence_url"].ne("")]
+    checksums = pd.concat([table["evidence_sha256"], second["second_evidence_sha256"]])
+    assert checksums.str.fullmatch("[0-9a-f]{64}").all()
+
+
 def test_the_tracked_table_applies_to_the_published_file_only():
     table = party_labels.load_party_label_corrections()
     bronze = pd.DataFrame(RACE)
