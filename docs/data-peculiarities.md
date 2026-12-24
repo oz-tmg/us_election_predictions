@@ -361,15 +361,21 @@ are "ok" for [2024][cd2024] and 401 of 428 for [2020][cd2020].
 shared out, the error was 1 point on average in North Carolina and 5.5 in Arizona. Handled in code: a district
 is marked "heavily allocated" when more than half of its votes were shared out.
 
-<a id="governor-table"></a>**The table of governor and county votes is out of date and holds more than votes** (2018
-to 2024). The MIT set of 2020 has North Carolina in two files. The table built on September 4, 2026 adds both, so
-it shows 5,368,730 Democratic votes for President instead of 2,684,292. The reader was corrected in October, but
-the table was not built again. Counts of ballots stand in it as if they were candidates: "STATE BALLOTS" with
-1,680,975 in New York 2018, or "TOTAL BALLOTS CAST" in Maine 2024, which nearly doubles the state's total. New
-York 2018 lacks five counties. In Oregon 2024 more than a third of the Democratic votes stand without a party, so
-the two-party share is 4 points too low. Known, not handled: `src/election_prediction/data/governor.py` and the
-[governor report][gov-report]. The forecast does not use this table; some reports on Texas do, and the Texas
-votes in it are within 0.03 percent of the certified ones.
+<a id="governor-table"></a>**The table of governor and county votes counted North Carolina twice** (2020). The MIT set
+of 2020 has the state in two files. The table built on September 4, 2026 adds both, so it shows 5,368,730
+Democratic votes for President instead of 2,684,292. Handled in code since October 2026, when the reader began to
+leave out the sorted copy. Since December 24, 2026 the build also stops when a state arrives in two files. A new
+build on that day gives 2,684,292, and nothing else in the table changes. The stored table is still the old one
+until somebody runs `python -m election_prediction.build_governor` in the main folder. The sealed forecast does not
+use this table.
+
+<a id="governor-more"></a>**The same table holds more than votes** (2018 to 2024). Counts of ballots stand in it as if
+they were candidates: "STATE BALLOTS" with 1,680,975 in New York 2018, or "TOTAL BALLOTS CAST" in Maine 2024, which
+nearly doubles the state's total. New York 2018 lacks five counties. In Oregon 2024 more than a third of the
+Democratic votes stand without a party, so the two-party share is 4 points too low. For President, Louisiana 2024
+holds about half of the votes and Indiana 2020 about 70 percent; New Jersey 2024 has 13 percent too many. Known,
+not handled: `src/election_prediction/data/governor.py` and the [governor report][gov-report]. Some reports on
+Texas use the table, and the Texas votes in it are within 0.03 percent of the certified ones.
 
 <a id="odd-rows"></a>**Rows that are not a candidate or not a place.** Michigan's precinct "9999" (2018, 2020,
 2024) holds corrections, some of them negative. With them the sums are exact in 2018 and 2024 but worse in 2020,
@@ -501,7 +507,8 @@ By name, so that each can become a task. The first five change numbers that the 
 4. [Sitting members are found by an exact match of names](#incumbents).
 5. [Older new maps are not in the register](#old-lines).
 6. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
-7. [The table of governor and county votes is out of date](#governor-table) and holds more than votes.
+7. [The table of governor and county votes holds more than votes](#governor-more), and has to be [built
+   again](#governor-table).
 8. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
 9. [Independents in the place of a large party](#independents), in the history.
 10. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
