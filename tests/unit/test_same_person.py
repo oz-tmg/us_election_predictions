@@ -163,6 +163,8 @@ def test_a_known_namesake_is_not_the_sitting_member(state, district, year, name)
         ("GA", 6, 1980, ("NEWTON LEROY GINGRICH", "REPUBLICAN"), ("NEWT GINGRICH", "REPUBLICAN")),
         # The source keeps a backslash before a quote; only letters count.
         ("TX", 10, 1980, ("JAMES J PICKLE", "DEMOCRAT"), ('JJ \\"JAKE\\" PICKLE', "DEMOCRAT")),
+        # The surname is misspelled in the returns. Such a seat was not even in the list to check.
+        ("KS", 4, 2004, ("TODD TIAHRT", "REPUBLICAN"), ("TODD KINARD", "REPUBLICAN")),
         # Another first name and another party.
         ("NJ", 2, 2020, ("JEFF VAN DREW", "DEMOCRAT"), ("JEFFERSON VAN DREW", "REPUBLICAN")),
     ],
@@ -178,7 +180,8 @@ def test_a_member_who_was_looked_up_is_running(state, district, year, before, no
     seats, returns = _seats(rows, state=state, district=district + 40)
     assert seats.loc[year, "open_seat"]
     left = open_seats_to_check(returns, seats.reset_index())
-    assert left["reason"].tolist() == [same_person.OTHER_NAME]
+    listed = [] if now[0] == "TODD KINARD" else [same_person.OTHER_NAME]
+    assert left["reason"].tolist() == listed
 
 
 def test_most_decisions_rest_on_the_candidate_number():
