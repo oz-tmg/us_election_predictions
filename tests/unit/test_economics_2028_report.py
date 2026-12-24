@@ -1,6 +1,7 @@
 """The build command and the report of the 2028 economics test. All numbers here are invented."""
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -194,6 +195,24 @@ def test_the_error_for_president_is_not_hidden(nothing):
     for name in ("S1", "S2"):
         size = -100 * document["states"]["decision"][f"{name}_president"]["relative_gain_within"]
         assert f"{abs(size):.1f} percent {'larger' if size > 0 else 'smaller'} with {name}" in line
+
+
+def test_a_number_after_at_most_is_never_too_small():
+    """The second report said 'at most 0.2 percent' for a change of 0.249 percent."""
+    assert reporting._bound(0.24872, 2) == "0.25"
+    assert reporting._bound(0.24872, 1) == "0.3"
+    assert reporting._bound(0.25, 2) == "0.25"
+    assert reporting._bound(0.00089, 4) == "0.0009"
+
+
+@pytest.mark.parametrize("effect", [0.0, 0.04])
+def test_the_bound_for_the_state_formulas_holds(effect):
+    document, _, _ = _document(effect)
+    line = next(x for x in reporting._stands_out(document) if "state formulas" in x)
+    states = document["states"]["decision"]
+    largest = max(100 * abs(r["relative_gain_within"]) for k, r in states.items() if "president" not in k)
+    bound = float(re.search(r"at most ([0-9.]+) percent", line)[1])
+    assert largest <= bound < largest + 0.01
 
 
 def test_the_stand_in_is_explained_at_its_first_use(nothing):

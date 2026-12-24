@@ -1,6 +1,7 @@
 """The stored report of the 2028 economics test can be calculated again from its own tables."""
 
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -101,8 +102,15 @@ def test_the_model_card_has_the_numbers_of_the_second_run():
         assert shown[label] == [f"{house:.2f}", f"{president:.2f}", met]
     states = CURRENT["states"]["decision"]
     changes = {key: -100 * row["relative_gain_within"] for key, row in states.items()}
-    small = max(abs(v) for k, v in changes.items() if not k.endswith("president"))
     words = " ".join(card.split())
-    assert f"by at most {small:.1f} percent" in words
     assert f"{changes['S1_president']:.1f} percent larger with unemployment" in words
     assert f"{changes['S2_president']:.1f} percent larger with jobs" in words
+
+
+@pytest.mark.parametrize("page", [f"{reporting.STEM}.md", "model_cards/economics_2028.md"])
+def test_no_change_of_a_senate_or_house_model_is_larger_than_the_page_says(page):
+    states = CURRENT["states"]["decision"]
+    largest = max(100 * abs(r["relative_gain_within"]) for k, r in states.items() if "president" not in k)
+    words = " ".join((REPORTS / page).read_text().split())
+    bounds = re.findall(r"Senate and House models by at most ([0-9.]+) percent", words)
+    assert len(bounds) == 1 and largest <= float(bounds[0]) < largest + 0.01

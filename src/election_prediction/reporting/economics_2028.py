@@ -7,6 +7,7 @@ are chosen by the same document, so the text cannot say more than the test.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 NAMES = {
@@ -33,6 +34,12 @@ RUN_NAMES = {1: "First run", 2: "Second run", 3: "Third run"}
 
 def _points(value: float) -> str:
     return f"{value:.2f}"
+
+
+def _bound(value: float, digits: int) -> str:
+    """The number after 'at most'. Rounded up, because rounding down would make the sentence false."""
+    step = 10**digits
+    return f"{math.ceil(round(value * step, 6)) / step:.{digits}f}"
 
 
 def _signed(value: float) -> str:
@@ -202,8 +209,8 @@ def _stands_out(document: dict) -> list[str]:
         for size in [-100 * states[f"{name}_president"]["relative_gain_within"]]
     ]
     out.append(
-        f"- The state formulas changed the error of the Senate and House models by at most {max(changes):.1f} percent. For "
-        f"President, where nothing can be promoted, the error became {' and '.join(president_changes)}."
+        f"- The state formulas changed the error of the Senate and House models by at most {_bound(max(changes), 2)} "
+        f"percent. For President, where nothing can be promoted, the error became {' and '.join(president_changes)}."
     )
     return out
 
@@ -448,8 +455,8 @@ def _second_way(found: dict | None) -> list[str]:
     return [
         f"- **Second calculation** with other software ({found['tools']}): the inputs, predictions, errors and adjusted p "
         + ("are the same to at least nine decimals. " if size < 5e-10 else f"differ by up to {size:.1g}. ")
-        + f"The 90 percent ranges differ by at most {found['largest_difference_of_a_range']:.4f} points, because the code "
-        "uses t values with four decimals.",
+        + f"The 90 percent ranges differ by at most {_bound(found['largest_difference_of_a_range'], 4)} points, because the "
+        "code uses t values with four decimals.",
         f"  - It covered: {'; '.join(found['covered'])}.",
         f"  - It did not cover: {'; '.join(found['not_covered'])}.",
     ]
@@ -719,7 +726,7 @@ def text(document: dict, folder_name: str, second_way: dict | None = None) -> st
         f"- Gaps in the national inputs: {len(document['gaps'])}. State releases: 16, each with 51 rows.",
         "- National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the "
         f"Clerk and the project's returns differ by at most "
-        f"{max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']):.2f} points (limit 0.5).",
+        f"{_bound(max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']), 2)} points (limit 0.5).",
         "- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the "
         "run.",
         *_second_way(second_way),

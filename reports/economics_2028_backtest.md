@@ -36,7 +36,7 @@ State formulas, compared with the present model of the same office:
 - Steady direction on the House vote: E1, E3, E5. A steady direction alone did not make the predictions better.
 - The 90 percent ranges of the formulas held nearly every result. They may be too wide; so few elections cannot settle that.
 - On the House vote the stand-in of the backtests (2.63) was farther off than the midterm rule (1.76). It was only a benchmark here. This test does not decide about it, and it says nothing about the national number of the live forecast.
-- The state formulas changed the error of the Senate and House models by at most 0.2 percent. For President, where nothing can be promoted, the error became 12.3 percent larger with S1 and 2.7 percent larger with S2.
+- The state formulas changed the error of the Senate and House models by at most 0.25 percent. For President, where nothing can be promoted, the error became 12.3 percent larger with S1 and 2.7 percent larger with S2.
 
 ## First Run and Second Run
 

@@ -31,7 +31,7 @@ Average error in points of vote share. The 'stand-in of the backtests' is the nu
 elections use for the national vote. The plan calls it 'the present rule'. It is not the national number of the live
 forecast.
 
-**State formulas.** They change the error of the present Senate and House models by at most 0.2 percent. For President,
+**State formulas.** They change the error of the present Senate and House models by at most 0.25 percent. For President,
 where nothing can be promoted, the error became 12.3 percent larger with unemployment (S1) and 2.7 percent larger with
 jobs (S2). In the Senate both have the wrong direction in every estimate.
 
