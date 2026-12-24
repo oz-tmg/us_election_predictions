@@ -4902,8 +4902,8 @@
   "senate": {
     "backtest": {
       "n": 860,
-      "mae": 0.08051967811923623,
-      "rmse": 0.11894573073614328,
+      "mae": 0.08043053627414465,
+      "rmse": 0.11884896610708665,
       "naive_persistence_mae": 0.10103158835061818,
       "winner_accuracy": 0.8220930232558139,
       "features": [
@@ -4915,11 +4915,11 @@
     },
     "evaluation": {
       "n": 860,
-      "mae_vote_share": 0.08051967811923623,
-      "rmse_vote_share": 0.11894573073614328,
-      "brier": 0.13234142460792084,
-      "log_score": 0.4172920177759414,
-      "ece": 0.0606892090499394,
+      "mae_vote_share": 0.08043053627414465,
+      "rmse_vote_share": 0.11884896610708665,
+      "brier": 0.1318128011535113,
+      "log_score": 0.41564398558215343,
+      "ece": 0.06057712046984405,
       "coverage_90": 0.9244186046511628,
       "coverage_95": 0.9453488372093023,
       "calibration_curve": [
@@ -4927,70 +4927,70 @@
           "bin_low": 0.0,
           "bin_high": 0.1,
           "n": 90,
-          "mean_pred": 0.06135617894394214,
+          "mean_pred": 0.06118095237443325,
           "observed_freq": 0.022222222222222223
         },
         {
           "bin_low": 0.1,
           "bin_high": 0.2,
           "n": 111,
-          "mean_pred": 0.14700840046543587,
+          "mean_pred": 0.1467984326895101,
           "observed_freq": 0.08108108108108109
         },
         {
           "bin_low": 0.2,
           "bin_high": 0.30000000000000004,
           "n": 90,
-          "mean_pred": 0.25116268541047665,
+          "mean_pred": 0.2508916013242999,
           "observed_freq": 0.25555555555555554
         },
         {
           "bin_low": 0.30000000000000004,
           "bin_high": 0.4,
           "n": 68,
-          "mean_pred": 0.3471897892287717,
+          "mean_pred": 0.34678371745099046,
           "observed_freq": 0.17647058823529413
         },
         {
           "bin_low": 0.4,
           "bin_high": 0.5,
           "n": 80,
-          "mean_pred": 0.4491678563545918,
+          "mean_pred": 0.4487392410225947,
           "observed_freq": 0.425
         },
         {
           "bin_low": 0.5,
           "bin_high": 0.6000000000000001,
-          "n": 80,
-          "mean_pred": 0.5521803479451599,
-          "observed_freq": 0.5875
+          "n": 79,
+          "mean_pred": 0.5513597074439708,
+          "observed_freq": 0.5822784810126582
         },
         {
           "bin_low": 0.6000000000000001,
           "bin_high": 0.7000000000000001,
-          "n": 66,
-          "mean_pred": 0.6470619207677646,
-          "observed_freq": 0.7424242424242424
+          "n": 68,
+          "mean_pred": 0.6464348264578631,
+          "observed_freq": 0.7352941176470589
         },
         {
           "bin_low": 0.7000000000000001,
           "bin_high": 0.8,
-          "n": 66,
-          "mean_pred": 0.759679994202838,
-          "observed_freq": 0.8484848484848485
+          "n": 63,
+          "mean_pred": 0.758759914595365,
+          "observed_freq": 0.8412698412698413
         },
         {
           "bin_low": 0.8,
           "bin_high": 0.9,
-          "n": 137,
-          "mean_pred": 0.8517412565061687,
-          "observed_freq": 0.9051094890510949
+          "n": 139,
+          "mean_pred": 0.8514888373501146,
+          "observed_freq": 0.9136690647482014
         },
         {
           "bin_low": 0.9,
           "bin_high": 1.0,
           "n": 72,
-          "mean_pred": 0.928847429133799,
+          "mean_pred": 0.9295967776260328,
           "observed_freq": 1.0
         }
       ]
@@ -4999,316 +4999,316 @@
       "unit_distributions": [
         {
           "unit": "AZ",
-          "mean_dem_share": 0.502471029715059,
-          "median_dem_share": 0.5033074236775952,
-          "dem_share_5th": 0.3137670204901711,
-          "dem_share_95th": 0.691744363026162,
-          "dem_win_prob": 0.5108,
+          "mean_dem_share": 0.5023525266891866,
+          "median_dem_share": 0.5031881996822611,
+          "dem_share_5th": 0.3138111798387609,
+          "dem_share_95th": 0.6914627068699177,
+          "dem_win_prob": 0.5105,
           "mean_leader": "D"
         },
         {
           "unit": "CA",
-          "mean_dem_share": 0.5822343040138179,
-          "median_dem_share": 0.5826043401224301,
-          "dem_share_5th": 0.39411895226023463,
-          "dem_share_95th": 0.7703364527677342,
-          "dem_win_prob": 0.7586,
+          "mean_dem_share": 0.5820697219047208,
+          "median_dem_share": 0.5824394390431515,
+          "dem_share_5th": 0.3941165251043614,
+          "dem_share_95th": 0.770009727086365,
+          "dem_win_prob": 0.7585,
           "mean_leader": "D"
         },
         {
           "unit": "CA",
-          "mean_dem_share": 0.5825891997518824,
-          "median_dem_share": 0.5826426640357074,
-          "dem_share_5th": 0.39397733048181593,
-          "dem_share_95th": 0.7719613742392807,
-          "dem_win_prob": 0.7603,
+          "mean_dem_share": 0.5824243641930718,
+          "median_dem_share": 0.5824777299213133,
+          "dem_share_5th": 0.3939750254035544,
+          "dem_share_95th": 0.7716332478797493,
+          "dem_win_prob": 0.7602,
           "mean_leader": "D"
         },
         {
           "unit": "CT",
-          "mean_dem_share": 0.6635890777159795,
-          "median_dem_share": 0.6644038637479011,
-          "dem_share_5th": 0.4708401936395735,
-          "dem_share_95th": 0.8571742027164958,
-          "dem_win_prob": 0.9199,
+          "mean_dem_share": 0.6640998616591954,
+          "median_dem_share": 0.6649147505406858,
+          "dem_share_5th": 0.4715179318221023,
+          "dem_share_95th": 0.8575189219689546,
+          "dem_win_prob": 0.9204,
           "mean_leader": "D"
         },
         {
           "unit": "DE",
-          "mean_dem_share": 0.5640553707890197,
-          "median_dem_share": 0.5645164646073403,
-          "dem_share_5th": 0.3734157773771015,
-          "dem_share_95th": 0.7533120256758428,
-          "dem_win_prob": 0.709,
+          "mean_dem_share": 0.5639014387976495,
+          "median_dem_share": 0.5643621351542751,
+          "dem_share_5th": 0.37342617622882407,
+          "dem_share_95th": 0.7529949549308599,
+          "dem_win_prob": 0.7089,
           "mean_leader": "D"
         },
         {
           "unit": "FL",
-          "mean_dem_share": 0.3710480155560042,
-          "median_dem_share": 0.3715115700061246,
-          "dem_share_5th": 0.181699946050543,
-          "dem_share_95th": 0.5601048872122295,
-          "dem_win_prob": 0.1346,
+          "mean_dem_share": 0.3710376962218569,
+          "median_dem_share": 0.37150103691458436,
+          "dem_share_5th": 0.18185303009453674,
+          "dem_share_95th": 0.5599317871624648,
+          "dem_win_prob": 0.1345,
           "mean_leader": "R"
         },
         {
           "unit": "HI",
-          "mean_dem_share": 0.6890401770485468,
-          "median_dem_share": 0.6889457674668087,
-          "dem_share_5th": 0.5008333500766585,
-          "dem_share_95th": 0.8737121220125417,
-          "dem_win_prob": 0.9505,
+          "mean_dem_share": 0.6895366827241911,
+          "median_dem_share": 0.6894430649488059,
+          "dem_share_5th": 0.501492799982466,
+          "dem_share_95th": 0.874050151368363,
+          "dem_win_prob": 0.9509,
           "mean_leader": "D"
         },
         {
           "unit": "IN",
-          "mean_dem_share": 0.46164158043703135,
-          "median_dem_share": 0.46199717890004843,
-          "dem_share_5th": 0.27066356620917126,
-          "dem_share_95th": 0.6494713574101568,
-          "dem_win_prob": 0.3713,
+          "mean_dem_share": 0.4615464851403213,
+          "median_dem_share": 0.46190177707837066,
+          "dem_share_5th": 0.27073309347343383,
+          "dem_share_95th": 0.6492143533249549,
+          "dem_win_prob": 0.371,
           "mean_leader": "R"
         },
         {
           "unit": "MA",
-          "mean_dem_share": 0.6977104874585356,
-          "median_dem_share": 0.6970090474264263,
-          "dem_share_5th": 0.5047869526062094,
-          "dem_share_95th": 0.8890225240976377,
-          "dem_win_prob": 0.9557,
+          "mean_dem_share": 0.6982012088506925,
+          "median_dem_share": 0.6975014138083939,
+          "dem_share_5th": 0.5054450139434458,
+          "dem_share_95th": 0.8893493753526487,
+          "dem_win_prob": 0.9565,
           "mean_leader": "D"
         },
         {
           "unit": "MD",
-          "mean_dem_share": 0.6085739406998477,
-          "median_dem_share": 0.6084454259049812,
-          "dem_share_5th": 0.41707280593500545,
-          "dem_share_95th": 0.7988157023351524,
-          "dem_win_prob": 0.8263,
+          "mean_dem_share": 0.6083943966436335,
+          "median_dem_share": 0.6082657340227293,
+          "dem_share_5th": 0.41705807676286905,
+          "dem_share_95th": 0.7984719117603589,
+          "dem_win_prob": 0.8262,
           "mean_leader": "D"
         },
         {
           "unit": "ME",
-          "mean_dem_share": 0.5422612291150479,
-          "median_dem_share": 0.5423511681601652,
-          "dem_share_5th": 0.3523788329352557,
-          "dem_share_95th": 0.7369005520705787,
-          "dem_win_prob": 0.6373,
+          "mean_dem_share": 0.5421193207707196,
+          "median_dem_share": 0.5422091822886094,
+          "dem_share_5th": 0.35240060273193796,
+          "dem_share_95th": 0.7365908651264966,
+          "dem_win_prob": 0.637,
           "mean_leader": "D"
         },
         {
           "unit": "MI",
-          "mean_dem_share": 0.515491505953789,
-          "median_dem_share": 0.5159880186903163,
-          "dem_share_5th": 0.3259206036431028,
-          "dem_share_95th": 0.7028748593154794,
-          "dem_win_prob": 0.5556,
+          "mean_dem_share": 0.5153653419805635,
+          "median_dem_share": 0.5158614267243788,
+          "dem_share_5th": 0.3259578493039676,
+          "dem_share_95th": 0.7025871713697759,
+          "dem_win_prob": 0.555,
           "mean_leader": "D"
         },
         {
           "unit": "MN",
-          "mean_dem_share": 0.6320273972698127,
-          "median_dem_share": 0.632983060494702,
-          "dem_share_5th": 0.4380923900693499,
-          "dem_share_95th": 0.8206131916314287,
-          "dem_win_prob": 0.8749,
+          "mean_dem_share": 0.6325571591222906,
+          "median_dem_share": 0.6335120836301062,
+          "dem_share_5th": 0.4387894084653857,
+          "dem_share_95th": 0.8209804780725427,
+          "dem_win_prob": 0.8761,
           "mean_leader": "D"
         },
         {
           "unit": "MO",
-          "mean_dem_share": 0.3562507102962384,
-          "median_dem_share": 0.3561665391104642,
-          "dem_share_5th": 0.1666862202141931,
-          "dem_share_95th": 0.5458231854119806,
-          "dem_win_prob": 0.1075,
+          "mean_dem_share": 0.3562482499010099,
+          "median_dem_share": 0.35616454780092294,
+          "dem_share_5th": 0.16684756045607005,
+          "dem_share_95th": 0.5456577105572478,
+          "dem_win_prob": 0.1071,
           "mean_leader": "R"
         },
         {
           "unit": "MS",
-          "mean_dem_share": 0.3401610012790268,
-          "median_dem_share": 0.3404058535484312,
-          "dem_share_5th": 0.14743844957739383,
-          "dem_share_95th": 0.5300630430236992,
-          "dem_win_prob": 0.0859,
+          "mean_dem_share": 0.340168362845868,
+          "median_dem_share": 0.3404136064169323,
+          "dem_share_5th": 0.14761253985575004,
+          "dem_share_95th": 0.5299073118787943,
+          "dem_win_prob": 0.0856,
           "mean_leader": "R"
         },
         {
           "unit": "MT",
-          "mean_dem_share": 0.5569255191435868,
-          "median_dem_share": 0.5571290852204627,
-          "dem_share_5th": 0.3638622294188432,
-          "dem_share_95th": 0.7490469220335334,
-          "dem_win_prob": 0.6832,
+          "mean_dem_share": 0.5574986877619916,
+          "median_dem_share": 0.5577020783654287,
+          "dem_share_5th": 0.3646018181003782,
+          "dem_share_95th": 0.7494544824928563,
+          "dem_win_prob": 0.6853,
           "mean_leader": "D"
         },
         {
           "unit": "ND",
-          "mean_dem_share": 0.29832473086239564,
-          "median_dem_share": 0.29905938084216505,
-          "dem_share_5th": 0.10767612722440244,
-          "dem_share_95th": 0.48682557129536014,
+          "mean_dem_share": 0.2983547756917349,
+          "median_dem_share": 0.299090530492759,
+          "dem_share_5th": 0.10787224875128902,
+          "dem_share_95th": 0.4866948669688801,
           "dem_win_prob": 0.0395,
           "mean_leader": "R"
         },
         {
           "unit": "NE",
-          "mean_dem_share": 0.45575059905473153,
-          "median_dem_share": 0.45676240820584,
-          "dem_share_5th": 0.26716484944128027,
-          "dem_share_95th": 0.6425744272011165,
-          "dem_win_prob": 0.3511,
+          "mean_dem_share": 0.4556592620263024,
+          "median_dem_share": 0.4566701990005043,
+          "dem_share_5th": 0.2672360728478302,
+          "dem_share_95th": 0.6423220485095174,
+          "dem_win_prob": 0.3507,
           "mean_leader": "R"
         },
         {
           "unit": "NE",
-          "mean_dem_share": 0.34863543760717325,
-          "median_dem_share": 0.3481490045544634,
-          "dem_share_5th": 0.15680566906095467,
-          "dem_share_95th": 0.5387480003106708,
-          "dem_win_prob": 0.0942,
+          "mean_dem_share": 0.3486378342702836,
+          "median_dem_share": 0.34815206305126434,
+          "dem_share_5th": 0.156973665024727,
+          "dem_share_95th": 0.5385867629594547,
+          "dem_win_prob": 0.0941,
           "mean_leader": "R"
         },
         {
           "unit": "NJ",
-          "mean_dem_share": 0.5387191116033773,
-          "median_dem_share": 0.5384245817725859,
-          "dem_share_5th": 0.34613453180059006,
-          "dem_share_95th": 0.7300036584538415,
-          "dem_win_prob": 0.6291,
+          "mean_dem_share": 0.5385793449173425,
+          "median_dem_share": 0.5382850689705139,
+          "dem_share_5th": 0.34616077253095423,
+          "dem_share_95th": 0.7296990049764956,
+          "dem_win_prob": 0.6287,
           "mean_leader": "D"
         },
         {
           "unit": "NM",
-          "mean_dem_share": 0.6362384409856024,
-          "median_dem_share": 0.6367873843409926,
-          "dem_share_5th": 0.4506890864442953,
-          "dem_share_95th": 0.8248669688789628,
-          "dem_win_prob": 0.8846,
+          "mean_dem_share": 0.6367660749059932,
+          "median_dem_share": 0.6373146735941547,
+          "dem_share_5th": 0.4513767919554035,
+          "dem_share_95th": 0.8252321340101496,
+          "dem_win_prob": 0.8853,
           "mean_leader": "D"
         },
         {
           "unit": "NV",
-          "mean_dem_share": 0.6087289156233179,
-          "median_dem_share": 0.6087157957157416,
-          "dem_share_5th": 0.4219062274025168,
-          "dem_share_95th": 0.7979643255120143,
-          "dem_win_prob": 0.8293,
+          "mean_dem_share": 0.6092723986741229,
+          "median_dem_share": 0.6092592900758733,
+          "dem_share_5th": 0.4226107511338787,
+          "dem_share_95th": 0.7983446881223406,
+          "dem_win_prob": 0.8313,
           "mean_leader": "D"
         },
         {
           "unit": "NY",
-          "mean_dem_share": 0.6567414966750317,
-          "median_dem_share": 0.656236957684704,
-          "dem_share_5th": 0.46355874163501465,
-          "dem_share_95th": 0.8494901245558593,
-          "dem_win_prob": 0.911,
+          "mean_dem_share": 0.6572568164913846,
+          "median_dem_share": 0.6567531081019727,
+          "dem_share_5th": 0.464240980182888,
+          "dem_share_95th": 0.849839691236382,
+          "dem_win_prob": 0.9118,
           "mean_leader": "D"
         },
         {
           "unit": "OH",
-          "mean_dem_share": 0.5840949110802629,
-          "median_dem_share": 0.584623851026297,
-          "dem_share_5th": 0.3938583836628454,
-          "dem_share_95th": 0.7722822242803812,
-          "dem_win_prob": 0.7688,
+          "mean_dem_share": 0.5846526213790783,
+          "median_dem_share": 0.5851811053802286,
+          "dem_share_5th": 0.39458007736289485,
+          "dem_share_95th": 0.7726777175953893,
+          "dem_win_prob": 0.7702,
           "mean_leader": "D"
         },
         {
           "unit": "PA",
-          "mean_dem_share": 0.6135068848175684,
-          "median_dem_share": 0.6134879233093279,
-          "dem_share_5th": 0.420273609071164,
-          "dem_share_95th": 0.8052383701913942,
-          "dem_win_prob": 0.8359,
+          "mean_dem_share": 0.6140473144316928,
+          "median_dem_share": 0.6140285352198132,
+          "dem_share_5th": 0.4209807712275247,
+          "dem_share_95th": 0.8056136937059298,
+          "dem_win_prob": 0.837,
           "mean_leader": "D"
         },
         {
           "unit": "RI",
-          "mean_dem_share": 0.6622633101909092,
-          "median_dem_share": 0.6609708246034158,
-          "dem_share_5th": 0.4685796182532536,
-          "dem_share_95th": 0.8557988599163644,
-          "dem_win_prob": 0.917,
+          "mean_dem_share": 0.6627751336719265,
+          "median_dem_share": 0.661484160171623,
+          "dem_share_5th": 0.469258794550437,
+          "dem_share_95th": 0.8561442542152472,
+          "dem_win_prob": 0.9175,
           "mean_leader": "D"
         },
         {
           "unit": "TN",
-          "mean_dem_share": 0.32117720172328246,
-          "median_dem_share": 0.31989055114677134,
-          "dem_share_5th": 0.13135830572304158,
-          "dem_share_95th": 0.5144374284555635,
+          "mean_dem_share": 0.32119453122077923,
+          "median_dem_share": 0.31990999336979253,
+          "dem_share_5th": 0.1315402622605667,
+          "dem_share_95th": 0.5142891717667425,
           "dem_win_prob": 0.0639,
           "mean_leader": "R"
         },
         {
           "unit": "TX",
-          "mean_dem_share": 0.368860375256613,
-          "median_dem_share": 0.3690595789915687,
-          "dem_share_5th": 0.17711006199546206,
-          "dem_share_95th": 0.5578022781175855,
-          "dem_win_prob": 0.1279,
+          "mean_dem_share": 0.3688512855946109,
+          "median_dem_share": 0.3690505958471993,
+          "dem_share_5th": 0.1772665388449726,
+          "dem_share_95th": 0.5576305992481577,
+          "dem_win_prob": 0.1278,
           "mean_leader": "R"
         },
         {
           "unit": "UT",
-          "mean_dem_share": 0.45122572909930014,
-          "median_dem_share": 0.45054309254199953,
-          "dem_share_5th": 0.26312549985143946,
-          "dem_share_95th": 0.6397968555299521,
-          "dem_win_prob": 0.3352,
+          "mean_dem_share": 0.4511371151943036,
+          "median_dem_share": 0.45045506706797356,
+          "dem_share_5th": 0.2631990278641056,
+          "dem_share_95th": 0.6395456937951229,
+          "dem_win_prob": 0.3346,
           "mean_leader": "R"
         },
         {
           "unit": "VA",
-          "mean_dem_share": 0.6357719032775565,
-          "median_dem_share": 0.635097642905943,
-          "dem_share_5th": 0.4431439542187326,
-          "dem_share_95th": 0.8291936643788046,
-          "dem_win_prob": 0.8775,
+          "mean_dem_share": 0.6362996386104709,
+          "median_dem_share": 0.6356261734352057,
+          "dem_share_5th": 0.44383794833786233,
+          "dem_share_95th": 0.8295548846328055,
+          "dem_win_prob": 0.8788,
           "mean_leader": "D"
         },
         {
           "unit": "VT",
-          "mean_dem_share": 0.6195923783176761,
-          "median_dem_share": 0.6176758338089777,
-          "dem_share_5th": 0.42969208156264954,
-          "dem_share_95th": 0.8095311995024406,
-          "dem_win_prob": 0.8437,
+          "mean_dem_share": 0.6194061372200791,
+          "median_dem_share": 0.6174909875635064,
+          "dem_share_5th": 0.4296692768319627,
+          "dem_share_95th": 0.8091809744212719,
+          "dem_win_prob": 0.8434,
           "mean_leader": "D"
         },
         {
           "unit": "WA",
-          "mean_dem_share": 0.6755647389840997,
-          "median_dem_share": 0.6752589134471404,
-          "dem_share_5th": 0.4882829492594428,
-          "dem_share_95th": 0.8645592722476585,
-          "dem_win_prob": 0.9381,
+          "mean_dem_share": 0.6760690507554059,
+          "median_dem_share": 0.6757640292949425,
+          "dem_share_5th": 0.48894923791129435,
+          "dem_share_95th": 0.8649012116691858,
+          "dem_win_prob": 0.9385,
           "mean_leader": "D"
         },
         {
           "unit": "WI",
-          "mean_dem_share": 0.6157123389394913,
-          "median_dem_share": 0.6160349449562164,
-          "dem_share_5th": 0.4270203240410225,
-          "dem_share_95th": 0.8055039002554928,
-          "dem_win_prob": 0.8406,
+          "mean_dem_share": 0.6162516623325486,
+          "median_dem_share": 0.6165740943499585,
+          "dem_share_5th": 0.4277224035557113,
+          "dem_share_95th": 0.8058797278932082,
+          "dem_win_prob": 0.8417,
           "mean_leader": "D"
         },
         {
           "unit": "WV",
-          "mean_dem_share": 0.3894275933310543,
-          "median_dem_share": 0.3906179436191348,
-          "dem_share_5th": 0.19877584623618472,
-          "dem_share_95th": 0.5778752119690296,
-          "dem_win_prob": 0.1661,
+          "mean_dem_share": 0.38937459603206465,
+          "median_dem_share": 0.3905639767902024,
+          "dem_share_5th": 0.1988872468056998,
+          "dem_share_95th": 0.5776598298525778,
+          "dem_win_prob": 0.1658,
           "mean_leader": "R"
         },
         {
           "unit": "WY",
-          "mean_dem_share": 0.2699220233243027,
-          "median_dem_share": 0.2688213327494786,
-          "dem_share_5th": 0.08220083008105449,
-          "dem_share_95th": 0.46090808859412713,
+          "mean_dem_share": 0.2699674542946895,
+          "median_dem_share": 0.2688703276698231,
+          "dem_share_5th": 0.0824106913985258,
+          "dem_share_95th": 0.4607915052210545,
           "dem_win_prob": 0.0209,
           "mean_leader": "R"
         }
@@ -5316,67 +5316,67 @@
       "win_probabilities": [
         {
           "unit": "AZ",
-          "dem_win_prob": 0.5108
+          "dem_win_prob": 0.5105
         },
         {
           "unit": "CA",
-          "dem_win_prob": 0.7586
+          "dem_win_prob": 0.7585
         },
         {
           "unit": "CA",
-          "dem_win_prob": 0.7603
+          "dem_win_prob": 0.7602
         },
         {
           "unit": "CT",
-          "dem_win_prob": 0.9199
+          "dem_win_prob": 0.9204
         },
         {
           "unit": "DE",
-          "dem_win_prob": 0.709
+          "dem_win_prob": 0.7089
         },
         {
           "unit": "FL",
-          "dem_win_prob": 0.1346
+          "dem_win_prob": 0.1345
         },
         {
           "unit": "HI",
-          "dem_win_prob": 0.9505
+          "dem_win_prob": 0.9509
         },
         {
           "unit": "IN",
-          "dem_win_prob": 0.3713
+          "dem_win_prob": 0.371
         },
         {
           "unit": "MA",
-          "dem_win_prob": 0.9557
+          "dem_win_prob": 0.9565
         },
         {
           "unit": "MD",
-          "dem_win_prob": 0.8263
+          "dem_win_prob": 0.8262
         },
         {
           "unit": "ME",
-          "dem_win_prob": 0.6373
+          "dem_win_prob": 0.637
         },
         {
           "unit": "MI",
-          "dem_win_prob": 0.5556
+          "dem_win_prob": 0.555
         },
         {
           "unit": "MN",
-          "dem_win_prob": 0.8749
+          "dem_win_prob": 0.8761
         },
         {
           "unit": "MO",
-          "dem_win_prob": 0.1075
+          "dem_win_prob": 0.1071
         },
         {
           "unit": "MS",
-          "dem_win_prob": 0.0859
+          "dem_win_prob": 0.0856
         },
         {
           "unit": "MT",
-          "dem_win_prob": 0.6832
+          "dem_win_prob": 0.6853
         },
         {
           "unit": "ND",
@@ -5384,39 +5384,39 @@
         },
         {
           "unit": "NE",
-          "dem_win_prob": 0.3511
+          "dem_win_prob": 0.3507
         },
         {
           "unit": "NE",
-          "dem_win_prob": 0.0942
+          "dem_win_prob": 0.0941
         },
         {
           "unit": "NJ",
-          "dem_win_prob": 0.6291
+          "dem_win_prob": 0.6287
         },
         {
           "unit": "NM",
-          "dem_win_prob": 0.8846
+          "dem_win_prob": 0.8853
         },
         {
           "unit": "NV",
-          "dem_win_prob": 0.8293
+          "dem_win_prob": 0.8313
         },
         {
           "unit": "NY",
-          "dem_win_prob": 0.911
+          "dem_win_prob": 0.9118
         },
         {
           "unit": "OH",
-          "dem_win_prob": 0.7688
+          "dem_win_prob": 0.7702
         },
         {
           "unit": "PA",
-          "dem_win_prob": 0.8359
+          "dem_win_prob": 0.837
         },
         {
           "unit": "RI",
-          "dem_win_prob": 0.917
+          "dem_win_prob": 0.9175
         },
         {
           "unit": "TN",
@@ -5424,31 +5424,31 @@
         },
         {
           "unit": "TX",
-          "dem_win_prob": 0.1279
+          "dem_win_prob": 0.1278
         },
         {
           "unit": "UT",
-          "dem_win_prob": 0.3352
+          "dem_win_prob": 0.3346
         },
         {
           "unit": "VA",
-          "dem_win_prob": 0.8775
+          "dem_win_prob": 0.8788
         },
         {
           "unit": "VT",
-          "dem_win_prob": 0.8437
+          "dem_win_prob": 0.8434
         },
         {
           "unit": "WA",
-          "dem_win_prob": 0.9381
+          "dem_win_prob": 0.9385
         },
         {
           "unit": "WI",
-          "dem_win_prob": 0.8406
+          "dem_win_prob": 0.8417
         },
         {
           "unit": "WV",
-          "dem_win_prob": 0.1661
+          "dem_win_prob": 0.1658
         },
         {
           "unit": "WY",
@@ -5456,10 +5456,10 @@
         }
       ],
       "electoral_college": {
-        "mean_dem_ev": 275.3817,
+        "mean_dem_ev": 275.4782,
         "median_dem_ev": 295.0,
-        "p_dem_majority": 0.6043,
-        "ev_5th": 97.0,
+        "p_dem_majority": 0.6049,
+        "ev_5th": 98.0,
         "ev_95th": 408.0
       }
     }
@@ -5477,9 +5477,9 @@
       "races": 831,
       "races_with_prior": 728,
       "redistricting_breaks": 0,
-      "incumbent_running_rate": 0.7568681318681318,
-      "open_seat_rate": 0.24313186813186813,
-      "incumbent_win_rate": 0.8947368421052632
+      "incumbent_running_rate": 0.7554945054945055,
+      "open_seat_rate": 0.2445054945054945,
+      "incumbent_win_rate": 0.8963636363636364
     }
   },
   "plan_versions": {
