@@ -749,7 +749,20 @@ def text(document: dict, folder_name: str, second_way: dict | None = None) -> st
     return "\n".join(out)
 
 
-def figure(scores: dict, path: Path, *, day: str, run: str = "First run") -> None:
+def _footnote(day: str, run: str, open_prices: int) -> str:
+    """The two lines under the figure. A figure is often shown alone, so it names the open prices itself."""
+    words = {0: "", 1: "; one old price is", 2: "; two old prices are", 3: "; three old prices are"}
+    known = "Values as known on August 15 of each year"
+    if open_prices:
+        known += words.get(open_prices, f"; {open_prices} old prices are") + " not yet proven"
+    return (
+        "* Close to formulas whose scores were seen before. National House vote 1986-2024, presidential vote 1996-2024. "
+        f"Historical test, not a forecast. {run}, {day}.\n"
+        f"{known}. Sources: BEA, BLS, Philadelphia Fed, Clerk of the House, MIT Election Lab."
+    )
+
+
+def figure(scores: dict, path: Path, *, day: str, run: str = "First run", open_prices: int = 0) -> None:
     """Average error of every method, House vote on the left, presidential vote on the right."""
     import matplotlib
 
@@ -802,10 +815,7 @@ def figure(scores: dict, path: Path, *, day: str, run: str = "First run") -> Non
             fontsize=9.5, color=ink2, va="top", linespacing=1.4,
         )  # fmt: skip
         fig.text(
-            0.012, 0.012, "* Close to formulas whose scores were seen before. House vote 1986-2024, presidential vote "
-            "1996-2024, national. Values as known on August 15 of each year.\n"
-            f"Sources: BEA, BLS, Philadelphia Fed, Clerk of the House, MIT Election Lab. Historical test, not a forecast. "
-            f"{run}, {day}.",
+            0.012, 0.012, _footnote(day, run, open_prices),
             fontsize=7.8, color=muted, va="bottom", linespacing=1.4,
         )  # fmt: skip
         fig.savefig(path, dpi=160, facecolor=surface)
@@ -823,6 +833,7 @@ def write_page(reports: Path) -> None:
         reports / f"{STEM}.png",
         day=document["run_date"],
         run=RUN_NAMES[document["run_number"]],
+        open_prices=(document.get("proof_of_the_prices") or {}).get("open", 0),
     )
 
 

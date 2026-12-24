@@ -225,6 +225,12 @@ def test_the_judgement_is_named_where_the_vote_of_2006_changes(nothing, tmp_path
     assert "Texas 22" not in reporting.text(document, "x")
 
 
+def test_the_figure_names_the_open_prices_itself():
+    line = reporting._footnote("2000-01-01", "Second run", 3)
+    assert "Values as known on August 15 of each year; three old prices are not yet proven." in line
+    assert "proven" not in reporting._footnote("2000-01-01", "Third run", 0)
+
+
 def test_the_stand_in_is_explained_at_its_first_use(nothing):
     document, _, _ = nothing
     page = reporting.text(document, "x")
