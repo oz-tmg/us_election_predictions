@@ -20,8 +20,9 @@ SOURCE_DIR = Path("data/raw/source=state_canvass_evidence")
 #: ``extraction_status`` moves off ``manual_review_pending`` only when a parser reproduced
 #: a past certified result from that state's own release (``state_extraction.reconcile``),
 #: and the row then names the reconciliation report. Reachability is never enough.
-#: ``operator_exception`` is a state that fails that rule and that the operator accepted all the
-#: same: its report says what failed, what was compared instead, why it was accepted and when.
+#: ``operator_exception`` is a state that the operator accepted although it fails that rule, or
+#: although its only document is not the final count: its report says what is wrong, what was
+#: compared instead, why it was accepted and when.
 EXTRACTION_STATUSES = {
     "manual_review_pending",
     "parser_tested_2024",

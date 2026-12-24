@@ -605,6 +605,18 @@ STATES.update(
             "Senate contest in 2024. The reader's other table, the Senate summary by county, was tried on the "
             "2022 file: 332,490 and 275,631 votes, equal to the certified history.",
         },
+        "NV": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["NV_2024_Results.pdf"],
+            "source": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+            "release_page": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+            "official": "official (the page is headed '2024 Official Statewide General Election Results')",
+            "note": "Operator's browser print of the results page, 2026-12-23: the host refuses the research "
+            "client. The page prints no parties, so those of 2024 come from the certified history and the test "
+            "proves the votes only. The 2026 print has the same tables, but is the unofficial count of "
+            "November 4, 2026.",
+        },
         "OH": {
             "access": "automated_ok",
             "catalog_access": "blocked_manual_download",

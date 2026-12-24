@@ -1,0 +1,6 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+NV,us_house,1.0,167885,167885.0,143650,143650.0,0.0,exact
+NV,us_house,2.0,0,0.0,219919,219919.0,0.0,exact
+NV,us_house,3.0,191304,191304.0,181084,181084.0,0.0,exact
+NV,us_house,4.0,174926,174926.0,148061,148061.0,0.0,exact
+NV,us_senate,,701105,701105.0,677046,677046.0,0.0,exact

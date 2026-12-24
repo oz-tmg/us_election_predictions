@@ -447,6 +447,40 @@
         }
       ]
     },
+    "NV": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+      "release_page": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+      "official": "official (the page is headed '2024 Official Statewide General Election Results')",
+      "note": "Operator's browser print of the results page, 2026-12-23: the host refuses the research client. The page prints no parties, so those of 2024 come from the certified history and the test proves the votes only. The 2026 print has the same tables, but is the unofficial count of November 4, 2026.",
+      "preserved": [
+        {
+          "file": "NV_2024_Results.pdf",
+          "sha256": "84e1c316dfc3c89ad85a5547a195e7bfc2c9535726a04a6389c9a8932b031a3e",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NV/sha256=84e1c316dfc3c89ad85a5547a195e7bfc2c9535726a04a6389c9a8932b031a3e/NV_2024_Results.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 5,
+        "status_counts": {
+          "exact": 5
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "NV_2024_Results.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
     "OK": {
       "access": "automated_ok",
       "catalog_access": "blocked_manual_download",
