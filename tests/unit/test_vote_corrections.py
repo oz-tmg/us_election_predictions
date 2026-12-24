@@ -13,10 +13,10 @@ from election_prediction.data.vote_corrections import VoteCorrectionError
 from election_prediction.features.race_table import build_race_table
 
 
-def _line(candidate, party, votes, *, writein="FALSE", total="1700", district="2"):
+def _line(candidate, party, votes, *, writein="FALSE", total="1700", district="2", state="ME", year="2022"):
     return {
-        "year": "2022",
-        "state_po": "ME",
+        "year": year,
+        "state_po": state,
         "office": "US HOUSE",
         "district": district,
         "stage": "GEN",
@@ -167,3 +167,22 @@ def test_maine_2_in_2022_holds_the_second_round(tracked):
     assert (race["total_votes"], race["dem_votes"], race["rep_votes"]) == (311278, 165136, 146142)
     assert (race["no_vote_ballots"], race["other_votes"]) == (11500, 0)
     assert quarantine.find_reconciliation_failures(silver).empty
+
+
+def test_california_36_in_1992_loses_the_votes_of_district_37(tracked):
+    """FEC, Federal Elections 92, PDF page 60: 259,757 votes; the 97,159 belong to Walter Tucker."""
+    case = {"state": "CA", "year": "1992", "district": "36", "total": "351397"}
+    rows = [
+        _line("JANE HARMAN", "DEMOCRAT", 125751, **case),
+        _line("JOAN MILKE FLORES", "REPUBLICAN", 109684, **case),
+        _line("MARC F DENNY", "LIBERTARIAN", 5504, **case),
+        _line("OWEN STALEY", "PEACE AND FREEDOM", 13297, **case),
+        _line("RICHARD H GREENE", "GREEN", 2, **case),
+        _line("WRITEIN", None, 97159, writein="TRUE", **case),
+    ]
+    silver, _ = _silver(rows, tracked[tracked["state_po"].eq("CA")])
+    votes = silver.set_index("candidate")["candidatevotes"]
+    assert votes[["OWEN STALEY", "RICHARD H GREENE", "WRITEIN"]].tolist() == [5519, 13297, 2]
+    assert int(votes.sum()) == 259757 and set(silver["totalvotes"]) == {259757}
+    race = build_race_table(silver).iloc[0]
+    assert (race["runner_up"], race["total_votes"]) == ("JOAN MILKE FLORES", 259757)
