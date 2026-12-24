@@ -420,7 +420,7 @@ the test runs once more, as section 5 says.
 ### Added After the Third Run
 
 _Written 2026-12-24, after the third run. No input and no rule changed after it. Apart from three notes in brackets, the
-text above was left as it stood before the run._
+text of sections 11 and 12 above was left as it stood before the run._
 
 - **Result.** The same decision as in the first two runs: no formula passed, and nothing is promoted. Every number of the
   nine national methods is the same as in the second run.
