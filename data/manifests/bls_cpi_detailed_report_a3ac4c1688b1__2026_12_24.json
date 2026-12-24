@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T09:29:59+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "a3ac4c1688b1274b539e59e313c8f026e36d6ff7802b8e903f46b4a805bff31e",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_061974.pdf",
+  "election_cycle": "1974",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "June 1974 = 147.1 (1967 = 100), file pages 2 and 11. BLS recalculated April to October 1974 in December 1974.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_detailed_report/retrieved=2026-12-24/cpi_061974.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, CPI Detailed Report, month and year (FRASER).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_detailed_report_a3ac4c1688b1",
+  "source_owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

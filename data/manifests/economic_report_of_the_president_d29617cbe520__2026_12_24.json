@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T12:40:00+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "d29617cbe5200e91a7ea229bcbb3206f4fbb02f53adcdf15654667cbec82435d",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "ERP_1971.pdf",
+  "election_cycle": "1970-1972",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Table C-45, file page 255: monthly index of 1969 and 1970 with 1967 = 100.",
+  "license_or_terms": "Federal work in the public domain; cite the report, the year and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=economic_report_of_the_president/retrieved=2026-12-24/ERP_1971.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "Economic Report of the President, year, table (FRASER).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "economic_report_of_the_president_d29617cbe520",
+  "source_owner": "Council of Economic Advisers; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/publications/ERP/1971/ERP_1971.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

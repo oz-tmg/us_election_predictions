@@ -553,6 +553,12 @@ consumer prices ([news report][shutdown]) were not collected for October 2025, s
 back gives a wrong 12-month change. Handled in code: a missing value stays missing
 (`src/election_prediction/features/national_fundamentals.py`, [check][econ]).
 
+<a id="final-prices"></a>**Consumer prices are "final when issued", but not always** (1974, 2000, 2016). The Bureau of
+Labor Statistics corrected its national index for April to October 1974 (in December 1974), January to August 2000 (on
+September 28, 2000) and May to August 2016 (on October 18, 2016). Its data service shows only the corrected numbers and
+does not mark them. A later print cannot show an earlier correction either. For the 2028 plan the three values that were
+known in the summer are put back in code, and a [list][prices] names the proof of each price used.
+
 ## Files That Cannot Prove Themselves Complete
 
 <a id="no-total"></a>**Files with nothing to check against** (Florida, Indiana, Montana, North Carolina,
@@ -643,6 +649,7 @@ covers a county's part of a district there; whether 27,852 blank ballots are rig
 [plans]: ../data/reference/house_plan_versions.csv
 [evidence]: ../reports/refresh_2026-10-22/evidence_review.md
 [econ]: ../reports/refresh_2026-10-21/economic_cross_check.json
+[prices]: ../data/reference/cpi_known_on_august_15.csv
 [findings]: ../reports/preregistration_2026-11-03_findings.md
 [quality]: ../reports/data_quality_report.md
 [gov-report]: ../reports/governor_ingestion_report.md
