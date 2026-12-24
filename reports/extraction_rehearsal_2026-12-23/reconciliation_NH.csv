@@ -1,0 +1,3 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+NH,us_house,1,218577,218577.0,185936,185936.0,0.0,exact
+NH,us_house,2,211641,211641.0,187810,187810.0,0.0,exact

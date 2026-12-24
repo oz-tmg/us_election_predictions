@@ -26,8 +26,8 @@ show a wrong or a missing row. A missing row is found by the number of places, w
 in the MEDSL precinct data for 2022 and 2024 (new district lines need new numbers). Not found:
 a wrong count, two headings exchanged, or a minor candidate whose whole column is absent. The
 workbooks do not explain the party letters and print no word about their status. New Hampshire had
-no U.S. Senate contest in 2024, so a test on the 2024 House workbooks does not test the table by
-county.
+no U.S. Senate contest in 2024, so the table by county was tested on 2022: the summary in that
+year's Senate workbook, an old ``.xls`` file that is not read here, gives the certified result.
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ _CANDIDATE = re.compile(
 _TOTALS = re.compile(r"^Totals?:?$", re.IGNORECASE)
 #: The unincorporated places by name. Hart's Location is a town.
 _UNINCORPORATED = re.compile(
-    r"\b(?:Grant|Gt|Purchase|(?<!Hart's )Location|Meserve'?s)\b"
+    r"\b(?:Grant|Gt|Purchase|Pur|(?<!Hart's )Location|Meserve'?s)\b"
     r"|^(?:Cambridge|Dixville|Kilkenny|Livermore|Millsfield|Odell|Success)$",
     re.IGNORECASE,
 )

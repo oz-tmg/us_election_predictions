@@ -851,6 +851,46 @@
         }
       ]
     },
+    "NH": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.sos.nh.gov/2024-general-election-results",
+      "release_page": "https://www.sos.nh.gov/2024-general-election-results",
+      "official": "none printed (the workbooks print no status word)",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. Votes by town and city ward, added up. The files came through chat without the browser's record of their address, so the results page is cited. New Hampshire had no U.S. Senate contest in 2024. The reader's other table, the Senate summary by county, was tried on the 2022 file: 332,490 and 275,631 votes, equal to the certified history.",
+      "preserved": [
+        {
+          "file": "2024-ge-congressional-district-1_3.xlsx",
+          "sha256": "c64241138e9e81a2cc851a786e19acba3cf261543b035bd4fcaba6706e456d26",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NH/sha256=c64241138e9e81a2cc851a786e19acba3cf261543b035bd4fcaba6706e456d26/2024-ge-congressional-district-1_3.xlsx"
+        },
+        {
+          "file": "2024-ge-congressional-district-2_4.xlsx",
+          "sha256": "e74e500ac54fa623c0464b596668d15cbd26fdaacb22a805bd0d7b6b6d2fe275",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NH/sha256=e74e500ac54fa623c0464b596668d15cbd26fdaacb22a805bd0d7b6b6d2fe275/2024-ge-congressional-district-2_4.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 2,
+        "status_counts": {
+          "exact": 2
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024-ge-congressional-district-1_3.xlsx",
+            "2024-ge-congressional-district-2_4.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
     "OH": {
       "access": "automated_ok",
       "catalog_access": "blocked_manual_download",

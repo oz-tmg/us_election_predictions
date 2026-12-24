@@ -593,6 +593,18 @@ STATES.update(
             "note": OPERATOR + "The file came through chat without the browser's record of its address, so "
             "the state's results pages are cited. The 2026 file has the same layout.",
         },
+        "NH": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["2024-ge-congressional-district-1_3.xlsx", "2024-ge-congressional-district-2_4.xlsx"],
+            "source": "https://www.sos.nh.gov/2024-general-election-results",
+            "release_page": "https://www.sos.nh.gov/2024-general-election-results",
+            "official": "none printed (the workbooks print no status word)",
+            "note": OPERATOR + "Votes by town and city ward, added up. The files came through chat without "
+            "the browser's record of their address, so the results page is cited. New Hampshire had no U.S. "
+            "Senate contest in 2024. The reader's other table, the Senate summary by county, was tried on the "
+            "2022 file: 332,490 and 275,631 votes, equal to the certified history.",
+        },
         "OH": {
             "access": "automated_ok",
             "catalog_access": "blocked_manual_download",

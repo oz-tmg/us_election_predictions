@@ -251,6 +251,13 @@ def test_a_town_or_ward_without_votes_is_refused(name: str) -> None:
         nh.contest(_with_totals(rows))
 
 
+@pytest.mark.parametrize("name", ["Thomp. and Mes's Pur.", "Thompson & Meserve's", "At. & Gil Ac. Gt"])
+def test_an_unincorporated_place_may_have_no_votes_however_it_is_shortened(name: str) -> None:
+    rows = _house()[:-1]
+    rows[3] = [name, 0, 0, 0, None, 0]
+    nh.contest(_with_totals(rows))
+
+
 def test_the_senate_summary_needs_the_ten_counties_with_votes() -> None:
     assert _votes(_senate()) == {"d": 3000, "r": 4000, "": 320}
     with pytest.raises(ValueError, match="not the ten counties"):
