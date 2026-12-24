@@ -10,8 +10,8 @@ the proof. Changes are allowed only until the first score is seen. This plan con
 > [report](../reports/economics_2028_backtest.md) with both runs side by side, the
 > [first run](../reports/economics_2028_2026-12-24/economics_2028_backtest.md) and the
 > [model card](../reports/model_cards/economics_2028.md). Since the first run, only section 12 and one note in
-> deviation 2 were added below. The order of plan and runs stands only in the git history of the project; nobody outside
-> can check it.
+> deviation 2 were added below. The last part of section 12, and the two notes in brackets that point there, came after
+> the second run. The order of plan and runs stands only in the git history of the project; nobody outside can check it.
 
 **In short.** Six national formulas and two state formulas are fixed here. They are tested on past
 elections, always predicting a later election from earlier ones. The rule for using one of them in
@@ -288,6 +288,7 @@ _Written 2026-12-24, before any formula was run on real numbers._
    table 2.9 percent. In both tables the printed industries stay below the total by nearly the same amount in every
    month (mining is not shown), so it is not a misprint of one digit. The adjusted figure is used, as planned. In all
    other 815 rows the two tables differ by at most 0.9 points.
+   _(Exactly: 0.93. See the last part of section 12.)_
 5. **The Clerk's print does not always add up.** The printed total of the House vote differs from the sum of the
    parties by 800 votes in 1974 and by 144,430 votes (0.2 percent) in 1976. The votes of the two parties are used as
    printed. The Clerk counts votes by the party line on the ballot.
@@ -306,6 +307,7 @@ not change: the formulas, the benchmarks, the thresholds and sections 4, 5 and 1
 
 Section 5 says: "If an error is found later, it is corrected, the test runs again, and both versions stay." Checks of
 the first run found errors in the inputs. Each correction follows from a document, not from its effect on a score.
+_(This sentence and the table are not exact. See the last part of this section.)_
 
 | Input | First run | Second run | What it enters | Document |
 |---|---:|---:|---|---|
@@ -347,9 +349,41 @@ computer that makes the commit. So a person outside the project cannot check the
 project's tests on past elections (`national_history_forecast`). It is not the national number of the live forecast:
 in 2026 that was a band made from special elections. The reports now call it "stand-in of the backtests".
 
+### Added After the Second Run
+
+_Written 2026-12-24, after the second run. A check found four points above that are wrong or too short. No input, no
+rule and no result changed, so there is no third run. Apart from two notes in brackets, the text of sections 11 and 12
+above was left as it stood before the run._
+
+1. **One correction is a judgement.** In Texas 22 in 2006 Shelley Sekula Gibbs was a write-in with 61,938 votes. The
+   book of the Federal Election Commission prints no party for a write-in ([Federal Elections 2006][fec2006], PDF page
+   120). The project counts her as a Republican. The reason: the Republican nominee had withdrawn, and on the same day
+   she won the special election for the same seat as a Republican (PDF page 121). This is the only change of a national
+   vote between the two runs. The first run did not count her, and it led to the same decision. All other corrections
+   follow a document or a written rule. The rules are step 6 (a row that names nobody is no rival) and step 12 (a member
+   counts for the party on today's ballot). One case of step 12 is still doubtful: New York 19 in 1988
+   ([corrected history][history]).
+2. **The table left out two changes behind S1 and S2.**
+   - The House model also uses the national House share of the contested races. It changed in 20 of 25 elections,
+     because of the 109 races and the one share in the table: by -1.20 points in 2006, -1.18 in 1984 and -0.80 in 2014.
+     In 16 elections it fell by less than 0.80 points, and in 1992 it rose by 0.11. Two corrected totals (steps 7 and 8)
+     move it by less than 0.001 points. The national formulas do not use this number. The [corrected history][history]
+     lists every year, but counted from before step 1, so some numbers there are larger.
+   - In 8 House and 2 Senate races the sitting member now counts for the other large party (step 12).
+3. **18 prices fit their print only after conversion.** For the elections 1976 to 1986 the test uses the index with
+   1967 = 100, for example 127.7 for January 1973. The page named in the list (CPI Detailed Report, June 2000, file
+   page 76) prints only the index with 1982-84 = 100, for that month 42.6. All 18 fit after conversion. But one tenth
+   there is about 0.3 points on the old base. So the last digit cannot be seen in that print; it comes from the BLS file
+   of today. BLS states that the national index was not corrected between December 1974 and September 2000. The list
+   said "Equal in this print" for these lines and now says what the page prints.
+4. **A limit in deviation 4 was rounded down.** The largest difference between the two job tables, South Dakota aside,
+   is 0.93 points (Maine, 1994), not "at most 0.9". These numbers, like the formula S2, use `100*ln`. In plain percent
+   it is 0.94, and South Dakota has 4.7 percent more jobs in the adjusted table, not 4.6.
+
 [cpi1974]: https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf
 [cpi2016]: https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_201606.pdf
 [history]: ../reports/history_corrections_2026-12-24.md
+[fec2006]: https://www.fec.gov/resources/cms-content/documents/federalelections2006.pdf
 
 ## Pages Read on December 24, 2026
 
