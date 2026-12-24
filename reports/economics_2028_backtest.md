@@ -1,10 +1,10 @@
 # Economic Data in the 2028 Forecast: Result of the Test
 
-_Second run, 2026-12-24, with corrected inputs. The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) is kept. The formulas and the rule were fixed in the [plan](../docs/economics-2028-plan.md) before the first run (commit `cf403a2`) and did not change; its section 12 lists the corrections (commit `ddafc2c`, before this run). This order can be seen only in the git history of the project, not by an outsider. No result of 2026 was used._
+_Third run, 2026-12-24, with corrected inputs. The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) and the [second run](./economics_2028_2026-12-24_run2/economics_2028_backtest.md) are kept. The formulas and the rule were fixed in the [plan](../docs/economics-2028-plan.md) before the first run (commit `cf403a2`) and did not change; its section 12 lists the corrections (commit `7d8ac35`, before this run). This order can be seen only in the git history of the project, not by an outsider. No result of 2026 was used._
 
 ## In Short
 
-**No national formula passed.** All six were tested as planned, and each one missed at least one condition. **No state formula passed,** neither for the Senate nor for the House. So nothing is promoted. In the 2028 forecast the economy stays a side figure. That is a full result, not a missing one. This is the second run, with corrected inputs. It leads to the same decision as the first.
+**No national formula passed.** All six were tested as planned, and each one missed at least one condition. **No state formula passed,** neither for the Senate nor for the House. So nothing is promoted. In the 2028 forecast the economy stays a side figure. That is a full result, not a missing one. This is the third run, with corrected inputs. It leads to the same decision as the two runs before it.
 
 ## What Failed
 
@@ -21,7 +21,7 @@ A formula that does not beat the midterm rule at all also fails point 5 of the r
 
 State formulas, compared with the present model of the same office:
 
-- **S1 state unemployment, Senate**: error 0.2 percent larger than the present model (needed: 2 percent smaller); also larger before the average miss of each election is taken out; adjusted p 1.00 (needed: 0.10 or less); expected sign in 0% of the estimates (needed: 90%).
+- **S1 state unemployment, Senate**: error 0.2 percent larger than the present model (needed: 2 percent smaller); adjusted p 1.00 (needed: 0.10 or less); expected sign in 0% of the estimates (needed: 90%).
 - **S1 state unemployment, House**: error 0.1 percent smaller than the present model (needed: 2 percent smaller); adjusted p 0.78 (needed: 0.10 or less); its gain depends on one election.
 - **S2 state jobs, Senate**: error 0.2 percent larger than the present model (needed: 2 percent smaller); also larger before the average miss of each election is taken out; adjusted p 1.00 (needed: 0.10 or less); expected sign in 0% of the estimates (needed: 90%).
 - **S2 state jobs, House**: error 0.2 percent larger than the present model (needed: 2 percent smaller); also larger before the average miss of each election is taken out; adjusted p 1.00 (needed: 0.10 or less); expected sign in 14% of the estimates (needed: 90%).
@@ -36,36 +36,38 @@ State formulas, compared with the present model of the same office:
 - Steady direction on the House vote: E1, E3, E5. A steady direction alone did not make the predictions better.
 - The 90 percent ranges of the formulas held nearly every result. They may be too wide; so few elections cannot settle that.
 - On the House vote the stand-in of the backtests (2.63) was farther off than the midterm rule (1.76). It was only a benchmark here. This test does not decide about it, and it says nothing about the national number of the live forecast.
-- The state formulas changed the error of the Senate and House models by at most 0.25 percent. For President, where nothing can be promoted, the error became 12.3 percent larger with S1 and 2.7 percent larger with S2.
+- The state formulas changed the error of the Senate and House models by at most 0.21 percent. For President, where nothing can be promoted, the error became 12.3 percent larger with S1 and 2.7 percent larger with S2.
 
-## First Run and Second Run
+## The Three Runs Side by Side
 
 The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) used two prices that BLS had corrected later (June 1974 and June 2016) and past results with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. What changed in the national inputs: E2 in 1974 from 10.392 to 10.528; E2 in 2016 from 0.992 to 1.001; E4 in 1974 from 9.887 to 9.983; E4 in 2016 from 1.334 to 1.336; Democratic share of the House vote in 2006 from 54.07 to 54.03 percent. The change of 2006 is one race, Texas 22, and it is a judgement: Shelley Sekula Gibbs was a write-in there, and the official book prints no party for a write-in. She counts as a Republican, because on the same day she won the special election for the same seat as a Republican. The first run did not count her. The figures from the state releases did not change. The past results behind the state formulas changed in many races, and with them the national House share that the present House model uses (section 12 of the [plan](../docs/economics-2028-plan.md)).
 
-| Average error in points | House vote, first | House vote, second | President, first | President, second | Conditions met, first | Conditions met, second |
-|---|---:|---:|---:|---:|---:|---:|
-| Same as last time | 2.840 | 2.840 | 2.364 | 2.364 | - | - |
-| Midterm rule only | 1.765 | 1.764 | 2.391 | 2.391 | - | - |
-| Stand-in of the backtests | 2.628 | 2.629 | 2.364 | 2.364 | - | - |
-| E1 real income, one year | 2.047 | 2.044 | 4.452 | 4.452 | 2 of 6 | 2 of 6 |
-| E2 inflation, one year (not new) | 1.835 | 1.833 | 3.663 | 3.663 | 1 of 6 | 1 of 6 |
-| E3 unemployment, one year (not new) | 1.894 | 1.892 | 3.984 | 3.984 | 2 of 6 | 2 of 6 |
-| E4 inflation since the term began | 1.857 | 1.856 | 3.906 | 3.906 | 1 of 6 | 1 of 6 |
-| E5 real income since the term began | 2.838 | 2.839 | 5.051 | 5.051 | 2 of 6 | 2 of 6 |
-| E6 average of E1, E2, E3 (two parts not new) | 1.835 | 1.833 | 2.189 | 2.188 | 2 of 6 | 2 of 6 |
+The [second run](./economics_2028_2026-12-24_run2/economics_2028_backtest.md) still had a wrong input. Why the test ran again: The Republican Alan Simpson won the Senate contest of Wyoming in 1978. The source has the two numbers exchanged, and the corrected history now has them right (step 16), so in 1984 he counts as the sitting member. The three consumer prices that were still open are proven, with the same values. National inputs that differ from the second run: none. Of the four tables of past results, 2 differ: `race_results`, `senate_panel`.
 
-| State formulas: error within each election | Present model, first | Present model, second | With the formula, first | With the formula, second | Change, first | Change, second |
-|---|---:|---:|---:|---:|---:|---:|
-| S1 state unemployment, Senate | 5.391 | 5.498 | 5.426 | 5.510 | +0.7% | +0.2% |
-| S1 state unemployment, House | 5.456 | 5.466 | 5.451 | 5.460 | -0.1% | -0.1% |
-| S1 state unemployment, President | 2.243 | 2.243 | 2.520 | 2.520 | +12.3% | +12.3% |
-| S2 state jobs, Senate | 5.391 | 5.498 | 5.422 | 5.512 | +0.6% | +0.2% |
-| S2 state jobs, House | 5.456 | 5.466 | 5.466 | 5.477 | +0.2% | +0.2% |
-| S2 state jobs, President | 2.243 | 2.243 | 2.305 | 2.305 | +2.7% | +2.7% |
+| Average error in points | House vote, first | House vote, second | House vote, third | President, first | President, second | President, third | Conditions met, first | Conditions met, second | Conditions met, third |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Same as last time | 2.840 | 2.840 | 2.840 | 2.364 | 2.364 | 2.364 | - | - | - |
+| Midterm rule only | 1.765 | 1.764 | 1.764 | 2.391 | 2.391 | 2.391 | - | - | - |
+| Stand-in of the backtests | 2.628 | 2.629 | 2.629 | 2.364 | 2.364 | 2.364 | - | - | - |
+| E1 real income, one year | 2.047 | 2.044 | 2.044 | 4.452 | 4.452 | 4.452 | 2 of 6 | 2 of 6 | 2 of 6 |
+| E2 inflation, one year (not new) | 1.835 | 1.833 | 1.833 | 3.663 | 3.663 | 3.663 | 1 of 6 | 1 of 6 | 1 of 6 |
+| E3 unemployment, one year (not new) | 1.894 | 1.892 | 1.892 | 3.984 | 3.984 | 3.984 | 2 of 6 | 2 of 6 | 2 of 6 |
+| E4 inflation since the term began | 1.857 | 1.856 | 1.856 | 3.906 | 3.906 | 3.906 | 1 of 6 | 1 of 6 | 1 of 6 |
+| E5 real income since the term began | 2.838 | 2.839 | 2.839 | 5.051 | 5.051 | 5.051 | 2 of 6 | 2 of 6 | 2 of 6 |
+| E6 average of E1, E2, E3 (two parts not new) | 1.835 | 1.833 | 1.833 | 2.189 | 2.188 | 2.188 | 2 of 6 | 2 of 6 | 2 of 6 |
 
-A plus in the last two columns means: the formula made the error larger.
+| State formulas: error within each election | Present model, first | Present model, second | Present model, third | With the formula, first | With the formula, second | With the formula, third | Change, first | Change, second | Change, third |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| S1 state unemployment, Senate | 5.391 | 5.498 | 5.496 | 5.426 | 5.510 | 5.506 | +0.7% | +0.2% | +0.2% |
+| S1 state unemployment, House | 5.456 | 5.466 | 5.466 | 5.451 | 5.460 | 5.460 | -0.1% | -0.1% | -0.1% |
+| S1 state unemployment, President | 2.243 | 2.243 | 2.243 | 2.520 | 2.520 | 2.520 | +12.3% | +12.3% | +12.3% |
+| S2 state jobs, Senate | 5.391 | 5.498 | 5.496 | 5.422 | 5.512 | 5.507 | +0.6% | +0.2% | +0.2% |
+| S2 state jobs, House | 5.456 | 5.466 | 5.466 | 5.466 | 5.477 | 5.477 | +0.2% | +0.2% | +0.2% |
+| S2 state jobs, President | 2.243 | 2.243 | 2.243 | 2.305 | 2.305 | 2.305 | +2.7% | +2.7% | +2.7% |
 
-The corrected past results changed the error of the present models in this test: for the Senate from 5.391 to 5.498 (larger), for the House from 5.456 to 5.466 (larger). The corrections stay as they are. They follow documents, written rules and in one case a judgement (Texas 22 in 2006), not their effect on a score.
+A plus in the last three columns means: the formula made the error larger.
+
+The corrected past results changed the error of the present models in this test: for the Senate from 5.391 to 5.498 (larger) and then to 5.496 (smaller), for the House from 5.456 to 5.466 (larger). The corrections stay as they are. They follow documents, written rules and in one case a judgement (Texas 22 in 2006), not their effect on a score.
 
 ## National Formulas
 
@@ -187,9 +189,9 @@ Each formula corrects the present model of the office. Every election counts the
 
 | Version | Average error within | Average error | Root mean square error | Average miss | Inside 90% range | Width | Interval score | Brier score | Log score | Expected sign | Adjusted p |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Present model | 5.498 | 5.938 | 7.574 | +0.52 | 93.7% | 28.77 | 34.27 | 0.0993 | 0.3162 | - | - |
-| S1 state unemployment | 5.510 | 5.942 | 7.582 | +0.52 | 94.0% | 28.77 | 34.39 | 0.0996 | 0.3165 | 0% | 1.00 |
-| S2 state jobs | 5.512 | 5.963 | 7.610 | +0.52 | 94.0% | 28.77 | 34.52 | 0.1002 | 0.3188 | 0% | 1.00 |
+| Present model | 5.496 | 5.942 | 7.564 | +0.51 | 94.0% | 28.57 | 34.11 | 0.0984 | 0.3139 | - | - |
+| S1 state unemployment | 5.506 | 5.940 | 7.570 | +0.51 | 94.3% | 28.57 | 34.24 | 0.0987 | 0.3142 | 0% | 1.00 |
+| S2 state jobs | 5.507 | 5.965 | 7.597 | +0.51 | 94.0% | 28.57 | 34.33 | 0.0992 | 0.3163 | 0% | 1.00 |
 
 **House**: 7 elections, 2691 races
 
@@ -237,13 +239,11 @@ In 2020 income jumped because of the relief payments, and unemployment jumped be
 ## Data and Checks
 
 - Income, the price index of consumer spending, unemployment and the state figures were read in the files or releases of the summer of each election year. Each row of the input tables names them.
-- Consumer prices: 84 values, three for each election, from today's file of BLS. Three of them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test uses the value printed first. For 78 values a print of the time or a statement of BLS shows that they were known then. Three of the others were read in a print half a year later. Three are open (June 1971, June 1972, January 1973). [List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).
+- Consumer prices: 84 values, three for each election, from today's file of BLS. Three of them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test uses the value printed first. For 81 values a print of the time or a statement of BLS shows that they were known then. The other three, all for the election of 1970, were read in a print half a year later. [List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).
 - Gaps in the national inputs: 0. State releases: 16, each with 51 rows.
 - National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the Clerk and the project's returns differ by at most 0.35 points (limit 0.5).
-- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run. The last part of section 12 was added after it.
-- **Second calculation** with other software (statsmodels, scipy and pandas, without the code of the test): the inputs, predictions, errors and adjusted p are the same to at least nine decimals. The 90 percent ranges differ by at most 0.0009 points, because the code uses t values with four decimals.
-  - It covered: the five national numbers, read again from the stored files, and the national shares; every prediction, estimate, range and score of the nine national methods, and the scores without 2020; the present models of the three offices, fitted again from the tables of past results; every estimate, prediction and score of S1 and S2; the adjusted p with all patterns of signs, and each yes or no of the rule; the shares of the expected sign and the estimates over all elections.
-  - It did not cover: the reading of the 16 state releases (25 of their 816 rows were compared by eye after the first run); the numbers read by hand from the scans of the Clerk; the way the tables of past results are built from the source files.
-- All predictions and inputs: [economics_2028_2026-12-24_run2](./economics_2028_2026-12-24_run2/). All numbers: [economics_2028_backtest.json](./economics_2028_backtest.json).
+- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run.
+- A second calculation with other software has not been stored for this run.
+- All predictions and inputs: [economics_2028_2026-12-24_run3](./economics_2028_2026-12-24_run3/). All numbers: [economics_2028_backtest.json](./economics_2028_backtest.json).
 
 Sources: Bureau of Economic Analysis and Bureau of Labor Statistics, through the Real-Time Data Set of the Philadelphia Fed (Croushore and Stark, 2001); Bureau of Labor Statistics, consumer price index and state releases, the latter through FRASER; Clerk of the House; MIT Election Data and Science Lab. The Philadelphia Fed does not endorse this work. BLS cannot vouch for data after they were taken from its site.
