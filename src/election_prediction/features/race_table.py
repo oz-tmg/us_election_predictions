@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from ..data import ballot_labels
+from .winners import winner_rows
 
 RACE_TABLE_COLUMNS = [
     "race_id",
@@ -65,14 +66,16 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
     ``returns`` must carry the silver schema (see data.medsl.SILVER_COLUMNS).
     """
     rows = []
-    returns = returns.assign(ballot_kind=ballot_labels.ballot_kind(returns))
+    returns = returns.assign(ballot_kind=ballot_labels.ballot_kind(returns)).reset_index(drop=True)
+    winners = winner_rows(returns, ["race_id"])
+    winner_of = dict(zip(winners["race_id"], winners.index, strict=True))
     for race_id, race_rows in returns.groupby("race_id", sort=False):
         no_vote = race_rows["ballot_kind"] == ballot_labels.NO_VOTE
         g = race_rows[~no_vote]
-        if g.empty:
-            raise ValueError(f"{race_id} holds ballots without a valid vote and nothing else")
-        g = g.sort_values("candidatevotes", ascending=False, na_position="last")
-        first = g.iloc[0]
+        first = g.loc[winner_of[race_id]]
+        rest = g.drop(index=winner_of[race_id]).sort_values(
+            "candidatevotes", ascending=False, na_position="last"
+        )
 
         # A race whose jurisdiction reported no count (MEDSL's -1 sentinel, typically
         # an unopposed candidate elected without appearing on the ballot) has a real
@@ -92,8 +95,8 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
         winner_share: float = np.nan
         margin_share: float = np.nan
 
-        if len(g) > 1:
-            second = g.iloc[1]
+        if len(rest):
+            second = rest.iloc[0]
             ru = second["candidate"]
             ru_party = second["party_simplified"]
             ru_votes = _int_or_none(second["candidatevotes"]) or 0

@@ -268,6 +268,9 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   ballots with write-ins stay in the totals and are counted in `doubtful_votes`. An
 >   unlisted label of this kind stops the build
 >   ([data peculiarities](data-peculiarities.md#blank)).
+> - **Only a named person can win, and the last round decides** (since 2026-12-24,
+>   `features/winners.py`). The race table, the sitting members of the history and the 2026
+>   list of seats use the same rule. A contest led by a row of unnamed votes stops the build.
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.

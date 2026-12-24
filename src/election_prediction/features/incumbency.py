@@ -36,6 +36,8 @@ import re
 
 import pandas as pd
 
+from .winners import winner_rows, with_deciding_round
+
 INCUMBENCY_COLUMNS = [
     "race_id",
     "cycle",
@@ -125,9 +127,7 @@ def build_incumbency(
 
     # Winner and full candidate roster per race.
     winners = (
-        regular.sort_values("candidatevotes", ascending=False, na_position="last")
-        .groupby("race_id", as_index=False)
-        .first()[
+        with_deciding_round(winner_rows(regular, ["race_id"]))[
             [
                 "race_id",
                 "cycle",
@@ -137,9 +137,13 @@ def build_incumbency(
                 "geography_id",
                 "candidate",
                 "party_simplified",
+                "election_cycle",
+                "decisive_rank",
             ]
         ]
         .rename(columns={"candidate": "winner", "party_simplified": "winner_party"})
+        .sort_values("race_id")
+        .reset_index(drop=True)
     )
     winners["seat"] = winners.apply(_seat_key, axis=1)
     roster = (
@@ -148,8 +152,12 @@ def build_incumbency(
         .apply(set)
     )
 
-    # Prior contest for the same seat, one full term earlier.
-    prior = winners.assign(cycle=winners["cycle"] + term)[
+    # The contest that decided the same seat, one full term earlier. Where a runoff followed
+    # the first round, only the runoff counts, so every race finds one sitting member.
+    decided = winners.sort_values("decisive_rank", ascending=False, kind="stable").drop_duplicates(
+        ["seat", "election_cycle"]
+    )
+    prior = decided.assign(cycle=decided["election_cycle"] + term)[
         ["seat", "cycle", "race_id", "winner", "winner_party"]
     ].rename(
         columns={"race_id": "prior_race_id", "winner": "incumbent_name", "winner_party": "incumbent_party"}

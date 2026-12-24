@@ -22,7 +22,7 @@ end](#open). *Watch for it*: the project is not affected, but a reader can be mi
 2. [Blank ballots are counted as votes](#blank) in 554 races of the history, mostly of New York and Massachusetts
    before 2016. In 262 others this is corrected since December 24.
 3. [The winner's share is too low](#winner-share) in the same 554 races, by up to 40 points.
-4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022.
+4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022, corrected on December 24.
 5. [A party label is wrong or missing](#labels) in some races; a clear win can read as a total defeat.
 6. [A share of 0 or 100 percent](#one-party) often says who was on the ballot, not how a place votes.
 7. [Ranked choice gives two results](#rcv), first choices and last round. Do not mix them.
@@ -244,10 +244,13 @@ Democrat was elected. In Maine 2 in 2026 the count was 164,889 (D) to 170,419 (R
 last round. The daily records of December 22 and 23 still hold Alaska's last round. The history was not changed,
 so compare Maine 2 between years with care ([runbook][runbook]).
 
-<a id="me02-2022"></a>**Maine 2 in 2022: the winner is not a person.** A row "EXHAUSTED BALLOT" has 322,778
-votes, more than either candidate, so the history names it as the winner, with a total of 656,104 votes. The
-seat then counts as open in 2024, although the member ran again. The two-party share, 0.531, is right. Known,
-not handled: `race_table.py` and `incumbency.py` in `src/election_prediction/features/`.
+<a id="me02-2022"></a>**Maine 2 in 2022: the winner was not a person.** A row "EXHAUSTED BALLOT" has 322,778
+votes, more than either candidate, so the history named it as the winner, with a total of 656,104 votes. The
+seat then counted as open in 2024, although the member ran again. The two-party share, 0.531, was always right.
+Handled in code since December 24, 2026: only a named person can win, and the build stops if a row of unnamed
+votes is the largest (`winners.py` in `src/election_prediction/features/`). The total is now 333,326. The
+sealed forecast of 2026 was made before the correction and learned from the wrong mark of 2024. The member it
+names for the seat was right, because that is the winner of 2024.
 
 <a id="me02-2018"></a>**Maine 2 in 2018 is set aside.** It is the only race of 12,393 that fails the project's
 check of totals: its votes fall 5,814 short of the printed total. Recorded decision: the race stays out until a
@@ -259,7 +262,9 @@ kept.
 files early, filled with zeros, and on November 20, 2026 the ledger stored those zeros for Districts 5 and 6.
 Handled in code since then. In the history, Georgia's Senate runoffs of January 2021 stand under 2021. The row for
 the regular seat in 2020 is the first round: it names as winner a senator who then lost the runoff. Ten Texas
-House seats are missing in 1996, because the source calls their November vote a primary. Watch for it.
+House seats are missing in 1996, because the source calls their November vote a primary. Watch for it. Louisiana 5
+voted twice in 2002, so its race of 2004 found two sitting members and stood twice in the table that teaches
+the House model. Handled in code since December 24, 2026: the last round decides who holds the seat.
 
 <a id="unopposed"></a>**Unopposed seats have stand-in numbers** (Florida, Louisiana, Arkansas, Oklahoma). Some
 states leave an unopposed candidate off the ballot. In the history 183 House races have a total of exactly 1
@@ -476,24 +481,23 @@ Known, not handled.
 <a id="open"></a>
 ## Known and Not Handled
 
-By name, so that each can become a task. The first six change numbers that the models or readers use.
+By name, so that each can become a task. The first five change numbers that the models or readers use.
 
 1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
-2. [Maine 2 in 2022: the winner is not a person](#me02-2022).
-3. [Wrong or missing party labels in the history](#labels).
-4. [Contests with only one of the large parties](#one-party), in the House model and the averages.
-5. [Sitting members are found by an exact match of names](#incumbents).
-6. [Older new maps are not in the register](#old-lines).
-7. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
-8. [The table of governor and county votes is out of date](#governor-table) and holds more than votes.
-9. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
-10. [Independents in the place of a large party](#independents), in the history.
-11. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
-12. [Georgia's write-ins may be missing](#georgia).
-13. [The same money under two candidate numbers](#fec-double).
-14. [For most seats nobody checked whether the member runs again](#unknown-running).
-15. [Census survey figures](#acs) without margins of error.
-16. [Old figures in the project's own texts](#old-texts).
+2. [Wrong or missing party labels in the history](#labels).
+3. [Contests with only one of the large parties](#one-party), in the House model and the averages.
+4. [Sitting members are found by an exact match of names](#incumbents).
+5. [Older new maps are not in the register](#old-lines).
+6. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
+7. [The table of governor and county votes is out of date](#governor-table) and holds more than votes.
+8. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
+9. [Independents in the place of a large party](#independents), in the history.
+10. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
+11. [Georgia's write-ins may be missing](#georgia).
+12. [The same money under two candidate numbers](#fec-double).
+13. [For most seats nobody checked whether the member runs again](#unknown-running).
+14. [Census survey figures](#acs) without margins of error.
+15. [Old figures in the project's own texts](#old-texts).
 
 Not settled, so not to be stated as fact: which law Nevada means when it hides a whole contest, and which rule
 covers a county's part of a district there; why Maine 2 has so many exhausted ballots in 2022; what caused the voter figures of the two Michigan counties.
