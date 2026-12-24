@@ -445,12 +445,18 @@ def _prices(document: dict) -> list[str]:
         return []
     late, unknown = proof.get("later print", 0), proof.get("open", 0)
     words = {0: "None", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+    rest = (
+        f"{words.get(late, late)} of the others were read in a print half a year later. {words.get(unknown, unknown)} are "
+        "open (June 1971, June 1972, January 1973). "
+        if unknown
+        else f"The other {words.get(late, str(late)).lower()}, all for the election of 1970, were read in a print half a year "
+        "later. "
+    )
     return [
         f"- Consumer prices: {sum(proof.values())} values, three for each election, from today's file of BLS. Three of "
         "them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test "
         f"uses the value printed first. For {sum(proof.values()) - late - unknown} values a print of the time or a "
-        f"statement of BLS shows that they were known then. {words.get(late, late)} of the others were read in a print half "
-        f"a year later. {words.get(unknown, unknown)} are open (June 1971, June 1972, January 1973). "
+        f"statement of BLS shows that they were known then. {rest}"
         "[List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).",
     ]
 

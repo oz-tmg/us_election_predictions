@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T13:50:25+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "cb6cc962658faa073c24f1465872cccc2ca2e7c38657d07d5e38e20e58c0f3e8",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_061972.pdf",
+  "election_cycle": "1972",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "June 1972 = 125.0 (1967 = 100), file pages 2, 16 and 17. No date of issue was found; the booklet reprints an article of August 1972.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_detailed_report/retrieved=2026-12-24/cpi_061972.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, CPI Detailed Report, month and year (FRASER).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_detailed_report_cb6cc962658f",
+  "source_owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061972.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

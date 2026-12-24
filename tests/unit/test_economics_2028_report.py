@@ -225,6 +225,16 @@ def test_the_judgement_is_named_where_the_vote_of_2006_changes(nothing, tmp_path
     assert "Texas 22" not in reporting.text(document, "x")
 
 
+def test_open_prices_are_named_on_the_page_only_while_there_are_any(nothing):
+    document, _, _ = nothing
+    assert "Three are open (June 1971, June 1972, January 1973)." in reporting.text(document, "x")
+    proven = {**document, "proof_of_the_prices": {"print of the election year": 81, "later print": 3}}
+    line = " ".join(reporting._prices(proven))
+    assert "84 values" in line and "For 81 values a print of the time" in line
+    assert "The other three, all for the election of 1970, were read in a print half a year later." in line
+    assert "open" not in line
+
+
 def test_the_figure_names_the_open_prices_itself():
     line = reporting._footnote("2000-01-01", "Second run", 3)
     assert "Values as known on August 15 of each year; three old prices are not yet proven." in line

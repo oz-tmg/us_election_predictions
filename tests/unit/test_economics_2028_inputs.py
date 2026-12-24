@@ -83,7 +83,7 @@ def test_the_label_of_the_prices_says_what_was_compared():
     table = pd.read_csv(REFERENCE / "cpi_known_on_august_15.csv")
     for cycle, rows in table.groupby("cycle"):
         label = read.cpi_label(int(cycle))
-        assert ("not compared" in label) == rows["evidence"].eq("open").any()
+        assert "not compared" not in label and rows["evidence"].ne("open").all()
         assert ("as printed at the time" in label) == rows["value_in_bls_file"].ne(rows["value_used"]).any()
         assert "release of July" not in label
 

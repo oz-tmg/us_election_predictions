@@ -1,4 +1,4 @@
-"""The 69 source files of the 2028 test are not in git. Where they are kept, they must all be there."""
+"""The 74 source files of the 2028 test are not in git. Where they are kept, they must all be there."""
 
 import json
 from collections import Counter
@@ -19,9 +19,9 @@ RECEIPTS = [
 
 def test_the_registry_counts_the_receipts():
     assert set(SOURCES) == {receipt["raw_path"].split("source=")[1].split("/")[0] for receipt in RECEIPTS}
-    assert len({receipt["raw_path"] for receipt in RECEIPTS}) == len(RECEIPTS) == 69
+    assert len({receipt["raw_path"] for receipt in RECEIPTS}) == len(RECEIPTS) == 74
     text = " ".join((ROOT / "docs/dataset-registry.md").read_text().split())
-    assert "The 69 source files belong under `data/raw/`" in text
+    assert "The 74 source files belong under `data/raw/`" in text
 
 
 def test_the_stored_files_are_complete_and_unchanged():
@@ -33,5 +33,5 @@ def test_the_stored_files_are_complete_and_unchanged():
         else:
             state["same" if sha256_file(path) == receipt["checksum_sha256"] else "changed"] += 1
     if state["missing"] == len(RECEIPTS):
-        pytest.skip("the 69 source files are not in this folder")
+        pytest.skip("the 74 source files are not in this folder")
     assert state == {"same": len(RECEIPTS)}

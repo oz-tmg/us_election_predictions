@@ -80,6 +80,14 @@ SOURCES: dict[str, dict[str, str]] = {
         "geography": "national",
         "format": "pdf",
     },
+    "economic_indicators": {
+        "owner": "Council of Economic Advisers for the Joint Economic Committee; kept by FRASER",
+        "url": "https://fraser.stlouisfed.org/files/docs/publications/ei/",
+        "terms": "Federal work in the public domain; cite the issue and FRASER.",
+        "cite": "Economic Indicators, month and year (FRASER).",
+        "geography": "national",
+        "format": "pdf",
+    },
     "bls_state_employment_june_releases": {
         "owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
         "url": "https://fraser.stlouisfed.org/title/state-employment-unemployment-9619",
@@ -283,12 +291,12 @@ def cpi_label(cycle: int) -> str:
     replaced = {1974: "June 1974", 2000: "June 2000", 2016: "June 2016"}
     if cycle in replaced:
         text = f"{replaced[cycle]} as printed at the time, the others from the BLS file of today"
-        return text + ("; January 1973 not compared with a print of the time" if cycle == 1974 else "")
+        return text + ("; equal in a print of February 1974" if cycle == 1974 else "")
     text = "BLS file of today; "
     if cycle == 1970:
         return text + "equal in a print of February 1971"
     if cycle == 1972:
-        return text + "June 1971 and June 1972 not compared with a print of the time"
+        return text + "equal in prints of February 1971 and July 1972"
     if cycle < 2000:
         return text + "BLS states no correction between December 1974 and September 2000"
     return text + "equal in the prints of the time"
