@@ -407,7 +407,8 @@ def main() -> int:
         "all_within_limits": not bad,
         "covered": [
             "the five national numbers, read again from the stored files, and the national shares",
-            "every prediction, estimate, range and score of the nine national methods, and the scores without 2020",
+            "every prediction, estimate, range and score of the nine national methods, "
+            "and the scores without 2020",
             "the present models of the three offices, fitted again from the tables of past results",
             "every estimate, prediction and score of S1 and S2",
             "the adjusted p with all patterns of signs, and each yes or no of the rule",
