@@ -8,7 +8,7 @@
 - **Office / geography:** U.S. President · state (two-party Democratic vote share)
 - **Type:** transparent fundamentals baseline (polls-free), OLS
 - **Privacy tier:** 0 (public aggregate)
-- **Owner:** project-owner (data steward) · **Review date:** 2026-10-07
+- **Owner:** project-owner (data steward) · **Review date:** 2026-12-24
 
 ## Data
 
@@ -28,8 +28,8 @@
 - **MAE (vote share):** 0.0368  ·  **RMSE:** 0.0489
 - **Naive persistence MAE:** 0.0421 (baseline the model must beat)
 - **Winner accuracy:** 0.876
-- **Brier (win prob):** 0.0938  ·  **Log score:** 0.3177
-- **ECE (calibration):** 0.0456  ·  **90% interval coverage:** 0.851
+- **Brier (win prob):** 0.0937  ·  **Log score:** 0.3176
+- **ECE (calibration):** 0.0469  ·  **90% interval coverage:** 0.851
 
 ## Failure modes
 

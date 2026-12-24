@@ -150,7 +150,8 @@ By itself that one moves four House seats by up to 1.0 points and no average.
 - **Reports.** The build also rewrites five files that are in git: `data_quality_report.md`,
   `forecast_backtest_report.md`, `p1_results.json`, `source_validation_report.md` and
   `model_cards/presidential_fundamentals_v0.md`. They now show the corrected history. The stored ones of October 7
-  were also older than the correction of December 23, so some of their numbers move a little for that reason.
+  were also older than the correction of December 23, so some of their numbers move a little for that reason. The
+  figures of blog posts 1 to 3 are drawn from `p1_results.json`; drawn again, they would show other numbers than the posts.
 - **Report on the county table.** The second build adds a section to `governor_ingestion_report.md`, about six state-years in
   which a large party shows no votes. The code has written it since September 4; the stored report is older. This does not come
   from the corrections, so the stored report is left as it is.

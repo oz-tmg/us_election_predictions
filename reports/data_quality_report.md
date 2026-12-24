@@ -1,6 +1,6 @@
 # Data-Quality Report — P0 Foundation
 
-_Generated: 2026-12-23T07:27:19+00:00Z_
+_Generated: 2026-12-24T11:10:09+00:00Z_
 
 > Scope: loaded MEDSL federal returns (silver), model-ready race table (gold),
 > and the canonical geography spine. Nonpartisan; historical/certified returns.
@@ -43,29 +43,29 @@ These races' candidate votes do not sum to the jurisdiction's reported total. Th
 
 What the raw → silver transform dropped or merged, per source:
 
-- `president` — dropped non general: 0, mode rows collapsed: 0, party lines corrected: 0, party named rows kept: 4, fusion candidates merged: 42, unreported vote races: 0, rows: 4,775
-- `us_house` — dropped non general: 60, mode rows collapsed: 105, party lines corrected: 9, party named rows kept: 5, fusion candidates merged: 1,143, unreported vote races: 3, rows: 32,141
-- `us_senate` — dropped non general: 9, mode rows collapsed: 129, party lines corrected: 0, party named rows kept: 1, fusion candidates merged: 41, unreported vote races: 0, rows: 3,749
+- `president` — dropped non general: 0, mode rows collapsed: 0, vote figures corrected: 5, party lines corrected: 0, party named rows kept: 4, fusion candidates merged: 42, party labels corrected: 0, unreported vote races: 0, rows: 4,775
+- `us_house` — dropped non general: 60, mode rows collapsed: 105, vote figures corrected: 11, party lines corrected: 9, party named rows kept: 5, fusion candidates merged: 1,143, party labels corrected: 3, unreported vote races: 3, rows: 32,141
+- `us_senate` — dropped non general: 9, mode rows collapsed: 129, vote figures corrected: 0, party lines corrected: 0, party named rows kept: 1, fusion candidates merged: 41, party labels corrected: 11, unreported vote races: 0, rows: 3,749
 
 Primaries and other non-general stages are excluded so comparisons stay like-for-like; fusion-voting lines are summed per candidate so a candidate's own vote is not split across party lines.
 
 ## Contest flags
 
-- Uncontested races: 687 (5.54%) — handled explicitly, never as 100–0 truth (CLAUDE.md §6).
+- Uncontested races: 792 (6.39%) — handled explicitly, never as 100–0 truth (CLAUDE.md §6).
 - Uncertified races: 25
 
 ## Missingness (columns with any nulls)
 
 - `district_num`: 20.96%
-- `vote_share`: 0.01%
-- `candidatevotes`: 0.01%
+- `vote_share`: 1.02%
 - `totalvotes`: 0.01%
+- `candidatevotes`: 0.01%
 
 ## Source freshness
 
-- `medsl_house_1976_2024` — snapshot 2026-12-23 (0 days, fresh)
-- `medsl_president_1976_2024` — snapshot 2026-12-23 (0 days, fresh)
-- `medsl_senate_1976_2024` — snapshot 2026-12-23 (0 days, fresh)
+- `medsl_house_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
+- `medsl_president_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
+- `medsl_senate_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
 
 ## Overall
 
