@@ -1,0 +1,259 @@
+"""Build and test the economic formulas of docs/economics-2028-plan.md.
+
+Two steps, kept apart so that nobody sees a score while the inputs are still being repaired:
+
+    python -m election_prediction.build_economics_2028 inputs --data data --work build/economics
+    python -m election_prediction.build_economics_2028 run --data data --gold data/gold --date 2026-12-24
+
+``inputs`` reads the stored files, checks them and writes the input tables. It opens no election
+result except the Clerk comparison of 1976 to 1984. ``run`` does the whole test once. It stops
+when the plan or the code is not committed, and when a report of that date is there already.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+from .data import economics_2028 as read
+from .data.manifest import sha256_file
+from .evaluation import chronological
+from .evaluation import economics_2028 as test
+from .features import economics_2028 as features
+from .models.baseline import house, presidential, senate
+from .reporting import economics_2028 as reporting
+
+PLAN = "docs/economics-2028-plan.md"
+CLERK = Path("data/reference/house_clerk_national_totals.csv")
+CODE = [
+    "src/election_prediction/build_economics_2028.py",
+    "src/election_prediction/data/economics_2028.py",
+    "src/election_prediction/features/economics_2028.py",
+    "src/election_prediction/evaluation/economics_2028.py",
+    "src/election_prediction/reporting/economics_2028.py",
+]
+CLERK_LIMIT_POINTS = 0.5
+
+
+def stored(data: Path, source_id: str, pattern: str) -> list[Path]:
+    """Files of one source, each checked against the checksum in its receipt."""
+    found = sorted((data / "raw" / f"source={source_id}").rglob(pattern))
+    if not found:
+        raise read.EconomicInputError(f"no stored file {pattern} of {source_id}")
+    receipts = {}
+    for path in (data / "manifests").glob(f"{source_id}_*.json"):
+        receipt = json.loads(path.read_text())
+        receipts[receipt["raw_path"].split("data/", 1)[-1]] = receipt["checksum_sha256"]
+    for path in found:
+        if receipts.get(str(path.relative_to(data))) != sha256_file(path):
+            raise read.EconomicInputError(f"{path.name}: no receipt with this checksum")
+    return found
+
+
+def national_inputs(data: Path) -> tuple[pd.DataFrame, list[dict]]:
+    """E1 to E5 for all elections. A missing value makes a gap and a note, never a guess."""
+    income, prices = (
+        stored(data, "phil_fed_rtdsm_income", f"{name}.xlsx")[-1] for name in ("ndpiQvQd", "pconQvQd")
+    )
+    jobless = stored(data, "phil_fed_rtdsm_unemployment", "rucQvMd.xlsx")[-1]
+    cpi = read.read_cpi(stored(data, "bls_cpi_u_unadjusted", "*.json"))
+    rows, missing = [], []
+    for cycle in features.CYCLES:
+        try:
+            rows.append(
+                features.national_row(
+                    cycle,
+                    income=read.read_vintage_column(income, cycle=cycle),
+                    prices=read.read_vintage_column(prices, cycle=cycle),
+                    jobless=read.read_vintage_column(jobless, cycle=cycle),
+                    cpi=cpi,
+                )
+            )
+        except read.EconomicInputError as exc:
+            rows.append({"cycle": cycle, "midterm": int(features.is_midterm(cycle))})
+            missing.append({"cycle": cycle, "reason": str(exc)})
+    return pd.DataFrame(rows), missing
+
+
+def state_releases(data: Path) -> pd.DataFrame:
+    frames = []
+    for cycle, day in read.STATE_RELEASE_DATES.items():
+        path = stored(data, "bls_state_employment_june_releases", f"laus_{day.replace('-', '')}.pdf")[-1]
+        frames.append(read.read_state_release(path, cycle=cycle))
+        print(f"state release {cycle}: {len(frames[-1])} rows", flush=True)
+    return pd.concat(frames, ignore_index=True)
+
+
+def write_inputs(data: Path, work: Path) -> None:
+    work.mkdir(parents=True, exist_ok=True)
+    national, missing = national_inputs(data)
+    states = state_releases(data)
+    national.to_csv(work / "inputs_national.csv", index=False)
+    states.to_csv(work / "inputs_states.csv", index=False)
+    print(f"national: {len(national)} elections, {len(missing)} with a gap; states: {len(states)} rows")
+    for item in missing:
+        print(f"gap {item['cycle']}: {item['reason']}")
+
+
+# ------------------------------------------------------------------------------ the run
+def _git(*words: str) -> str:
+    return subprocess.run(["git", *words], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def committed() -> dict[str, str]:
+    """Commits of the plan and of the code. Stops when one of the files has open changes."""
+    open_changes = _git("status", "--porcelain", "--", PLAN, *CODE, str(CLERK))
+    if open_changes:
+        raise SystemExit(f"commit these files before the run:\n{open_changes}")
+    return {
+        "plan_commit": _git("log", "-1", "--format=%H", "--", PLAN),
+        "plan_first_commit": _git("log", "--diff-filter=A", "--format=%H", "--", PLAN).split("\n")[-1],
+        "plan_commit_time": _git("log", "-1", "--format=%cI", "--", PLAN),
+        "code_commit": _git("log", "-1", "--format=%H", "--", *CODE),
+        "branch_commit": _git("rev-parse", "HEAD"),
+    }
+
+
+def present_models(gold: Path) -> dict[str, pd.DataFrame]:
+    """The present model of each office in the order of time, as in the forward-only test."""
+    panels = {n: pd.read_parquet(gold / f"{n}_panel.parquet") for n in ("house", "senate", "presidential")}
+    for name, panel in panels.items():
+        if int(panel["cycle"].max()) > read.LAST_CYCLE:
+            raise SystemExit(f"{name} panel holds an election after {read.LAST_CYCLE}")
+    lagged = chronological.lag_senate_presidential_reference(panels["senate"], panels["presidential"])
+    out = {}
+    for office, panel, inputs, naive in (
+        ("us_senate", lagged, senate.HOLDER_FEATURES, senate.NAIVE_FEATURE),
+        ("us_house", panels["house"], house.DEFAULT_FEATURES, house.NAIVE_FEATURE),
+        ("president", panels["presidential"], presidential.DEFAULT_FEATURES, "lag_dem_share"),
+    ):
+        out[office], _ = chronological.backtest(panel, features=inputs, naive_feature=naive)
+    return out
+
+
+def evaluate(
+    national: pd.DataFrame,
+    targets: pd.DataFrame,
+    states: pd.DataFrame,
+    present: dict[str, pd.DataFrame],
+) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """The whole test. Returns the results, the national and the state predictions."""
+    panel = targets.merge(national, on="cycle", how="left")
+    predictions = pd.concat(
+        [test.walk_national(panel, office) for office in ("us_house", "president")], ignore_index=True
+    )
+    without_2020 = pd.concat(
+        [test.walk_national(panel, office, leave_out=2020) for office in ("us_house", "president")],
+        ignore_index=True,
+    )
+    party = dict(zip(targets["cycle"], targets["president_party"], strict=True))
+    inputs = features.state_inputs(states, party)
+    by_state = {
+        (name, office): test.walk_state(present[office], inputs, name, office)
+        for name in test.STATE
+        for office in ("us_senate", "us_house", "president")
+    }
+    state_scores = {f"{n}_{o}": test.state_scores(rows) for (n, o), rows in by_state.items()}
+    results = {
+        "national": {
+            "scores": test.national_scores(predictions),
+            "decision": test.national_decision(predictions),
+            "gain_over_midterm_rule_by_election": {
+                name: {int(str(k)): float(v) for k, v in column.dropna().items()}
+                for name, column in test.national_gains(predictions).items()
+            },
+            "without_2020_information_only": test.national_scores(without_2020),
+        },
+        "states": {
+            "decision": test.state_decision(by_state),
+            "by_election": {name: rows.to_dict("records") for name, rows in state_scores.items()},
+            "midterms_and_presidential_years": {
+                name: {
+                    kind: test.state_summary(rows, rows["cycle"][rows["cycle"].mod(4).eq(rest)])
+                    for kind, rest in (("presidential_years", 0), ("midterms", 2))
+                    if rows["cycle"].mod(4).eq(rest).any()
+                }
+                for name, rows in state_scores.items()
+            },
+        },
+    }
+    return results, predictions, pd.concat(by_state.values(), ignore_index=True)
+
+
+def run(data: Path, gold: Path, day: str, reports: Path) -> Path:
+    commits = committed()
+    folder = reports / f"economics_2028_{day}"
+    if folder.exists():
+        raise SystemExit(f"{folder} is there already. A second run needs a new date and a stated reason.")
+    races = pd.read_parquet(gold / "race_results.parquet")
+    clerk = pd.read_csv(CLERK)
+    gaps = features.clerk_gap_points(races, clerk)
+    if gaps["gap_points"].abs().max() > CLERK_LIMIT_POINTS:
+        raise SystemExit("the Clerk comparison failed; the plan then uses 1976 to 2024 only")
+    national, missing = national_inputs(data)
+    states = state_releases(data)
+    targets = features.national_target(races, clerk)
+    results, predictions, by_state = evaluate(national, targets, states, present_models(gold))
+    document = {
+        "title": "Economic data in the 2028 forecast: held-out test",
+        "run_date": day,
+        "plan": PLAN,
+        **commits,
+        "information_date": "August 15 of each election year",
+        "elections_used": [int(c) for c in targets["cycle"]],
+        "elections_of_2026_used": False,
+        "units": "points of vote share; coverage and shares of estimates between 0 and 1",
+        "gaps": missing,
+        "clerk_comparison_1976_1984": gaps.to_dict("records"),
+        **results,
+        "input_files": {
+            path.name: sha256_file(path)
+            for source in read.SOURCES
+            for path in sorted((data / "raw" / f"source={source}").rglob("*"))
+            if path.is_file()
+        },
+        "result_tables": {
+            name: sha256_file(gold / name)
+            for name in (
+                "race_results.parquet",
+                "house_panel.parquet",
+                "senate_panel.parquet",
+                "presidential_panel.parquet",
+            )
+        },
+    }
+    folder.mkdir(parents=True)
+    national.to_csv(folder / "inputs_national.csv", index=False)
+    states.to_csv(folder / "inputs_states.csv", index=False)
+    targets.to_csv(folder / "targets_national.csv", index=False)
+    predictions.to_csv(folder / "predictions_national.csv", index=False)
+    by_state.to_csv(folder / "predictions_states.csv", index=False)
+    (folder / "commits.json").write_text(json.dumps(commits, indent=2) + "\n")
+    reporting.write(document, predictions, reports)
+    return folder
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("step", choices=["inputs", "run"])
+    parser.add_argument("--data", type=Path, default=Path("data"), help="folder with raw/ and manifests/")
+    parser.add_argument("--gold", type=Path, default=Path("data/gold"), help="folder with the panels")
+    parser.add_argument("--work", type=Path, default=Path("build/economics_2028"))
+    parser.add_argument("--reports", type=Path, default=Path("reports"))
+    parser.add_argument("--date", help="date of the run, YYYY-MM-DD")
+    args = parser.parse_args()
+    if args.step == "inputs":
+        write_inputs(args.data, args.work)
+        return 0
+    if not args.date:
+        parser.error("run needs --date")
+    print(f"wrote {run(args.data, args.gold, args.date, args.reports)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
