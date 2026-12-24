@@ -16,6 +16,9 @@ smallest area with a count of its own.
 and the reason is written down. *Known, not handled*: numbers are still affected or at risk; [listed at the
 end](#open). *Watch for it*: the project is not affected, but a reader can be misled.
 
+Five errors of the history were corrected on December 24, 2026. The [report][history-report] shows what each
+correction changed, before and after. The sealed forecast was made before and stays as it is.
+
 ## The Ones That Change a Number
 
 1. [Nevada hides some votes](#nv-rule). A hidden or missing county figure is not zero.
@@ -530,6 +533,7 @@ covers a county's part of a district there; why Maine 2 has so many exhausted ba
 
 [same-person]: ../src/election_prediction/features/same_person.py
 [names-list]: ../reports/history_corrections_2026-12-24_names.csv
+[history-report]: ../reports/history_corrections_2026-12-24.md
 [runbook]: results-2026-runbook.md
 [confirm]: results-2026-runbook.md#operator-confirmation-of-certification-rows-2026-12-22
 [interpretation]: results-2026-runbook.md#interpretation
