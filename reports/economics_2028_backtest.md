@@ -243,7 +243,9 @@ In 2020 income jumped because of the relief payments, and unemployment jumped be
 - Gaps in the national inputs: 0. State releases: 16, each with 51 rows.
 - National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the Clerk and the project's returns differ by at most 0.35 points (limit 0.5).
 - Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run.
-- A second calculation with other software has not been stored for this run.
+- **Second calculation** with other software (statsmodels, scipy and pandas, without the code of the test): the inputs, predictions, errors and adjusted p are the same to at least nine decimals. The 90 percent ranges differ by at most 0.0009 points, because the code uses t values with four decimals.
+  - It covered: the five national numbers, read again from the stored files, and the national shares; every prediction, estimate, range and score of the nine national methods, and the scores without 2020; the present models of the three offices, fitted again from the tables of past results; every estimate, prediction and score of S1 and S2; the adjusted p with all patterns of signs, and each yes or no of the rule; the shares of the expected sign and the estimates over all elections.
+  - It did not cover: the reading of the 16 state releases (25 of their 816 rows were compared by eye after the first run); the numbers read by hand from the scans of the Clerk; the way the tables of past results are built from the source files.
 - All predictions and inputs: [economics_2028_2026-12-24_run3](./economics_2028_2026-12-24_run3/). All numbers: [economics_2028_backtest.json](./economics_2028_backtest.json).
 
 Sources: Bureau of Economic Analysis and Bureau of Labor Statistics, through the Real-Time Data Set of the Philadelphia Fed (Croushore and Stark, 2001); Bureau of Labor Statistics, consumer price index and state releases, the latter through FRASER; Clerk of the House; MIT Election Data and Science Lab. The Philadelphia Fed does not endorse this work. BLS cannot vouch for data after they were taken from its site.

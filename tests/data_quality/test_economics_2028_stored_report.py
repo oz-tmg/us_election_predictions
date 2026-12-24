@@ -14,13 +14,17 @@ from election_prediction.reporting import economics_2028 as reporting
 REPORTS = Path(__file__).resolve().parents[2] / "reports"
 CURRENT = json.loads((REPORTS / f"{reporting.STEM}.json").read_text())
 FIRST_FOLDER = "economics_2028_2026-12-24"
-RUNS = {FIRST_FOLDER: json.loads((REPORTS / FIRST_FOLDER / f"{reporting.STEM}.json").read_text())}
+SECOND_FOLDER = f"{FIRST_FOLDER}_run2"
+RUNS = {
+    folder: json.loads((REPORTS / folder / f"{reporting.STEM}.json").read_text())
+    for folder in (FIRST_FOLDER, SECOND_FOLDER)
+}
 RUNS[CURRENT["folder"]] = CURRENT
 
 
 @pytest.fixture(params=RUNS)
 def stored_run(request):
-    """The numbers and the folder of each run. Both runs follow from the same rules."""
+    """The numbers and the folder of each run. All runs follow from the same rules."""
     return RUNS[request.param], REPORTS / request.param
 
 
@@ -67,11 +71,21 @@ def test_no_election_after_2024_and_no_late_value(stored_run):
     assert document["elections_of_2026_used"] is False
 
 
-def test_the_main_page_is_the_second_run():
-    assert CURRENT["run_number"] == 2 and CURRENT["folder"] == f"{FIRST_FOLDER}_run2"
-    assert CURRENT["earlier_run"]["folder"] == FIRST_FOLDER
-    # The last change of the rules is older than both runs.
-    assert CURRENT["rules_commit"] == RUNS[FIRST_FOLDER]["code_commit"]
+def test_the_main_page_is_the_third_run():
+    assert CURRENT["run_number"] == 3 and CURRENT["folder"] == f"{FIRST_FOLDER}_run3"
+    assert CURRENT["earlier_run"]["folder"] == SECOND_FOLDER
+    assert [run["folder"] for run in CURRENT["runs_before"]] == [FIRST_FOLDER, SECOND_FOLDER]
+    # The last change of the rules is older than all runs.
+    assert {run["rules_commit"] for run in (CURRENT, RUNS[SECOND_FOLDER])} == {
+        RUNS[FIRST_FOLDER]["code_commit"]
+    }
+
+
+def test_all_runs_lead_to_the_same_decision():
+    for run in RUNS.values():
+        decision = run["national"]["decision"]
+        assert not any(row["passed"] for row in decision["formulas"].values())
+        assert not any(row["passed"] for key, row in run["states"]["decision"].items() if "president" not in key)
 
 
 def test_a_second_calculation_agrees():
@@ -88,7 +102,7 @@ def test_page_says_what_the_results_say():
     assert page == reporting.text(CURRENT, CURRENT["folder"], second_way)
 
 
-def test_the_model_card_has_the_numbers_of_the_second_run():
+def test_the_model_card_has_the_numbers_of_the_third_run():
     card = (REPORTS / "model_cards/economics_2028.md").read_text()
     scores, decision = CURRENT["national"]["scores"], CURRENT["national"]["decision"]["formulas"]
     rows = [

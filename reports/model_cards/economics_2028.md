@@ -1,15 +1,15 @@
 # Model Card: Economic Formulas for 2028
 
-**Status: tested on December 24, 2026, in two runs. Nothing is promoted.** The economy is a side figure in the 2028
-forecast. The numbers below are those of the second run, which has corrected inputs. The first run led to the same
-decision.
+**Status: tested on December 24, 2026, in three runs. Nothing is promoted.** The economy is a side figure in the 2028
+forecast. The numbers below are those of the third run, which has corrected inputs. The first and the second run led to
+the same decision.
 
 | | |
 |---|---|
 | Question | Do inflation, real income or unemployment predict an election better than simple rules? Do state unemployment or state jobs improve the Senate, House or presidential models? |
 | Rules | [Plan](../../docs/economics-2028-plan.md), fixed before the first run and not changed after it. Section 12 lists the corrected inputs |
-| Result | [Report](../economics_2028_backtest.md), [all numbers](../economics_2028_backtest.json), [all predictions](../economics_2028_2026-12-24_run2/), [first run](../economics_2028_2026-12-24/economics_2028_backtest.md) |
-| Data | Values as known on August 15 of each election year: income and prices (BEA) and unemployment (BLS) from the Philadelphia Fed, consumer prices and 16 state releases (BLS). Three of the 84 consumer prices are still open: no print of the time was read for them ([list](../../data/reference/cpi_known_on_august_15.csv)) |
+| Result | [Report](../economics_2028_backtest.md), [all numbers](../economics_2028_backtest.json), [all predictions](../economics_2028_2026-12-24_run3/), [first run](../economics_2028_2026-12-24/economics_2028_backtest.md), [second run](../economics_2028_2026-12-24_run2/economics_2028_backtest.md) |
+| Data | Values as known on August 15 of each election year: income and prices (BEA) and unemployment (BLS) from the Philadelphia Fed, consumer prices and 16 state releases (BLS). For 81 of the 84 consumer prices a print of the time or a statement of BLS shows that they were known then. The three of 1970 were read in a print half a year later ([list](../../data/reference/cpi_known_on_august_15.csv)) |
 | Elections | House vote 1970 to 2024, 20 predicted. Presidential vote 1972 to 2024, 8 predicted. State formulas: 10 Senate, 7 House and 4 presidential elections |
 | Not used | Any result of 2026 |
 
@@ -31,7 +31,7 @@ Average error in points of vote share. The 'stand-in of the backtests' is the nu
 elections use for the national vote. The plan calls it 'the present rule'. It is not the national number of the live
 forecast.
 
-**State formulas.** They change the error of the present Senate and House models by at most 0.25 percent. For President,
+**State formulas.** They change the error of the present Senate and House models by at most 0.21 percent. For President,
 where nothing can be promoted, the error became 12.3 percent larger with unemployment (S1) and 2.7 percent larger with
 jobs (S2). In the Senate both have the wrong direction in every estimate.
 

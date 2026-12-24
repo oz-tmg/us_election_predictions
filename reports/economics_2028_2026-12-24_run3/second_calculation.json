@@ -1,0 +1,39 @@
+{
+ "tools": "statsmodels, scipy and pandas, without the code of the test",
+ "script": "scripts/check_economics_2028.py",
+ "largest_difference": 1.1e-13,
+ "largest_difference_of_a_range": 0.00089,
+ "differences": {
+  "prices in the BLS file": 0.0,
+  "economic inputs, percentage points": 1.8e-15,
+  "national shares, points": 7.1e-15,
+  "national predictions, points": 1.1e-13,
+  "national estimates, points": 2.2e-14,
+  "ranges, points": 0.00089,
+  "errors, misses and shares inside": 3.2e-14,
+  "estimates over all elections": 1.3e-05,
+  "shares of the expected sign": 0.0,
+  "adjusted p": 0.0,
+  "gain without any one election": 7e-15,
+  "yes or no of each condition": 0.0,
+  "predictions of the present models, points": 9.9e-14,
+  "predictions with S1 and S2, points": 9.9e-14,
+  "spread of the present models, points": 1.1e-14,
+  "races in each election": 0.0,
+  "scores of the state formulas": 2.1e-14
+ },
+ "all_within_limits": true,
+ "covered": [
+  "the five national numbers, read again from the stored files, and the national shares",
+  "every prediction, estimate, range and score of the nine national methods, and the scores without 2020",
+  "the present models of the three offices, fitted again from the tables of past results",
+  "every estimate, prediction and score of S1 and S2",
+  "the adjusted p with all patterns of signs, and each yes or no of the rule",
+  "the shares of the expected sign and the estimates over all elections"
+ ],
+ "not_covered": [
+  "the reading of the 16 state releases (25 of their 816 rows were compared by eye after the first run)",
+  "the numbers read by hand from the scans of the Clerk",
+  "the way the tables of past results are built from the source files"
+ ]
+}
