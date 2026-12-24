@@ -24,8 +24,10 @@ and nothing speaks against it:
 the names give a wrong answer or none, each with its proof, mostly the candidate number of the
 Federal Election Commission. Its verdict "other" goes before the names, also before equal
 ones: in California 41 in 1980 a Democrat named Bob Wilson stood for the seat of the
-Republican Bob Wilson, who did not run again. Its verdict "same" comes last and adds the
-members that the names miss.
+Republican Bob Wilson, who did not run again. So does its verdict "not_running": the name is
+that of the last winner, but the person was no candidate on election day. Senator Paul
+Wellstone died before the election of 2002, and the returns still hold votes for his name.
+Its verdict "same" comes last and adds the members that the names miss.
 
 First names must be equal, so for the rule ``BOB`` and ``ROBERT`` are two people. So are a full
 middle name and a missing one, and a married name and the name before.
@@ -52,9 +54,12 @@ INITIALS_DIFFER = "different middle initials"
 SUFFIXES_DIFFER = "different suffixes"
 SUFFIX_IS_NEW = "a suffix that was not there before"
 KNOWN_OTHER = "known to be another person"
+KNOWN_NOT_RUNNING = "known not to be a candidate on election day"
 
 SITTING_MEMBER_DECISIONS = Path(__file__).resolve().parents[3] / "data/reference/sitting_member_decisions.csv"
-DECIDED_SAME, DECIDED_OTHER = "same", "other"
+DECIDED_SAME, DECIDED_OTHER, DECIDED_NOT_RUNNING = "same", "other", "not_running"
+# The verdicts that go before the names, with the reason they give in the list of open seats.
+RULED_OUT = {DECIDED_OTHER: KNOWN_OTHER, DECIDED_NOT_RUNNING: KNOWN_NOT_RUNNING}
 DECISION_COLUMNS = [
     "race_id",
     "last_winner",
@@ -107,7 +112,7 @@ def load_decisions(path: str | Path = SITTING_MEMBER_DECISIONS) -> pd.DataFrame:
         where = f"{Path(path).name}, entry {n}"
         if blank := [c for c in DECISION_COLUMNS if c not in _MAY_BE_BLANK and not row[c].strip()]:
             raise DecisionError(f"{where}: {blank} must be filled in")
-        if row["verdict"] not in {DECIDED_SAME, DECIDED_OTHER}:
+        if row["verdict"] not in {DECIDED_SAME, *RULED_OUT}:
             raise DecisionError(f"{where}: unknown verdict {row['verdict']!r}")
         checksums = [row["evidence_sha256"]] + [row["second_evidence_sha256"]] * bool(row["second_evidence"])
         if not all(re.fullmatch("[0-9a-f]{64}", c) for c in checksums):
@@ -128,6 +133,11 @@ def _decisions() -> dict[tuple[str, str, str], str]:
 def decided(race_id: str, last_winner: object, candidate: object) -> str | None:
     """What the table of decisions says about these two names in this contest, if anything."""
     return _decisions().get((race_id, name_letters(last_winner), name_letters(candidate)))
+
+
+def ruled_out(race_id: str, last_winner: object, candidate: object) -> str | None:
+    """Why this candidate is known not to be the sitting member, whatever the names say."""
+    return RULED_OUT.get(decided(race_id, last_winner, candidate) or "")
 
 
 def _words(text: str) -> list[str]:

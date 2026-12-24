@@ -157,6 +157,39 @@ def test_a_known_namesake_is_not_the_sitting_member(state, district, year, name)
     assert other.loc[year, "incumbent_match"] == "exact"
 
 
+@pytest.mark.parametrize("state", ["MN", "WI"])
+def test_a_member_who_died_before_the_election_is_not_running(state):
+    """Paul Wellstone (Minnesota) died on October 25, 2002, and his name still got votes."""
+    rows = [
+        (1996, "PAUL WELLSTONE", "DEMOCRAT", 60),
+        (2002, "NORM COLEMAN", "REPUBLICAN", 51),
+        (2002, "WALTER F. MONDALE", "DEMOCRAT", 48),
+        (2002, "PAUL WELLSTONE", "DEMOCRAT", 1),
+        (2008, "NORM COLEMAN", "REPUBLICAN", 49),
+        (2008, "AL FRANKEN", "DEMOCRAT", 50),
+    ]
+    returns = _returns(rows).assign(
+        race_id=[f"{cycle}_us_senate_{state.lower()}_gen" for cycle, *_ in rows],
+        office="us_senate",
+        state_po=state,
+        district_num=pd.NA,
+        geography_id=f"state:{state}",
+    )
+    seats = build_incumbency(returns, "us_senate").set_index("cycle")
+    in_2002 = seats.loc[2002, ["incumbent_running", "open_seat", "incumbent_won"]].tolist()
+    left = open_seats_to_check(returns, seats.reset_index())
+    if state == "MN":
+        assert in_2002 == [False, True, False]
+        assert seats.loc[2002, "incumbent_party"] == "DEMOCRAT"  # the seat was held by a Democrat
+        assert left[["cycle", "candidate", "reason"]].values.tolist() == [
+            [2002, "PAUL WELLSTONE", same_person.KNOWN_NOT_RUNNING]
+        ]
+    else:  # in any other contest the names decide as before
+        assert in_2002 == [True, False, False]
+        assert left.empty
+    assert seats.loc[2008, "incumbent_running"] and not seats.loc[2008, "incumbent_won"]
+
+
 @pytest.mark.parametrize(
     ("state", "district", "year", "before", "now"),
     [
@@ -187,10 +220,10 @@ def test_a_member_who_was_looked_up_is_running(state, district, year, before, no
 def test_most_decisions_rest_on_the_candidate_number():
     """One number on both sides for the same person, never for two persons."""
     table = same_person.load_decisions()
-    same = table["verdict"] == "same"
+    one_person = table["verdict"] != "other"
     one_number = table["fec_id_last_winner"] == table["fec_id_candidate"]
     no_number = table["fec_id_candidate"] == ""
-    assert (one_number == same).all()
+    assert (one_number == one_person).all()
     # Dan Quayle in 1978: the files begin in 1980 and he then ran for the Senate.
     assert table.loc[no_number, "race_id"].tolist() == ["1978_us_house_in_04_gen"]
     letter = table["race_id"].str.contains("us_senate").map({True: "S", False: "H"})
@@ -203,6 +236,10 @@ def test_the_tracked_decisions_hold_the_known_other_persons():
     table = same_person.load_decisions()
     other = set(table.loc[table["verdict"] == "other", "race_id"])
     assert {"1980_us_house_ca_41_gen", "1994_us_house_ny_19_gen", "2008_us_house_ca_52_gen"} <= other
+    gone = table[table["verdict"] == "not_running"]
+    assert gone["race_id"].tolist() == ["2002_us_senate_mn_gen"]
+    # Two official books say that he died before the election.
+    assert (gone[["evidence", "second_evidence"]] != "").all(axis=None)
 
 
 def test_a_decision_that_does_not_fit_the_returns_stops_the_build(monkeypatch):

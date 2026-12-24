@@ -26,9 +26,10 @@ sitting member (``normalize_name``). If there is none, the written rule of
 nickname in quotes or punctuation, and the candidate must carry the party of the last
 winner. If two candidates fit, nobody is chosen. Last comes a tracked table of contests that were
 looked up one by one (``same_person.decided``), mostly by the candidate number of the Federal
-Election Commission. It adds members under another name, such as ``BOB`` for ``ROBERT``, and it
-also names candidates who are somebody else although the names fit; those are never the sitting
-member. ``incumbent_match`` says which way a member was found.
+Election Commission. It adds members under another name, such as ``BOB`` for ``ROBERT``. It also
+names candidates who are somebody else although the names fit, and one who had died before
+election day and still has votes; those are never the sitting member. ``incumbent_match`` says
+which way a member was found.
 
 **Which party.** A sitting member counts for the large party he or she stands for in this
 contest, not for the one of the last win: Jeff Van Drew won New Jersey 2 in 2018 as a Democrat
@@ -180,9 +181,9 @@ class _Candidates:
         seen = [parts for year, parts in self._suffixed.get(seat.state_po, []) if year < seat.cycle]
 
         def verdict(name: str) -> str:
-            if same_person.decided(seat.race_id, seat.incumbent_name, name) == same_person.DECIDED_OTHER:
-                return same_person.KNOWN_OTHER
-            return same_person.compare(seat.incumbent_name, name, seen_before=seen)
+            return same_person.ruled_out(seat.race_id, seat.incumbent_name, name) or same_person.compare(
+                seat.incumbent_name, name, seen_before=seen
+            )
 
         return {
             str(name): (verdict(str(name)), set(lines["party_simplified"]))
@@ -192,10 +193,8 @@ class _Candidates:
     def member(self, seat: Any) -> tuple[str | None, str | None]:
         """Name key of the last winner on this ballot, and how that person was found."""
         holder = normalize_name(seat.incumbent_name)
-        if (
-            holder in self.keys.get(seat.race_id, set())
-            and same_person.decided(seat.race_id, seat.incumbent_name, seat.incumbent_name)
-            != same_person.DECIDED_OTHER
+        if holder in self.keys.get(seat.race_id, set()) and not same_person.ruled_out(
+            seat.race_id, seat.incumbent_name, seat.incumbent_name
         ):
             return holder, EXACT
         found = {
@@ -327,8 +326,8 @@ def open_seats_to_check(returns: pd.DataFrame, inc: pd.DataFrame) -> pd.DataFram
     """Open seats in which a candidate has the last winner's surname, with the reason.
 
     Some are a son, a wife or a stranger, some the same person under another first name. The rule
-    does not guess. The reason ``known to be another person`` marks the cases that were looked up;
-    the list of the others is for a person to read.
+    does not guess. The reasons that begin with ``known`` mark the cases that were looked up; the
+    list of the others is for a person to read.
     """
     out: list[dict] = []
     for office, open_seats in inc[inc["open_seat"].astype(bool)].groupby("office"):
