@@ -229,6 +229,66 @@ sentence, but does not show how many votes inflation changed. This is not a stat
 | November 7, 2028 | Election day. Nothing changes after the seal | - |
 | After certification | The number is scored, whatever the result | - |
 
+## 10. Details Fixed Before the Run
+
+_Written 2026-12-24, after the data were collected and before any formula was run on real numbers. The rules
+above are not changed. These points only say how a rule is carried out where the text left it open._
+
+- **President's party** on election day: the winner of the last presidential election before it. For 1970-1976
+  that is Republican (elections of 1968 and 1972).
+- **Votes.** House: all Democratic votes divided by all votes for the two main parties, in all races of the 50
+  states, without DC. President: the same, with DC. 1970, 1972 and 1974 come from the Clerk.
+- **Estimates** start with 1970 (House vote) and 1972 (presidential vote). Every formula and the midterm rule use
+  the same earlier elections. Nothing is rounded. A prediction below 0 or above 1 is cut there.
+- **Ranges of the benchmarks.** The midterm rule has the normal range of its regression. "Same as last time" and
+  "the present rule" have no range of their own. They get the t value times the root mean square of their own
+  earlier errors. This is information; no rule uses it.
+- **Expected sign** (national rule, point 4) is counted on the 20 estimates for the House vote. The share for the
+  presidential vote is printed too.
+- **Present models for S1 and S2.** Senate: the version with open seats by party, chosen on October 29, 2026
+  (`v1_open_seat_holder`). House: the current one. President: the current regression. All three run in the order of
+  time, on the corrected returns of December 24, 2026. The two Georgia runoffs of January 2021 are not a regular
+  election year and are left out.
+- **How `c` is estimated for S1 and S2.** Least squares without a constant, over all races of the earlier elections
+  from 1994, after the average of each election is taken out of the errors and of `z`. Each race counts the same
+  here. In the scores each election counts the same.
+- **Averages for S1 and S2** are taken over the races that the present model predicts in that election.
+- **The gain for the adjusted p and for "any one election left out"** is, for S1 and S2, the gain after the average
+  error of the election is taken out. The range keeps the width of the present model.
+- **If S1 and S2 both pass for one office,** the one with the smaller error is used. They are never used together.
+- **Without 2020** means: 2020 is taken out of the estimates and of the average. It is information only.
+- **Consumer prices before 1978.** The index for all urban consumers starts in 1978. Before that BLS continues it
+  with the index for wage earners, which is the number that was printed at the time.
+
+## 11. Deviations
+
+_Written 2026-12-24, before any formula was run on real numbers._
+
+1. **Prices came from the data interface of BLS, not from a person with a browser.** `www.bls.gov` was not asked
+   again. BLS offers `api.bls.gov` for programs, without registration. It answered six requests, one for each ten
+   years. The years 2025 and 2026 were not asked for.
+2. **One price is not today's price.** BLS calls the index final when issued. On September 28, 2000 it corrected
+   January to August 2000. Today's value for June 2000 is 172.4. The value known on August 15, 2000 was 172.3
+   (CPI Detailed Report, June 2000, on FRASER). The test uses 172.3. All monthly values from 1970 to 1999 were
+   compared with the same report and are equal. The old-base series fits them in all 228 months of 1969 to 1987.
+   Later years were not compared with old prints.
+3. **Unemployment in 1994.** The household survey was changed in January 1994. The release of June 1994 warns that
+   its rates are not directly comparable with those of 1993. The values are used as planned (E3 in 1994, S1 in 1994).
+4. **South Dakota in 1994.** The seasonally adjusted table shows 4.6 percent more jobs in a year, the unadjusted
+   table 2.9 percent. In both tables the printed industries stay below the total by nearly the same amount in every
+   month (mining is not shown), so it is not a misprint of one digit. The adjusted figure is used, as planned. In all
+   other 815 rows the two tables differ by at most 0.9 points.
+5. **The Clerk's print does not always add up.** The printed total of the House vote differs from the sum of the
+   parties by 800 votes in 1974 and by 144,430 votes (0.2 percent) in 1976. The votes of the two parties are used as
+   printed. The Clerk counts votes by the party line on the ballot.
+6. **The Clerk check passed.** For 1976 to 1984 the largest difference from our returns is 0.35 points (House 1976).
+   The limit was 0.5. So the test uses 28 elections.
+7. **How FRASER files were fetched.** Our own download program got no answer twice. The files were then read once
+   each with the web reading tool that was used for this plan. It stores the file unchanged.
+
+No series was missing. The 16 state releases each have 51 rows; two separate readings of every page agree, and every
+unemployment rate follows from its two printed counts.
+
 ## Pages Read on December 24, 2026
 
 [Philadelphia Fed real-time data][rtdsm] and its terms, [BEA calendar 2027](https://www.bea.gov/news/schedule/next-year),
