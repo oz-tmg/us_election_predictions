@@ -285,8 +285,10 @@ def test_scoring_cli_requires_a_void_decision_and_never_overwrites(tmp_path):
         "--out",
         str(out),
     ]
-    with pytest.raises(SystemExit):
-        sp.main(args)
+    for incomplete in ([], ["--no-void-geographies"], ["--no-comparators"]):
+        with pytest.raises(SystemExit):  # nothing is left out of a grade without saying so
+            sp.main([*args, *incomplete])
+    args.append("--no-comparators")
     assert sp.main([*args, "--no-void-geographies"]) == 0
     assert json.loads(out.read_text())["audit"]["scored"] == N
     with pytest.raises(FileExistsError):
