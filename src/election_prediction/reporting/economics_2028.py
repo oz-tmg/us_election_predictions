@@ -779,7 +779,7 @@ def text(document: dict, folder_name: str, second_way: dict | None = None) -> st
         f"Clerk and the project's returns differ by at most "
         f"{_bound(max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']), 2)} points (limit 0.5).",
         "- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the "
-        + ("run. The last part of section 12 was added after it." if document["run_number"] == 2 else "run."),
+        + ("run. The last part of section 12 was added after it." if document["run_number"] > 1 else "run."),
         *_second_way(second_way),
         f"- All predictions and inputs: [{folder_name}](./{folder_name}/). All numbers: [{STEM}.json](./{STEM}.json).",
         "",

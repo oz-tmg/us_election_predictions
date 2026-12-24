@@ -83,9 +83,9 @@ def test_the_main_page_is_the_third_run():
 
 def test_all_runs_lead_to_the_same_decision():
     for run in RUNS.values():
-        decision = run["national"]["decision"]
-        assert not any(row["passed"] for row in decision["formulas"].values())
-        assert not any(row["passed"] for key, row in run["states"]["decision"].items() if "president" not in key)
+        states = {key: row for key, row in run["states"]["decision"].items() if "president" not in key}
+        for row in (*run["national"]["decision"]["formulas"].values(), *states.values()):
+            assert row["passed"] is False
 
 
 def test_a_second_calculation_agrees():
@@ -119,6 +119,13 @@ def test_the_model_card_has_the_numbers_of_the_third_run():
     words = " ".join(card.split())
     assert f"{changes['S1_president']:.1f} percent larger with unemployment" in words
     assert f"{changes['S2_president']:.1f} percent larger with jobs" in words
+    met = {key: sum(row["conditions"].values()) for key, row in states.items() if "president" not in key}
+    before = RUNS[SECOND_FOLDER]["states"]["decision"]["S1_us_senate"]["conditions"]
+    assert (
+        f"S1 meets {met['S1_us_senate']} for the Senate (in the second run {sum(before.values())}) "
+        f"and {met['S1_us_house']} for the House. S2 meets {met['S2_us_senate']} for each." in words
+    )
+    assert met["S2_us_senate"] == met["S2_us_house"]
 
 
 @pytest.mark.parametrize("page", [f"{reporting.STEM}.md", "model_cards/economics_2028.md"])

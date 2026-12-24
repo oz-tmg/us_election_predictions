@@ -33,7 +33,8 @@ forecast.
 
 **State formulas.** They change the error of the present Senate and House models by at most 0.21 percent. For President,
 where nothing can be promoted, the error became 12.3 percent larger with unemployment (S1) and 2.7 percent larger with
-jobs (S2). In the Senate both have the wrong direction in every estimate.
+jobs (S2). In the Senate both have the wrong direction in every estimate. Of its six conditions S1 meets 2 for the Senate
+(in the second run 1) and 3 for the House. S2 meets 1 for each.
 
 **Inflation.** The rule asks for the expected sign (more inflation, fewer votes for the president's party) in 90 percent
 of the estimates for the House vote. It came in 55 percent (E2) and 75 percent (E4). It came in every estimate since 2004
