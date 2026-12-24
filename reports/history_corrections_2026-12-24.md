@@ -1,20 +1,20 @@
 # Corrections to the Table of Past Results (December 24, 2026)
 
 The table of past federal elections (MIT files, 1976 to 2024) held known errors. They are now corrected in code, in
-fourteen steps. This page says what changed and by how much. No correction was kept or dropped because of its effect
+fifteen steps. This page says what changed and by how much. No correction was kept or dropped because of its effect
 on a score, and nothing here was compared with a result of 2026.
 
 **The sealed forecast was made before these corrections and is not changed.** The errors themselves are described in
 [data peculiarities](../docs/data-peculiarities.md). Three lists belong to this page:
 
 - the [list of effects](history_corrections_2026-12-24_effect.csv): every changed race and every changed score, step
-  by step, and for all steps together (before = before step 1, after = after step 14);
-- the [list of names](history_corrections_2026-12-24_names.csv): 874 decisions about who is the sitting member;
+  by step, and for all steps together (before = before step 1, after = after step 15);
+- the [list of names](history_corrections_2026-12-24_names.csv): 875 decisions about who is the sitting member;
 - the [list of races with one named candidate](history_corrections_2026-12-24_one_name_races.csv), with the pages of
   the official books.
 
-Steps 1 to 5 were made first. A second reader checked them and found more, which led to steps 6 to 14. The first
-version of this page covered steps 1 to 5 only.
+Steps 1 to 5 were made first. A second reader checked them and found more, which led to steps 6 to 14. An
+independent check of all fourteen led to step 15. Earlier versions of this page covered steps 1 to 5 and 1 to 14.
 
 ## What Was Corrected
 
@@ -34,8 +34,9 @@ version of this page covered steps 1 to 5 only.
 | 12 | A member who runs for the other large party counts for the party on today's ballot. | 10 contests, among them Louisiana 5 in 2004. New Jersey 2 in 2020 and Missouri 8 in 1998 follow in step 13. |
 | 13 | Sitting members under another first name, looked up one by one. | 329 House and 43 Senate races that read as open seats now have a sitting member. |
 | 14 | Sitting members whose surname is misspelled, damaged or changed in the source. | 68 House and 5 Senate races, in the same way. |
+| 15 | Paul Wellstone, senator for Minnesota, died on October 25, 2002, before the election. The source still has 11,381 votes for his name. | He no longer counts as a sitting member who ran and lost. The seat reads as open, last held by a Democrat. No vote changes. |
 
-Steps 3, 7 to 11, 13 and 14 follow tables in `data/reference`, which give a document, a page and a checksum for each
+Steps 3, 7 to 11 and 13 to 15 follow tables in `data/reference`, which give a document, a page and a checksum for each
 line.
 
 ## Before and After
@@ -43,16 +44,18 @@ line.
 Average error in points of vote share, and how often the 90 percent range held the result. "One year left out" fits
 the model on all other years. "Forward only" fits it on earlier years.
 
-| Model and test | Error before | After step 5 | After step 14 | Range before | Range after | Races |
+| Model and test | Error before | After step 5 | After step 15 | Range before | Range after | Races |
 |---|---:|---:|---:|---:|---:|---:|
 | House, one year left out | 7.86 | 7.79 | 7.48 | 90.2% | 90.9% | 7,671 to 7,576 |
 | House, forward only | 6.54 | 6.48 | 6.43 | 91.3% | 90.3% | 5,636 to 5,638 |
-| Senate, one year left out | 8.52 | 8.27 | 8.05 | 92.8% | 92.4% | 858 to 860 |
-| Senate, forward only | 6.45 | 6.43 | 6.26 | 93.5% | 93.6% | 661 to 667 |
-| Senate with open-seat term, one year left out | 8.47 | 8.22 | 8.04 | 92.5% | 92.7% | 858 to 860 |
-| Senate with open-seat term, forward only | 6.38 | 6.37 | 6.23 | 94.4% | 93.9% | 661 to 667 |
-| President, one year left out | 4.17 | 4.17 | 4.17 | 84.5% | 84.5% | 612 |
+| Senate, one year left out | 8.52 | 8.27 | 8.04 | 92.8% | 92.4% | 858 to 860 |
+| Senate, forward only | 6.45 | 6.43 | 6.26 | 93.5% | 93.7% | 661 to 667 |
+| Senate with open-seat term, one year left out | 8.47 | 8.22 | 8.03 | 92.5% | 92.6% | 858 to 860 |
+| Senate with open-seat term, forward only | 6.38 | 6.37 | 6.22 | 94.4% | 93.7% | 661 to 667 |
+| President, one year left out | 4.17 | 4.16 | 4.16 | 84.5% | 84.5% | 612 |
 | President, forward only | 4.67 | 4.67 | 4.67 | 88.7% | 88.7% | 408 |
+
+The error for the President moves by less than 0.001 points, all of it in step 1.
 
 **More than half of the House's gain in the first row is not a better forecast.** Step 6 takes 93 races out of the
 test, and those had very large errors. On the 7,574 races that are scored before and after, the error goes from 7.64
@@ -68,15 +71,38 @@ Which step moves what: the error after each step. The steps left out move no err
 | 5, spelling of members | 7.790 | 6.482 | 8.271 | 6.430 |
 | 6, races with one name | 7.570 | 6.463 | 8.271 | 6.430 |
 | 12, members who changed party | 7.557 | 6.451 | 8.243 | 6.390 |
-| 13, members looked up | 7.498 | 6.430 | 8.062 | 6.285 |
+| 13, members looked up | 7.498 | 6.430 | 8.063 | 6.285 |
 | 14, damaged surnames | 7.481 | 6.431 | 8.052 | 6.265 |
+| 15, a senator who had died | 7.481 | 6.431 | 8.043 | 6.255 |
 
-**Some corrections make a score worse, and they stay.** Step 1 (House, forward only), step 3 (Senate, forward only:
-six more races are scored; on the others it stays at 6.45), step 9 (House, one year left out, 7.570 to 7.573), step
-11 (House, forward only, 6.462 to 6.465) and step 14
-(House, forward only) raise the error named here. In the forward test of
-the House the 90 percent range held the result in 91.3 percent of the races and now holds it in 90.3 percent; the 95
-percent range fell from 95.5 to 94.8 percent.
+**Some corrections make a score worse, and they stay.** This table names every rise of an average error, also the
+smallest. All other steps lower the eight errors or leave them as they are.
+
+| Step | Model and test | Error before the step | After | Rise |
+|---:|---|---:|---:|---:|
+| 1 | House, forward only | 6.53772 | 6.53942 | 0.00170 |
+| 1 | Senate, one year left out | 8.52258 | 8.52269 | 0.00011 |
+| 1 | Senate, forward only | 6.45379 | 6.45381 | 0.00003 |
+| 1 | Senate with open-seat term, one year left out | 8.46962 | 8.46975 | 0.00013 |
+| 1 | Senate with open-seat term, forward only | 6.38027 | 6.38035 | 0.00008 |
+| 3 | Senate, forward only | 6.45381 | 6.47863 | 0.02481 |
+| 3 | Senate with open-seat term, forward only | 6.38035 | 6.39333 | 0.01298 |
+| 8 | House, one year left out | 7.57010 | 7.57010 | less than 0.00001 |
+| 8 | House, forward only | 6.46260 | 6.46261 | 0.00001 |
+| 9 | House, one year left out | 7.57010 | 7.57277 | 0.00267 |
+| 10 | House, forward only | 6.46223 | 6.46253 | 0.00030 |
+| 11 | House, forward only | 6.46253 | 6.46469 | 0.00216 |
+| 14 | House, forward only | 6.43024 | 6.43118 | 0.00094 |
+
+In step 3 six more Senate races are scored; on the others the error stays at 6.45. Step 9 adds two House races to the
+test with one year left out, and step 10 adds one to the forward test. Other scores of the tests (Brier score, log
+score, root mean square error) also rise in some steps. They stand in the [list of
+effects](history_corrections_2026-12-24_effect.csv), which gives the errors as shares with six decimal places, so
+that the smallest rises above read as zero there.
+
+The ranges changed too. In the forward test of the House the 90 percent range held the result in 91.3 percent of the
+races and now holds it in 90.3 percent; the 95 percent range fell from 95.5 to 94.8 percent. In the forward test of
+the Senate with the open-seat term they fell from 94.4 to 93.7 and from 97.3 to 97.0 percent.
 
 The Democratic share of the national House vote, which the House model uses, is lower in most years, mainly because
 of step 6. In points: 1978 -0.11, 1984 -1.18, 1986 -0.66, 1988 -0.45, 1990 -0.69, 1992 +0.11, 1994 -0.34, 1996
@@ -85,7 +111,7 @@ of step 6. In points: 1978 -0.11, 1984 -1.18, 1986 -0.66, 1988 -0.45, 1990 -0.69
 
 | Fitted number | House before | House after | Senate with open-seat term before | after |
 |---|---:|---:|---:|---:|
-| Lean of the district or state | 0.541 | 0.489 | 0.529 | 0.554 |
+| Lean of the district or state | 0.541 | 0.489 | 0.529 | 0.553 |
 | National House vote | 0.893 | 0.835 | | |
 | Democratic member runs | 0.085 | 0.087 | 0.072 | 0.082 |
 | Republican member runs | -0.074 | -0.084 | -0.126 | -0.125 |
@@ -96,8 +122,8 @@ of step 6. In points: 1978 -0.11, 1984 -1.18, 1986 -0.66, 1988 -0.45, 1990 -0.69
 The advantage of an open Senate seat held by a Democrat is gone. It went away in steps 5 and 13, when members who ran
 again were recognised.
 
-In the history the last winner ran again in 88.4 percent of the House seats, not in 79.3, and in 75.7 percent of the
-Senate seats, not in 63.7. 950 House and 177 Senate seats read as open; before it was 1,699 and 264.
+In the history the last winner ran again in 88.4 percent of the House seats, not in 79.3, and in 75.5 percent of the
+Senate seats, not in 63.7. 950 House and 178 Senate seats read as open; before it was 1,699 and 264.
 
 ## How the Names Were Checked
 
@@ -115,6 +141,12 @@ a son, a widow, another relative or a stranger. The same search found 73 members
 source, such as "TODD KINARD" for Todd Tiahrt (Kansas 4 in 2004), and two pairs of namesakes. All 482 lines were
 then read a second time against the stored files, and no line had to be changed.
 
+**A member who had died (step 15).** The table now has one more line, for Paul Wellstone. "Federal Elections 2002" of
+the Federal Election Commission (PDF page 24) and the statistics of the Clerk of the House (PDF page 23, footnote 1)
+both give the day of his death and name Walter F. Mondale as the new nominee. After that all 7,809 seats in which a
+member is said to run were compared with the public list of terms. In no other seat had the person left before
+election day. That list is not complete: it does not know that Mario Biaggi resigned in 1988 (see below).
+
 What is not covered: 161 of the seats that read as open were defended by somebody who had come to office by a special
 election or an appointment. The table asks whether the last regular winner runs, so it does not count them.
 
@@ -127,17 +159,18 @@ assumptions of the published band.
 | Assumption | House seats | Chance of the House | Senate seats | Chance of the Senate |
 |---|---:|---:|---:|---:|
 | 0.25 | 234.7 to 230.8 | 58.4% to 56.5% | 51.1 to 50.7 | 48.1% to 45.8% |
-| 0.33 | 240.3 to 236.1 | 61.6% to 59.8% | 51.7 to 51.3 | 51.7% to 49.6% |
-| 0.50 | 252.3 to 247.3 | 68.1% to 66.5% | 53.0 to 52.7 | 59.1% to 57.7% |
+| 0.33 | 240.3 to 236.1 | 61.6% to 59.8% | 51.7 to 51.3 | 51.7% to 49.7% |
+| 0.50 | 252.3 to 247.3 | 68.1% to 66.5% | 53.0 to 52.7 | 59.1% to 57.8% |
 | 0.75 | 270.0 to 263.9 | 76.2% to 74.7% | 55.0 to 54.7 | 69.8% to 69.2% |
 | 1.00 | 287.8 to 280.9 | 83.2% to 82.0% | 56.9 to 56.8 | 79.1% to 79.3% |
 
 Seats and chances are those of the Democrats. In the House, steps 1 to 5 take 1.3 to 2.9 seats, step 6 another 2.3
-to 2.6, and steps 7 to 14 together 0.3 to 1.4. In the Senate only steps 3 and 12 to 14 matter, each by 0.1 to 0.3
-seats. No House seat moves by more than 2.9 points and no Senate seat by more than 4.3 (Michigan, New Hampshire,
-Minnesota and Illinois, open seats held by a Democrat). All of this is small beside the range of the forecast, which
-is more than 200 House seats wide. The study also holds the correction of December 23 (votes on joint party lines).
-By itself that one moves four House seats by up to 1.0 points and no average.
+to 2.6, and steps 7 to 15 together 0.3 to 1.4. In the Senate only steps 3 and 12 to 14 matter, each by 0.1 to 0.3
+seats; step 15 moves no seat's share by more than 0.1 points. All steps together move no House seat by more than 2.9
+points and no Senate seat by more than 4.4 (Michigan, New Hampshire, Minnesota and Illinois, open seats held by a
+Democrat). All of this is small beside the range of the forecast, which is more than 200 House seats wide. The study
+also holds the correction of December 23 (votes on joint party lines). By itself that one moves four House seats by
+up to 1.0 points and no average.
 
 ## Side Effects Outside the Main Table
 
@@ -173,7 +206,8 @@ By itself that one moves four House seats by up to 1.0 points and no average.
   Republican Alan Simpson held the seat afterwards. The two numbers look exchanged in the book. A second official
   document is needed, so the history still names the wrong winner, and 1984 reads as open.
 - **New York 19 in 1988.** By the rule of step 12 Mario Biaggi counts as a sitting Republican, although he had left
-  the House before the election. This was not checked in a document.
+  the House before the election. This was not checked in a document. The case differs from step 15: he did stand. The
+  commission's book prints him as the Republican with 37,454 votes ("Federal Elections 88", PDF page 64).
 - **Arizona 6 in 2006 (step 9).** The commission's book has the Libertarian on the ballot in November, the Clerk's
   book calls him a write-in. The project follows the commission.
 - **New York 18 and 21 in 1996** show the same number of blank ballots, 27,852. The Clerk's book prints it for both.
