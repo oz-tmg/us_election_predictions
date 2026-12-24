@@ -1,7 +1,7 @@
 # Data Peculiarities
 
 What is odd in the data of this project, what it does to the numbers, and what the project does about it. Read
-it before you quote a figure, add up a file or compare two years. _Position on December 23, 2026._
+it before you quote a figure, add up a file or compare two years. _Position on December 24, 2026._
 
 **The rule for this page.** Whoever finds an oddity adds it here on the same day, with what is odd (in figures),
 what it does to a number, what the project does about it, and the source. A solved entry stays.
@@ -16,13 +16,18 @@ smallest area with a count of its own.
 and the reason is written down. *Known, not handled*: numbers are still affected or at risk; [listed at the
 end](#open). *Watch for it*: the project is not affected, but a reader can be misled.
 
+Five errors of the history were corrected on December 24, 2026. The [report][history-report] shows what each
+correction changed, before and after. The sealed forecast was made before and stays as it is.
+
 ## The Ones That Change a Number
 
 1. [Nevada hides some votes](#nv-rule). A hidden or missing county figure is not zero.
-2. [Blank ballots are counted as votes](#blank) in 725 races of the history, so totals are too high.
-3. [The winner's share is too low](#winner-share) in the same races, by up to 40 points.
-4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022.
-5. [A party label is wrong or missing](#labels) in some races; a clear win can read as a total defeat.
+2. [Blank ballots are counted as votes](#blank) in 554 races of the history, mostly of New York and Massachusetts
+   before 2016. In 262 others this is corrected since December 24.
+3. [The winner's share is too low](#winner-share) in the same 554 races, by up to 40 points.
+4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022, corrected on December 24.
+5. [A party label was wrong or missing](#labels) in nine races; a clear win read as a total defeat. Corrected on
+   December 24.
 6. [A share of 0 or 100 percent](#one-party) often says who was on the ballot, not how a place votes.
 7. [Ranked choice gives two results](#rcv), first choices and last round. Do not mix them.
 8. [The easiest file can be the old one](#old-files). Alabama's was up to 1,789 votes off.
@@ -111,12 +116,25 @@ change ([review][evidence]).
 
 ## Totals That Count Different Things
 
-<a id="blank"></a>**Blank and spoiled ballots counted as votes** (1992 to 2024). The MIT files list blank, void,
-over- and undervoted ballots like candidates, and the history adds them to "other votes" and "total votes": in
-634 House, 47 Senate and 44 presidential races. The true number is probably higher: the row "write-in" of New
-York in 1990 and 1994 and the row "other" of Massachusetts in 1986 and 1990 hold up to 45 percent of a race,
-which looks like blank ballots under another name (not proven). In many older files one row holds blank ballots
-and scattered write-ins together. In the House of 2024:
+<a id="blank"></a>**Blank and spoiled ballots counted as votes** (1976 to 2024). The MIT files list blank, void,
+over- and undervoted ballots like candidates, and until December 24, 2026 the history added all of them to "other
+votes" and "total votes". Since then three groups are kept apart, by the label of the row and not by its size:
+
+- *No valid vote:* `BLANK`, `BLANKS`, `BLANK VOTE(S)`, `VOID`, `VOID VOTE`, `SPOILED`, `OVER VOTE(S)`,
+  `OVERVOTES`, `UNDER VOTES`, `UNDERVOTES`, `EXHAUSTED`, `EXHAUSTED BALLOT(S)`. They stand in 207 House, 26 Senate
+  and 29 presidential races from 2000 on, 6.4 million ballots. They are no votes any more: a column of their own
+  (`no_vote_ballots`) holds them, and no total, share, runner-up or mark for a contested race counts them.
+- *Mixed:* `BLANK VOTE/SCATTERING` and `BLANK VOTE/VOID VOTE/SCATTERING` hold blank ballots and write-in votes in one
+  row: 427 House, 21 Senate and 15 presidential races from 1992 to 2014. The file does not say how many are which.
+- *Doubtful:* the row "write-in" of New York's House races in 1990 and 1994, the row "other" of Massachusetts in
+  1986 and 1990, and four Senate rows of the same kind (New York 1976, 1986 and 1994, Massachusetts 1990). For 1990
+  and 1994 the books of the Federal Election Commission show what they are. In Massachusetts 1 in 1990 they
+  list 145 write-in votes and the row holds 10,533. In New York's Senate race of 1994 they list none, and the row,
+  538,150, is exactly what the file's total has too much ([1990][fec90], PDF pages 12, 35 and 43; [1994][fec94], PDF
+  pages 23 and 103). So nearly all of it is blank ballots.
+
+Mixed and doubtful rows still count as votes, as before: 554 races. The column `doubtful_votes` shows how many
+votes that concerns. An unknown label that reads like a count of ballots stops the build. In the House of 2024:
 
 | State | Ballots without a valid choice | Part of the total | State | Ballots | Part |
 |---|---:|---:|---|---:|---:|
@@ -126,25 +144,31 @@ and scattered write-ins together. In the House of 2024:
 | Hawaii | 43,470 | 8.3% | Wyoming | 9,575 | 3.5% |
 | New Hampshire | 26,360 | 3.2% | | | |
 
-- *Totals:* in these races total votes and other votes are too high, and so is any turnout worked out from them.
-  The 2026 readers leave these ballots out, so in the states of this table the totals of 2024 and 2026 cannot be
-  compared. The two-party share is not touched.
-- <a id="winner-share"></a>*The winner's share is too low.* `winner_share` and `margin_share` divide by the
-  inflated total. New York 18 in 2002 shows 52.1 percent; without the blank ballots it is 92.0. In 57 races the
-  winner moves from under half to over half. No model reads these columns; do not publish them.
-- <a id="nat-average"></a>*The national average leans to New York and Massachusetts.* It weighs each race by its
-  total votes. The Democratic House share comes out too high by 0.43 points in 2002 and 0.22 in 2024, and the
-  models measure each seat against it. The effect on the forecast has not been measured.
-- *Rivals:* in 164 House races, mostly in New York and Massachusetts, the "runner-up" is a row of blank ballots.
-  In 56 of them no other person is named, so an unopposed seat is marked as contested.
+- *Totals:* the totals of 2024 no longer hold these ballots, and those of the 2026 readers never did. In the 554
+  races total votes and other votes are still too high, and so is any turnout worked out from them. The two-party
+  share is not touched in any race.
+- <a id="winner-share"></a>*The winner's share is too low* in the 554 races. `winner_share` and `margin_share` divide
+  by a total with blank ballots. New York 18 in 2002 shows 52.1 percent; without the mixed row it is 92.0. The
+  correction moved the winner from under half to over half in 11 races; it would do so in 57 more if the mixed
+  and doubtful rows were left out too. No model reads these columns. Do not publish them where
+  `doubtful_votes` is not zero.
+- <a id="nat-average"></a>*The national average leaned to New York and Massachusetts*, because each race weighs as
+  much as its total votes. The Democratic House share was too high by 0.25 points in 2014, 0.39 in 2016, 0.31 in 2020,
+  0.10 in 2022 and 0.22 in 2024; this is corrected. By the mixed rows it is still too high by 0.43 points in 2002.
+- *Rivals:* in 27 House races the "runner-up" was a row of blank ballots, and in three of them (New York 17 in 2016,
+  New York 5 and Massachusetts 3 in 2020) there was no other rival, so an unopposed seat was marked as contested.
+  Corrected. In 137 House races the runner-up is still a mixed row, and 14 of them count as contested only because
+  of it.
 - <a id="ny-2024"></a>*All of New York was once left out.* In 28 races of 2024, among them all 26 House races of
   New York, the printed total leaves the blank ballots out while the rows hold them. Until October 7, 2026 the
   project set such races aside. So the sealed forecast for 2026 rests on the New York results of 2022, and four
   seats that Democrats had won in 2024 got a chance below 30 percent. With the correction the same forecast counts
   4.6 to 4.7 more Democratic House seats on average. Handled in code since then; the sealed forecast stays
   ([findings, F-2 and F-3][findings]).
-- *Status:* known, not handled: `race_table.py` in `src/election_prediction/features/` adds every row, and
-  `src/election_prediction/models/baseline/house.py` uses the totals as weights.
+- *Status:* handled in code since December 24, 2026 for the rows that hold no valid vote
+  ([list of labels][ballot-labels]). Known, not handled for the mixed and doubtful rows: whether they
+  should leave the totals too is a decision for the owner. The sealed forecast of November 3 was made before the
+  correction and is not rebuilt.
 
 <a id="nv-none"></a>**"None of these candidates" is a real choice** (Nevada, statewide contests). It had 44,380
 votes, 3.0 percent, for Senate in 2024. The line is not a person. Handled in code: it counts as other votes, and
@@ -185,17 +209,28 @@ The sealed 2026 forecast was made before the correction and is not rebuilt.
 <a id="labels"></a>**Wrong or missing party labels in the history.** In these races the MIT files file a main
 candidate as "other" or give no party.
 
-| Race | What is odd | Two-party share in the history |
-|---|---|---|
-| Illinois 2022, Maryland 2022 | The Democratic winner is "other" | 0; should be 0.578 and 0.659 |
-| Mississippi 2008, special | The Democrat has no party | 0; should be 0.450 |
-| Georgia 2000, special | The Republican is "other" | 1; should be 0.606 |
-| Wyoming 2020, Alaska 2022 | No candidate has a party | missing |
-| House: Indiana 3 in 1998, Virginia 9 in 2002 | The rival's party reads "RE", or nothing | 1 |
+| Race | What is odd in the source | Two-party share before | After |
+|---|---|---|---|
+| Illinois 2022, Maryland 2022 | The Democratic winner is "other" | 0 | 0.578 and 0.659 |
+| Mississippi 2008, special | The Democrat has no party | 0 | 0.450 |
+| Georgia 2000, special | The Republican is "other" | 1 | 0.606 |
+| Wyoming 2020, Alaska 2022 | No candidate has a party | missing | 0.269 and 0.107 |
+| Alaska 2010 | The winner, a write-in, has no party | 0.398 | 0.238 |
+| House: Indiana 3 in 1998, Virginia 9 in 2002 | The rival's party reads "RE", or nothing | 1 | 0.581 and 0.658 |
 
-The first four rows are Senate races. The models see total defeats, or nothing. The separate table `race_winners`
-has the winner's party right (`src/election_prediction/features/candidate_crosswalk.py`); the vote table is known,
-not handled.
+The first five rows are Senate races. The models saw total defeats, or nothing. Handled in code since December 24,
+2026: a [table with evidence][label-corrections] gives the party that the Clerk of the House or the Federal
+Election Commission prints. Georgia and Mississippi held these special elections without parties, so there it is
+the party of the candidate's registration with the commission. A main candidate without a party who is not in the
+table stops the build. The sealed forecast of 2026 was made before the correction and is not rebuilt.
+
+- *Alaska 2010 is the most debatable entry.* The party had another nominee. The commission's list of winners gives
+  Lisa Murkowski as a Republican, so the votes of both Republicans count, as in Alaska in 2022.
+- *Texas 22 in 2006 is left as it is* and still reads as a total win (share 1). The main rival was a write-in, and
+  the commission prints no party for her in this contest. As a Republican she would make the share 0.553. Known,
+  not handled: a decision for the owner.
+- *Alaska 2022 has two official counts.* The MIT files hold the first round of the ranked choice table, 621 to 1,088
+  votes more for each candidate than the first choices that the Clerk prints. The votes are left as they are.
 
 <a id="party-names"></a>**State names for the two large parties** (Minnesota, North Dakota, Washington,
 Vermont), such as "DFL", "Democratic-NPL" and "Prefers GOP Party". A name that is not recognised falls into
@@ -208,7 +243,7 @@ Senate contests of Nebraska, Idaho and South Dakota there was no Democrat. The s
 and a count of seats by ballot label is wrong. Handled in code for 2026: ballot party and party group are two
 columns. The history has the ballot label only: known, not handled.
 
-<a id="one-party"></a>**Contests with only one of the large parties.** In 745 of 10,195 contested House races of
+<a id="one-party"></a>**Contests with only one of the large parties.** In 741 of 10,192 contested House races of
 the history the two-party share is exactly 0 or 1; 20 are from 2024. In California and Washington two candidates
 of one party can meet in November, as in nine House contests of California in 2026. Averages and models read
 this as a landslide. Two tests leave such races out; the House model of 2026 and the national averages keep
@@ -224,10 +259,13 @@ Democrat was elected. In Maine 2 in 2026 the count was 164,889 (D) to 170,419 (R
 last round. The daily records of December 22 and 23 still hold Alaska's last round. The history was not changed,
 so compare Maine 2 between years with care ([runbook][runbook]).
 
-<a id="me02-2022"></a>**Maine 2 in 2022: the winner is not a person.** A row "EXHAUSTED BALLOT" has 322,778
-votes, more than either candidate, so the history names it as the winner, with a total of 656,104 votes. The
-seat then counts as open in 2024, although the member ran again. The two-party share, 0.531, is right. Known,
-not handled: `race_table.py` and `incumbency.py` in `src/election_prediction/features/`.
+<a id="me02-2022"></a>**Maine 2 in 2022: the winner was not a person.** A row "EXHAUSTED BALLOT" has 322,778
+votes, more than either candidate, so the history named it as the winner, with a total of 656,104 votes. The
+seat then counted as open in 2024, although the member ran again. The two-party share, 0.531, was always right.
+Handled in code since December 24, 2026: only a named person can win, and the build stops if a row of unnamed
+votes is the largest (`winners.py` in `src/election_prediction/features/`). The total is now 333,326. The
+sealed forecast of 2026 was made before the correction and learned from the wrong mark of 2024. The member it
+names for the seat was right, because that is the winner of 2024.
 
 <a id="me02-2018"></a>**Maine 2 in 2018 is set aside.** It is the only race of 12,393 that fails the project's
 check of totals: its votes fall 5,814 short of the printed total. Recorded decision: the race stays out until a
@@ -239,7 +277,9 @@ kept.
 files early, filled with zeros, and on November 20, 2026 the ledger stored those zeros for Districts 5 and 6.
 Handled in code since then. In the history, Georgia's Senate runoffs of January 2021 stand under 2021. The row for
 the regular seat in 2020 is the first round: it names as winner a senator who then lost the runoff. Ten Texas
-House seats are missing in 1996, because the source calls their November vote a primary. Watch for it.
+House seats are missing in 1996, because the source calls their November vote a primary. Watch for it. Louisiana 5
+voted twice in 2002, so its race of 2004 found two sitting members and stood twice in the table that teaches
+the House model. Handled in code since December 24, 2026: the last round decides who holds the seat.
 
 <a id="unopposed"></a>**Unopposed seats have stand-in numbers** (Florida, Louisiana, Arkansas, Oklahoma). Some
 states leave an unopposed candidate off the ballot. In the history 183 House races have a total of exactly 1
@@ -324,15 +364,21 @@ are "ok" for [2024][cd2024] and 401 of 428 for [2020][cd2020].
 shared out, the error was 1 point on average in North Carolina and 5.5 in Arizona. Handled in code: a district
 is marked "heavily allocated" when more than half of its votes were shared out.
 
-<a id="governor-table"></a>**The table of governor and county votes is out of date and holds more than votes** (2018
-to 2024). The MIT set of 2020 has North Carolina in two files. The table built on September 4, 2026 adds both, so
-it shows 5,368,730 Democratic votes for President instead of 2,684,292. The reader was corrected in October, but
-the table was not built again. Counts of ballots stand in it as if they were candidates: "STATE BALLOTS" with
-1,680,975 in New York 2018, or "TOTAL BALLOTS CAST" in Maine 2024, which nearly doubles the state's total. New
-York 2018 lacks five counties. In Oregon 2024 more than a third of the Democratic votes stand without a party, so
-the two-party share is 4 points too low. Known, not handled: `src/election_prediction/data/governor.py` and the
-[governor report][gov-report]. The forecast does not use this table; some reports on Texas do, and the Texas
-votes in it are within 0.03 percent of the certified ones.
+<a id="governor-table"></a>**The table of governor and county votes counted North Carolina twice** (2020). The MIT set
+of 2020 has the state in two files. The table built on September 4, 2026 adds both, so it shows 5,368,730
+Democratic votes for President instead of 2,684,292. Handled in code since October 2026, when the reader began to
+leave out the sorted copy. Since December 24, 2026 the build also stops when a state arrives in two files. A new
+build on that day gives 2,684,292, and nothing else in the table changes. The stored table is still the old one
+until somebody runs `python -m election_prediction.build_governor` in the main folder. The sealed forecast does not
+use this table.
+
+<a id="governor-more"></a>**The same table holds more than votes** (2018 to 2024). Counts of ballots stand in it as if
+they were candidates: "STATE BALLOTS" with 1,680,975 in New York 2018, or "TOTAL BALLOTS CAST" in Maine 2024, which
+nearly doubles the state's total. New York 2018 lacks five counties. In Oregon 2024 more than a third of the
+Democratic votes stand without a party, so the two-party share is 4 points too low. For President, Louisiana 2024
+holds about half of the votes and Indiana 2020 about 70 percent; New Jersey 2024 has 13 percent too many. Known,
+not handled: `src/election_prediction/data/governor.py` and the [governor report][gov-report]. Some reports on
+Texas use the table, and the Texas votes in it are within 0.03 percent of the certified ones.
 
 <a id="odd-rows"></a>**Rows that are not a candidate or not a place.** Michigan's precinct "9999" (2018, 2020,
 2024) holds corrections, some of them negative. With them the sums are exact in 2018 and 2024 but worse in 2020,
@@ -400,10 +446,17 @@ Handled in code: `src/election_prediction/data/fec.py`, and `filings.py` and `fu
 74 names have more than one number, and 20 of them show the same receipts twice, about $4.3 million. The ratio
 the project uses takes each party's top fundraiser and is right; the party sums are too high. Known, not handled.
 
-<a id="incumbents"></a>**Sitting members are found by an exact match of names** (House history). Of 1,699 races
-marked "open", about 710 have a candidate with the last winner's surname, 80 in 2018 and 94 in 2020. Most seem
-to be the same person with or without a middle initial. This blurs the measured advantage of sitting members.
-Known, not handled: `src/election_prediction/features/incumbency.py`. For 2026 official rosters are used.
+<a id="incumbents"></a>**A sitting member can hide behind another spelling** (House and Senate history). The returns do
+not say who holds the seat, so the project looks for the name of the last winner. Until December 24, 2026 the
+letters had to be the same. "SAM GIBBONS" and "SAM M GIBBONS" were two people, and the seat read as open. This blurs
+the measured advantage of sitting members. Handled in code since then for a middle initial, a suffix, a nickname in
+quotes and punctuation, by a [written rule][same-person]: 353 House and 39 Senate races now have a sitting
+member. All changes were compared with a list of the members' terms. One was wrong: in California 52 in 2008 the
+son followed the father. It is now an exception. A new "Jr." is not taken for the father either (Tennessee 9 in
+1996). *Known, not handled*: another first name (BOB and ROBERT), a full middle name, and different initials. Of
+the 1,570 seats that still read as open, the winner was the sitting member in at least 354. The
+[list][names-list] shows every change and every case left alone. The sealed forecast was made before; it used
+official rosters for 2026, but its advantage of sitting members was measured with the old match.
 
 <a id="unknown-running"></a>**For most seats nobody checked whether the member runs again** (forecast of 2026).
 203 of 470 were checked. For the other 267 the projection assumed it. Known, not handled: the count is printed
@@ -456,28 +509,31 @@ Known, not handled.
 <a id="open"></a>
 ## Known and Not Handled
 
-By name, so that each can become a task. The first six change numbers that the models or readers use.
+By name, so that each can become a task. The first five change numbers that the models or readers use.
 
-1. [Blank and spoiled ballots counted as votes](#blank), with the [national average](#nat-average).
-2. [Maine 2 in 2022: the winner is not a person](#me02-2022).
-3. [Wrong or missing party labels in the history](#labels).
-4. [Contests with only one of the large parties](#one-party), in the House model and the averages.
-5. [Sitting members are found by an exact match of names](#incumbents).
-6. [Older new maps are not in the register](#old-lines).
-7. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
-8. [The table of governor and county votes is out of date](#governor-table) and holds more than votes.
-9. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
-10. [Independents in the place of a large party](#independents), in the history.
-11. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
-12. [Georgia's write-ins may be missing](#georgia).
-13. [The same money under two candidate numbers](#fec-double).
-14. [For most seats nobody checked whether the member runs again](#unknown-running).
-15. [Census survey figures](#acs) without margins of error.
-16. [Old figures in the project's own texts](#old-texts).
+1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
+2. [The write-in rival of Texas 22 in 2006 has no party](#labels), so the share reads 1.
+3. [Contests with only one of the large parties](#one-party), in the House model and the averages.
+4. [Sitting members under another first name](#incumbents) still read as open seats, in at least 354 races.
+5. [Older new maps are not in the register](#old-lines).
+6. [The project's own readers take a hidden count for a number](#mask-code), [several states](#other-states).
+7. [The table of governor and county votes holds more than votes](#governor-more), and has to be [built
+   again](#governor-table).
+8. [Rows that are not a candidate or not a place](#odd-rows): Michigan's "9999" and one New York row.
+9. [Independents in the place of a large party](#independents), in the history.
+10. [Files with nothing to check against](#no-total): the daily rule is proposed, not built.
+11. [Georgia's write-ins may be missing](#georgia).
+12. [The same money under two candidate numbers](#fec-double).
+13. [For most seats nobody checked whether the member runs again](#unknown-running).
+14. [Census survey figures](#acs) without margins of error.
+15. [Old figures in the project's own texts](#old-texts).
 
 Not settled, so not to be stated as fact: which law Nevada means when it hides a whole contest, and which rule
 covers a county's part of a district there; why Maine 2 has so many exhausted ballots in 2022; what caused the voter figures of the two Michigan counties.
 
+[same-person]: ../src/election_prediction/features/same_person.py
+[names-list]: ../reports/history_corrections_2026-12-24_names.csv
+[history-report]: ../reports/history_corrections_2026-12-24.md
 [runbook]: results-2026-runbook.md
 [confirm]: results-2026-runbook.md#operator-confirmation-of-certification-rows-2026-12-22
 [interpretation]: results-2026-runbook.md#interpretation
@@ -491,6 +547,10 @@ covers a county's part of a district there; why Maine 2 has so many exhausted ba
 [pipelines]: ../pipelines/README.md
 [nv]: ../src/election_prediction/data/state_layouts/nv.py
 [corrections]: ../data/reference/party_line_corrections.csv
+[label-corrections]: ../data/reference/party_label_corrections.csv
+[ballot-labels]: ../src/election_prediction/data/ballot_labels.py
+[fec90]: https://www.fec.gov/documents/1551/federalelections90.pdf
+[fec94]: https://www.fec.gov/documents/1553/federalelections94.pdf
 [unopposed]: ../data/reference/unopposed_seats_2026.csv
 [unresolved]: ../data/reference/unresolved_seats_2026.csv
 [specials-table]: ../data/reference/special_elections_2025_2026.csv
