@@ -1,5 +1,30 @@
 # Dataset Registry
 
+## December 24 Economic Data for 2028 (registered before use)
+
+Fixed before any test in [economics-2028-plan.md](economics-2028-plan.md). Status of every row: `identified`; nothing
+is stored in the data lake yet. All rows are Tier 0 public aggregates without personal data. The project owner is
+the data steward. Each file is stored unchanged with its date, checksum and manifest; a wrong copy is replaced by
+a new dated one, never edited. Information date: August 15 of the election year. Values: June or second quarter.
+
+| dataset_id | Primary provider/source | Terms and permitted use | Coverage and gate |
+|---|---|---|---|
+| `phil_fed_rtdsm_income` | Bureau of Economic Analysis figures in the Philadelphia Fed Real-Time Data Set: `NDPI` https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ndpi and `PCON` https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/pcon | Site content may be used for information, education and research; the bank's name is not used as an endorsement. Cite BEA, the Philadelphia Fed, and Croushore and Stark (2001). | National, quarterly, seasonally adjusted. One column per quarter shows what was known in the middle of that quarter, from 1965 Q4. Use the third-quarter column of the election year only. Real income = NDPI / PCON. Checked 2026-12-24: complete for all election years 1970-2026; PCON lacks the second quarter in the 1966 and 1968 columns. Gate: the needed quarters are present; missing stays missing. |
+| `phil_fed_rtdsm_unemployment` | Bureau of Labor Statistics rate in the same data set: `RUC` https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ruc | Same as above; cite BLS and the Philadelphia Fed. | National, monthly, seasonally adjusted, columns from 1965 Q4. Change from June to June inside the third-quarter column. |
+| `bls_cpi_u_unadjusted` | Bureau of Labor Statistics, `CUUR0000SA0` (1982-84 = 100) and `CUUR0000AA0` (1967 = 100), https://www.bls.gov/cpi/ | Federal work in the public domain; cite BLS and the date of access. | National, monthly, not seasonally adjusted. BLS calls the CPI-U final when issued, so no historical file is needed. Old base for elections before 1988, because of rounding. Gate: `www.bls.gov` refused our automated request on 2026-12-24 (HTTP 403), so a person downloads the table; confirm the base of both series on the BLS page. |
+| `bls_state_employment_june_releases` | Bureau of Labor Statistics, state employment and unemployment release for June, kept by FRASER https://fraser.stlouisfed.org/title/state-employment-unemployment-9619 | FRASER marks the title "No Copyright - United States". Cite BLS and FRASER. | 50 states and DC, seasonally adjusted unemployment rate and payroll jobs, June and June of the year before from the same release. Election years 1994-2026. Gate: publication date not after August 15; 51 rows per table; two separate readings agree, because the older text files have shifted columns. |
+| `house_clerk_election_statistics` | Clerk of the U.S. House, https://history.house.gov/Institution/Election-Statistics/Election-Statistics/ | Official federal publication; cite the Clerk, the election year and the page. | National votes by party for President and House, 1970, 1972 and 1974 as targets; 1976-1984 for comparison. The one file opened (1966) holds page images without text, so totals are read by hand and entered with page number. Gate: agreement with the project's 1976-1984 returns within half a point per year and office, else the three elections are not used. |
+
+Not used: `umich_consumer_sentiment` (https://data.sca.isr.umich.edu/agreement.php). Free use is for university,
+government and nonprofit researchers, or internal use without passing the data on. Do not store it before written
+permission.
+
+**Open question on the `fred_*` rows below.** The FRED terms (https://fred.stlouisfed.org/legal/, read 2026-12-24)
+forbid, without written consent, storing FRED content and using it to develop software. They also say that series
+marked public domain may be used without permission. The rows below describe the figures as public domain, which is
+true of the figures and does not settle the terms of the service. The owner decides: ask for consent, or stop
+storing FRED files. The 2028 plan does not need FRED.
+
 ## October 30 Extraction Rehearsal Intake (registered before use)
 
 | dataset_id | Primary provider/source | Terms and permitted use | Coverage and gate |
