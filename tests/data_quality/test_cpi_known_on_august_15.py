@@ -34,6 +34,19 @@ def test_every_price_names_its_document_and_the_open_ones_are_named():
     assert set(TABLE.loc[TABLE["evidence"].eq("open"), "month"]) == {"1971-06", "1972-06", "1973-01"}
 
 
+def test_a_line_on_the_old_base_does_not_claim_to_be_printed():
+    """The report of June 2000 prints 1982-84 = 100, one decimal. Values with 1967 = 100 only fit it."""
+    old_base = 2.9956  # average of the 36 months of 1982 to 1984 with 1967 = 100, divided by 100
+    proof = TABLE["document"].eq("BLS, CPI Detailed Report, June 2000") & TABLE["evidence"].ne("open")
+    same_base = TABLE["series"].eq("CUUR0000SA0")
+    assert TABLE.loc[proof & same_base & TABLE["cycle"].lt(2000), "note"].str.startswith("Equal in").all()
+    lines = TABLE[proof & ~same_base]
+    assert len(lines) == 18 and set(lines["cycle"]) == {*range(1976, 1988, 2)}
+    assert not lines["note"].str.contains("Equal in").any()
+    printed = lines["note"].str.extract(r"prints ([0-9]+\.[0-9]) with 1982-84 = 100")[0].astype(float)
+    assert (lines["value_used"] / old_base - printed).abs().max() <= 0.05
+
+
 def test_every_document_has_a_receipt():
     receipts = {p.name.split("__")[0].rsplit("_", 1)[-1] for p in (ROOT / "data/manifests").glob("*.json")}
     assert {value[:12] for value in TABLE["sha256"]} <= receipts
