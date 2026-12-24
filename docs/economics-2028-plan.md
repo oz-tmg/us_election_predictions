@@ -4,9 +4,14 @@ _Written 2026-12-24, before any of the formulas below was tested. The commit tim
 the proof. Changes are allowed only until the first score is seen. This plan continues Track D (NE-004) of the
 [national environment plan](national-environment-plan.md). Where the two differ, this one holds._
 
-> **Result, December 24, 2026:** the test ran once after this plan was committed. No national formula and no state
-> formula passed. Nothing is promoted. See the [report](../reports/economics_2028_backtest.md) and the
-> [model card](../reports/model_cards/economics_2028.md). The text below is unchanged since the run.
+> **Result, December 24, 2026:** the test ran twice, with the same rules. After the first run, errors were found in two
+> prices and in the past results. They were corrected as section 12 says, and the test ran again. Both runs lead to the
+> same decision: no national formula and no state formula passed. Nothing is promoted. See the
+> [report](../reports/economics_2028_backtest.md) with both runs side by side, the
+> [first run](../reports/economics_2028_2026-12-24/economics_2028_backtest.md) and the
+> [model card](../reports/model_cards/economics_2028.md). Since the first run, only section 12 and one note in
+> deviation 2 were added below. The order of plan and runs stands only in the git history of the project; nobody outside
+> can check it.
 
 **In short.** Six national formulas and two state formulas are fixed here. They are tested on past
 elections, always predicting a later election from earlier ones. The rule for using one of them in
