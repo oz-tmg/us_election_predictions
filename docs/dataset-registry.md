@@ -3,11 +3,14 @@
 ## December 24 Economic Data for 2028 (registered before use)
 
 Fixed before any test in [economics-2028-plan.md](economics-2028-plan.md). Status of every row: `validated` on
-2026-12-24. 69 files are kept under `data/raw/` (not in git), each with a receipt in `data/manifests/` (in git): 34
-before the first run of the test, and 35 prints of the time that check the prices before the second run. All rows are
-Tier 0 public aggregates without personal data. The project owner is the data steward. Each file is stored unchanged
-with its date, checksum and manifest; a wrong copy is replaced by a new dated one, never edited. Information date:
-August 15 of the election year. Values: June or second quarter.
+2026-12-24. The 69 source files belong under `data/raw/` (not in git). Each has a receipt in `data/manifests/` (in git):
+34 before the first run of the test, and 35 prints of the time that check the prices before the second run. **Git does not
+bring the files.** They were collected in a separate work folder and have to be copied into each folder that is to hold
+them. `tests/data_quality/test_economics_2028_stored_files.py` compares them with the receipts: it is skipped where none
+of them is there, and it fails where some are missing or changed. All rows are Tier 0 public aggregates without personal
+data. The project owner is the data steward. Each file is stored unchanged with its date, checksum and manifest; a wrong
+copy is replaced by a new dated one, never edited. Information date: August 15 of the election year. Values: June or
+second quarter.
 
 The test also reads four tables of past results (`race_results`, `house_panel`, `senate_panel`, `presidential_panel`).
 The result file of each run names their checksums. The two runs used different tables, because the history was corrected
