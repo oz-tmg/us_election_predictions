@@ -192,8 +192,8 @@ up to 1.0 points and no average.
 ## Still Doubtful
 
 - **Texas 22 in 2006 (step 10) is a judgement.** The commission prints no party for the write-in Shelley Sekula
-  Gibbs in this contest. The Republican nominee had withdrawn, and she was the Republican in the special election
-  for the same seat on the same day.
+  Gibbs in this contest. The Republican nominee had withdrawn, and on the same day she won the special election for
+  the same seat as a Republican, one of four.
 - **Alaska 2010.** Lisa Murkowski won as a write-in against her party's nominee. She is a Republican here, as in the
   commission's list of winners.
 - **Blank ballots in mixed rows.** 554 races keep rows such as "BLANK VOTE/SCATTERING", or rows that are blank
@@ -212,9 +212,14 @@ up to 1.0 points and no average.
   book calls him a write-in. The project follows the commission.
 - **New York 18 and 21 in 1996** show the same number of blank ballots, 27,852. The Clerk's book prints it for both.
 
-## What Remains to Be Done
+## The Tables in the Main Folder
 
-The stored tables in the main folder are still the old ones. They change when somebody runs, there:
+The corrected tables have been in use there since December 24, 2026: 25 files in `data/gold` and `data/silver`. They
+were not built in that folder. The build ran in separate folders, from the stored source files and without network. Its
+files were copied in, and their checksums were compared with the expected ones. After that all 2,484 tests passed on
+them and none was skipped.
+
+To build them again, run in the main folder:
 
 1. `.venv/bin/ep-build-p1 --require-live` (it downloads the Census tables and maps again and needs the Census key);
 2. `.venv/bin/python -m election_prediction.build_governor` (about 20 minutes).
@@ -223,7 +228,8 @@ The first command also leaves seven new files in `data/manifests`, which describ
 
 A copy of the old `data/gold` and `data/silver` exists in
 `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`. **Keep it.** The tables behind the
-October 29 projection and the registered comparators exist only there and in `data/gold`, and a new build writes
-over the latter. `scripts/build_registered_comparators.py` finds them in the copy by checksum. Other scripts of
-October do not check; they are named in the [registry](../docs/dataset-registry.md). The sealed files themselves are
-in git and do not change. The daily capture of results does not read these tables.
+October 29 projection and the registered comparators exist only there. The two tables behind the sealed forecast are
+in `data/raw/_backups/sealed_panels_2026-11-03`; keep them too. `scripts/build_registered_comparators.py` finds its
+inputs by checksum, and on December 24 it gave the committed files again, byte for byte. Other scripts of October do
+not check; they are named in the [registry](../docs/dataset-registry.md). The sealed files themselves are in git and
+do not change. The daily capture of results does not read these tables.

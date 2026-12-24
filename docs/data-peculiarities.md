@@ -250,8 +250,8 @@ table stops the build. The sealed forecast of 2026 was made before the correctio
   Lisa Murkowski as a Republican, so the votes of both Republicans count, as in Alaska in 2022.
 - *Texas 22 in 2006 is a judgement of the project*, and the table marks it so. The commission prints no party for
   Shelley Sekula Gibbs in this contest, because she was a write-in. But the Republican nominee had withdrawn, and
-  on the same day she stood as the Republican in the special election for the same seat ([2006][fec06], PDF pages
-  120 and 121). So her votes count as Republican.
+  on the same day she won the special election for the same seat as a Republican, one of four ([2006][fec06], PDF
+  pages 120 and 121). So her votes count as Republican.
 - *Virginia 9 in 2002:* the Clerk's book prints the rival as a write-in. The commission and the state list him as
   the Republican on the ballot, and so does the history now ([next entry](#printed-writeins)).
 - *Georgia 2000 and Mississippi 2008:* the party stands in each candidate's own statement of candidacy, and both
@@ -410,12 +410,11 @@ shared out, the error was 1 point on average in North Carolina and 5.5 in Arizon
 is marked "heavily allocated" when more than half of its votes were shared out.
 
 <a id="governor-table"></a>**The table of governor and county votes counted North Carolina twice** (2020). The MIT set
-of 2020 has the state in two files. The table built on September 4, 2026 adds both, so it shows 5,368,730
+of 2020 has the state in two files. The table built on September 4, 2026 added both, so it showed 5,368,730
 Democratic votes for President instead of 2,684,292. Handled in code since October 2026, when the reader began to
 leave out the sorted copy. Since December 24, 2026 the build also stops when a state arrives in two files. A new
-build on that day gives 2,684,292, and nothing else in the table changes. The stored table is still the old one
-until somebody runs `python -m election_prediction.build_governor` in the main folder. The sealed forecast does not
-use this table.
+build on that day gives 2,684,292, and nothing else in the table changes. The main folder has the corrected table since
+the same day. The sealed forecast does not use this table.
 
 <a id="governor-more"></a>**The same table holds more than votes** (2018 to 2024). Counts of ballots stand in it as if
 they were candidates: "STATE BALLOTS" with 1,680,975 in New York 2018, or "TOTAL BALLOTS CAST" in Maine 2024, which

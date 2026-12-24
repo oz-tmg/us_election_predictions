@@ -6,7 +6,7 @@ Fixed before any test in [economics-2028-plan.md](economics-2028-plan.md). Statu
 2026-12-24. The 69 source files belong under `data/raw/` (not in git). Each has a receipt in `data/manifests/` (in git):
 34 before the first run of the test, and 35 prints of the time that check the prices before the second run. **Git does not
 bring the files.** They were collected in a separate work folder and have to be copied into each folder that is to hold
-them. `tests/data_quality/test_economics_2028_stored_files.py` compares them with the receipts: it is skipped where none
+them; the main folder has had them since December 24, 2026. `tests/data_quality/test_economics_2028_stored_files.py` compares them with the receipts: it is skipped where none
 of them is there, and it fails where some are missing or changed. All rows are Tier 0 public aggregates without personal
 data. The project owner is the data steward. Each file is stored unchanged with its date, checksum and manifest; a wrong
 copy is replaced by a new dated one, never edited. Information date: August 15 of the election year. Values: June or
@@ -349,7 +349,9 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   29 exist only as files outside git, and a new build writes other ones.
 >   `scripts/build_registered_comparators.py` therefore looks for its inputs by checksum, first
 >   in the usual place and then in a frozen copy (`--frozen-copy`, by default
->   `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`). Eight other
+>   `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`). The two tables behind
+>   the sealed forecast are kept in `data/raw/_backups/sealed_panels_2026-11-03`; give that
+>   folder with `--sealed-panels`. Eight other
 >   scripts of October do not check. Run after a new build, they mix the corrected history into
 >   dated work. **Do not run them for October again:**
 >   - Three always write into a folder of October. `evaluate_full_chamber.py` and
