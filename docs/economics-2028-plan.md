@@ -1,0 +1,251 @@
+# Economic Data in the 2028 Forecast: The Plan
+
+_Written 2026-12-24, before any of the formulas below was tested. The commit time of this file is
+the proof. Changes are allowed only until the first score is seen. This plan continues Track D (NE-004) of the
+[national environment plan](national-environment-plan.md). Where the two differ, this one holds._
+
+**In short.** Six national formulas and two state formulas are fixed here. They are tested on past
+elections, always predicting a later election from earlier ones. The rule for using one of them in
+2028 is fixed here too. All results are published, also the bad ones. If nothing passes, the economy
+stays a side figure in the 2028 forecast.
+
+## 1. What Was Already Known
+
+This plan is not written by somebody who knows nothing. The reader should know what was seen.
+
+- **October 2026 test** ([file](../reports/refresh_2026-10-21/economic_cross_check.json), target: the
+  House vote). Average error in points of vote share; smaller is better.
+
+  | Formula in October | Elections tested | Its error | Same as last time | Midterm rule only |
+  |---|---|---|---|---|
+  | Income growth | 2 | 3.3 | 1.5 | 1.5 |
+  | Change in unemployment | 17 | 2.2 | 3.1 | 1.9 |
+  | Inflation | 17 | 2.2 | 3.1 | 1.9 |
+
+  So all three lost to the simple midterm rule. Inflation and unemployment are **not new ideas** for the
+  elections 1992-2024. Formulas E2 and E3 below come close to them and carry this mark in every report.
+- The results of all past elections are public, and so are many studies of them. The question about inflation came
+  up **after** the election of November 2026, whose outcome was known.
+- The October report shows old economic values beside election results, and it was read for this plan. For the
+  new series only dates, terms of use and "is this value there: yes or no" were checked. No new formula was run.
+
+## 2. The Questions
+
+1. **National.** Do inflation, real income or unemployment predict the vote of the president's party in an
+   election that was not used to build the formula? Answered for all even years, and shown separately for
+   presidential years and for midterms.
+2. **State.** Do state unemployment and state jobs make the Senate, House or presidential predictions better
+   than the inputs these models already use (past vote, sitting member, national vote, midterm)?
+3. **Sentiment.** It cannot be tested now. See section 8.
+
+## 3. The Data
+
+**One date for all.** The information date is **August 15** of the election year, about twelve weeks before
+election day. Every value is for **June**, or for the **second quarter**. A value published after August 15 is
+not used. Values are the ones known on that day, not today's corrected ones.
+
+Why not October 20, as before: a number from August is useful for longer; the historical files below are
+dated mid-August; and "the newest month" was August in some old elections and September in others.
+Price of this choice: news from late summer and autumn, such as in 2008, is missed.
+
+| Input | Publisher and series | First usable mid-August file | Usual publication | Terms |
+|---|---|---|---|---|
+| Income after tax, current dollars (`D`) | Bureau of Economic Analysis (BEA), kept by the Philadelphia Fed as [NDPI][ndpi] | 1966 | Second quarter: end of July (2027: July 29) | Site content is for information, education and research |
+| Consumer spending price index (`P`) | BEA, Philadelphia Fed [PCON][pcon] | 1970; the 1966 and 1968 files lack the second quarter | Same day | Same |
+| Unemployment rate, seasonally adjusted (`U`) | Bureau of Labor Statistics (BLS), Philadelphia Fed [RUC][ruc] | 1966 | June: early July | Same |
+| Consumer prices, all items, not seasonally adjusted (`C`) | BLS `CUUR0000SA0`; before 1988 the old-base series `CUUR0000AA0`, because one decimal on the new base is too coarse | Not needed: BLS calls this index [final when issued][cpi] | June: mid-July | Federal work, public domain; cite BLS |
+| State unemployment and state jobs, seasonally adjusted | BLS state release for June, tables on unemployment and payrolls, kept by [FRASER][fraser] | 1994 (published August 2, 1994) | Second half of July | Marked "No Copyright - United States" |
+| Votes before 1976 | Clerk of the U.S. House, [Election Statistics][clerk], 1970, 1972, 1974 | Not a forecast input | - | Official federal publication |
+| Votes 1976-2024 | The project's own returns (`race_results`) | Not a forecast input | - | Already registered |
+
+- Each state release shows June of its own year beside June of the year before. Both numbers come from the same
+  release, so no later correction gets in. A June release is listed for every election year 1994-2026.
+- `www.bls.gov` refused our automated request on December 24, 2026. It is not asked again. A person downloads
+  the price table in a browser.
+- **FRED and its archive ALFRED are not the source here.** Their [terms][fred] forbid storing their content, and
+  using it to develop software, without written consent. The same page says that public-domain series may be used
+  without permission. The October files came from there. The owner decides whether to ask for consent.
+- A missing value stays missing. It is never filled from today's data. October 2025 has no unemployment or price
+  figure because of the federal shutdown; June values are not touched by this.
+
+## 4. The Formulas
+
+**What is predicted.** `y` is the share of the president's party in the votes for the two main parties. It is
+changed to a Democratic share only at the end, so no formula knows a party.
+
+- **House vote**, all even years, the main test: `y = a + b*midterm + c*x`
+- **Presidential vote**, presidential years only: `y = a + c*x`
+
+`midterm` is 1 in a midterm and 0 otherwise. `a`, `b`, `c` are estimated by ordinary least squares. Each formula
+adds **one** economic number `x`, in percent or percentage points. `R = D / P` is real income. `ln` is the
+natural logarithm. `s` is the first year of the running presidential term.
+
+| Name | `x` in election year `t` | Reason | Expected sign of `c` |
+|---|---|---|---|
+| **E1** Real income, one year | `100*ln(R[Q2,t] / R[Q2,t-1])` | What people can buy with their income | plus |
+| **E2** Inflation, one year | `100*ln(C[Jun,t] / C[Jun,t-1])` | Price rises are visible to all | minus |
+| **E3** Unemployment, change in one year | `U[Jun,t] - U[Jun,t-1]` | Risk of losing work | minus |
+| **E4** Inflation since the term began, per year | `100*(12/k)*ln(C[Jun,t] / C[Jan,s])`, `k` = 17 months in midterms, 41 in presidential years | Voters may compare prices with those when the president took office, not with last year. Fair's vote equation also uses inflation over the term | minus |
+| **E5** Real income since the term began, per year | `100*(4/q)*ln(R[Q2,t] / R[Q1,s])`, `q` = 5 quarters or 13 | The whole record, not only the last year, as in Hibbs's work | plus |
+| **E6** Plain average | One third each of the predictions of E1, E2 and E3 | Averages of simple forecasts are often hard to beat; nothing new is estimated | none |
+
+The two state formulas correct the **present** model of each office. They do not replace it.
+`prediction = present model + c * (z - average of z over the races of that election)`
+
+| Name | `z` for state `i` | Reason | Expected sign of `c` |
+|---|---|---|---|
+| **S1** | `w * (change of the state unemployment rate, June to June)` | Local jobs may count for or against the president's party | minus |
+| **S2** | `w * 100 * ln(state payroll jobs, June / June a year before)` | Same, from the survey of employers | plus |
+
+`w` is +1 if the president is a Democrat and -1 if a Republican, because these models predict the Democratic
+share. A House seat gets the value of its state. `c` is estimated only from the present model's own errors in
+earlier elections, after each election's average error is taken out. The national part is therefore not counted
+twice.
+
+**The list is closed.** No other series, delay, combination, start year or "without 2020" version can be promoted
+before the election of 2028. Leaving out 2020 may be shown as information only.
+
+**How many elections there are**
+
+| Test | Elections | Needed before the first prediction | Predicted |
+|---|---|---|---|
+| E1-E6, House vote | 28 (1970-2024) | 8 | **20** (1986-2024): 10 presidential years, 10 midterms |
+| E1-E6, presidential vote | 14 (1972-2024) | 6 | **8** (1996-2024) |
+| S1, S2, Senate | 16 (1994-2024) | 6 | **10** (2006-2024) |
+| S1, S2, House | 13 (the present test has no 2002, 2012 and 2022, after new maps) | 6 | **7** (2008-2024) |
+| S1, S2, president | 8 (1996-2024) | 4 | **4** (2012-2024): description only |
+
+The project's own returns hold 25 elections (1976-2024). The three before 1976 count only if the Clerk's totals
+for 1976-1984 agree with ours within half a point in each year, for both offices. This is checked before any
+score. If it fails or is not done, the test uses the 25: 17 predicted for the House vote, 7 for the president.
+
+## 5. The Test
+
+**Order of time.** For each election the formula is estimated from earlier elections only, then predicts that one.
+Whole elections are held out, never single states or seats. **What the formulas must beat:**
+
+1. *Same as last time:* the Democratic share of the last election for the same office.
+2. *Midterm rule only:* `y = a + b*midterm`. For the presidential vote this is the average of earlier elections.
+3. *The present rule* (`national_history_forecast`): last result, plus, in a midterm, the average change in earlier
+   midterms under a president of the same party. For the presidential vote this equals the first one.
+4. For S1 and S2: the present model of that office, tested in the same order of time.
+
+**What is measured.** Average error (main measure), root mean square error, average miss with its direction, share
+of results inside the 90 percent range, width of the range, and interval score. For states also Brier and log
+score. The range is the normal prediction range of the regression with the t-distribution; for E6 it is the average
+prediction plus and minus the average half-width of its three parts.
+
+**The rule for the national formulas.** A formula is promoted only if **all** of this is true.
+
+1. House vote: its average error is at least 0.2 points smaller than that of **each** of the three benchmarks.
+2. The gain over the midterm rule is unlikely to be luck: adjusted p at most 0.10 (see below).
+3. At least 85 percent of the results are inside the 90 percent range.
+4. `c` has the expected sign in at least 90 percent of the estimates. For E6 this must hold for all three parts.
+5. It still beats the midterm rule when any single predicted election is left out.
+6. Presidential vote: its average error is smaller than that of both benchmarks.
+
+If several pass, the one with the smallest average error on the House vote is used. The others stay side figures.
+
+**The rule for S1 and S2,** for the Senate and the House separately: average error at least 2 percent smaller than
+the present model, after the average error of each election is taken out of both, and not larger without this step;
+adjusted p at most 0.10; the expected sign in at least 90 percent of the estimates; the 90 percent range loses at
+most two points of coverage; and still better when any one election is left out. Each election counts the same.
+For president nothing can be promoted: four elections cannot carry a decision.
+
+**Correction for trying several.** Six national formulas are one family. Two state formulas for two offices are a
+second family of four. For each family the largest gain is compared with chance: the sign of every election's gain
+is switched in all possible ways, the same way for all formulas, and the largest gain (average gain divided by its
+standard error) is noted each time. The adjusted p is the share of these cases that are at least as large as the
+real one. If a formula cannot be run, the adjusted p of the others is multiplied by 6 (or 4) and divided by the
+number that ran. The comparison slightly favours the simpler model; that is wanted.
+
+**What a promotion means.** The formula may give the national number of the 2028 presidential forecast from August
+15, 2028, until an estimate from polls has passed its own test. It is never the main number in a midterm and is
+never mixed with polls or special elections.
+
+**Reporting.** The code is written and tested with invented numbers first and committed. Then it runs once. Every
+prediction of every formula and every benchmark goes into one dated report folder, with this plan's commit. The
+report starts with what failed. If an error is found later, it is corrected, the test runs again, and both versions
+stay. "No formula passed" is a full result and is published as such.
+
+## 6. Honest Limits
+
+- **Few elections.** 25 in our own data, 28 at most. Only a large and steady gain can pass. As a picture: a single
+  formula judged by counting wins, with the same strictness, needs to win 16 of 20 elections, or 8 of 8 for the
+  presidential vote. A formula that fails is "not shown to help". It is not "shown to have no effect".
+- **Not blind.** See section 1. The writer knew the results of all elections and the October scores.
+- **Prediction is not cause.** A formula that predicts well does not prove that prices moved votes.
+- **The House vote is an imperfect target.** Many seats had one candidate only, mostly in older years.
+- **Real income is not per person,** because the per-person series has no historical files before 2010.
+- **2026 is not used** to choose, build or adjust anything, and not for the 2028 coefficients, which use elections
+  up to 2024. When the owner has recorded every state as certified, 2026 is scored **once** with the finished
+  formulas. The result is published and changes no decision. It is untouched by the code, but not by the idea,
+  because the question came from 2026.
+
+## 7. "Inflation Clearly Played a Role in 2026"
+
+**This plan cannot test that sentence.** It is about one election. The test can show whether inflation helped to
+predict many elections, and later whether 2026 was close to what such a formula says. Other causes were present at
+the same time. And the president's party got less than half of the two-party House vote in 10 of the 11 midterms
+from 1982 to 2022, with high inflation and with low inflation.
+
+What bears on it is what voters said. In 2026 AP, ABC, CBS, CNN, Fox, NBC and MS Now used [one shared survey][ap] by
+the firm SSRS: about 75,000 interviews before and 25,000 on election day. Their reports are therefore not
+independent of each other.
+
+- [NBC][nbc]: 39 percent called the economy the most important issue; 32 percent the state of democracy. Just under
+  8 in 10 said inflation causes hardship for their family.
+- [ABC][abc]: about 8 in 10 House voters reported severe or moderate hardship from inflation in the past year, and
+  most of them voted for Democrats.
+- [CBS][cbs]: about nine in ten called the cost of living a major factor. About as many said so of corruption.
+
+The limits of such answers: when 8 in 10 say the same thing, the answer separates voters poorly. Party loyalty also
+colours what people say about the economy. And a stated reason is not a measured effect. So the evidence fits the
+sentence, but does not show how many votes inflation changed. This is not a statement for or against anybody.
+
+## 8. Left Out on Purpose
+
+- **Consumer sentiment** (University of Michigan). Its [terms][mich] allow free use for researchers at universities,
+  government and nonprofits, or for internal use without passing the data on. A public forecast is not clearly
+  covered. Files with the values known at the time start only in 1998. It needs written permission and a new plan.
+- **Output (GDP).** Track D had named it as a second check. It is dropped: each extra try raises the bar for all.
+- **President on the ballot, number of terms.** Used in October. Dropped, because each one is another number to
+  estimate from few elections. This choice was made after the October scores were seen.
+- **State income and the state coincident index.** The files we found start only in 2010 and 2008.
+- **Presidential approval, fuel prices, stock prices.** Not part of the question.
+
+## 9. What Must Be True by When
+
+| Date | Condition | If not |
+|---|---|---|
+| January 31, 2027 | The owner has read this plan and agreed or changed it. No score has been seen | Later changes make a new plan |
+| February 28, 2027 | All files of section 3 are stored with date, checksum and terms. The Clerk check is done | 25 elections instead of 28; a formula without data counts as failed |
+| March 31, 2027 | Code and tests are committed, then the one run and its full report | The date moves; the rules do not |
+| April 30, 2027 | The decision by the rule of section 5 is written into the backlog and a model card | No promotion |
+| August 31, 2027 | 2026 is scored once, if the owner has recorded all states as certified | Wait for certification |
+| December 31, 2027 | The 2028 calendars of BEA and BLS show all June values before August 15, 2028 | Name a missing value openly; no replacement |
+| January 31, 2028 | Code and coefficients (elections up to 2024) are frozen and marked in git | No economic number in 2028 |
+| August 15, 2028 | The number is computed once and sealed. If nothing was promoted, E1-E3 are shown as side figures only | No economic number in 2028 |
+| November 7, 2028 | Election day. Nothing changes after the seal | - |
+| After certification | The number is scored, whatever the result | - |
+
+## Pages Read on December 24, 2026
+
+[Philadelphia Fed real-time data][rtdsm] and its terms, [BEA calendar 2027](https://www.bea.gov/news/schedule/next-year),
+FRED terms, University of Michigan agreement, FRASER title page and the June 1994 release, House Clerk list of
+statistics, and the news pages of section 7. The BLS pages were seen only as search results. The mid-August files of
+NDPI, PCON and RUC were checked for every election 1966-2026: complete from 1970.
+
+[rtdsm]: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists
+[ndpi]: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ndpi
+[pcon]: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/pcon
+[ruc]: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ruc
+[cpi]: https://www.bls.gov/opub/hom/cpi/presentation.htm
+[fraser]: https://fraser.stlouisfed.org/title/state-employment-unemployment-9619
+[clerk]: https://history.house.gov/Institution/Election-Statistics/Election-Statistics/
+[fred]: https://fred.stlouisfed.org/legal/
+[mich]: https://data.sca.isr.umich.edu/agreement.php
+[ap]: https://www.ksat.com/news/politics/2026/10/28/what-to-know-about-the-ap-voter-poll/
+[nbc]: https://www.nbcnews.com/politics/2026-election/exit-poll-trump-midterms-voters-economy-disapproval-rcna607045
+[abc]: https://abc7news.com/20015855/
+[cbs]: https://www.cbsnews.com/news/cbs-news-exit-polls-midterm-elections-2026/
