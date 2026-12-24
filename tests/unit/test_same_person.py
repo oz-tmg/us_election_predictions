@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 
 from election_prediction.features import same_person
-from election_prediction.features.incumbency import build_incumbency, open_seats_to_check
+from election_prediction.features.incumbency import build_incumbency, check_decisions, open_seats_to_check
 
 SAME = [
     ("SAM GIBBONS", "SAM M GIBBONS"),
@@ -134,6 +134,63 @@ def test_a_known_exception_stays_an_open_seat():
     assert seats.loc[2010, "incumbent_match"] == "by_rule"
     left = open_seats_to_check(returns, seats.reset_index())
     assert left["reason"].tolist() == [same_person.KNOWN_OTHER]
+
+
+@pytest.mark.parametrize(
+    ("state", "district", "year", "name"),
+    [("CA", 41, 1980, "BOB WILSON"), ("NY", 19, 1994, "HAMILTON FISH JR")],
+)
+def test_a_known_namesake_is_not_the_sitting_member(state, district, year, name):
+    """The member, a Republican, did not run again; a Democrat of the same name did."""
+    rows = [
+        (year - 2, name, "REPUBLICAN", 60),
+        (year, name, "DEMOCRAT", 40),
+        (year, "CARL COLE", "REPUBLICAN", 60),
+    ]
+    seats, returns = _seats(rows, state=state, district=district)
+    assert seats.loc[year, "open_seat"] and not seats.loc[year, "incumbent_running"]
+    left = open_seats_to_check(returns, seats.reset_index())
+    assert left["reason"].tolist() == [same_person.KNOWN_OTHER]
+    # Under any other name, or in another contest, the names decide as before.
+    other, _ = _seats(rows, state=state, district=district + 1)
+    assert other.loc[year, "incumbent_match"] == "exact"
+
+
+def test_the_tracked_decisions_hold_the_known_other_persons():
+    table = same_person.load_decisions()
+    other = set(table.loc[table["verdict"] == "other", "race_id"])
+    assert {"1980_us_house_ca_41_gen", "1994_us_house_ny_19_gen", "2008_us_house_ca_52_gen"} <= other
+
+
+def test_a_decision_that_does_not_fit_the_returns_stops_the_build(monkeypatch):
+    table = same_person.load_decisions().query("race_id == '1980_us_house_ca_41_gen'")
+    monkeypatch.setattr(same_person, "load_decisions", lambda: table)
+    fits = [(1978, "BOB WILSON", "REPUBLICAN", 60), (1980, "BOB WILSON", "DEMOCRAT", 40)]
+    seats, returns = _seats(fits, state="CA", district=41)
+    assert check_decisions(returns, seats.reset_index()) == 1
+    seats, returns = _seats([fits[0], (1980, "ROBERT WILSON", "DEMOCRAT", 40)], state="CA", district=41)
+    with pytest.raises(same_person.DecisionError, match="1980_us_house_ca_41_gen"):
+        check_decisions(returns, seats.reset_index())
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"basis": ""}, "must be filled in"),
+        ({"verdict": "perhaps"}, "unknown verdict"),
+        ({"evidence_sha256": "abc"}, "sha256"),
+        ({"second_evidence_sha256": ""}, "sha256"),
+    ],
+)
+def test_an_incomplete_decision_is_refused(tmp_path, change, message):
+    first = same_person.load_decisions().iloc[[0]]
+    path = tmp_path / "decisions.csv"
+    first.assign(**change).to_csv(path, index=False)
+    with pytest.raises(same_person.DecisionError, match=message):
+        same_person.load_decisions(path)
+    pd.concat([first, first]).to_csv(path, index=False)
+    with pytest.raises(same_person.DecisionError, match="twice"):
+        same_person.load_decisions(path)
 
 
 def test_the_party_must_be_that_of_the_last_winner():

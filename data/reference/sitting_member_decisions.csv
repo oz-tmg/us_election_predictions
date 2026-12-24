@@ -1,0 +1,16 @@
+# Is a candidate the last winner of the seat? Contests that were looked up one by one, because the
+# names alone do not answer it. Read by election_prediction.features.same_person.
+#
+# verdict other: another person, although the names are equal or the written rule says they fit.
+#
+# The table goes before the names. An entry holds for one contest and for exactly these two names
+# (letters only; quotes, dots and spaces do not count). The build of the history stops if an entry
+# no longer fits the returns.
+#
+# fec_id_*: the candidate numbers of the Federal Election Commission; blank where no stored file has one.
+# evidence is an https address, or a file below data/raw. Lines starting with the number sign are
+# comments; do not use that character inside a value.
+race_id,last_winner,candidate,verdict,fec_id_last_winner,fec_id_candidate,basis,evidence,evidence_page,evidence_sha256,second_evidence,second_evidence_page,second_evidence_sha256,added_on
+1980_us_house_ca_41_gen,BOB WILSON,BOB WILSON,other,,H0CA41029,"The member, a Republican, was not a candidate for reelection in 1980. The Democrat of the same name has a candidate number of his own, first filed on 1980-02-08.",https://history.house.gov/People/Detail/23939,biography,bae592346d7918aef705cd9d4c2d7d71c560e3e69cf84e16a5811fb044b5698f,source=fec_api/dataset=candidates/cycle=1980/fec_candidates__us_house__1980.json,record H0CA41029,a90fe826a1c3e6744ad2e7405cdc3a5559e303dca290a87d25f784ae0a04f8c9,2026-12-24
+1994_us_house_ny_19_gen,HAMILTON FISH JR,HAMILTON FISH JR,other,H6NY25042,H8NY20064,"The member, a Republican, was not a candidate for reelection in 1994. The Democrat of the same name has another candidate number, first filed on 1988-01-20.",https://history.house.gov/People/Detail/13149,biography,5aab245d2e4a64a75ac0407791c5f8ee310dac10ba8b44435c0b6e82e45d97de,source=fec_api/dataset=candidates/cycle=1994/fec_candidates__us_house__1994.json,records H6NY25042 and H8NY20064,ba3ba59e95a94786365050e06b93bc10ec271aaa8d7645a2505c257f783e2713,2026-12-24
+2008_us_house_ca_52_gen,DUNCAN HUNTER,DUNCAN D HUNTER,other,H2CA42023,H8CA52052,"The son of the member. The book of 2006 marks Duncan Hunter as the sitting member, the book of 2008 prints Duncan D. Hunter without the mark.",https://www.fec.gov/resources/cms-content/documents/federalelections2008.pdf,PDF page 97,990df9a34c377d8adc8bd3005c230aeab8c90aaa4e6d3a2f8262f3bf2bf1bb48,https://www.fec.gov/resources/cms-content/documents/federalelections2006.pdf,PDF page 56,df0b4669885eaaa25432399e1840809059f25cbec90d6d83054e11be7224f70e,2026-12-24

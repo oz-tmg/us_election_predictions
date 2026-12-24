@@ -20,7 +20,9 @@ Two office-specific rules make the derivation valid:
   distinct. Special elections are off-schedule and are excluded from the lookup rather
   than being treated as the regular seat.
 
-**Who is the same person.** A candidate whose letters equal those of the last winner is the
+**Who is the same person.** First comes what was looked up: a tracked table names candidates who
+are not the last winner although the names fit (``same_person.decided``). Otherwise a candidate
+whose letters equal those of the last winner is the
 sitting member (``normalize_name``). If there is none, the written rule of
 ``features.same_person`` decides: the names may differ in a middle initial, a suffix, a
 nickname in quotes or punctuation, and the candidate must carry the party of the last
@@ -35,8 +37,6 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .plan_versions import PlanVersions
-
-import re
 
 import pandas as pd
 
@@ -96,7 +96,7 @@ def normalize_name(name: object) -> str:
     about name order within an office (``FORD, GERALD`` for president, ``JACK EDWARDS``
     for House), so cross-cycle matching within one office does not need to reorder parts.
     """
-    return re.sub(r"[^A-Z]", "", str(name).upper())
+    return same_person.name_letters(name)
 
 
 def _seat_key(row: pd.Series) -> str:
@@ -170,7 +170,7 @@ class _Candidates:
         seen = [parts for year, parts in self._suffixed.get(seat.state_po, []) if year < seat.cycle]
 
         def verdict(name: str) -> str:
-            if (seat.race_id, name) in same_person.OTHER_PERSON:
+            if same_person.decided(seat.race_id, seat.incumbent_name, name) == same_person.OTHER:
                 return same_person.KNOWN_OTHER
             return same_person.compare(seat.incumbent_name, name, seen_before=seen)
 
@@ -182,7 +182,11 @@ class _Candidates:
     def member(self, seat: Any) -> tuple[str | None, str | None]:
         """Name key of the last winner on this ballot, and how that person was found."""
         holder = normalize_name(seat.incumbent_name)
-        if holder in self.keys.get(seat.race_id, set()):
+        if (
+            holder in self.keys.get(seat.race_id, set())
+            and same_person.decided(seat.race_id, seat.incumbent_name, seat.incumbent_name)
+            != same_person.OTHER
+        ):
             return holder, EXACT
         found = {
             normalize_name(name)
@@ -263,6 +267,28 @@ def build_incumbency(
     merged.loc[~usable, ["incumbent_name", "incumbent_party", "prior_race_id"]] = pd.NA
 
     return merged[INCUMBENCY_COLUMNS].sort_values(["cycle", "state_po", "race_id"]).reset_index(drop=True)
+
+
+def check_decisions(returns: pd.DataFrame, inc: pd.DataFrame) -> int:
+    """Stop if an entry of the table of decisions does not fit the returns; give the number of entries.
+
+    Only for the published returns: ``inc`` must cover all contests of the House and the Senate.
+    """
+    table = same_person.load_decisions()
+    winners = inc.set_index("race_id")["incumbent_name"]
+    names = returns.groupby("race_id")["candidate"].apply(lambda s: {normalize_name(c) for c in s})
+    wrong = [
+        f"{row.race_id}: {row.last_winner} / {row.candidate}"
+        for row in table.itertuples(index=False)
+        if normalize_name(winners.get(row.race_id)) != normalize_name(row.last_winner)
+        or normalize_name(row.candidate) not in names.get(row.race_id, set())
+    ]
+    if wrong:
+        raise same_person.DecisionError(
+            f"{same_person.SITTING_MEMBER_DECISIONS.name} has entries that do not fit the returns:\n  "
+            + "\n  ".join(wrong)
+        )
+    return len(table)
 
 
 def open_seats_to_check(returns: pd.DataFrame, inc: pd.DataFrame) -> pd.DataFrame:
