@@ -66,11 +66,11 @@ Districts whose returns were quarantined or that ran unopposed still hold seats,
 
 | Model | MAE | RMSE | Winner acc. |
 |---|---:|---:|---:|
-| Naive (state's last presidential vote) | 0.1010 | — | — |
-| Baseline (presidential lean + incumbency + midterm) | 0.0804 | 0.1188 | 0.822 |
+| Naive (state's last presidential vote) | 0.1008 | — | — |
+| Baseline (presidential lean + incumbency + midterm) | 0.0802 | 0.1185 | 0.823 |
 
-- Brier: **0.1318** · Log score: 0.4156 · ECE: 0.0606
-- Interval coverage — 90%: 0.924 · 95%: 0.945
+- Brier: **0.1311** · Log score: 0.4137 · ECE: 0.0598
+- Interval coverage — 90%: 0.927 · 95%: 0.945
 
 Governor is not covered. MEDSL publishes no multi-decade gubernatorial series; its returns sit in a 2016 state-level file and 2018-2024 precinct-level per-state files that need aggregating (see the dataset registry).
 
@@ -81,7 +81,7 @@ MEDSL carries no incumbency flag, so it is derived by matching the prior seat-ho
 | Office | Races w/ usable prior | Incumbent running | Open seat | Incumbent win rate |
 |---|---:|---:|---:|---:|
 | us_house | 8,208 | 0.884 | 0.116 | 0.955 |
-| us_senate | 728 | 0.755 | 0.245 | 0.896 |
+| us_senate | 728 | 0.757 | 0.243 | 0.897 |
 
 ## National environment → district swing (P1-004)
 
