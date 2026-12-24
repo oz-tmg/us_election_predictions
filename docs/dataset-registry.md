@@ -6,8 +6,8 @@ Fixed before any test in [economics-2028-plan.md](economics-2028-plan.md). Statu
 2026-12-24. The 74 source files belong under `data/raw/` (not in git). Each has a receipt in `data/manifests/` (in git):
 34 before the first run of the test, 35 prints that check the prices before the second run, and five more prints before
 the third. **Git does not bring the files.** They were collected in separate work folders and have to be copied into each
-folder that is to hold them. The main folder got the first 69 on December 24, 2026. The five prints of the third run
-have to be copied there together with the commits of that run.
+folder that is to hold them. The main folder got all of them on December 24, 2026: the first 69, and later that day the
+five prints of the third run.
 `tests/data_quality/test_economics_2028_stored_files.py` compares them with the receipts: it is skipped where none of
 them is there, and it fails where some are missing or changed. All rows are Tier 0 public aggregates without personal
 data. The project owner is the data steward. Each file is stored unchanged with its date, checksum and manifest; a wrong
@@ -31,6 +31,14 @@ between them. Copies belong in `data/raw/_backups/gold_of_the_first_economics_ru
 | `economic_indicators` | Council of Economic Advisers for the Joint Economic Committee, Economic Indicators, July 1972, kept by FRASER https://fraser.stlouisfed.org/files/docs/publications/ei/1972/07-1972.pdf | Federal work in the public domain; cite the issue and FRASER. | One table (file page 28): June 1971 = 121.5 and June 1972 = 125.0, for the election of 1972. File page 38 says that other figures will "be available July 28", so the issue was written before that day. The BLS booklet on June 1972 prints the same value, but no date of issue was found in it. |
 | `bls_state_employment_june_releases` | Bureau of Labor Statistics, state employment and unemployment release for June, kept by FRASER https://fraser.stlouisfed.org/title/state-employment-unemployment-9619 | FRASER marks the title "No Copyright - United States". Cite BLS and FRASER. | 50 states and DC, seasonally adjusted unemployment rate and payroll jobs, June and June of the year before from the same release. Election years 1994-2026. Gate: publication date not after August 15; 51 rows per table; two separate readings agree, because the older text files have shifted columns. |
 | `house_clerk_election_statistics` | Clerk of the U.S. House, https://history.house.gov/Institution/Election-Statistics/Election-Statistics/ | Official federal publication; cite the Clerk, the election year and the page. | National votes by party for President and House, 1970, 1972 and 1974 as targets; 1976-1984 for comparison. The one file opened (1966) holds page images without text, so totals are read by hand and entered with page number in `data/reference/house_clerk_national_totals.csv`. Gate: agreement with the project's 1976-1984 returns within half a point per year and office, else the three elections are not used. Passed 2026-12-24: largest difference 0.35 points. |
+
+**Documents behind the corrected history** (`history_correction_documents`, not in git): the books of the Clerk of the
+House and of the Federal Election Commission, state results and biographies that the correction tables in
+`data/reference/` and the [list of contests with one name](../reports/history_corrections_2026-12-24_one_name_races.csv)
+cite as proof. The 52 files that no other folder held are in
+`data/raw/source=history_correction_documents/retrieved=2026-12-24`, with `SHA256SUMS`. Each file name starts with the
+first 12 signs of its checksum, so a checksum in one of the tables leads to its file. Official public documents, for
+checking only: no build reads them.
 
 Not used: `umich_consumer_sentiment` (https://data.sca.isr.umich.edu/agreement.php). Free use is for university,
 government and nonprofit researchers, or internal use without passing the data on. Do not store it before written

@@ -215,7 +215,7 @@ Arizona counties give "Ballots Cast" as zero. Handled in code: these fields are 
   50,456, and the Clerk's book prints the same. The two numbers are exchanged in the book itself. The Congressional
   Directory of 1979 ([printed pages 197 and 383][directory79]) gives the Democrat 50,456 and the Republican 82,908 and
   says that Simpson was elected; the Statistical Abstract of 1979 ([printed page 502][abstract79]) has the same
-  numbers. The history named the wrong winner, and in 1984 the seat read as open although Simpson ran. Handled in code
+  numbers in thousands, taken from the private yearbook "America Votes". The history named the wrong winner, and in 1984 the seat read as open although Simpson ran. Handled in code
   since December 24, 2026, by the same [table][vote-corrections].
 - *New York 7 in 2012:* every row is about 2 percent lower than in the book of the Federal Election Commission
   (the winner has 132,456 votes against 134,802). Known, not handled. No Republican ran there, so the two-party
