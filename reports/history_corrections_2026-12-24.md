@@ -228,16 +228,22 @@ party lines). By itself that one moves four House seats by up to 1.0 points and 
 
 ## The Tables in the Main Folder
 
-The corrected tables have been in use there since December 24, 2026: 25 files in `data/gold` and `data/silver`. They
-were not built in that folder. The build ran in separate folders, from the stored source files and without network. Its
-files were copied in, and their checksums were compared with the expected ones. This was done twice on that day: first
-with steps 1 to 15, then with step 16. Before the second copy all 2,503 tests passed on these files in a separate
-folder, and none was skipped.
+The corrected tables are 25 files in `data/gold` and `data/silver`. **They are not in git, so new commits do not bring
+them.** They were not built in the main folder. The build ran in separate folders, from the stored source files and
+without network. Its files are copied in, and their checksums are compared with the expected ones. The main folder got
+the tables of steps 1 to 15 on December 24, 2026.
+
+The tables of step 16 have to be copied there together with the commits of step 16. Before that, all 2,506 tests passed
+on them in a separate folder, and none was skipped. One number shows which tables a folder holds: the Democratic share
+(`two_party_dem_share`) of Wyoming's Senate contest of 1978 in `race_results`. It is 0.622 with steps 1 to 15 and 0.378
+with step 16. The test `tests/data_quality/test_stored_past_results.py` reads the four `.parquet` files named in the next
+paragraph. It fails where they are older than the corrections in git, or where only some of them were replaced. It is
+skipped where they are not there.
 
 Step 16 changes 6 of the 25 files: `race_results` and `election_returns` (each as `.parquet` and `.csv`),
 `senate_panel.parquet` and `incumbency_us_senate.parquet`. The other 19 are the same, byte for byte. The economic test
-reads four of these tables. Copies are kept in `data/raw/_backups/gold_of_the_second_economics_run_2026-12-24` (steps 1
-to 15) and `data/raw/_backups/gold_of_the_third_economics_run_2026-12-24` (step 16).
+reads four of the tables. Copies belong in `data/raw/_backups/gold_of_the_second_economics_run_2026-12-24` (steps 1 to
+15) and `data/raw/_backups/gold_of_the_third_economics_run_2026-12-24` (step 16).
 
 To build them again, run in the main folder:
 

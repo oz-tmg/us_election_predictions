@@ -6,7 +6,8 @@ Fixed before any test in [economics-2028-plan.md](economics-2028-plan.md). Statu
 2026-12-24. The 74 source files belong under `data/raw/` (not in git). Each has a receipt in `data/manifests/` (in git):
 34 before the first run of the test, 35 prints that check the prices before the second run, and five more prints before
 the third. **Git does not bring the files.** They were collected in separate work folders and have to be copied into each
-folder that is to hold them; the main folder has had them since December 24, 2026.
+folder that is to hold them. The main folder got the first 69 on December 24, 2026. The five prints of the third run
+have to be copied there together with the commits of that run.
 `tests/data_quality/test_economics_2028_stored_files.py` compares them with the receipts: it is skipped where none of
 them is there, and it fails where some are missing or changed. All rows are Tier 0 public aggregates without personal
 data. The project owner is the data steward. Each file is stored unchanged with its date, checksum and manifest; a wrong
