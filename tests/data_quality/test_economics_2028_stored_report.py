@@ -85,3 +85,24 @@ def test_page_says_what_the_results_say():
     page = (REPORTS / f"{reporting.STEM}.md").read_text()
     second_way = json.loads((REPORTS / CURRENT["folder"] / reporting.SECOND_WAY).read_text())
     assert page == reporting.text(CURRENT, CURRENT["folder"], second_way)
+
+
+def test_the_model_card_has_the_numbers_of_the_second_run():
+    card = (REPORTS / "model_cards/economics_2028.md").read_text()
+    scores, decision = CURRENT["national"]["scores"], CURRENT["national"]["decision"]["formulas"]
+    rows = [
+        [cell.strip() for cell in line.split("|")[1:-1]] for line in card.splitlines() if line.count("|") == 5
+    ]
+    shown = {row[0]: row[1:] for row in rows}
+    for name in (*reporting.BENCHMARKS, *reporting.FORMULAS):
+        label = reporting.NAMES[name].replace(" (two parts not new)", "")
+        house, president = (scores[o][name]["all"]["average_error"] for o in ("us_house", "president"))
+        met = f"{sum(decision[name]['conditions'].values())} of 6" if name in decision else "-"
+        assert shown[label] == [f"{house:.2f}", f"{president:.2f}", met]
+    states = CURRENT["states"]["decision"]
+    changes = {key: -100 * row["relative_gain_within"] for key, row in states.items()}
+    small = max(abs(v) for k, v in changes.items() if not k.endswith("president"))
+    words = " ".join(card.split())
+    assert f"by at most {small:.1f} percent" in words
+    assert f"{changes['S1_president']:.1f} percent larger with unemployment" in words
+    assert f"{changes['S2_president']:.1f} percent larger with jobs" in words
