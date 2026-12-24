@@ -21,12 +21,14 @@ and nothing speaks against it:
    Jr., John Duncan by John Duncan Jr. If both have a suffix, it must be the same.
 
 **What was looked up.** ``data/reference/sitting_member_decisions.csv`` lists the contests in which
-the names give a wrong answer, each with its proof. It goes before the names, also before
-equal ones: in California 41 in 1980 a Democrat named Bob Wilson stood for the seat of the
-Republican Bob Wilson, who did not run again.
+the names give a wrong answer or none, each with its proof, mostly the candidate number of the
+Federal Election Commission. Its verdict "other" goes before the names, also before equal
+ones: in California 41 in 1980 a Democrat named Bob Wilson stood for the seat of the
+Republican Bob Wilson, who did not run again. Its verdict "same" comes last and adds the
+members that the names miss.
 
-First names must be equal, so ``BOB`` and ``ROBERT`` stay two people. So do a full middle
-name and a missing one, and a married name and the name before.
+First names must be equal, so for the rule ``BOB`` and ``ROBERT`` are two people. So are a full
+middle name and a missing one, and a married name and the name before.
 """
 
 from __future__ import annotations
@@ -52,7 +54,7 @@ SUFFIX_IS_NEW = "a suffix that was not there before"
 KNOWN_OTHER = "known to be another person"
 
 SITTING_MEMBER_DECISIONS = Path(__file__).resolve().parents[3] / "data/reference/sitting_member_decisions.csv"
-OTHER = "other"
+DECIDED_SAME, DECIDED_OTHER = "same", "other"
 DECISION_COLUMNS = [
     "race_id",
     "last_winner",
@@ -105,7 +107,7 @@ def load_decisions(path: str | Path = SITTING_MEMBER_DECISIONS) -> pd.DataFrame:
         where = f"{Path(path).name}, entry {n}"
         if blank := [c for c in DECISION_COLUMNS if c not in _MAY_BE_BLANK and not row[c].strip()]:
             raise DecisionError(f"{where}: {blank} must be filled in")
-        if row["verdict"] != OTHER:
+        if row["verdict"] not in {DECIDED_SAME, DECIDED_OTHER}:
             raise DecisionError(f"{where}: unknown verdict {row['verdict']!r}")
         checksums = [row["evidence_sha256"]] + [row["second_evidence_sha256"]] * bool(row["second_evidence"])
         if not all(re.fullmatch("[0-9a-f]{64}", c) for c in checksums):

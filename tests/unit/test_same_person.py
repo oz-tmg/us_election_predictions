@@ -113,7 +113,8 @@ def test_a_son_is_not_the_sitting_member():
             (1996, "HAROLD E FORD JR", "DEMOCRAT", 60),
             (1998, "HAROLD E FORD", "DEMOCRAT", 60),
             (2000, "HAROLD E FORD JR", "DEMOCRAT", 60),
-        ]
+        ],
+        district=8,  # the real contest, Tennessee 9 in 1996, stands in the table of decisions
     )
     assert seats["incumbent_running"].tolist() == [False, False, True, True]
     left = open_seats_to_check(returns, seats.reset_index())
@@ -156,6 +157,45 @@ def test_a_known_namesake_is_not_the_sitting_member(state, district, year, name)
     assert other.loc[year, "incumbent_match"] == "exact"
 
 
+@pytest.mark.parametrize(
+    ("state", "district", "year", "before", "now"),
+    [
+        ("GA", 6, 1980, ("NEWTON LEROY GINGRICH", "REPUBLICAN"), ("NEWT GINGRICH", "REPUBLICAN")),
+        # The source keeps a backslash before a quote; only letters count.
+        ("TX", 10, 1980, ("JAMES J PICKLE", "DEMOCRAT"), ('JJ \\"JAKE\\" PICKLE', "DEMOCRAT")),
+        # Another first name and another party.
+        ("NJ", 2, 2020, ("JEFF VAN DREW", "DEMOCRAT"), ("JEFFERSON VAN DREW", "REPUBLICAN")),
+    ],
+)
+def test_a_member_who_was_looked_up_is_running(state, district, year, before, now):
+    rows = [(year - 2, *before, 60), (year, *now, 55), (year, "CARL COLE", "OTHER", 45)]
+    seats, returns = _seats(rows, state=state, district=district)
+    seat = seats.loc[year]
+    assert (seat["incumbent_running"], seat["incumbent_won"], seat["open_seat"]) == (True, True, False)
+    assert (seat["incumbent_match"], seat["incumbent_party"]) == ("looked_up", now[1])
+    assert open_seats_to_check(returns, seats.reset_index()).empty
+    # In a contest that nobody looked up, the seat stays open and stands in the list.
+    seats, returns = _seats(rows, state=state, district=district + 40)
+    assert seats.loc[year, "open_seat"]
+    left = open_seats_to_check(returns, seats.reset_index())
+    assert left["reason"].tolist() == [same_person.OTHER_NAME]
+
+
+def test_most_decisions_rest_on_the_candidate_number():
+    """One number on both sides for the same person, never for two persons."""
+    table = same_person.load_decisions()
+    same = table["verdict"] == "same"
+    one_number = table["fec_id_last_winner"] == table["fec_id_candidate"]
+    no_number = table["fec_id_candidate"] == ""
+    assert (one_number == same).all()
+    # Dan Quayle in 1978: the files begin in 1980 and he then ran for the Senate.
+    assert table.loc[no_number, "race_id"].tolist() == ["1978_us_house_in_04_gen"]
+    letter = table["race_id"].str.contains("us_senate").map({True: "S", False: "H"})
+    assert (table["fec_id_candidate"].str[0] == letter)[~no_number].all()
+    # The files hold mailing addresses. The table names records, never their content.
+    assert not table["basis"].str.contains(r"\d+ [A-Z][a-z]+ (?:St|Ave|Road|Street)").any()
+
+
 def test_the_tracked_decisions_hold_the_known_other_persons():
     table = same_person.load_decisions()
     other = set(table.loc[table["verdict"] == "other", "race_id"])
@@ -183,7 +223,7 @@ def test_a_decision_that_does_not_fit_the_returns_stops_the_build(monkeypatch):
     ],
 )
 def test_an_incomplete_decision_is_refused(tmp_path, change, message):
-    first = same_person.load_decisions().iloc[[0]]
+    first = same_person.load_decisions().query("race_id == '1994_us_house_ny_19_gen'")
     path = tmp_path / "decisions.csv"
     first.assign(**change).to_csv(path, index=False)
     with pytest.raises(same_person.DecisionError, match=message):

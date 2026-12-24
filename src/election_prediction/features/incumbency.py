@@ -20,14 +20,15 @@ Two office-specific rules make the derivation valid:
   distinct. Special elections are off-schedule and are excluded from the lookup rather
   than being treated as the regular seat.
 
-**Who is the same person.** First comes what was looked up: a tracked table names candidates who
-are not the last winner although the names fit (``same_person.decided``). Otherwise a candidate
-whose letters equal those of the last winner is the
+**Who is the same person.** A candidate whose letters equal those of the last winner is the
 sitting member (``normalize_name``). If there is none, the written rule of
 ``features.same_person`` decides: the names may differ in a middle initial, a suffix, a
 nickname in quotes or punctuation, and the candidate must carry the party of the last
-winner. If two candidates fit, nobody is chosen. ``incumbent_match`` says which way a member
-was found.
+winner. If two candidates fit, nobody is chosen. Last comes a tracked table of contests that were
+looked up one by one (``same_person.decided``), mostly by the candidate number of the Federal
+Election Commission. It adds members under another name, such as ``BOB`` for ``ROBERT``, and it
+also names candidates who are somebody else although the names fit; those are never the sitting
+member. ``incumbent_match`` says which way a member was found.
 
 **Which party.** A sitting member counts for the large party he or she stands for in this
 contest, not for the one of the last win: Jeff Van Drew won New Jersey 2 in 2018 as a Democrat
@@ -36,7 +37,7 @@ the party of the last win; Joseph Lieberman stays a Democrat in 2006. ``last_win
 holds the party of the last win, and so does ``incumbent_party`` where the seat is open.
 
 ``open_seats_to_check`` lists the seats that stay open although a candidate has
-the last winner's surname; the rule leaves those alone, and only a person can settle them.
+the last winner's surname. Those that were looked up say so; the others only a person can settle.
 """
 
 from __future__ import annotations
@@ -72,7 +73,7 @@ INCUMBENCY_COLUMNS = [
 ]
 
 # How a sitting member was found among the candidates.
-EXACT, BY_RULE = "exact", "by_rule"
+EXACT, BY_RULE, LOOKED_UP = "exact", "by_rule", "looked_up"
 
 OPEN_SEAT_CHECK_COLUMNS = [
     "race_id",
@@ -179,7 +180,7 @@ class _Candidates:
         seen = [parts for year, parts in self._suffixed.get(seat.state_po, []) if year < seat.cycle]
 
         def verdict(name: str) -> str:
-            if same_person.decided(seat.race_id, seat.incumbent_name, name) == same_person.OTHER:
+            if same_person.decided(seat.race_id, seat.incumbent_name, name) == same_person.DECIDED_OTHER:
                 return same_person.KNOWN_OTHER
             return same_person.compare(seat.incumbent_name, name, seen_before=seen)
 
@@ -194,7 +195,7 @@ class _Candidates:
         if (
             holder in self.keys.get(seat.race_id, set())
             and same_person.decided(seat.race_id, seat.incumbent_name, seat.incumbent_name)
-            != same_person.OTHER
+            != same_person.DECIDED_OTHER
         ):
             return holder, EXACT
         found = {
@@ -202,7 +203,15 @@ class _Candidates:
             for name, (verdict, parties) in self.verdicts(seat).items()
             if verdict == same_person.SAME and seat.incumbent_party in parties
         }
-        return (found.pop(), BY_RULE) if len(found) == 1 else (None, None)
+        if len(found) == 1:
+            return found.pop(), BY_RULE
+        rows = self.rows(seat.race_id)
+        looked_up = {
+            normalize_name(name)
+            for name in (() if rows is None else rows["candidate"].unique())
+            if same_person.decided(seat.race_id, seat.incumbent_name, name) == same_person.DECIDED_SAME
+        }
+        return (looked_up.pop(), LOOKED_UP) if len(looked_up) == 1 else (None, None)
 
     def party_now(self, race_id: str, member: str, last_win: str) -> str:
         """The large party the member stands for in this contest, else the party of the last win."""
@@ -317,8 +326,9 @@ def check_decisions(returns: pd.DataFrame, inc: pd.DataFrame) -> int:
 def open_seats_to_check(returns: pd.DataFrame, inc: pd.DataFrame) -> pd.DataFrame:
     """Open seats in which a candidate has the last winner's surname, with the reason.
 
-    Many are the same person under another first name, some are a son, a wife or a stranger.
-    The rule does not guess. The list is for a person to read.
+    Some are a son, a wife or a stranger, some the same person under another first name. The rule
+    does not guess. The reason ``known to be another person`` marks the cases that were looked up;
+    the list of the others is for a person to read.
     """
     out: list[dict] = []
     for office, open_seats in inc[inc["open_seat"].astype(bool)].groupby("office"):
