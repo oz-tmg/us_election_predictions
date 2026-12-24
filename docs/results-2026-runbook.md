@@ -734,8 +734,9 @@ file, which also gives the certified result exactly.
   contests. Its 12,049 other votes in District 1 are 11,678 undervotes, 76 overvotes and 295
   write-ins; the 14,973 in District 2 are 14,548, 58 and 367. `total_votes` and `winner_share`
   are off by the same votes. The candidates' votes and the two-party share are right. The
-  2026 reader leaves blank and spoiled ballots out. The history was not changed. The same happens in
-  other states and years, 725 races in all: see [Data peculiarities](data-peculiarities.md#blank).
+  2026 reader leaves blank and spoiled ballots out. The history was not changed then. Since December 24
+  these ballots are out of its totals, here and in 260 other races; in 554 more, mostly of New York and Massachusetts
+  before 2016, the source mixes them with write-ins: see [Data peculiarities](data-peculiarities.md#blank).
 - The files for Governor and President, and the 2022 ones, are kept for later in
   `data/raw/source=state_past_results/`, outside the inbox and outside git.
 
@@ -926,7 +927,9 @@ ep-export-dashboard results "data/raw/source=state_canvass/dataset=us_house_2026
   stored copy names no district. The House cannot be complete without this seat.
 - **Comparators** are in `reports/registered_comparators_2026-11-03/`, with checksums. They use
   no 2026 result. `scripts/build_registered_comparators.py` made them once and refuses to
-  write unless it reproduces the frozen runs. The same folder holds the fitted coefficients
+  write unless it reproduces the frozen runs. It finds the panels of October by checksum, so it still works after the
+  history has been built again, as long as a copy of the old
+  tables is kept ([registry](dataset-registry.md)). The same folder holds the fitted coefficients
   with standard errors that post 7 promised. The 2024 shares are the corrected ones of
   December 23; four seats (Connecticut 1, 3 and 5, New York 5) differ from the file of October 29,
   by up to 0.019. This moves the error of the comparator by 0.0001 at most.
