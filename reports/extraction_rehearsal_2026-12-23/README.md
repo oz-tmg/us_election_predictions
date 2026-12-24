@@ -17,6 +17,7 @@
 | DE | automated_ok | passed: {'exact': 2} |
 | IN | automated_ok | passed: {'exact': 10} |
 | HI | automated_ok | passed: {'exact': 3} |
+| KY | automated_ok | passed: {'exact': 6} |
 | NY | automated_ok | passed: {'exact': 26, 'within_tolerance': 1} |
 | OK | automated_ok | passed: {'exact': 4, 'unopposed_no_votes': 1} |
 | FL | automated_ok | passed: {'exact': 28, 'unopposed_no_votes': 1} |

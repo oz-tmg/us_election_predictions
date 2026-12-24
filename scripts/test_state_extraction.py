@@ -364,7 +364,8 @@ STATES: dict[str, dict] = {
             "https://apps.azsos.gov/election/2024/ge/canvass/202411GeneralElectionCanvass-<County>.pdf",
         ],
         "urls_verified": False,
-        "note": "Statewide canvass is PDF only; its URL was not confirmed.",
+        "note": "The signed statewide canvass, a PDF from a browser, was read on 2026-12-23 with its own "
+        "reader (reports/extraction_cross_check_2026-12-23/AZ.json). No 2024 file exists in the 2026 layout.",
     },
     "ME": {
         "access": "blocked_manual_download",
@@ -569,6 +570,18 @@ STATES.update(
             "note": OPERATOR + "The 26 House seats are exact. The Senate is within tolerance (371 and 576 "
             "votes): the Allegany, Nassau and Yates corrections of the later amended workbook, which the "
             "certified reference holds. The amended workbook is refused: its District 4 sheet does not add up.",
+        },
+        "KY": {
+            "access": "automated_ok",
+            "catalog_access": "blocked_manual_download",
+            "files": ["KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf"],
+            "source": "https://elect.ky.gov/results/2020-2029/Pages/2024.aspx",
+            "release_page": "https://elect.ky.gov/results/2020-2029/Pages/2024.aspx",
+            "official": "official (every title page prints 'Official 2024 General Election Results'; the words "
+            "'Certification as Amended' are in the file's name only)",
+            "note": OPERATOR + "The file came through chat without the browser's record of its address, so "
+            "the results page is cited. Six House contests; Kentucky had no U.S. Senate contest in 2024. "
+            "Parties are matched to votes by the place on the page. The 2026 file has the same layout.",
         },
         "MI": {
             "access": "automated_ok",

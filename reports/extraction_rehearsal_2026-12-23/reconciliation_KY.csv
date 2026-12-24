@@ -1,0 +1,7 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+KY,us_house,1,85524,85524.0,252729,252729.0,0.0,exact
+KY,us_house,2,93029,93029.0,252826,252826.0,0.0,exact
+KY,us_house,3,203100,203100.0,124713,124713.0,0.0,exact
+KY,us_house,4,0,0.0,278386,278386.0,0.0,exact
+KY,us_house,5,0,0.0,261407,261407.0,0.0,exact
+KY,us_house,6,130345,130345.0,222293,222293.0,0.0,exact

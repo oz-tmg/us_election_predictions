@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T00:11:38+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "69f32f69255f65c9e9ed7b05a1a60a7c17f6bcc8444548a1a34e6f936b42c6b1",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf",
+  "election_cycle": "2024",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "state",
+    "district"
+  ],
+  "known_caveats": "",
+  "license_or_terms": "Public official election results; cite the state authority.",
+  "office_coverage": [
+    "us_house",
+    "us_senate"
+  ],
+  "owner": "Alex Oswald (data steward)",
+  "permitted_use": "Nonpartisan rehearsal of results extraction against certified history.",
+  "privacy_tier": 0,
+  "prohibited_use": "No personal data; aggregate results only.",
+  "raw_path": "data/raw/source=state_results_rehearsal_2024/state=KY/sha256=69f32f69255f65c9e9ed7b05a1a60a7c17f6bcc8444548a1a34e6f936b42c6b1/KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "",
+  "review_date": "2027-12-23",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-23",
+  "source_id": "state_results_rehearsal_2024_ky_69f32f69255f",
+  "source_owner": "KY state election authority",
+  "source_url": "https://elect.ky.gov/results/2020-2029/Pages/2024.aspx",
+  "unique_key": [],
+  "update_cadence": "per_cycle",
+  "validation_status": "passed"
+}
