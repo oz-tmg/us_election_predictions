@@ -138,7 +138,7 @@ def test_an_unlisted_label_that_reads_like_a_ballot_count_stops_the_build(label)
     "name", ["JOHN BLANK", "DENNIS L NULL", "MARSHA BLACKBURN", "OTHERS, ANN", "NONE OF THE ABOVE"]
 )
 def test_people_and_other_choices_do_not_stop_the_build(name):
-    race = _race(_line("ANN ABLE", "DEMOCRAT", 900), _line(name, None, 100))
+    race = _race(_line("ANN ABLE", "DEMOCRAT", 900), _line(name, "INDEPENDENT", 100))
     assert (race["runner_up"], race["total_votes"]) == (name, 1000)
 
 

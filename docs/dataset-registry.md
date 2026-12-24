@@ -271,6 +271,13 @@ This registry is the control document for every dataset acquired, downloaded, li
 > - **Only a named person can win, and the last round decides** (since 2026-12-24,
 >   `features/winners.py`). The race table, the sitting members of the history and the 2026
 >   list of seats use the same rule. A contest led by a row of unnamed votes stops the build.
+> - **Missing and wrong party labels are corrected from official documents** (since 2026-12-24):
+>   `data/reference/party_label_corrections.csv`, 13 candidates in nine races, with the
+>   document, page and checksum for each. It also lists 17 strong candidates who were looked up
+>   and are left as filed. The documents are the Clerk of the House's "Statistics of the
+>   Congressional Election" and the Federal Election Commission's "Federal Elections", both
+>   works of the United States government. A strong candidate without a party who is not listed
+>   stops the build ([data peculiarities](data-peculiarities.md#labels)).
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.

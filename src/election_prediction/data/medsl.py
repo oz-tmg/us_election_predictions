@@ -37,7 +37,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..geography import reference as ref
-from . import acquire, ballot_labels
+from . import acquire, ballot_labels, party_labels
 from .privacy import PrivacyTier
 
 DATAVERSE_ACCESS = "https://dataverse.harvard.edu/api/access/datafile"
@@ -642,13 +642,18 @@ def _apply_party_line_corrections(out: pd.DataFrame, corrections: pd.DataFrame) 
     }
 
 
-def _corrections_for(bronze: pd.DataFrame, office: str) -> pd.DataFrame:
-    """The tracked entries for ``office`` when ``bronze`` is the published file, else none.
+def _corrections_for(
+    bronze: pd.DataFrame, office: str, corrections: pd.DataFrame | None = None
+) -> pd.DataFrame:
+    """The entries for ``office`` when ``bronze`` is the published file, else none.
+
+    ``corrections`` defaults to the tracked party lines.
 
     The entries describe rows of the published file, and all of them must match it. A
     synthetic fixture or a hand-made frame has no such rows; only the check applies to it.
     """
-    corrections = load_party_line_corrections()
+    if corrections is None:
+        corrections = load_party_line_corrections()
     files = set(bronze["source_file"]) if "source_file" in bronze.columns else set()
     if files != {MEDSL_SOURCES[office].filename}:
         return corrections.iloc[:0]
@@ -662,13 +667,18 @@ def standardize_silver(bronze: pd.DataFrame, office: str) -> pd.DataFrame:
 
 
 def standardize_silver_with_stats(
-    bronze: pd.DataFrame, office: str, *, corrections: pd.DataFrame | None = None
+    bronze: pd.DataFrame,
+    office: str,
+    *,
+    corrections: pd.DataFrame | None = None,
+    label_corrections: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """As ``standardize_silver``, also returning what the transform dropped/merged.
 
     The stats feed the data-quality report so that filtering decisions (primaries
     removed, fusion lines merged) are visible rather than silent. ``corrections`` defaults
-    to the tracked party-line corrections for this office (see ``_corrections_for``).
+    to the tracked party-line corrections for this office (see ``_corrections_for``), and
+    ``label_corrections`` to the tracked party labels (see ``party_labels``).
     """
     from ..geography.canonical import geography_id
 
@@ -737,6 +747,11 @@ def standardize_silver_with_stats(
     stats.update(party_line_stats)
     out, n_fusion = _collapse_fusion(out)
     stats["fusion_candidates_merged"] = n_fusion
+
+    if label_corrections is None:
+        label_corrections = _corrections_for(bronze, office, party_labels.load_party_label_corrections())
+    out, label_stats = party_labels.apply_party_label_corrections(out, label_corrections)
+    stats.update(label_stats)
 
     out, n_unreported = _mask_unreported_races(out)
     stats["unreported_vote_races"] = n_unreported

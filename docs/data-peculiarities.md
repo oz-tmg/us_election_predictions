@@ -23,7 +23,8 @@ end](#open). *Watch for it*: the project is not affected, but a reader can be mi
    before 2016. In 262 others this is corrected since December 24.
 3. [The winner's share is too low](#winner-share) in the same 554 races, by up to 40 points.
 4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022, corrected on December 24.
-5. [A party label is wrong or missing](#labels) in some races; a clear win can read as a total defeat.
+5. [A party label was wrong or missing](#labels) in nine races; a clear win read as a total defeat. Corrected on
+   December 24.
 6. [A share of 0 or 100 percent](#one-party) often says who was on the ballot, not how a place votes.
 7. [Ranked choice gives two results](#rcv), first choices and last round. Do not mix them.
 8. [The easiest file can be the old one](#old-files). Alabama's was up to 1,789 votes off.
@@ -205,17 +206,28 @@ The sealed 2026 forecast was made before the correction and is not rebuilt.
 <a id="labels"></a>**Wrong or missing party labels in the history.** In these races the MIT files file a main
 candidate as "other" or give no party.
 
-| Race | What is odd | Two-party share in the history |
-|---|---|---|
-| Illinois 2022, Maryland 2022 | The Democratic winner is "other" | 0; should be 0.578 and 0.659 |
-| Mississippi 2008, special | The Democrat has no party | 0; should be 0.450 |
-| Georgia 2000, special | The Republican is "other" | 1; should be 0.606 |
-| Wyoming 2020, Alaska 2022 | No candidate has a party | missing |
-| House: Indiana 3 in 1998, Virginia 9 in 2002 | The rival's party reads "RE", or nothing | 1 |
+| Race | What is odd in the source | Two-party share before | After |
+|---|---|---|---|
+| Illinois 2022, Maryland 2022 | The Democratic winner is "other" | 0 | 0.578 and 0.659 |
+| Mississippi 2008, special | The Democrat has no party | 0 | 0.450 |
+| Georgia 2000, special | The Republican is "other" | 1 | 0.606 |
+| Wyoming 2020, Alaska 2022 | No candidate has a party | missing | 0.269 and 0.107 |
+| Alaska 2010 | The winner, a write-in, has no party | 0.398 | 0.238 |
+| House: Indiana 3 in 1998, Virginia 9 in 2002 | The rival's party reads "RE", or nothing | 1 | 0.581 and 0.658 |
 
-The first four rows are Senate races. The models see total defeats, or nothing. The separate table `race_winners`
-has the winner's party right (`src/election_prediction/features/candidate_crosswalk.py`); the vote table is known,
-not handled.
+The first five rows are Senate races. The models saw total defeats, or nothing. Handled in code since December 24,
+2026: a [table with evidence][label-corrections] gives the party that the Clerk of the House or the Federal
+Election Commission prints. Georgia and Mississippi held these special elections without parties, so there it is
+the party of the candidate's registration with the commission. A main candidate without a party who is not in the
+table stops the build. The sealed forecast of 2026 was made before the correction and is not rebuilt.
+
+- *Alaska 2010 is the most debatable entry.* The party had another nominee. The commission's list of winners gives
+  Lisa Murkowski as a Republican, so the votes of both Republicans count, as in Alaska in 2022.
+- *Texas 22 in 2006 is left as it is* and still reads as a total win (share 1). The main rival was a write-in, and
+  the commission prints no party for her in this contest. As a Republican she would make the share 0.553. Known,
+  not handled: a decision for the owner.
+- *Alaska 2022 has two official counts.* The MIT files hold the first round of the ranked choice table, 621 to 1,088
+  votes more for each candidate than the first choices that the Clerk prints. The votes are left as they are.
 
 <a id="party-names"></a>**State names for the two large parties** (Minnesota, North Dakota, Washington,
 Vermont), such as "DFL", "Democratic-NPL" and "Prefers GOP Party". A name that is not recognised falls into
@@ -228,7 +240,7 @@ Senate contests of Nebraska, Idaho and South Dakota there was no Democrat. The s
 and a count of seats by ballot label is wrong. Handled in code for 2026: ballot party and party group are two
 columns. The history has the ballot label only: known, not handled.
 
-<a id="one-party"></a>**Contests with only one of the large parties.** In 745 of 10,195 contested House races of
+<a id="one-party"></a>**Contests with only one of the large parties.** In 741 of 10,192 contested House races of
 the history the two-party share is exactly 0 or 1; 20 are from 2024. In California and Washington two candidates
 of one party can meet in November, as in nine House contests of California in 2026. Averages and models read
 this as a landslide. Two tests leave such races out; the House model of 2026 and the national averages keep
@@ -484,7 +496,7 @@ Known, not handled.
 By name, so that each can become a task. The first five change numbers that the models or readers use.
 
 1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
-2. [Wrong or missing party labels in the history](#labels).
+2. [The write-in rival of Texas 22 in 2006 has no party](#labels), so the share reads 1.
 3. [Contests with only one of the large parties](#one-party), in the House model and the averages.
 4. [Sitting members are found by an exact match of names](#incumbents).
 5. [Older new maps are not in the register](#old-lines).
@@ -515,6 +527,7 @@ covers a county's part of a district there; why Maine 2 has so many exhausted ba
 [pipelines]: ../pipelines/README.md
 [nv]: ../src/election_prediction/data/state_layouts/nv.py
 [corrections]: ../data/reference/party_line_corrections.csv
+[label-corrections]: ../data/reference/party_label_corrections.csv
 [ballot-labels]: ../src/election_prediction/data/ballot_labels.py
 [fec90]: https://www.fec.gov/documents/1551/federalelections90.pdf
 [fec94]: https://www.fec.gov/documents/1553/federalelections94.pdf
