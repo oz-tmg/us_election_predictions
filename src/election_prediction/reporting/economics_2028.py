@@ -348,14 +348,21 @@ def _runs(document: dict) -> list[str]:
             shown.append(
                 f"{names[item['input']]} in {item['cycle']} from {100 * item['before']:.2f} to {100 * item['now']:.2f} percent"
             )
+    judgement = ""
+    if any((i["cycle"], i["input"]) == (2006, "dem_us_house") for i in earlier["changed_national_inputs"]):
+        judgement = (
+            "The change of 2006 is one race, Texas 22, and it is a judgement: Shelley Sekula Gibbs was a write-in "
+            "there, and the official book prints no party for a write-in. She counts as a Republican, because on the same "
+            "day she won the special election for the same seat as a Republican. The first run did not count her. "
+        )
     out = [
         "## First Run and Second Run",
         "",
         f"The [first run]({page}) used two prices that BLS had corrected later (June 1974 and June 2016) and past results "
         "with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. "
-        f"What changed in the national inputs: {'; '.join(shown)}. The figures from the state releases did not change. The "
-        "past results behind the state formulas changed in many races (section 12 of the "
-        "[plan](../docs/economics-2028-plan.md)).",
+        f"What changed in the national inputs: {'; '.join(shown)}. {judgement}The figures from the state releases did not "
+        "change. The past results behind the state formulas changed in many races, and with them the national House share "
+        "that the present House model uses (section 12 of the [plan](../docs/economics-2028-plan.md)).",
         "",
         *_table(
             [
@@ -425,7 +432,8 @@ def _present_models(earlier: dict, states: dict) -> list[str]:
         return []
     return [
         f"The corrected past results changed the error of the present models in this test: {', '.join(moved)}. The "
-        "corrections stay as they are. They follow documents and written rules, not their effect on a score.",
+        "corrections stay as they are. They follow documents, written rules and in one case a judgement (Texas 22 in "
+        "2006), not their effect on a score.",
         "",
     ]
 
@@ -728,7 +736,7 @@ def text(document: dict, folder_name: str, second_way: dict | None = None) -> st
         f"Clerk and the project's returns differ by at most "
         f"{_bound(max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']), 2)} points (limit 0.5).",
         "- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the "
-        "run.",
+        "run. The last part of section 12 was added after it.",
         *_second_way(second_way),
         f"- All predictions and inputs: [{folder_name}](./{folder_name}/). All numbers: [{STEM}.json](./{STEM}.json).",
         "",

@@ -53,6 +53,8 @@ does not show that inflation cost votes, and it does not show that it cost none.
 - Few elections. Only a large and steady gain could have passed.
 - Not blind: the plan was written by somebody who knew all these results. E2 and E3 come close to formulas whose
   scores were seen in October 2026.
+- One correction of the past results is a judgement, because no document prints the party of a write-in: Texas 22 in
+  2006 (last part of section 12 of the plan). It moves the House vote of 2006 from 54.07 to 54.03 percent.
 - Prediction is not cause. The test says nothing about the reasons for the result of 2026.
 - The plan gave the owner until January 31, 2027 to read and change it. The run came before that. The scores are now
   known, so a later change would be a new plan.

@@ -40,7 +40,7 @@ State formulas, compared with the present model of the same office:
 
 ## First Run and Second Run
 
-The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) used two prices that BLS had corrected later (June 1974 and June 2016) and past results with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. What changed in the national inputs: E2 in 1974 from 10.392 to 10.528; E2 in 2016 from 0.992 to 1.001; E4 in 1974 from 9.887 to 9.983; E4 in 2016 from 1.334 to 1.336; Democratic share of the House vote in 2006 from 54.07 to 54.03 percent. The figures from the state releases did not change. The past results behind the state formulas changed in many races (section 12 of the [plan](../docs/economics-2028-plan.md)).
+The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) used two prices that BLS had corrected later (June 1974 and June 2016) and past results with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. What changed in the national inputs: E2 in 1974 from 10.392 to 10.528; E2 in 2016 from 0.992 to 1.001; E4 in 1974 from 9.887 to 9.983; E4 in 2016 from 1.334 to 1.336; Democratic share of the House vote in 2006 from 54.07 to 54.03 percent. The change of 2006 is one race, Texas 22, and it is a judgement: Shelley Sekula Gibbs was a write-in there, and the official book prints no party for a write-in. She counts as a Republican, because on the same day she won the special election for the same seat as a Republican. The first run did not count her. The figures from the state releases did not change. The past results behind the state formulas changed in many races, and with them the national House share that the present House model uses (section 12 of the [plan](../docs/economics-2028-plan.md)).
 
 | Average error in points | House vote, first | House vote, second | President, first | President, second | Conditions met, first | Conditions met, second |
 |---|---:|---:|---:|---:|---:|---:|
@@ -65,7 +65,7 @@ The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) used two
 
 A plus in the last two columns means: the formula made the error larger.
 
-The corrected past results changed the error of the present models in this test: for the Senate from 5.391 to 5.498 (larger), for the House from 5.456 to 5.466 (larger). The corrections stay as they are. They follow documents and written rules, not their effect on a score.
+The corrected past results changed the error of the present models in this test: for the Senate from 5.391 to 5.498 (larger), for the House from 5.456 to 5.466 (larger). The corrections stay as they are. They follow documents, written rules and in one case a judgement (Texas 22 in 2006), not their effect on a score.
 
 ## National Formulas
 
@@ -240,7 +240,7 @@ In 2020 income jumped because of the relief payments, and unemployment jumped be
 - Consumer prices: 84 values, three for each election, from today's file of BLS. Three of them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test uses the value printed first. For 78 values a print of the time or a statement of BLS shows that they were known then. Three of the others were read in a print half a year later. Three are open (June 1971, June 1972, January 1973). [List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).
 - Gaps in the national inputs: 0. State releases: 16, each with 51 rows.
 - National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the Clerk and the project's returns differ by at most 0.35 points (limit 0.5).
-- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run.
+- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run. The last part of section 12 was added after it.
 - **Second calculation** with other software (statsmodels, scipy and pandas, without the code of the test): the inputs, predictions, errors and adjusted p are the same to at least nine decimals. The 90 percent ranges differ by at most 0.0009 points, because the code uses t values with four decimals.
   - It covered: the five national numbers, read again from the stored files, and the national shares; every prediction, estimate, range and score of the nine national methods, and the scores without 2020; the present models of the three offices, fitted again from the tables of past results; every estimate, prediction and score of S1 and S2; the adjusted p with all patterns of signs, and each yes or no of the rule; the shares of the expected sign and the estimates over all elections.
   - It did not cover: the reading of the 16 state releases (25 of their 816 rows were compared by eye after the first run); the numbers read by hand from the scans of the Clerk; the way the tables of past results are built from the source files.

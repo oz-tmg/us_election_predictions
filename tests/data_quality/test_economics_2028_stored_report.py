@@ -114,3 +114,9 @@ def test_no_change_of_a_senate_or_house_model_is_larger_than_the_page_says(page)
     words = " ".join((REPORTS / page).read_text().split())
     bounds = re.findall(r"Senate and House models by at most ([0-9.]+) percent", words)
     assert len(bounds) == 1 and largest <= float(bounds[0]) < largest + 0.01
+
+
+@pytest.mark.parametrize("page", [f"{reporting.STEM}.md", "model_cards/economics_2028.md"])
+def test_the_one_judgement_is_called_a_judgement(page):
+    words = " ".join((REPORTS / page).read_text().split())
+    assert "judgement" in words and "Texas 22 in 2006" in words

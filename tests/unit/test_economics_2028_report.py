@@ -215,6 +215,16 @@ def test_the_bound_for_the_state_formulas_holds(effect):
     assert largest <= bound < largest + 0.01
 
 
+def test_the_judgement_is_named_where_the_vote_of_2006_changes(nothing, tmp_path):
+    document, _, _ = nothing
+    targets, national = _stored_first_run(document, tmp_path / "first")
+    targets.loc[targets["cycle"].eq(2006), "dem_us_house"] -= 0.001
+    earlier = build.against_earlier(tmp_path / "first", national, targets, _states())
+    page = reporting.text({**document, "run_number": 2, "earlier_run": earlier}, "x")
+    assert "Texas 22, and it is a judgement" in page
+    assert "Texas 22" not in reporting.text(document, "x")
+
+
 def test_the_stand_in_is_explained_at_its_first_use(nothing):
     document, _, _ = nothing
     page = reporting.text(document, "x")
