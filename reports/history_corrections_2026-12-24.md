@@ -144,8 +144,8 @@ then read a second time against the stored files, and no line had to be changed.
 **A member who had died (step 15).** The table now has one more line, for Paul Wellstone. "Federal Elections 2002" of
 the Federal Election Commission (PDF page 24) and the statistics of the Clerk of the House (PDF page 23, footnote 1)
 both give the day of his death and name Walter F. Mondale as the new nominee. After that all 7,809 seats in which a
-member is said to run were compared with the public list of terms. In no other seat had the person left before
-election day. That list is not complete: it does not know that Mario Biaggi resigned in 1988 (see below).
+member was said to run, his included, were compared with the public list of terms. In no other seat had the person
+left before election day. That list is not complete: it does not know that Mario Biaggi resigned in 1988 (see below).
 
 What is not covered: 161 of the seats that read as open were defended by somebody who had come to office by a special
 election or an appointment. The table asks whether the last regular winner runs, so it does not count them.

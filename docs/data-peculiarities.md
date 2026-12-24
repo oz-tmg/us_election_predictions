@@ -516,7 +516,8 @@ Wellstone died on October 25, 2002, and Walter F. Mondale became the nominee of 
 book][fec02], PDF page 24). The returns still hold 11,381 votes for Wellstone, so the history counted him as a
 sitting member who ran and lost. Handled in code since December 24, 2026: the table of decisions marks him
 `not_running`, and the seat reads as open. His votes still count for his party. The names alone do not show such a
-case. In 7,809 seats a member is said to run; a comparison with a public list of terms found no second one.
+case. In 7,809 seats, his included, a member was said to run; a comparison with a public list of terms found no
+second one, but that list does not know every resignation ([Mario Biaggi](#party-changers)).
 
 <a id="party-changers"></a>**Members who changed party** (12 contests, 1984 to 2020). Rodney Alexander won
 Louisiana 5 as a Democrat in 2002 and ran as a Republican in 2004. The history counted him as a sitting Democrat,
