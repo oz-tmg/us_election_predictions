@@ -292,13 +292,15 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   git and no address is copied. A strong candidate without a party who is not listed stops
 >   the build ([data peculiarities](data-peculiarities.md#labels)).
 > - **Sitting members are found under another name** (since 2026-12-24) by the written rule in
->   `features/same_person.py` and by `data/reference/sitting_member_decisions.csv`, 482 cases
->   that were looked up (445 the same person, 37 another one). The evidence is the candidate
->   number in the stored files of the Federal Election Commission (`source=fec_api`); one case
->   of 1978 rests on a page of the House historian. `incumbent_match` in the incumbency tables
->   says `exact`, `by_rule` or `looked_up`. `data/gold/open_seats_to_check.parquet` lists the
->   open seats with a candidate of the same surname: 36, all known to be another person. The
->   rule was checked against the public list of members of Congress at
+>   `features/same_person.py` and by `data/reference/sitting_member_decisions.csv`, 483 cases
+>   that were looked up: 445 the same person, 37 another one, and one member who had died before
+>   the election (Paul Wellstone, 2002). The evidence is the candidate number in the stored
+>   files of the Federal Election Commission (`source=fec_api`); one case of 1978 rests on a
+>   page of the House historian, and that of 2002 on the books of the commission and of the
+>   Clerk of the House. `incumbent_match` in the incumbency tables says `exact`, `by_rule` or
+>   `looked_up`. `data/gold/open_seats_to_check.parquet` lists the open seats with a candidate
+>   of the same surname: 37, of which 36 are known to be another person and one is the member
+>   who had died. The rule was checked against the public list of members of Congress at
 >   `unitedstates.github.io/congress-legislators` (public domain; two files fetched 2026-12-24,
 >   SHA-256 `fe721d14f7a1...` and `bb62b4e82121...`). That list is a check, not an input ([data
 >   peculiarities](data-peculiarities.md#incumbents)).
@@ -309,12 +311,20 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   29 exist only as files outside git, and a new build writes other ones.
 >   `scripts/build_registered_comparators.py` therefore looks for its inputs by checksum, first
 >   in the usual place and then in a frozen copy (`--frozen-copy`, by default
->   `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`). The other
+>   `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`). Eight other
 >   scripts of October do not check. Run after a new build, they mix the corrected history into
->   dated work, and the first four write into folders of October: `evaluate_full_chamber.py`,
->   `audit_map_transfers.py`, `audit_priority_transfers.py`, `refresh_2026.py`,
->   `project_2026.py`, `scenario_south_texas.py`, `texas_context.py`,
->   `poll_cross_check_texas.py`. Do not run them for October again.
+>   dated work. **Do not run them for October again:**
+>   - Three always write into a folder of October. `evaluate_full_chamber.py` and
+>     `audit_map_transfers.py` write into `reports/refresh_2026-10-21`,
+>     `audit_priority_transfers.py` into `reports/refresh_2026-10-22`.
+>   - Five write under the date given with `--as-of`: `refresh_2026.py`, `project_2026.py`,
+>     `scenario_south_texas.py`, `texas_context.py` and `poll_cross_check_texas.py`. The first
+>     two take the present day if none is given; the other three ask for one. With a date in
+>     October they write over what is stored for that day, also in sealed folders such as
+>     `reports/refresh_2026-10-29` and `reports/scenario_south_texas_2026-10-29`.
+>   - `refresh_2026.py` also writes files without a date, whatever date is given: the three
+>     panels in `data/gold` (`presidential_panel`, `house_panel`, `senate_panel`) and
+>     `data/reference/special_elections_2025_2026.csv`.
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.

@@ -16,7 +16,7 @@ smallest area with a count of its own.
 and the reason is written down. *Known, not handled*: numbers are still affected or at risk; [listed at the
 end](#open). *Watch for it*: the project is not affected, but a reader can be misled.
 
-Errors of the history were corrected on December 24, 2026, in fourteen steps. The [report][history-report] shows
+Errors of the history were corrected on December 24, 2026, in fifteen steps. The [report][history-report] shows
 what each step changed, before and after. The sealed forecast was made before and stays as it is.
 
 ## The Ones That Change a Number
@@ -498,17 +498,25 @@ measured advantage of sitting members. Handled in code since then, in three step
 
 - *The written rule* ([`same_person.py`][same-person]): a middle initial, a suffix, a nickname in quotes and
   punctuation do not matter. This finds the member in 392 races.
-- *A table of cases that were looked up* ([decisions][sitting-decisions]), 482 lines. In 372 races the first name, an initial or
+- *A table of cases that were looked up* ([decisions][sitting-decisions]), 483 lines. In 372 races the first name, an initial or
   a suffix differs (BOB and ROBERT), and in 73 the surname is misspelled, damaged or changed (PERCY and PEREY). They are decided by the number that
   the Federal Election Commission gives each candidate; one of 1978 (Dan Quayle) by the page of the House
   historian. In 37 races the candidate with the same surname is somebody else: a son, a widow, another relative or
   a stranger. In two of these even the full name is the same (California 41 in 1980, New York 19 in 1994), and the
-  seat had read as defended.
-- *What is left* stands in `data/gold/open_seats_to_check.parquet`: 36 open seats with a candidate of the same
-  surname, all known to be another person. The build stops if an entry of the table no longer fits.
+  seat had read as defended. The last line is for a member who had died ([below](#died)).
+- *What is left* stands in `data/gold/open_seats_to_check.parquet`: 37 open seats with a candidate of the same
+  surname. In 36 it is known to be another person, in one the member who had died. The build stops if an entry of the
+  table no longer fits.
 
 The [list][names-list] shows every case. The sealed forecast was made before; it used official rosters for 2026,
 but its advantage of sitting members was measured with the old match.
+
+<a id="died"></a>**A member can have votes and not be a candidate** (Minnesota's Senate seat in 2002). Senator Paul
+Wellstone died on October 25, 2002, and Walter F. Mondale became the nominee of his party ([commission's
+book][fec02], PDF page 24). The returns still hold 11,381 votes for Wellstone, so the history counted him as a
+sitting member who ran and lost. Handled in code since December 24, 2026: the table of decisions marks him
+`not_running`, and the seat reads as open. His votes still count for his party. The names alone do not show such a
+case. In 7,809 seats a member is said to run; a comparison with a public list of terms found no second one.
 
 <a id="party-changers"></a>**Members who changed party** (12 contests, 1984 to 2020). Rodney Alexander won
 Louisiana 5 as a Democrat in 2002 and ran as a Republican in 2004. The history counted him as a sitting Democrat,
@@ -519,7 +527,7 @@ counts as a sitting Republican, although he had resigned from the House before t
 not checked in a document.
 
 <a id="open-means"></a>**"Open" means that the last regular winner does not run** (House and Senate history). In
-161 of the 1,127 open seats another person already held the seat, by a special election or an appointment, and
+161 of the 1,128 open seats another person already held the seat, by a special election or an appointment, and
 ran. The table does not count them as sitting members. That is its definition, not an error. What it does to the
 measured advantage of sitting members was not tested. Known, not handled: a decision for the owner.
 
@@ -621,6 +629,7 @@ covers a county's part of a district there; whether 27,852 blank ballots are rig
 [label-corrections]: ../data/reference/party_label_corrections.csv
 [vote-corrections]: ../data/reference/vote_corrections.csv
 [sitting-decisions]: ../data/reference/sitting_member_decisions.csv
+[fec02]: https://www.fec.gov/documents/1557/federalelections02.pdf
 [one-name-list]: ../reports/history_corrections_2026-12-24_one_name_races.csv
 [me22]: https://lldc.mainelegislature.org/Open/Elections/Returns/2022/20221108/elec_20221108v.pdf
 [fec06]: https://www.fec.gov/resources/cms-content/documents/federalelections2006.pdf
