@@ -179,6 +179,60 @@ def test_second_run_shows_both_runs_and_what_changed(nothing, tmp_path):
     assert "**It changes the decision.**" in reporting.text(changed, "x")
 
 
+def _stored_second_run(document, tmp_path):
+    """Two invented runs on disk. The second has another price and another House vote in 2006."""
+    first = tmp_path / "economics_2028_2000-01-01"
+    targets, national = _stored_first_run({**document, "result_tables": {"senate_panel.parquet": "a"}}, first)
+    national.loc[national["cycle"].eq(1974), "E2"] += 0.25
+    targets.loc[targets["cycle"].eq(2006), "dem_us_house"] -= 0.001
+    second = {
+        **document,
+        "run_number": 2,
+        "folder": "economics_2028_2000-01-01_run2",
+        "result_tables": {"house_panel.parquet": "b", "senate_panel.parquet": "b"},
+        "earlier_run": build.against_earlier(first, national, targets, _states()),
+    }
+    folder = tmp_path / second["folder"]
+    _stored_first_run(second, folder)
+    national.to_csv(folder / "inputs_national.csv", index=False)
+    targets.to_csv(folder / "targets_national.csv", index=False)
+    return folder, targets, national
+
+
+def test_third_run_shows_all_three_runs_and_what_changed_when(nothing, tmp_path):
+    document, _, _ = nothing
+    folder, targets, national = _stored_second_run(document, tmp_path)
+    stored = build.runs_before(folder)
+    assert [r["folder"] for r in stored] == ["economics_2028_2000-01-01", "economics_2028_2000-01-01_run2"]
+    assert stored[0]["changed_since_the_run_before"] == []
+    assert len(stored[1]["changed_since_the_run_before"]) == 2
+    third = {
+        **document, "run_number": 3, "folder": "economics_2028_2000-01-01_run3", "runs_before": stored,
+        "result_tables": {"house_panel.parquet": "b", "senate_panel.parquet": "c"},
+        "reason_for_this_run": "One race was wrong.",
+        "earlier_run": build.against_earlier(folder, national, targets, _states()),
+    }  # fmt: skip
+    page = reporting.text(third, third["folder"])
+    assert "_Third run, 2000-01-01, with corrected inputs. The [first run]" in page
+    assert (
+        "and the [second run](./economics_2028_2000-01-01_run2/economics_2028_backtest.md) are kept." in page
+    )
+    assert "It leads to the same decision as the two runs before it." in page
+    assert page.count("## The Three Runs Side by Side") == 1 and "## First Run and Second Run" not in page
+    assert "What changed in the national inputs: E2 in 1974 from" in page
+    assert "Texas 22, and it is a judgement" in page
+    assert (
+        "Why the test ran again: One race was wrong. National inputs that differ from the second run: none."
+        in page
+    )
+    assert "Of the four tables of past results, 1 differ: `senate_panel`." in page
+    assert "| House vote, first | House vote, second | House vote, third | President, first |" in page
+    line = next(x for x in page.splitlines() if x.startswith("| E1") and "of 6 |" in x)
+    assert line.count("of 6") == 3
+    third["runs_before"][0]["promoted"] = "E2"
+    assert "**It changes the decision.**" in reporting.text(third, "x")
+
+
 def test_a_changed_state_figure_stops_the_comparison(nothing, tmp_path):
     document, _, _ = nothing
     targets, national = _stored_first_run(document, tmp_path / "first")
@@ -270,17 +324,24 @@ def test_a_correction_that_makes_a_present_model_worse_is_said(nothing):
     document, _, _ = nothing
     states = document["states"]["decision"]
     error = {o: states[f"S1_{o}"]["present"]["average_error_within"] for o in ("us_senate", "us_house")}
-    earlier = {
-        "states": {
-            "S1_us_senate": {"present": error["us_senate"] - 0.1},
-            "S1_us_house": {"present": error["us_house"]},
+    first, second = (
+        {
+            "states": {
+                "S1_us_senate": {"present": error["us_senate"] + gap},
+                "S1_us_house": {"present": error["us_house"]},
+            }
         }
-    }
-    text = " ".join(reporting._present_models(earlier, states))
+        for gap in (-0.1, 0.05)
+    )
+    text = " ".join(reporting._present_models([first], states))
     assert "for the Senate from" in text and "(larger)" in text
     assert "for the House" not in text
-    earlier["states"]["S1_us_senate"]["present"] = error["us_senate"]
-    assert reporting._present_models(earlier, states) == []
+    text = " ".join(reporting._present_models([first, second], states))
+    assert re.search(
+        r"for the Senate from [0-9.]+ to [0-9.]+ \(larger\) and then to [0-9.]+ \(smaller\)", text
+    )
+    second["states"]["S1_us_senate"]["present"] = error["us_senate"]
+    assert reporting._present_models([second], states) == []
 
 
 def test_ranges_without_zero_are_counted_over_all_formulas(nothing):

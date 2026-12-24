@@ -195,29 +195,13 @@ def evaluate(
     return results, predictions, pd.concat(by_state.values(), ignore_index=True)
 
 
-def against_earlier(
-    earlier: Path, national: pd.DataFrame, targets: pd.DataFrame, states: pd.DataFrame
-) -> dict:
-    """What the run before this one had scored, and every input that is different now."""
-    before = json.loads((earlier / f"{reporting.STEM}.json").read_text())
-    changed = []
-    for name, now in (("inputs_national.csv", national), ("targets_national.csv", targets)):
-        table = pd.read_csv(earlier / name).set_index("cycle")
-        current = now.set_index("cycle")
-        for column in [c for c in table if pd.api.types.is_numeric_dtype(table[c])]:
-            both = pd.DataFrame({"before": table[column], "now": current[column]}).astype(float).dropna()
-            for item in both[(both["before"] - both["now"]).abs() > 1e-9].itertuples():
-                changed.append({"cycle": item.Index, "input": column, "before": item.before, "now": item.now})
-    old_states = pd.read_csv(earlier / "inputs_states.csv")
-    columns = [c for c in old_states if c not in ("data_vintage", "known_by_date")]
-    pd.testing.assert_frame_equal(old_states[columns], states[columns].reset_index(drop=True))
+def _scores_of(before: dict, folder: str) -> dict:
+    """What a stored run had scored, in the few numbers that the page shows beside the present run."""
     decision = before["national"]["decision"]["formulas"]
     return {
-        "folder": earlier.name,
+        "folder": folder,
         "run_date": before["run_date"],
         "branch_commit": before["branch_commit"],
-        "changed_national_inputs": changed,
-        "state_releases_changed": False,
         "result_tables": before["result_tables"],
         "average_error": {
             office: {name: m["all"]["average_error"] for name, m in methods.items()}
@@ -234,6 +218,39 @@ def against_earlier(
         },
         "promoted": before["national"]["decision"]["promoted"],
         "states_promoted": [k for k, row in before["states"]["decision"].items() if row["promoted"]],
+    }
+
+
+def runs_before(earlier: Path) -> list[dict]:
+    """All stored runs up to this folder, the first one first. Each folder names the run before it."""
+    before = json.loads((earlier / f"{reporting.STEM}.json").read_text())
+    change = before.get("earlier_run")
+    chain = runs_before(earlier.parent / change["folder"]) if change else []
+    entry = _scores_of(before, earlier.name)
+    entry["changed_since_the_run_before"] = change["changed_national_inputs"] if change else []
+    return [*chain, entry]
+
+
+def against_earlier(
+    earlier: Path, national: pd.DataFrame, targets: pd.DataFrame, states: pd.DataFrame
+) -> dict:
+    """What the run before this one had scored, and every input that is different now."""
+    before = json.loads((earlier / f"{reporting.STEM}.json").read_text())
+    changed = []
+    for name, now in (("inputs_national.csv", national), ("targets_national.csv", targets)):
+        table = pd.read_csv(earlier / name).set_index("cycle")
+        current = now.set_index("cycle")
+        for column in [c for c in table if pd.api.types.is_numeric_dtype(table[c])]:
+            both = pd.DataFrame({"before": table[column], "now": current[column]}).astype(float).dropna()
+            for item in both[(both["before"] - both["now"]).abs() > 1e-9].itertuples():
+                changed.append({"cycle": item.Index, "input": column, "before": item.before, "now": item.now})
+    old_states = pd.read_csv(earlier / "inputs_states.csv")
+    columns = [c for c in old_states if c not in ("data_vintage", "known_by_date")]
+    pd.testing.assert_frame_equal(old_states[columns], states[columns].reset_index(drop=True))
+    return {
+        **_scores_of(before, earlier.name),
+        "changed_national_inputs": changed,
+        "state_releases_changed": False,
     }
 
 
@@ -269,6 +286,7 @@ def run(
         "reason_for_this_run": reason,
         "folder": folder.name,
         "earlier_run": against_earlier(earlier, national, targets, states) if earlier else None,
+        "runs_before": runs_before(earlier) if earlier else [],
         "plan": PLAN,
         **commits,
         "information_date": "August 15 of each election year",
@@ -316,7 +334,7 @@ def main() -> int:
     parser.add_argument("--work", type=Path, default=Path("build/economics_2028"))
     parser.add_argument("--reports", type=Path, default=Path("reports"))
     parser.add_argument("--date", help="date of the run, YYYY-MM-DD")
-    parser.add_argument("--number", type=int, default=1, help="2 for a second run after a corrected error")
+    parser.add_argument("--number", type=int, default=1, help="2 or 3: a later run after a corrected error")
     parser.add_argument("--reason", default="", help="why the test runs again")
     parser.add_argument("--earlier", type=Path, help="folder of the run before this one")
     args = parser.parse_args()

@@ -6,6 +6,7 @@ are chosen by the same document, so the text cannot say more than the test.
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
 from pathlib import Path
@@ -327,107 +328,140 @@ def _direction(document: dict) -> list[str]:
     return out
 
 
-def _runs(document: dict) -> list[str]:
-    """The run before this one beside this one, and what changed between them."""
-    earlier = document.get("earlier_run")
-    if not earlier:
-        return []
-    national, states = document["national"], document["states"]["decision"]
-    page = f"./{earlier['folder']}/{STEM}.md"
-    scores, before = national["scores"], earlier["average_error"]
-    met = {n: sum(r.get("conditions", {}).values()) for n, r in national["decision"]["formulas"].items()}
+def _all_runs(document: dict) -> list[dict]:
+    """The stored runs before this one, the first one first."""
+    return document.get("runs_before") or [r for r in [document.get("earlier_run")] if r]
+
+
+def _changes(changed: list[dict]) -> str:
+    """The national inputs that differ between two runs, in words."""
     names = {
         "dem_us_house": "Democratic share of the House vote",
         "dem_president": "Democratic share for President",
     }
     shown = []
-    for item in earlier["changed_national_inputs"]:
+    for item in changed:
         if item["input"] in ("E1", "E2", "E3", "E4", "E5"):
             shown.append(f"{item['input']} in {item['cycle']} from {item['before']:.3f} to {item['now']:.3f}")
         elif item["input"] in names:
             shown.append(
                 f"{names[item['input']]} in {item['cycle']} from {100 * item['before']:.2f} to {100 * item['now']:.2f} percent"
             )
+    return "; ".join(shown)
+
+
+def _runs(document: dict) -> list[str]:
+    """The runs before this one beside this one, and what changed between them."""
+    earlier, stored = document.get("earlier_run"), _all_runs(document)
+    if not earlier:
+        return []
+    national, states = document["national"], document["states"]["decision"]
+    scores = national["scores"]
+    met = {n: sum(r.get("conditions", {}).values()) for n, r in national["decision"]["formulas"].items()}
+    # What the second run changed. The document of a third run keeps it with the second run.
+    second = (
+        stored[1]["changed_since_the_run_before"] if len(stored) > 1 else earlier["changed_national_inputs"]
+    )
     judgement = ""
-    if any((i["cycle"], i["input"]) == (2006, "dem_us_house") for i in earlier["changed_national_inputs"]):
+    if any((i["cycle"], i["input"]) == (2006, "dem_us_house") for i in second):
         judgement = (
             "The change of 2006 is one race, Texas 22, and it is a judgement: Shelley Sekula Gibbs was a write-in "
             "there, and the official book prints no party for a write-in. She counts as a Republican, because on the same "
             "day she won the special election for the same seat as a Republican. The first run did not count her. "
         )
+    words = [RUN_NAMES[i].split()[0].lower() for i in range(1, len(stored) + 2)]
+    title = "First Run and Second Run" if len(stored) == 1 else "The Three Runs Side by Side"
     out = [
-        "## First Run and Second Run",
+        f"## {title}",
         "",
-        f"The [first run]({page}) used two prices that BLS had corrected later (June 1974 and June 2016) and past results "
-        "with errors that were found afterwards. The rules, the formulas and the benchmarks are the same. "
-        f"What changed in the national inputs: {'; '.join(shown)}. {judgement}The figures from the state releases did not "
-        "change. The past results behind the state formulas changed in many races, and with them the national House share "
-        "that the present House model uses (section 12 of the [plan](../docs/economics-2028-plan.md)).",
+        f"The [first run](./{stored[0]['folder']}/{STEM}.md) used two prices that BLS had corrected later (June 1974 and "
+        "June 2016) and past results with errors that were found afterwards. The rules, the formulas and the benchmarks are "
+        f"the same. What changed in the national inputs: {_changes(second)}. {judgement}The figures from the state releases "
+        "did not change. The past results behind the state formulas changed in many races, and with them the national House "
+        "share that the present House model uses (section 12 of the [plan](../docs/economics-2028-plan.md)).",
         "",
+    ]
+    if len(stored) > 1:
+        out += [*_since_the_last_run(document, words), ""]
+    out += [
         *_table(
             [
                 "Average error in points",
-                "House vote, first",
-                "House vote, second",
-                "President, first",
-                "President, second",
-                "Conditions met, first",
-                "Conditions met, second",
+                *[f"House vote, {w}" for w in words],
+                *[f"President, {w}" for w in words],
+                *[f"Conditions met, {w}" for w in words],
             ],
             [
                 [
                     NAMES[n],
-                    f"{before['us_house'][n]:.3f}",
+                    *[f"{r['average_error']['us_house'][n]:.3f}" for r in stored],
                     f"{scores['us_house'][n]['all']['average_error']:.3f}",
-                    f"{before['president'][n]:.3f}",
+                    *[f"{r['average_error']['president'][n]:.3f}" for r in stored],
                     f"{scores['president'][n]['all']['average_error']:.3f}",
-                    f"{earlier['conditions_met'][n]} of 6" if n in FORMULAS else "-",
-                    f"{met[n]} of 6" if n in FORMULAS else "-",
+                    *[
+                        f"{m[n]} of 6" if n in FORMULAS else "-"
+                        for m in (*(r["conditions_met"] for r in stored), met)
+                    ],
                 ]
                 for n in (*BENCHMARKS, *FORMULAS)
-                if n in before["us_house"] and n in scores["us_house"]
+                if n in scores["us_house"] and all(n in r["average_error"]["us_house"] for r in stored)
             ],
         ),
         *_table(
             [
                 "State formulas: error within each election",
-                "Present model, first",
-                "Present model, second",
-                "With the formula, first",
-                "With the formula, second",
-                "Change, first",
-                "Change, second",
+                *[f"Present model, {w}" for w in words],
+                *[f"With the formula, {w}" for w in words],
+                *[f"Change, {w}" for w in words],
             ],
             [
                 [
                     f"{NAMES[key.split('_', 1)[0]]}, {OFFICES[key.split('_', 1)[1]]}",
-                    f"{old['present']:.3f}",
+                    *[f"{r['states'][key]['present']:.3f}" for r in stored],
                     f"{states[key]['present']['average_error_within']:.3f}",
-                    f"{old['corrected']:.3f}",
+                    *[f"{r['states'][key]['corrected']:.3f}" for r in stored],
                     f"{states[key]['corrected']['average_error_within']:.3f}",
-                    f"{-100 * old['relative_gain_within']:+.1f}%",
+                    *[f"{-100 * r['states'][key]['relative_gain_within']:+.1f}%" for r in stored],
                     f"{-100 * states[key]['relative_gain_within']:+.1f}%",
                 ]
-                for key, old in earlier["states"].items()
+                for key in earlier["states"]
             ],
         ),
-        "A plus in the last two columns means: the formula made the error larger.",
+        f"A plus in the last {'two' if len(words) == 2 else 'three'} columns means: the formula made the error larger.",
         "",
-        *_present_models(earlier, states),
+        *_present_models(stored, states),
     ]
     return out
 
 
-def _present_models(earlier: dict, states: dict) -> list[str]:
+def _since_the_last_run(document: dict, words: list[str]) -> list[str]:
+    """Which inputs differ from the run just before. Read off the checksums and the input tables."""
+    earlier, now = document["earlier_run"], document["result_tables"]
+    tables = [name.split(".")[0] for name, sha in earlier["result_tables"].items() if now[name] != sha]
+    changed = _changes(earlier["changed_national_inputs"])
+    text = (
+        f"The [{words[-2]} run](./{earlier['folder']}/{STEM}.md) still had a wrong input. Why the test ran again: "
+        f"{document['reason_for_this_run']} National inputs that differ from the {words[-2]} run: {changed or 'none'}. "
+    )
+    if tables:
+        text += f"Of the four tables of past results, {len(tables)} differ: {', '.join(f'`{t}`' for t in tables)}."
+    else:
+        text += "The tables of past results are the same."
+    return [text]
+
+
+def _present_models(runs: list[dict], states: dict) -> list[str]:
     """What the corrected past results did to the present models, also when they made them look worse."""
     moved = []
     for office in ("us_senate", "us_house"):
-        old = earlier["states"][f"S1_{office}"]["present"]
-        now = states[f"S1_{office}"]["present"]["average_error_within"]
-        if f"{old:.3f}" != f"{now:.3f}":
-            moved.append(
-                f"for the {OFFICES[office]} from {old:.3f} to {now:.3f} ({'larger' if now > old else 'smaller'})"
-            )
+        values = [run["states"][f"S1_{office}"]["present"] for run in runs]
+        values.append(states[f"S1_{office}"]["present"]["average_error_within"])
+        text = f"from {values[0]:.3f}"
+        for old, now in itertools.pairwise(values):
+            if f"{old:.3f}" != f"{now:.3f}":
+                text += f"{' and then' if ' to ' in text else ''} to {now:.3f} ({'larger' if now > old else 'smaller'})"
+        if " to " in text:
+            moved.append(f"for the {OFFICES[office]} {text}")
     if not moved:
         return []
     return [
@@ -502,12 +536,13 @@ def _short(document: dict) -> list[str]:
             "So nothing is promoted. In the 2028 forecast the economy stays a side figure. That is a full result, "
             "not a missing one."
         )
-    earlier = document.get("earlier_run")
-    if earlier:
-        same = earlier["promoted"] == national["promoted"] and earlier["states_promoted"] == won
+    stored = _all_runs(document)
+    if stored:
+        same = all(r["promoted"] == national["promoted"] and r["states_promoted"] == won for r in stored)
+        before = "the first" if len(stored) == 1 else "the two runs before it"
         lines.append(
-            "This is the second run, with corrected inputs. "
-            + ("It leads to the same decision as the first." if same else "**It changes the decision.**")
+            f"This is the {RUN_NAMES[len(stored) + 1].lower()}, with corrected inputs. "
+            + (f"It leads to the same decision as {before}." if same else "**It changes the decision.**")
         )
     return [" ".join(lines), ""]
 
@@ -515,18 +550,20 @@ def _short(document: dict) -> list[str]:
 def _head(document: dict) -> str:
     """The line under the title: which run, and where the rules were fixed."""
     first, last = document["plan_first_commit"][:7], document["plan_commit"][:7]
-    plan, earlier = "[plan](../docs/economics-2028-plan.md)", document.get("earlier_run")
-    if not earlier:
+    plan, stored = "[plan](../docs/economics-2028-plan.md)", _all_runs(document)
+    if not stored:
         return (
             f"_Run once on {document['run_date']}. The formulas, the data and the rule were fixed before in the {plan} (first "
             f"commit `{first}`, last commit before the run `{last}`). No result of 2026 was used._"
         )
     run = RUN_NAMES[document["run_number"]]
+    pages = [f"[{RUN_NAMES[i].lower()}](./{r['folder']}/{STEM}.md)" for i, r in enumerate(stored, start=1)]
+    kept = f"The {' and the '.join(pages)} {'is' if len(pages) == 1 else 'are'} kept."
     return (
-        f"_{run}, {document['run_date']}, with corrected inputs. The [first run](./{earlier['folder']}/{STEM}.md) is kept. The "
-        f"formulas and the rule were fixed in the {plan} before the first run (commit `{first}`) and did not change; its "
-        f"section 12 lists the corrections (commit `{last}`, before this run). This order can be seen only in the git "
-        "history of the project, not by an outsider. No result of 2026 was used._"
+        f"_{run}, {document['run_date']}, with corrected inputs. {kept} The formulas and the rule were fixed in the {plan} "
+        f"before the first run (commit `{first}`) and did not change; its section 12 lists the corrections (commit `{last}`, "
+        "before this run). This order can be seen only in the git history of the project, not by an outsider. No result of "
+        "2026 was used._"
     )
 
 
@@ -742,7 +779,7 @@ def text(document: dict, folder_name: str, second_way: dict | None = None) -> st
         f"Clerk and the project's returns differ by at most "
         f"{_bound(max(abs(r['gap_points']) for r in document['clerk_comparison_1976_1984']), 2)} points (limit 0.5).",
         "- Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the "
-        "run. The last part of section 12 was added after it.",
+        + ("run. The last part of section 12 was added after it." if document["run_number"] == 2 else "run."),
         *_second_way(second_way),
         f"- All predictions and inputs: [{folder_name}](./{folder_name}/). All numbers: [{STEM}.json](./{STEM}.json).",
         "",
