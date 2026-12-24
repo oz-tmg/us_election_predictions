@@ -117,13 +117,14 @@ This avoids silently comparing a UTC timestamp to a local midnight cutoff.
   --as-of 2026-11-20 --out data/gold/actual_2026_asof_2026-11-20.csv
 python -m election_prediction.evaluation.score_preregistration \
   --actual data/gold/actual_2026_asof_2026-11-20.csv --as-of 2026-11-20 \
+  --comparators-run preregistration_2026-11-03 \
   --no-void-geographies --out reports/scored_2026_asof_2026-11-20.json
 python scripts/dry_run_scoring.py
 ```
 
 The scorer takes the sealed JSON and actual CSV, refuses to overwrite a score report, and
 requires either an explicit no-void assertion or `--void-geographies` with a sourced JSON
-mapping. Use its `--as-of` cutoff. Never regenerate or edit
+mapping. It also requires the registered comparators, or `--no-comparators` said on purpose. Use its `--as-of` cutoff. Never regenerate or edit
 `reports/preregistration_2026-11-03.{json,md}` or its `_seats.csv` sibling.
 
 ## Scored Comparison Set (frozen 2026-10-29)
@@ -862,33 +863,59 @@ ep-export-dashboard results "data/raw/source=state_canvass/dataset=us_house_2026
   selected. Only **certified, resolved** seats count; chamber error and the failure
   condition stay `not_evaluable` until all 435 House seats are scoreable. Output goes to
   `reports/scorecards/scorecard_asof_<date>.{json,md}` and is never overwritten.
-- **What was missing until December 24, 2026.** The scorecards before this date hold correct
-  figures (a second grader, written separately, got the same number for all 600 of them), but
-  not every figure the registration and post 7 promise. Added after the election, from the
-  words of those texts: the two seat-level comparators, the treatment of uncontested seats, the directional claim, the Senate seat
-  error, the failure condition for the October runs, and Texas apart from the other redrawn
-  seats for the sealed run too. The old scorecards stay as they are. The new scorer and the
-  second grader were then compared on 675 figures, with no difference.
-  *Order of events:* both graders wrote down how they read the rules before they opened a 2026
-  score. They differed on Arizona 3, whose only Republican was a write-in. Provisional scores
-  were known when that was settled: the seat keeps its share as a contested one and is left out
-  of the "both parties" figures, as the backtest's flag says. It moves an error by 0.0004.
+- **What was wrong or missing until December 24, 2026.** The scorecards before this date
+  counted three uncontested House seats (Massachusetts 2, 5 and 7) as 100-0 in the share error and
+  the interval coverage, which the registration forbids. On December 24 this moved the error by up
+  to 0.0008 for the House and 0.0025 for the seats with their own history, and the coverage by up to
+  0.003. The block "uncontested excluded" kept those seats and was wrong too. The other figures are right: a second
+  grader, written separately, got the same numbers. They also lack figures that the registration
+  and post 7 promise. Added after the election, from the words of those texts: the two seat-level
+  comparators, the treatment of uncontested seats, the directional claim, the Senate seat error,
+  the failure condition for the October runs, and Texas apart from the other redrawn seats for the
+  sealed run too. The old scorecards stay as they are.
+- **How the new scorer was checked.** On all 470 results, treated as certified for the test, 1,125
+  figures were computed again from the second grader's own seat file, with no difference: winners,
+  Brier score, share error and coverage, for the House, its three groups and the Senate, for three
+  runs and five assumptions. The comparators, the directional claim, the seat errors and the failure
+  condition are not among them; a hostile review recomputed a part of those by hand.
+- **Rules settled after provisional scores were known**, so read them with care:
+  - *Arizona 3*, whose only Republican was a write-in, keeps its share as a contested seat and is
+    left out of the "both parties" figures. The second grader had written that rule down before it
+    opened a 2026 result. But the project's own filter in `evaluation/chronological.py` reads votes
+    alone and would keep the seat. Leaving it out lowers the model's error by 0.0003 to 0.0005; the
+    page prints both once Arizona is certified.
+  - *The "own 2024 share" comparator* leaves out 22 seats: 20 had no opponent in 2024 and 2 had no
+    count. The registration says "each seat". Read to the letter, the comparator does worse, so the
+    choice makes the test harder for the model. The page prints both.
 - **One-party seats** are looked up one by one in `data/reference/uncontested_seats_2026.csv`:
   was anybody else printed on the ballot? The rule is the backtest's own flag (fewer than two
   candidates other than write-ins). An uncontested seat has a winner and no share: it counts
   in the House total and in the winner measures, never as 100-0. A contest with only one large
   party keeps its share, as in the backtest, and every share figure is also given without
-  such seats. A one-party seat that is not on the list is named under "To review": look at the
-  state's file, add the row with its address, and run the scorecard again on the next day.
+  such seats. The page names a seat under "To review" when one large party has under 2% of the two-party
+  vote and the seat is not on the list, or when the list says uncontested and both parties have
+  votes: look at the state's file, correct the list, and run the scorecard again on the next day.
+  *Florida 10* still needs better proof: its address is the state's candidate search form, and the
+  stored copy names no district. The House cannot be complete without this seat.
 - **Comparators** are in `reports/registered_comparators_2026-11-03/`, with checksums. They use
   no 2026 result. `scripts/build_registered_comparators.py` made them once and refuses to
   write unless it reproduces the frozen runs. The same folder holds the fitted coefficients
   with standard errors that post 7 promised. The 2024 shares are the corrected ones of
-  December 23; four seats differ from the file of October 29, by up to 0.019, and no
-  comparison changes in the first four decimals.
-- **Still open before a final grade:** all 435 House seats certified, and one sourced line per
-  state that the maps of Alabama, Louisiana, Missouri and Tennessee did not change after the
-  seal (`void_geographies` is empty until somebody shows otherwise).
+  December 23; four seats (Connecticut 1, 3 and 5, New York 5) differ from the file of October 29,
+  by up to 0.019. This moves the error of the comparator by 0.0001 at most.
+- **Maps.** No map changed after the seal in Alabama, Louisiana, Missouri or Tennessee, so no seat
+  is void. `data/reference/house_maps_used_2026-11-03.csv` has one sourced line per state, and
+  `house_maps_used_2026-11-03_evidence.csv` the documents behind it. The counties in each
+  district's returns also match the Census file of the same plan in all four states. Several court
+  papers are copies kept by case trackers, not files from a court's server. The scorecard reads
+  the first file: a "yes" there voids that state's seats. A void seat would keep the House
+  incomplete, and with it the chamber measures.
+- **Runoffs.** Louisiana 5 and 6 are scored on the December runoff, once it is certified. The
+  registration says "2026-11-03 certified returns"; post 7 says that runoffs are followed to
+  their conclusion. The page names the seats that were scored this way.
+- **The word "Interim"** leaves the title only when every House seat and every Senate seat is scored.
+  The sealed run has 33 Senate races and the October runs 35 (Florida and Ohio were added).
+- **Still open before a final grade:** all 435 House seats certified.
 - A seat becomes certified in the ledger only through `capture_daily.py --certified
   STATE=<evidence URL>`. Dates to expect are in `data/reference/certification_calendar_2026.csv`.
 - `ep-export-dashboard results` writes the vault's Results bundle: every observed seat

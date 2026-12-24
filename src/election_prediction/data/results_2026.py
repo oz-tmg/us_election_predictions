@@ -82,6 +82,9 @@ ELECTION_ROUNDS = frozenset({"general", "first_round", "runoff", RANKED_FIRST_CH
 #: was anybody else printed there? ``uncontested`` follows the backtest's flag
 #: (``medsl._uncontested``): fewer than two candidates other than write-ins had votes.
 UNCONTESTED_REVIEW = Path("data/reference/uncontested_seats_2026.csv")
+#: Below this part of the two-party vote, one large party had at most write-in votes, and
+#: somebody has to look at the ballot. Arizona 3 (a write-in Republican) had 1.5%.
+ONE_PARTY_REVIEW_BELOW = 0.02
 UNCONTESTED_COLUMNS = ["state_po", "office", "district_num", "uncontested", "opponents", "evidence_url"]
 
 
@@ -370,8 +373,10 @@ def mark_uncontested(actual: pd.DataFrame, path: Path | None = None) -> pd.DataF
 
     The ledger holds party totals, so it cannot say whether a seat with votes for one large
     party was uncontested, a contest of two members of that party, or a contest with a minor
-    party. ``path`` answers that seat by seat, with evidence. A one-party seat that is not
-    listed is scored as contested and named in the scorecard, so it is never lost silently.
+    party. ``path`` answers that seat by seat, with evidence. A seat that is not listed
+    although one large party has almost no votes (``ONE_PARTY_REVIEW_BELOW``) is scored as
+    contested and named in the scorecard, so it is never lost silently. So is a seat that is
+    listed as uncontested although both large parties have real votes.
     """
     path = path or UNCONTESTED_REVIEW
     review = pd.read_csv(path, dtype=str)
@@ -391,8 +396,9 @@ def mark_uncontested(actual: pd.DataFrame, path: Path | None = None) -> pd.DataF
     listed = review[[*key, "uncontested"]].assign(_reviewed=True)
     out = actual.merge(listed, on=key, how="left", validate="one_to_one")
     share = pd.to_numeric(out["actual_dem_share"], errors="coerce")
-    one_party = share.isin([0.0, 1.0]) | (share.isna() & out["certified_on"].notna())
-    out["one_party_unreviewed"] = one_party & out["_reviewed"].isna()
+    two_parties = share.between(ONE_PARTY_REVIEW_BELOW, 1 - ONE_PARTY_REVIEW_BELOW)
+    one_party = ~two_parties & (share.notna() | out["certified_on"].notna())
     out["uncontested"] = out["uncontested"].eq(True)
+    out["one_party_unreviewed"] = (one_party & out["_reviewed"].isna()) | (two_parties & out["uncontested"])
     out["one_large_party"] = out["_reviewed"].eq(True)
     return out.drop(columns="_reviewed")

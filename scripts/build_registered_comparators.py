@@ -308,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
         notes={
             "largest_gap_to_the_frozen_fallback_seats": gaps,
             "reads_2026_results": False,
-            "seats_without_a_2024_share": int(own["uncontested_2024"].sum()),
+            "seats_unopposed_or_without_a_count_in_2024": int(own["uncontested_2024"].sum()),
         },
     )
     print(json.dumps({"out": str(args.out), "gaps": gaps}, indent=2))

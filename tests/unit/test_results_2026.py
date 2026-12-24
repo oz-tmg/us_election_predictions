@@ -316,6 +316,15 @@ def test_the_reviewed_list_says_which_one_party_seats_were_uncontested():
     assert out["one_large_party"].to_dict() == {1: True, 2: True, 3: False, 4: False}
 
 
+def test_a_handful_of_write_ins_does_not_hide_a_one_party_seat():
+    """Three write-in votes make a share of 0.99999, which is 100-0 by another way."""
+    rows = _rows([("MA", 2, 60, 40), ("MA", 3, 90000, 3), ("MA", 4, 90, 10), ("MA", 5, 90000, 3)])
+    ledger = r26.certification_ledger(rows.assign(observed_on="2026-12-01"))
+    out = r26.mark_uncontested(r26.to_actual(ledger, state_fips={"MA": "25"})).set_index("district_num")
+    # MA-2 is on the list as uncontested, but here it has votes for both parties: look again.
+    assert out["one_party_unreviewed"].to_dict() == {2: True, 3: True, 4: False, 5: False}
+
+
 def test_the_reviewed_list_is_refused_when_it_is_damaged(tmp_path):
     good = pd.read_csv(r26.UNCONTESTED_REVIEW, dtype=str)
     path = tmp_path / "list.csv"

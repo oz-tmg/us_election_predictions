@@ -10,7 +10,7 @@ CA,us_house,29,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewid
 CA,us_house,34,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
 CA,us_house,37,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
 CA,us_house,40,False,a second Republican,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
-FL,us_house,10,True,none; Florida keeps an unopposed candidate off the ballot,https://dos.elections.myflorida.com/candidates/CanList.asp
+FL,us_house,10,True,none; Florida keeps an unopposed candidate off the ballot (the address is the state's search form and does not name the district),https://dos.elections.myflorida.com/candidates/CanList.asp
 ID,us_senate,,False,two independents and a Libertarian; no Democrat,https://results.voteidaho.gov/results/public/api/elections/id/nov2026/ballot-items
 MA,us_house,1,False,an unenrolled candidate,https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/
 MA,us_house,2,True,write-ins only,https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/
