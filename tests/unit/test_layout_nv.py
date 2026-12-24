@@ -184,7 +184,8 @@ def _abstract(page: Page | None = None) -> list[str]:
     cover = (
         " \n \nState of Nevada \n2026 Official General Election Returns \nThis is the official abstract of "
         "the votes cast at \nthe November 3, 2026, General Election, as canvassed by the Justices of the "
-        "Supreme Court on \nTuesday, November 24, 2026, Carson City, Nevada. \n \nCompiled by \nA PERSON \n"
+        "Supreme Court on \nTuesday, November 24, 2026, Carson City, Nevada. \n \nCompiled by \nA PERSON "
+        "\nSecretary of State \n"
     )
     turnout = (
         "1 \n \n2026 Official Statewide General Election Results \nNovember 3, 2026 \nVoter Turnout \n"
@@ -276,14 +277,17 @@ def test_the_official_abstract_is_read_with_its_own_parties(monkeypatch: pytest.
         ("Dina (DEM)", "Dina (DME)", "no known party behind"),
         ("Dina (DEM)", "Dina (DEM", "no known party behind"),
         ("Titus,", "Tutis,", r"differ: .*'TITUS, DINA'.*'TUTIS, DINA'"),
-        ("Congress, District 3", "Congress, District 5", r"differ: .*'us_house', 3"),
+        ("Congress, District 3", "Congress, District 5", "not the four House districts"),
         ("Congress, District 3", "Congress, District 2", "appears twice"),
         ("2 \n \nFederal", "Federal", "the sheet with the number 2, found \\['Federal Races'"),
         ("3 \n \nRep", "4 \n \nRep", "the sheet with the number 3, found \\['4'"),
         ("Statewide Races \n", "", "then one part 'Statewide Races'"),
         ("\nGovernor \n", "\nUnited States Senator \n", "outside 'Federal Races'"),
-        ("Tuesday, November 24, 2026", "Monday, November 2, 2026", "prepared on Nov 02, 2026, before the"),
+        ("Tuesday, November 24, 2026", "Monday, November 2, 2026", "canvassed on Nov 02, 2026, before the"),
         ("as canvassed by", "to be canvassed by", "unknown words on the cover"),
+        ("2026 Official General", "2026 Unofficial General", "unknown words on the cover"),
+        ("Secretary of State \n", "Secretary of State \nDRAFT \n", "unknown words on the cover"),
+        ("Voter Turnout \n", "Unofficial \nVoter Turnout \n", "the title lines are not those of the cover"),
         ("the November 3, 2026,", "the November 5, 2024,", "the title lines are not those of the cover"),
         ("Nevada \n2026 Official", "Nevada \n2024 Official", "are not of one year"),
         (
@@ -358,7 +362,7 @@ def test_one_readable_pdf_is_needed(tmp_path: Path) -> None:
         ("State Races\n", "", "expected one part 'Federal Races'"),
         ("Unofficial results", "Results", "unknown title lines"),
         ("November 3, 2026", "June 9, 2026", "not a November general election day"),
-        ("Prepared Nov 4, 2026", "Prepared Oct 30, 2026", "prepared on Oct 30, 2026, before the election"),
+        ("Prepared Nov 4, 2026", "Prepared Oct 30, 2026", "canvassed on Oct 30, 2026, before the election"),
         ("Prepared Nov 4, 2026 ", "Prepared ", "unknown title lines"),
         ("November 3, 2026", "November 5, 2024", "not of one year"),
         ("results/2026State", "results/2024State", "not of one year"),
