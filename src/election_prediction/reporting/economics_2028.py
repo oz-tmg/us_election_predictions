@@ -26,9 +26,8 @@ OFFICES = {"us_senate": "Senate", "us_house": "House", "president": "President"}
 BENCHMARKS = ("last_time", "midterm_rule", "present_rule")
 FORMULAS = ("E1", "E2", "E3", "E4", "E5", "E6")
 STEM = "economics_2028_backtest"
-SECOND_WAY = (
-    "second_calculation.json"  # written by scripts/check_economics_2028.py into the folder of the run
-)
+# Written by scripts/check_economics_2028.py into the folder of the run.
+SECOND_WAY = "second_calculation.json"
 RUN_NAMES = {1: "First run", 2: "Second run", 3: "Third run"}
 
 
@@ -198,13 +197,13 @@ def _stands_out(document: dict) -> list[str]:
         )
     changes = [100 * abs(r["relative_gain_within"]) for r in states.values() if not r.get("description_only")]
     president_changes = [
-        f"{name} {abs(size):.1f} percent {'larger' if size > 0 else 'smaller'}"
+        f"{abs(size):.1f} percent {'larger' if size > 0 else 'smaller'} with {name}"
         for name in ("S1", "S2")
         for size in [-100 * states[f"{name}_president"]["relative_gain_within"]]
     ]
     out.append(
         f"- The state formulas changed the error of the Senate and House models by at most {max(changes):.1f} percent. For "
-        f"President, where nothing can be promoted, they made it {' and '.join(president_changes)}."
+        f"President, where nothing can be promoted, the error became {' and '.join(president_changes)}."
     )
     return out
 
@@ -257,6 +256,18 @@ def _direction(document: dict) -> list[str]:
             ],
         ),
     ]
+    ranges = [(n, office) for office in ("us_house", "president") for n in names]
+    clear = [(n, office) for n, office in ranges if not whole[office][n]["zero_inside"]]
+    listed = ", ".join(
+        f"{n} on the {'House' if office == 'us_house' else 'presidential'} vote "
+        f"({whole[office][n]['low_90']:+.2f} to {whole[office][n]['high_90']:+.2f})"
+        for n, office in clear
+    )
+    out += [
+        f"Ranges that do not include zero: {len(clear)} of {len(ranges)}{': ' + listed if clear else ''}. If no number had "
+        f"any effect, about {len(ranges) / 10:.0f} of {len(ranges)} such ranges would still miss zero by chance.",
+        "",
+    ]
     if "E2" in house and "E4" in house:
         inside = [
             f"{n} on the {label}"
@@ -270,15 +281,21 @@ def _direction(document: dict) -> list[str]:
             for n in ("E2", "E4")
             if not whole[office][n]["zero_inside"]
         ]
+        turned = [
+            f"{house[n]['steady_since']} ({n})"
+            for n in ("E2", "E4")
+            if house[n]["elections_with_the_other_sign"] and house[n]["steady_since"]
+        ]
         out += [
             "**Inflation.** 'Expected sign' means here: more inflation, fewer votes for the president's party.",
             "",
             f"- House vote: seen in {_percent(house['E2']['expected'] / house['E2']['n'])} of the estimates for E2 and "
-            f"{_percent(house['E4']['expected'] / house['E4']['n'])} for E4. The other sign came in the earlier elections. "
-            + " ".join(
-                f"For {n} the sign was the expected one in every estimate since {house[n]['steady_since']}."
-                for n in ("E2", "E4")
-                if house[n]["elections_with_the_other_sign"] and house[n]["steady_since"]
+            f"{_percent(house['E4']['expected'] / house['E4']['n'])} for E4."
+            + (
+                " The sign was the expected one in every estimate since "
+                f"{' and since '.join(turned)}. The other sign came in earlier elections."
+                if turned
+                else ""
             ),
             f"- Presidential vote: seen in {president['E2']['expected']} of {president['E2']['n']} estimates for E2 and "
             f"{president['E4']['expected']} of {president['E4']['n']} for E4.",
@@ -293,7 +310,7 @@ def _direction(document: dict) -> list[str]:
         if outside:
             out.append(
                 f"- The range does not include zero for {', '.join(outside)}. This describes elections that are already "
-                f"known, and it is one of {2 * len(names)} ranges in the table, not corrected for looking at so many."
+                f"known, and it is not corrected for looking at {2 * len(names)} ranges."
             )
         out += [
             "- So the test does not show that inflation cost the president's party votes, and it does not show that it cost "
@@ -382,8 +399,28 @@ def _runs(document: dict) -> list[str]:
         ),
         "A plus in the last two columns means: the formula made the error larger.",
         "",
+        *_present_models(earlier, states),
     ]
     return out
+
+
+def _present_models(earlier: dict, states: dict) -> list[str]:
+    """What the corrected past results did to the present models, also when they made them look worse."""
+    moved = []
+    for office in ("us_senate", "us_house"):
+        old = earlier["states"][f"S1_{office}"]["present"]
+        now = states[f"S1_{office}"]["present"]["average_error_within"]
+        if f"{old:.3f}" != f"{now:.3f}":
+            moved.append(
+                f"for the {OFFICES[office]} from {old:.3f} to {now:.3f} ({'larger' if now > old else 'smaller'})"
+            )
+    if not moved:
+        return []
+    return [
+        f"The corrected past results changed the error of the present models in this test: {', '.join(moved)}. The "
+        "corrections stay as they are. They follow documents and written rules, not their effect on a score.",
+        "",
+    ]
 
 
 def _prices(document: dict) -> list[str]:
@@ -392,12 +429,13 @@ def _prices(document: dict) -> list[str]:
     if not proof:
         return []
     late, unknown = proof.get("later print", 0), proof.get("open", 0)
+    words = {0: "None", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
     return [
         f"- Consumer prices: {sum(proof.values())} values, three for each election, from today's file of BLS. Three of "
         "them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test "
         f"uses the value printed first. For {sum(proof.values()) - late - unknown} values a print of the time or a "
-        f"statement of BLS shows that they were known then. {late} were read in a print half a year later. {unknown} are "
-        "open (June 1971, June 1972, January 1973). "
+        f"statement of BLS shows that they were known then. {words.get(late, late)} of the others were read in a print half "
+        f"a year later. {words.get(unknown, unknown)} are open (June 1971, June 1972, January 1973). "
         "[List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).",
     ]
 
@@ -406,9 +444,12 @@ def _second_way(found: dict | None) -> list[str]:
     """What the calculation with other software covered. Its results stand in the folder of the run."""
     if not found:
         return ["- A second calculation with other software has not been stored for this run."]
+    size = found["largest_difference"]
     return [
-        f"- **Second calculation** with other software ({found['tools']}): the largest difference is "
-        f"{found['largest_difference_points']:.0e} points.",
+        f"- **Second calculation** with other software ({found['tools']}): the inputs, predictions, errors and adjusted p "
+        + ("are the same to at least nine decimals. " if size < 5e-10 else f"differ by up to {size:.1g}. ")
+        + f"The 90 percent ranges differ by at most {found['largest_difference_of_a_range']:.4f} points, because the code "
+        "uses t values with four decimals.",
         f"  - It covered: {'; '.join(found['covered'])}.",
         f"  - It did not cover: {'; '.join(found['not_covered'])}.",
     ]

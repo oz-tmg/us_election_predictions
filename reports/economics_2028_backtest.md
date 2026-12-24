@@ -36,7 +36,7 @@ State formulas, compared with the present model of the same office:
 - Steady direction on the House vote: E1, E3, E5. A steady direction alone did not make the predictions better.
 - The 90 percent ranges of the formulas held nearly every result. They may be too wide; so few elections cannot settle that.
 - On the House vote the stand-in of the backtests (2.63) was farther off than the midterm rule (1.76). It was only a benchmark here. This test does not decide about it, and it says nothing about the national number of the live forecast.
-- The state formulas changed the error of the Senate and House models by at most 0.2 percent. For President, where nothing can be promoted, they made it S1 12.3 percent larger and S2 2.7 percent larger.
+- The state formulas changed the error of the Senate and House models by at most 0.2 percent. For President, where nothing can be promoted, the error became 12.3 percent larger with S1 and 2.7 percent larger with S2.
 
 ## First Run and Second Run
 
@@ -64,6 +64,8 @@ The [first run](./economics_2028_2026-12-24/economics_2028_backtest.md) used two
 | S2 state jobs, President | 2.243 | 2.243 | 2.305 | 2.305 | +2.7% | +2.7% |
 
 A plus in the last two columns means: the formula made the error larger.
+
+The corrected past results changed the error of the present models in this test: for the Senate from 5.391 to 5.498 (larger), for the House from 5.456 to 5.466 (larger). The corrections stay as they are. They follow documents and written rules, not their effect on a score.
 
 ## National Formulas
 
@@ -167,9 +169,11 @@ The rule counts the expected sign on the House vote only. The plan promised the 
 | E4 inflation since the term began | minus | 15 of 20 | since 1998 | -0.26 (-0.62 to +0.11) | 8 of 8 | -0.44 (-1.40 to +0.53) |
 | E5 real income since the term began | plus | 20 of 20 | always | +0.12 (-0.22 to +0.45) | 8 of 8 | +0.65 (-0.68 to +1.98) |
 
+Ranges that do not include zero: 1 of 10: E3 on the presidential vote (-1.97 to -0.14). If no number had any effect, about 1 of 10 such ranges would still miss zero by chance.
+
 **Inflation.** 'Expected sign' means here: more inflation, fewer votes for the president's party.
 
-- House vote: seen in 55% of the estimates for E2 and 75% for E4. The other sign came in the earlier elections. For E2 the sign was the expected one in every estimate since 2004. For E4 the sign was the expected one in every estimate since 1998.
+- House vote: seen in 55% of the estimates for E2 and 75% for E4. The sign was the expected one in every estimate since 2004 (E2) and since 1998 (E4). The other sign came in earlier elections.
 - Presidential vote: seen in 8 of 8 estimates for E2 and 8 of 8 for E4.
 - These estimates overlap. Each one uses all elections before it, so neighbours share nearly all their data. Many equal signs in a row are not as many separate proofs.
 - Over all elections the effect cannot be told from zero for E2 on the House vote, E4 on the House vote, E2 on the presidential vote, E4 on the presidential vote: the range reaches from a loss of votes to a gain.
@@ -233,11 +237,13 @@ In 2020 income jumped because of the relief payments, and unemployment jumped be
 ## Data and Checks
 
 - Income, the price index of consumer spending, unemployment and the state figures were read in the files or releases of the summer of each election year. Each row of the input tables names them.
-- Consumer prices: 84 values, three for each election, from today's file of BLS. Three of them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test uses the value printed first. For 78 values a print of the time or a statement of BLS shows that they were known then. 3 were read in a print half a year later. 3 are open (June 1971, June 1972, January 1973). [List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).
+- Consumer prices: 84 values, three for each election, from today's file of BLS. Three of them were corrected by BLS after August 15 of their election year (June 1974, June 2000, June 2016); the test uses the value printed first. For 78 values a print of the time or a statement of BLS shows that they were known then. Three of the others were read in a print half a year later. Three are open (June 1971, June 1972, January 1973). [List with document, page and checksum](../data/reference/cpi_known_on_august_15.csv).
 - Gaps in the national inputs: 0. State releases: 16, each with 51 rows.
 - National votes of 1970, 1972 and 1974 come from the Clerk of the House, read by hand. For 1976 to 1984 the Clerk and the project's returns differ by at most 0.35 points (limit 0.5).
 - Points where the plan could not be followed word for word stand in its sections 11 and 12, written before the run.
-- A second calculation with other software has not been stored for this run.
+- **Second calculation** with other software (statsmodels, scipy and pandas, without the code of the test): the inputs, predictions, errors and adjusted p are the same to at least nine decimals. The 90 percent ranges differ by at most 0.0009 points, because the code uses t values with four decimals.
+  - It covered: the five national numbers, read again from the stored files, and the national shares; every prediction, estimate, range and score of the nine national methods, and the scores without 2020; the present models of the three offices, fitted again from the tables of past results; every estimate, prediction and score of S1 and S2; the adjusted p with all patterns of signs, and each yes or no of the rule; the shares of the expected sign and the estimates over all elections.
+  - It did not cover: the reading of the 16 state releases (25 of their 816 rows were compared by eye after the first run); the numbers read by hand from the scans of the Clerk; the way the tables of past results are built from the source files.
 - All predictions and inputs: [economics_2028_2026-12-24_run2](./economics_2028_2026-12-24_run2/). All numbers: [economics_2028_backtest.json](./economics_2028_backtest.json).
 
 Sources: Bureau of Economic Analysis and Bureau of Labor Statistics, through the Real-Time Data Set of the Philadelphia Fed (Croushore and Stark, 2001); Bureau of Labor Statistics, consumer price index and state releases, the latter through FRASER; Clerk of the House; MIT Election Data and Science Lab. The Philadelphia Fed does not endorse this work. BLS cannot vouch for data after they were taken from its site.

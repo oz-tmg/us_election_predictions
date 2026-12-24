@@ -14,7 +14,7 @@ REPORTS = Path(__file__).resolve().parents[2] / "reports"
 CURRENT = json.loads((REPORTS / f"{reporting.STEM}.json").read_text())
 FIRST_FOLDER = "economics_2028_2026-12-24"
 RUNS = {FIRST_FOLDER: json.loads((REPORTS / FIRST_FOLDER / f"{reporting.STEM}.json").read_text())}
-RUNS[CURRENT.get("folder", FIRST_FOLDER)] = CURRENT
+RUNS[CURRENT["folder"]] = CURRENT
 
 
 @pytest.fixture(params=RUNS)
@@ -66,9 +66,22 @@ def test_no_election_after_2024_and_no_late_value(stored_run):
     assert document["elections_of_2026_used"] is False
 
 
-@pytest.mark.skipif("folder" not in CURRENT, reason="the page of the first run was written by older code")
+def test_the_main_page_is_the_second_run():
+    assert CURRENT["run_number"] == 2 and CURRENT["folder"] == f"{FIRST_FOLDER}_run2"
+    assert CURRENT["earlier_run"]["folder"] == FIRST_FOLDER
+    # The last change of the rules is older than both runs.
+    assert CURRENT["rules_commit"] == RUNS[FIRST_FOLDER]["code_commit"]
+
+
+def test_a_second_calculation_agrees():
+    """Written by scripts/check_economics_2028.py, which uses none of the project's code."""
+    found = json.loads((REPORTS / CURRENT["folder"] / reporting.SECOND_WAY).read_text())
+    assert found["all_within_limits"]
+    assert found["largest_difference"] < 1e-9
+    assert found["not_covered"]
+
+
 def test_page_says_what_the_results_say():
     page = (REPORTS / f"{reporting.STEM}.md").read_text()
-    found = REPORTS / CURRENT["folder"] / reporting.SECOND_WAY
-    second_way = json.loads(found.read_text()) if found.exists() else None
+    second_way = json.loads((REPORTS / CURRENT["folder"] / reporting.SECOND_WAY).read_text())
     assert page == reporting.text(CURRENT, CURRENT["folder"], second_way)

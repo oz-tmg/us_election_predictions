@@ -193,7 +193,7 @@ def test_the_error_for_president_is_not_hidden(nothing):
     line = next(x for x in reporting._stands_out(document) if "state formulas" in x)
     for name in ("S1", "S2"):
         size = -100 * document["states"]["decision"][f"{name}_president"]["relative_gain_within"]
-        assert f"{name} {abs(size):.1f} percent {'larger' if size > 0 else 'smaller'}" in line
+        assert f"{abs(size):.1f} percent {'larger' if size > 0 else 'smaller'} with {name}" in line
 
 
 def test_the_stand_in_is_explained_at_its_first_use(nothing):
@@ -208,12 +208,43 @@ def test_the_page_names_what_the_second_calculation_left_out(nothing):
     assert "has not been stored for this run" in reporting.text(document, "x")
     found = {
         "tools": "other tools",
-        "largest_difference_points": 2e-9,
+        "largest_difference": 2e-9,
+        "largest_difference_of_a_range": 4e-4,
         "covered": ["the scores"],
         "not_covered": ["the scans"],
     }
     page = reporting.text(document, "x", found)
     assert "It covered: the scores." in page and "It did not cover: the scans." in page
+    assert "differ by up to 2e-09. The 90 percent ranges differ by at most 0.0004 points" in page
+    assert "the same to at least nine decimals" in reporting.text(
+        document, "x", {**found, "largest_difference": 1e-13}
+    )
+
+
+def test_a_correction_that_makes_a_present_model_worse_is_said(nothing):
+    document, _, _ = nothing
+    states = document["states"]["decision"]
+    error = {o: states[f"S1_{o}"]["present"]["average_error_within"] for o in ("us_senate", "us_house")}
+    earlier = {
+        "states": {
+            "S1_us_senate": {"present": error["us_senate"] - 0.1},
+            "S1_us_house": {"present": error["us_house"]},
+        }
+    }
+    text = " ".join(reporting._present_models(earlier, states))
+    assert "for the Senate from" in text and "(larger)" in text
+    assert "for the House" not in text
+    earlier["states"]["S1_us_senate"]["present"] = error["us_senate"]
+    assert reporting._present_models(earlier, states) == []
+
+
+def test_ranges_without_zero_are_counted_over_all_formulas(nothing):
+    document, _, _ = nothing
+    whole = document["national"]["all_elections_information_only"]
+    clear = sum(not row["zero_inside"] for office in whole.values() for row in office.values())
+    page = "\n".join(reporting._direction(document))
+    assert f"Ranges that do not include zero: {clear} of 10" in page
+    assert "about 1 of 10 such ranges would still miss zero by chance" in page
 
 
 def test_a_later_run_needs_a_reason_and_the_run_before(monkeypatch, tmp_path):
