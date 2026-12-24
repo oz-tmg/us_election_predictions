@@ -1,8 +1,8 @@
-"""Checks for Nevada's results page, on the public county figures of the pages of 2024 and 2026.
+"""Checks for Nevada's official abstract of 2026 and its results pages of 2024 and 2026.
 
-The sheets are built here: totals and percentages are computed from the county figures, and the text
-has the order and the broken words of the browser's print. District 2 of 2024 has made-up figures:
-its real ones and the certified total together could show how somebody voted.
+The sheets are built here from the public county figures: totals and percentages are computed from
+them, and the text has the order and the broken words of the real document. District 2 of 2024 has
+made-up figures: its real ones and the certified total together could show how somebody voted.
 """
 
 from __future__ import annotations
@@ -82,6 +82,27 @@ PAGE_2024: Page = {
         "LEE, JOHN": "0 126638 317 2008 179 1360 17559",
     },
 }
+#: The official abstract of 2026, with the party behind each name.
+ABSTRACT: Page = {
+    "1": {
+        "Buck, Carrie Ann (REP)": "90024",
+        'Khan, Afzal "Bobby" (NPP)': "3283",
+        'St John, Steven "Chap" (NPP)': "4146",
+        "Titus, Dina (DEM)": "142035",
+    },
+    "2": {
+        "Benitez-Thompson, Teresa F. (DEM)": "12710 2754 10543 4223 92 1559 456 * 7936 426 829 121454 791",
+        "Chapman, Lynn (IAP)": "1648 791 1688 1202 96 450 184 * 1831 126 175 9338 228",
+        "Flippo, David (REP)": "10619 6076 16565 9646 606 3590 1353 * 14324 1137 1407 75954 2059",
+    },
+    "3": {"Kamerath, Jon (IAP)": "6390", "Lee, Susie (DEM)": "162520", "O'Donnell, Marty (REP)": "103629"},
+    "4": {
+        "Best, Russell (IAP)": "0 2100 13 44 3 37 373",
+        "Horsford, Steven A (DEM).": "1 145507 75 277 34 610 6892",
+        "Johnson, William (NPP)": "0 1992 4 27 0 32 253",
+        "Whipple, Cody K. (REP)": "0 78507 300 1604 151 1016 13823",
+    },
+}
 TITLE_2026 = (
     "2026 General Election\nElection Summary\nNovember 3, 2026 · Unofficial results\n"
     "Prepared Nov 4, 2026 1:55 PM Pacific · Release 0\n"
@@ -151,6 +172,30 @@ def _sheets_2024(page: Page | None = None, unseen: Sequence[int] = (0, 2, 0, 3))
     ]
 
 
+def _abstract(page: Page | None = None) -> list[str]:
+    """The abstract: cover, a scan, three numbered sheets and a scan; District 4 has its own sheet."""
+    headings = f" Percent Total Votes {' '.join(nv.COUNTIES).title()} \n"
+    tables = []
+    for seat, people in (page or ABSTRACT).items():
+        hidden = any("*" in figures for figures in people.values())
+        notice = "Totals and percentages exclude hidden county votes. \n" if hidden else ""
+        table = _table(seat, people, headings).replace(HIDDEN, "Data Hidden *")
+        tables.append(f"Representative In Congress, District {seat} \n{notice}{table}")
+    cover = (
+        " \n \nState of Nevada \n2026 Official General Election Returns \nThis is the official abstract of "
+        "the votes cast at \nthe November 3, 2026, General Election, as canvassed by the Justices of the "
+        "Supreme Court on \nTuesday, November 24, 2026, Carson City, Nevada. \n \nCompiled by \nA PERSON \n"
+    )
+    turnout = (
+        "1 \n \n2026 Official Statewide General Election Results \nNovember 3, 2026 \nVoter Turnout \n"
+        " Registered \nVoters \nTurnout \nPercent \nCarson City 40,014 25,236 63.07% \n"
+    )
+    governor = "None of These Candidates  100.00% 9 9" + " 0" * 16 + " \n"
+    rest = f"Statewide Races \nGovernor \n{headings}{governor}"
+    *first, last = tables
+    return [cover, "", turnout, f"2 \n \nFederal Races \n{''.join(first)}", f"3 \n \n{last}{rest}", ""]
+
+
 def _with(sheets: list[str], old: str, new: str) -> list[str]:
     """The sheets with the first ``old`` replaced."""
     text = "\f".join(sheets)
@@ -203,6 +248,79 @@ def test_the_2026_page_is_read_and_the_hidden_county_is_reported(monkeypatch: py
     ]
     assert set(out["winner_party"]) == {"DEMOCRAT"}
     assert se.printed_facts("NV", [Path("2026.pdf")]) == {"election_years": {2026}, "label": "unofficial"}
+
+
+def test_the_official_abstract_is_read_with_its_own_parties(monkeypatch: pytest.MonkeyPatch) -> None:
+    _stub(monkeypatch, _abstract())
+    with pytest.warns(UserWarning, match=r"us_house 2: the page hides \['LINCOLN'\]"):
+        out = se.extract("NV", [Path("abstract.pdf")])
+    assert out[["office", "district_num", "dem_votes", "rep_votes", "other_votes"]].to_numpy().tolist() == [
+        ["us_house", 1, 142035, 90024, 7429],
+        ["us_house", 2, 163773, 143336, 17757],
+        ["us_house", 3, 162520, 103629, 6390],
+        ["us_house", 4, 153396, 95401, 4878],
+    ]
+    assert set(out["winner_party"]) == {"DEMOCRAT"}
+    assert se.printed_facts("NV", [Path("abstract.pdf")]) == {"election_years": {2026}, "label": "official"}
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "message"),
+    [
+        ("% 163,773", "% 163,774", r"BENITEZ-THOMPSON, TERESA F\. add up to 163773, not to 163774"),
+        ("37.59% 90,024 N/A N/A 90,024", "37.59% 90,124 N/A N/A 90,124", r"not 37\.59%"),
+        ("Data Hidden *", "0", "hidden for some candidates only"),
+        ("Totals and percentages exclude hidden county votes. \n", "", "page says so: False"),
+        ("Dina (DEM)", "Dina (REP)", r"table of parties of 2026 differ: .*'TITUS, DINA', 'REPUBLICAN'"),
+        ("Dina (DEM)", "Dina", "no known party behind the name 'Titus, Dina'"),
+        ("Dina (DEM)", "Dina (DME)", "no known party behind"),
+        ("Dina (DEM)", "Dina (DEM", "no known party behind"),
+        ("Titus,", "Tutis,", r"differ: .*'TITUS, DINA'.*'TUTIS, DINA'"),
+        ("Congress, District 3", "Congress, District 5", r"differ: .*'us_house', 3"),
+        ("Congress, District 3", "Congress, District 2", "appears twice"),
+        ("2 \n \nFederal", "Federal", "the sheet with the number 2, found \\['Federal Races'"),
+        ("3 \n \nRep", "4 \n \nRep", "the sheet with the number 3, found \\['4'"),
+        ("Statewide Races \n", "", "then one part 'Statewide Races'"),
+        ("\nGovernor \n", "\nUnited States Senator \n", "outside 'Federal Races'"),
+        ("Tuesday, November 24, 2026", "Monday, November 2, 2026", "prepared on Nov 02, 2026, before the"),
+        ("as canvassed by", "to be canvassed by", "unknown words on the cover"),
+        ("the November 3, 2026,", "the November 5, 2024,", "the title lines are not those of the cover"),
+        ("Nevada \n2026 Official", "Nevada \n2024 Official", "are not of one year"),
+        (
+            "2026 Official Statewide",
+            "2026 Unofficial Statewide",
+            "the title lines are not those of the cover",
+        ),
+    ],
+)
+@hides_lincoln
+def test_a_damaged_abstract_is_refused(old: str, new: str, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        nv.nevada_rows(_with(_abstract(), old, new))
+
+
+@hides_lincoln
+def test_a_lost_sheet_or_candidate_of_the_abstract_is_refused() -> None:
+    whole = _abstract()
+    for lost in (1, len(whole) - 1):
+        with pytest.raises(ValueError, match="the signed sheets .* are not both there"):
+            nv.nevada_rows(whole[:lost] + whole[lost + 1 :])
+    with pytest.raises(ValueError, match="the sheet with the number 2, found"):
+        nv.nevada_rows(whole[:3] + whole[4:])
+    page = copy.deepcopy(ABSTRACT)
+    del page["4"]["Johnson, William (NPP)"]
+    with pytest.raises(ValueError, match="differ: .*'JOHNSON, WILLIAM'"):
+        nv.nevada_rows(_abstract(page))
+
+
+@hides_lincoln
+def test_an_abstract_needs_no_table_of_parties_but_all_four_districts() -> None:
+    later = "\f".join(_abstract()).replace("November 3, 2026", "November 7, 2028")
+    later = later.replace("November 24, 2026", "November 28, 2028").replace("2026 Official", "2028 Official")
+    rows = nv.nevada_rows(later.split("\f"))
+    assert [row["dem_votes"] for row in rows] == [142035, 163773, 162520, 153396]
+    with pytest.raises(ValueError, match=r"not the four House districts, see \['3', '5'\]"):
+        nv.nevada_rows(later.replace("District 3", "District 5").split("\f"))
 
 
 def test_one_readable_pdf_is_needed(tmp_path: Path) -> None:

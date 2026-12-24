@@ -1,14 +1,21 @@
-"""Nevada: a browser's print of the Secretary of State's election results page (PDF).
+"""Nevada: the official abstract of votes, or a print of the state's results page (both PDF).
 
-The page is ``nvsos.gov/SOSelectionPages/results/<year>StateWideGeneral/ElectionSummary.aspx``. It
-has one table per contest and one row per candidate: the percentage, the total and a figure for
-each of the 17 counties. The pages of 2024 and 2026 differ in their title lines, the words of the
-contest titles and the first column heading. The browser adds its header and footer to each sheet,
-and a table that goes over the end of a sheet starts again with its headings.
+Both come from the Secretary of State and have one table per contest and one row per candidate: the
+percentage, the total and a figure for each of the 17 counties.
+
+* **The abstract** ("Official General Election Returns") is the certified document. Its cover names
+  the day on which the Justices of the Supreme Court canvassed the votes. Two scans without text,
+  after the cover and at the end, hold the signed certificates; the sheets between are numbered. The
+  reader cannot see what is on the scans, so a person has to look at them.
+* **The print** is what a browser makes of the page
+  ``nvsos.gov/SOSelectionPages/results/<year>StateWideGeneral/ElectionSummary.aspx``. The pages of
+  2024 and 2026 differ in their title lines, the words of the contest titles and the first column
+  heading. The browser adds its header and footer to each sheet, and a table that goes over the end
+  of a sheet starts again with its headings.
 
 A result is given only if all of this holds:
 
-* every sheet of the print is there, all from the page of one election, a November general;
+* every sheet is there, all of one election, a November general;
 * every contest under ``Federal Races`` is known, and nothing there is left unread;
 * the U.S. House contests are the four districts, each with figures in its own counties only;
 * each candidate appears once, and the county figures add up to the printed total (a
@@ -16,14 +23,15 @@ A result is given only if all of this holds:
 * the printed percentages follow from the totals;
 * one candidate has the most votes, and it is not the line ``NONE OF THESE CANDIDATES``. Statewide
   contests have that line; the certified returns count it with the other candidates, as here;
-* the page was not prepared before the election day, if it says when it was prepared.
+* the document was not prepared or canvassed before the election day, if it gives that day.
 
-**Parties.** The page prints none. They come from a table for the year of the page, which must
-name exactly the candidates that the page prints: ``NV_<year>_house_candidates.csv`` in
-``data/reference`` gives a source for each. A candidate without an entry stops the reader.
+**Parties.** The abstract prints them behind the names. The results page prints none: there they come
+from a table for the year of the page, which must name exactly the candidates that the page prints.
+``NV_<year>_house_candidates.csv`` in ``data/reference`` gives a source for each, and a candidate
+without an entry stops the reader. An abstract of a year with a table must agree with the table.
 
-**Hidden votes.** The page can hide the votes of a county with very few voters (``Data Hidden *``).
-Its totals and percentages then leave those votes out, and so do the figures given here, with a
+**Hidden votes.** Both can hide the votes of a county with very few voters (``Data Hidden *``).
+Totals and percentages then leave those votes out, and so do the figures given here, with a
 warning. That is accepted only for the two small parts of a county: Lincoln in District 2 and
 Churchill in District 4, which show no votes at all on the official page of 2024.
 
@@ -31,8 +39,8 @@ What the reader cannot find: votes moved from one county of a candidate to anoth
 two candidates exchanged, or a change so small that the printed percentages stay the same, made in
 a total and a county alike. Nor does the page say how much was left to count: that of 2026 was
 prepared on the day after the election, and in Elko County it has less than half of the votes of the
-county's canvass. The printed facts give the status word of the title lines: ``Unofficial`` in 2026,
-``Official`` in 2024.
+county's canvass. The printed facts give the status word of the title lines: ``Official`` in the
+abstract of 2026 and on the page of 2024, ``Unofficial`` on the page of 2026.
 """
 
 from __future__ import annotations
@@ -132,6 +140,12 @@ _TITLES = (
         r"Prepared (?P<prepared>[A-Z][a-z]{2} \d{1,2}, \d{4}) \d{1,2}:\d\d [AP]M Pacific · Release \S+"
     ),
 )
+#: The cover of the abstract, with all spaces and line ends made one space.
+_COVER = re.compile(
+    r"State of Nevada (?P<year>\d{4}) Official General Election Returns This is the official abstract of "
+    rf"the votes cast at the {_DAY}, General Election, as canvassed by the Justices of the Supreme Court on "
+    r"[A-Z][a-z]+day, (?P<canvassed>[A-Z][a-z]+ \d{1,2}, \d{4}), Carson City, Nevada\. Compiled by .+"
+)
 _ADDRESS = re.compile(
     r"^.* https://www\.nvsos\.gov/SOSelectionPages/results/(\d{4})StateWideGeneral/ElectionSummary\.aspx$"
 )
@@ -144,7 +158,8 @@ _MENU = {
 }
 #: The column headings, whose words the page breaks at any letter, and the sign they are replaced by.
 _HEADINGS = re.compile(
-    r"(?:CHOICE\s+)?" + r"\s*".join("PERCENTTOTALVOTES" + "".join(COUNTIES).replace(" ", ""))
+    r"(?:CHOICE\s+)?" + r"\s*".join("PERCENTTOTALVOTES" + "".join(COUNTIES).replace(" ", "")),
+    re.IGNORECASE,
 )
 _MARK = "\x00"
 _NOTICE = "Totals and percentages exclude hidden county votes."
@@ -155,6 +170,10 @@ _PART = re.compile(
     rf"|(?P<name>[^{_MARK}%]+?)\s+(?P<percent>\d{{1,3}}\.\d\d)\s*%\s+(?P<total>{_NUMBER})"
     rf"(?P<cells>(?:\s+(?:{_CELL})){{{len(COUNTIES)}}})\n"
 )
+#: A name in the abstract with its party, as in ``Lee, Susie (DEM)``; one of 2026 has a full stop after it.
+_NAME = re.compile(r"(?P<name>[^()]+) \((?P<party>[A-Z]+)\)\.?")
+#: The parties of the abstract: Independent American, Libertarian and no political party are the others.
+_CODES = {"DEM": _D, "REP": _R, "IAP": _OTHER, "LPN": _OTHER, "NPP": _OTHER}
 _PRESIDENT = "President and Vice President of the United States"
 _SENATE = "United States Senator"
 _HOUSE = re.compile(r"^(?:U\.S\. Representative in|Representative In) Congress, District (\d{1,2})$")
@@ -203,27 +222,70 @@ def _page_text(sheets: Sequence[str], source: str) -> tuple[str, set[int]]:
     return "\n".join(kept) + "\n", years
 
 
-def nevada_page(sheets: Sequence[str], *, source: str) -> tuple[date, str, str]:
-    """The election day, the printed status word and the text of the federal contests."""
-    text, years = _page_text(sheets, source)
-    head, *parts = re.split(r"^(Federal|State) Races\n", text, flags=re.MULTILINE)
-    if parts[::2] != ["Federal", "State"]:
-        raise ValueError(f"{source}: expected one part 'Federal Races', then one part 'State Races'")
+def _abstract_text(sheets: Sequence[str], source: str) -> str:
+    """The numbered sheets of the abstract, without the cover, the two scans and the sheet numbers."""
+    lines = [[" ".join(line.split()) for line in sheet.splitlines() if line.strip()] for sheet in sheets]
+    if len(lines) < 4 or lines[1] or lines[-1]:
+        raise ValueError(f"{source}: the signed sheets after the cover and at the end are not both there")
+    numbered = lines[2:-1]
+    for number, sheet in enumerate(numbered, start=1):
+        if sheet[:1] != [str(number)]:
+            raise ValueError(f"{source}: expected the sheet with the number {number}, found {sheet[:2]}")
+    return "\n".join(line for sheet in numbered for line in sheet[1:]) + "\n"
+
+
+def _federal_part(text: str, *, second: str, source: str) -> tuple[str, str]:
+    """What stands before ``Federal Races``, and that part, which ends where the part ``second`` starts."""
+    head, *parts = re.split(rf"^(Federal|{second}) Races\n", text, flags=re.MULTILINE)
+    if parts[::2] != ["Federal", second]:
+        raise ValueError(f"{source}: expected one part 'Federal Races', then one part '{second} Races'")
     federal, rest = parts[1::2]
-    title = next((m for pattern in _TITLES if (m := pattern.fullmatch(head.strip()))), None)
-    if not title:
-        raise ValueError(f"{source}: unknown title lines {head[:120]!r}")
-    day = datetime.strptime(title["day"], "%B %d, %Y").date()
-    if not _is_general_election_day(day):
-        raise ValueError(f"{source}: {day} is not a November general election day")
-    if years | {int(title["year"])} != {day.year}:
-        raise ValueError(f"{source}: the title, the date and the address are not of one year")
-    prepared = title.groupdict().get("prepared")
-    if prepared and datetime.strptime(prepared, "%b %d, %Y").date() < day:
-        raise ValueError(f"{source}: prepared on {prepared}, before the election day")
     if strays := [line for line in rest.splitlines() if _FEDERAL.match(line)]:
         raise ValueError(f"{source}: a federal contest outside 'Federal Races': {strays[0]!r}")
+    return head.strip(), federal
+
+
+def _election_day(text: str, years: set[int], *, prepared: date | None, source: str) -> date:
+    """The printed day: a general election of ``years`` that is not after the day of the document."""
+    day = datetime.strptime(text, "%B %d, %Y").date()
+    if not _is_general_election_day(day):
+        raise ValueError(f"{source}: {day} is not a November general election day")
+    if years != {day.year}:
+        raise ValueError(f"{source}: the title, the date and the address are not of one year")
+    if prepared and prepared < day:
+        raise ValueError(f"{source}: prepared on {prepared:%b %d, %Y}, before the election day")
+    return day
+
+
+def nevada_page(sheets: Sequence[str], *, source: str) -> tuple[date, str, str]:
+    """The election day, the printed status word and the text of the federal contests of a print."""
+    text, years = _page_text(sheets, source)
+    head, federal = _federal_part(text, second="State", source=source)
+    title = next((m for pattern in _TITLES if (m := pattern.fullmatch(head))), None)
+    if not title:
+        raise ValueError(f"{source}: unknown title lines {head[:120]!r}")
+    stamp = title.groupdict().get("prepared")
+    prepared = datetime.strptime(stamp, "%b %d, %Y").date() if stamp else None
+    day = _election_day(title["day"], years | {int(title["year"])}, prepared=prepared, source=source)
     return day, title["label"].lower(), federal
+
+
+def _is_abstract(sheets: Sequence[str]) -> bool:
+    return bool(sheets) and "Official General Election Returns" in " ".join(sheets[0].split())
+
+
+def nevada_abstract(sheets: Sequence[str], *, source: str) -> tuple[date, str, str]:
+    """The same three of the official abstract, whose cover and first table must be of one election."""
+    cover = _COVER.fullmatch(" ".join(sheets[0].split()))
+    if not cover:
+        raise ValueError(f"{source}: unknown words on the cover of the abstract")
+    head, federal = _federal_part(_abstract_text(sheets, source), second="Statewide", source=source)
+    title = _TITLES[0].match(head)
+    if not title or title["label"] != "Official" or title["day"] != cover["day"]:
+        raise ValueError(f"{source}: the title lines are not those of the cover: {head[:120]!r}")
+    canvassed = datetime.strptime(cover["canvassed"], "%B %d, %Y").date()
+    years = {int(cover["year"]), int(title["year"])}
+    return _election_day(cover["day"], years, prepared=canvassed, source=source), "official", federal
 
 
 def _seat(title: str, source: str) -> Seat | None:
@@ -327,20 +389,65 @@ def house_parties(path: Path) -> Parties:
     return parties
 
 
+def _party_table(year: int) -> Path:
+    return REFERENCE / f"NV_{year}_house_candidates.csv"
+
+
 def _parties(year: int) -> Parties:
     if year == 2024:
         return PARTIES_2024
-    path = REFERENCE / f"NV_{year}_house_candidates.csv"
+    path = _party_table(year)
     if not path.is_file():
         raise ValueError(f"NV: the page prints no parties, and there is no table of them for {year}")
     return house_parties(path)
 
 
+def _printed_parties(contests: Mapping[Seat, Contest], source: str) -> tuple[dict[Seat, Contest], Parties]:
+    """The contests of the abstract with plain names, and the party printed behind each name."""
+    named: dict[Seat, Contest] = {}
+    parties: dict[Seat, dict[str, str]] = {}
+    for seat, contest in contests.items():
+        rows = []
+        parties[seat] = {}
+        for row in contest.rows:
+            person = _NAME.fullmatch(row.name)
+            name = (person["name"] if person else row.name).upper()
+            if name != NONE_OF_THESE and (not person or person["party"] not in _CODES):
+                raise ValueError(f"{source}: no known party behind the name {row.name!r}")
+            parties[seat][name] = _CODES[person["party"]] if person else _OTHER
+            rows.append(row._replace(name=name))
+        named[seat] = contest._replace(rows=rows)
+    return named, parties
+
+
+def _check_with_table(printed: Parties, year: int, source: str) -> None:
+    """The printed parties against the table of the year, if there is one. Full stops do not count."""
+    if year != 2024 and not _party_table(year).is_file():
+        return
+    ours, theirs = (
+        {
+            (seat, name.replace(".", ""), party)
+            for seat, people in table.items()
+            for name, party in people.items()
+        }
+        for table in (printed, _parties(year))
+    )
+    if differ := sorted(ours ^ theirs, key=str):
+        raise ValueError(f"{source}: the abstract and the table of parties of {year} differ: {differ}")
+
+
 def nevada_rows(sheets: Sequence[str], *, source: str = "NV") -> list[dict[str, object]]:
-    """One race row per U.S. House and Senate contest, from the text of each sheet of a print."""
-    day, _, federal = nevada_page(sheets, source=source)
+    """One race row per U.S. House and Senate contest, from the text of each sheet of a document."""
+    abstract = _is_abstract(sheets)
+    day, _, federal = (nevada_abstract if abstract else nevada_page)(sheets, source=source)
     contests = nevada_contests(federal, source=source)
-    parties = _parties(day.year)
+    if abstract:
+        contests, parties = _printed_parties(contests, source)
+        _check_with_table(parties, day.year, source)
+        if differ := {number for office, number in contests if office == "us_house"} ^ set(HOUSE_COUNTIES):
+            raise ValueError(f"{source}: not the four House districts, see {sorted(map(str, differ))}")
+    else:
+        parties = _parties(day.year)
     if set(contests) != set(parties):
         found = [f"{office} {number or ''}".strip() for office, number in contests]
         raise ValueError(f"{source}: contests {found}, expected those of the {day.year} table of parties")
@@ -361,7 +468,9 @@ def _sheets(paths: Sequence[Path]) -> list[str]:
     from pypdf.errors import PyPdfError
 
     if len(paths) != 1:
-        raise ValueError(f"NV: expected one print of the results page, got {len(paths)} files")
+        raise ValueError(
+            f"NV: expected one abstract or one print of the results page, got {len(paths)} files"
+        )
     try:
         return [page.extract_text() or "" for page in PdfReader(paths[0]).pages]
     except PyPdfError as error:
@@ -370,12 +479,14 @@ def _sheets(paths: Sequence[Path]) -> list[str]:
 
 @register("NV")
 def nevada(paths: Sequence[Path]) -> pd.DataFrame:
-    """The print of the statewide results page of one general election."""
+    """The official abstract or the print of the results page of one general election."""
     return pd.DataFrame(nevada_rows(_sheets(paths), source=paths[0].name))
 
 
 @register_printed_facts("NV")
 def nevada_printed_facts(paths: Sequence[Path]) -> dict[str, object]:
     """The year of the election day and the word Official or Unofficial, both in the title lines."""
-    day, label, _ = nevada_page(_sheets(paths), source=paths[0].name)
+    sheets = _sheets(paths)
+    read = nevada_abstract if _is_abstract(sheets) else nevada_page
+    day, label, _ = read(sheets, source=paths[0].name)
     return {"election_years": {day.year}, "label": label}
