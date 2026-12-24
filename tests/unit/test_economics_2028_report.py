@@ -129,12 +129,21 @@ def test_report_says_so_when_a_formula_passes():
 
 def test_files_are_written(nothing, tmp_path):
     pytest.importorskip("matplotlib")
-    document, predictions, _ = nothing
-    reporting.write(document, predictions, tmp_path)
+    document, _, _ = nothing
+    reporting.write(document, tmp_path)
     stored = json.loads((tmp_path / "economics_2028_backtest.json").read_text())
     assert stored["national"]["decision"]["promoted"] is None
     assert (tmp_path / "economics_2028_backtest.md").read_text().startswith("# Economic Data")
     assert (tmp_path / "economics_2028_backtest.png").stat().st_size > 10_000
+
+
+def test_observations_follow_the_numbers():
+    document, _, _ = _document(effect=0.04)
+    page = "\n".join(reporting._stands_out(document))
+    row = document["national"]["decision"]["formulas"]["E1"]
+    assert f"is {row['house_average_error']:.2f} (E1)" in page
+    assert "points better" in page
+    assert "alone did not make the predictions better" not in page
 
 
 def test_no_run_with_open_changes(monkeypatch):

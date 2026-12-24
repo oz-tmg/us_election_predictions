@@ -1,13 +1,15 @@
 """Build and test the economic formulas of docs/economics-2028-plan.md.
 
-Two steps, kept apart so that nobody sees a score while the inputs are still being repaired:
+The steps are kept apart so that nobody sees a score while the inputs are still being repaired:
 
     python -m election_prediction.build_economics_2028 inputs --data data --work build/economics
     python -m election_prediction.build_economics_2028 run --data data --gold data/gold --date 2026-12-24
+    python -m election_prediction.build_economics_2028 page
 
 ``inputs`` reads the stored files, checks them and writes the input tables. It opens no election
 result except the Clerk comparison of 1976 to 1984. ``run`` does the whole test once. It stops
 when the plan or the code is not committed, and when a report of that date is there already.
+``page`` writes the text and the figure again from the stored results; it calculates nothing.
 """
 
 from __future__ import annotations
@@ -233,13 +235,13 @@ def run(data: Path, gold: Path, day: str, reports: Path) -> Path:
     predictions.to_csv(folder / "predictions_national.csv", index=False)
     by_state.to_csv(folder / "predictions_states.csv", index=False)
     (folder / "commits.json").write_text(json.dumps(commits, indent=2) + "\n")
-    reporting.write(document, predictions, reports)
+    reporting.write(document, reports)
     return folder
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("step", choices=["inputs", "run"])
+    parser.add_argument("step", choices=["inputs", "run", "page"])
     parser.add_argument("--data", type=Path, default=Path("data"), help="folder with raw/ and manifests/")
     parser.add_argument("--gold", type=Path, default=Path("data/gold"), help="folder with the panels")
     parser.add_argument("--work", type=Path, default=Path("build/economics_2028"))
@@ -248,6 +250,9 @@ def main() -> int:
     args = parser.parse_args()
     if args.step == "inputs":
         write_inputs(args.data, args.work)
+        return 0
+    if args.step == "page":
+        reporting.write_page(args.reports)
         return 0
     if not args.date:
         parser.error("run needs --date")

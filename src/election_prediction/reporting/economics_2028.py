@@ -9,8 +9,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pandas as pd
-
 NAMES = {
     "last_time": "Same as last time",
     "midterm_rule": "Midterm rule only",
@@ -88,64 +86,115 @@ def _failed_national(name: str, row: dict) -> str:
     """In words: which conditions one formula did not meet."""
     if not row["ran"]:
         return f"- **{NAMES[name]}** could not be run and counts as failed."
-    c, text = row["conditions"], []
-    values = list(c.values())
+    values, out = list(row["conditions"].values()), []
     lead, lead_president = row["house_lead_over"], row["president_lead_over"]
     if not values[0]:
-        weak = min(lead, key=lambda k: lead[k])
-        text.append(
-            f"House vote: error {_points(row['house_average_error'])}; against '{NAMES[weak].lower()}' that is "
-            f"{_points(abs(lead[weak]))} {'smaller' if lead[weak] > 0 else 'larger'}, needed 0.20 smaller"
+        best = min(lead, key=lambda k: lead[k])
+        side = "smaller" if lead[best] > 0 else "larger"
+        out.append(
+            f"error on the House vote {_points(row['house_average_error'])}, that is {_points(abs(lead[best]))} {side} "
+            f"than '{NAMES[best].lower()}' (needed: 0.20 smaller)"
         )
     if not values[1]:
-        text.append(f"adjusted p {row['adjusted_p']:.2f}, needed 0.10 or less")
+        out.append(f"adjusted p {row['adjusted_p']:.2f} (needed: 0.10 or less)")
     if not values[2]:
-        text.append(f"only {_percent(row['coverage_90'])} inside the 90 percent range, needed 85%")
+        out.append(f"{_percent(row['coverage_90'])} inside the 90 percent range (needed: 85%)")
     if not values[3]:
         weak = min(row["expected_sign_share"], key=lambda k: row["expected_sign_share"][k])
         part = f" of {weak}" if len(row["expected_sign_share"]) > 1 else ""
-        text.append(
-            f"expected sign{part} in {_percent(row['expected_sign_share'][weak])} of the estimates, needed 90%"
+        out.append(
+            f"expected sign{part} in {_percent(row['expected_sign_share'][weak])} of the estimates (needed: 90%)"
         )
-    if not values[4]:
-        text.append(
-            "without one of the elections it no longer beats the midterm rule "
-            f"(smallest gain {_signed(row['smallest_gain_with_one_election_left_out'])})"
-        )
+    if not values[4] and lead["midterm_rule"] > 0:
+        out.append("its gain over the midterm rule depends on one election")
     if not values[5]:
-        weak = min(lead_president, key=lambda k: lead_president[k])
-        text.append(
-            f"presidential vote: error {_points(row['president_average_error'])}, "
-            f"{_points(abs(lead_president[weak]))} larger than the better benchmark"
+        best = min(lead_president, key=lambda k: lead_president[k])
+        out.append(
+            f"error on the presidential vote {_points(row['president_average_error'])}, that is "
+            f"{_points(abs(lead_president[best]))} larger than the best simple rule"
         )
-    return (
-        f"- **{NAMES[name]}**: " + "; ".join(text) + "."
-        if text
-        else f"- **{NAMES[name]}** met every condition."
-    )
+    return f"- **{NAMES[name]}**: " + "; ".join(out) + "."
 
 
 def _failed_state(key: str, row: dict) -> str:
     name, office = key.split("_", 1)
-    label = f"{NAMES[name]}, {OFFICES[office]}"
-    values, text = list(row["conditions"].values()), []
+    values, out = list(row["conditions"].values()), []
+    size = 100 * row["relative_gain_within"]
     if not values[0]:
-        size = 100 * row["relative_gain_within"]
-        text.append(
-            f"error {abs(size):.1f} percent {'smaller' if size > 0 else 'larger'} than the present model, "
-            "needed 2 percent smaller"
+        out.append(
+            f"error {abs(size):.1f} percent {'smaller' if size > 0 else 'larger'} than the present model "
+            "(needed: 2 percent smaller)"
         )
     if not values[1]:
-        text.append("the error as it stands is larger than that of the present model")
+        out.append("also larger before the average miss of each election is taken out")
     if not values[2]:
-        text.append(f"adjusted p {row['adjusted_p']:.2f}, needed 0.10 or less")
+        out.append(f"adjusted p {row['adjusted_p']:.2f} (needed: 0.10 or less)")
     if not values[3]:
-        text.append(f"expected sign in {_percent(row['expected_sign_share'])} of the estimates, needed 90%")
+        out.append(f"expected sign in {_percent(row['expected_sign_share'])} of the estimates (needed: 90%)")
     if not values[4]:
-        text.append("the 90 percent range loses more than two points of coverage")
-    if not values[5]:
-        text.append("without one of the elections it is no longer better")
-    return f"- **{label}**: " + "; ".join(text) + "." if text else f"- **{label}** met every condition."
+        out.append("the 90 percent range loses more than two points of coverage")
+    if not values[5] and size > 0:
+        out.append("its gain depends on one election")
+    return f"- **{NAMES[name]}, {OFFICES[office]}**: " + "; ".join(out) + "."
+
+
+def _stands_out(document: dict) -> list[str]:
+    """A few plain observations. Each one is read off the results."""
+    national, states = document["national"], document["states"]["decision"]
+    table = {n: r for n, r in national["decision"]["formulas"].items() if r["ran"]}
+    house, president = national["scores"]["us_house"], national["scores"]["president"]
+    out = []
+    near = min(table, key=lambda n: table[n]["house_average_error"])
+    lead = table[near]["house_lead_over"]["midterm_rule"]
+    out.append(
+        f"- The smallest error of a formula on the House vote is {_points(table[near]['house_average_error'])} ({near}). "
+        f"The midterm rule, which knows no economic number, has {_points(house['midterm_rule']['all']['average_error'])}. "
+        f"The formula is {_points(abs(lead))} points {'better' if lead > 0 else 'worse'}."
+    )
+    better = [n for n, r in table.items() if min(r["president_lead_over"].values()) > 0]
+    count = president["midterm_rule"]["all"]["n"]
+    if better:
+        best = min(president[m]["all"]["average_error"] for m in BENCHMARKS)
+        named = " and ".join(f"{n} ({_points(table[n]['president_average_error'])})" for n in better)
+        out.append(
+            f"- On the presidential vote {named} did better than the best simple rule ({_points(best)}). These are only "
+            f"{count} elections, and the House vote is the main test."
+        )
+    else:
+        out.append(
+            f"- On the presidential vote no formula did better than the simple rules ({count} elections)."
+        )
+    signs = {n: table[n]["expected_sign_share"][n] for n in ("E1", "E2", "E3", "E4", "E5") if n in table}
+    unsteady = [n for n, share in signs.items() if share < 0.9]
+    steady = [n for n, share in signs.items() if share >= 0.9]
+    if unsteady:
+        listed = ", ".join(f"{n} in {_percent(signs[n])}" for n in unsteady)
+        out.append(
+            f"- Unsteady direction: the expected sign appeared for {listed} of the estimates. Whether the number counted "
+            "for or against the president's party depended on the elections used."
+        )
+    if steady:
+        out.append(
+            f"- Steady direction: {', '.join(steady)}. A steady direction alone did not make the predictions better."
+            if not any(table[n].get("passed") for n in steady)
+            else f"- Steady direction: {', '.join(steady)}."
+        )
+    if all(house[n]["all"]["coverage_90"] > 0.94 for n in table):
+        out.append(
+            "- The 90 percent ranges of the formulas held nearly every result. They may be too wide; so few elections "
+            "cannot settle that."
+        )
+    rule, simple = (house[m]["all"]["average_error"] for m in ("present_rule", "midterm_rule"))
+    if rule > simple:
+        out.append(
+            f"- The present rule of the project ({_points(rule)}) was farther off than the midterm rule ({_points(simple)}). "
+            "It was only a benchmark here. This test does not decide about it."
+        )
+    changes = [100 * abs(r["relative_gain_within"]) for r in states.values() if not r.get("description_only")]
+    out.append(
+        f"- The state formulas changed the error of the present models by at most {max(changes):.1f} percent."
+    )
+    return out
 
 
 def _short(document: dict) -> list[str]:
@@ -194,7 +243,8 @@ def text(document: dict, folder_name: str) -> str:
         *_short(document),
         "## What Failed",
         "",
-        "National formulas. The error is the average distance from the result, in points of vote share.",
+        "National formulas. The error is the average distance from the result, in points of vote share. A formula that "
+        "does not beat the midterm rule at all also fails point 5 of the rule; this is not repeated here.",
         "",
         *[_failed_national(n, r) for n, r in decision["formulas"].items() if not r.get("passed")],
         "",
@@ -207,6 +257,10 @@ def text(document: dict, folder_name: str) -> str:
         ],
         "",
         f"![Average error of each method](./{STEM}.png)",
+        "",
+        "## What Stands Out",
+        "",
+        *_stands_out(document),
         "",
         "## National Formulas",
         "",
@@ -417,7 +471,8 @@ def figure(scores: dict, path: Path, *, day: str) -> None:
                 y = -i - (0.5 if name in FORMULAS else 0)
                 ax.plot([0, value], [y, y], color=color, linewidth=2, solid_capstyle="round", zorder=3)
                 ax.plot(value, y, "o", color=color, markersize=9, markeredgecolor=surface, zorder=4)
-                ax.text(value + 0.13, y, f"{value:.2f}", va="center", fontsize=9.5, color=ink, zorder=5,
+                near = line if value < line < value + 0.16 * largest else value  # keep off the dashed line
+                ax.text(near + 0.035 * largest, y, f"{value:.2f}", va="center", fontsize=9.5, color=ink, zorder=5,
                         bbox={"facecolor": surface, "edgecolor": "none", "pad": 0.8})  # fmt: skip
             title = "House vote" if office == "us_house" else "Presidential vote"
             ax.set_title(f"{title}, {count} elections", loc="left", fontsize=11, color=ink)
@@ -450,8 +505,13 @@ def figure(scores: dict, path: Path, *, day: str) -> None:
         plt.close(fig)
 
 
-def write(document: dict, predictions: pd.DataFrame, reports: Path) -> None:
-    folder_name = f"economics_2028_{document['run_date']}"
-    (reports / f"{STEM}.json").write_text(json.dumps(document, indent=1, allow_nan=False) + "\n")
-    (reports / f"{STEM}.md").write_text(text(document, folder_name))
+def write_page(reports: Path) -> None:
+    """The page and the figure from the stored results. No number is calculated again."""
+    document = json.loads((reports / f"{STEM}.json").read_text())
+    (reports / f"{STEM}.md").write_text(text(document, f"economics_2028_{document['run_date']}"))
     figure(document["national"]["scores"], reports / f"{STEM}.png", day=document["run_date"])
+
+
+def write(document: dict, reports: Path) -> None:
+    (reports / f"{STEM}.json").write_text(json.dumps(document, indent=1, allow_nan=False) + "\n")
+    write_page(reports)
