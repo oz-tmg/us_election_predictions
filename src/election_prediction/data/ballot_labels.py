@@ -12,8 +12,9 @@ Three kinds of row (the silver column ``ballot_kind``):
 ``no_vote``
     A ballot without a valid vote in this contest. Decided by the label alone.
 ``doubtful``
-    Partly or probably blank ballots, but the label does not say how many. These rows are
-    treated as votes, as before, and marked so a reader can see them.
+    Partly or probably blank ballots, but the label does not say how many. These rows stay
+    in the totals, as before, and are marked so a reader can see them. They name nobody, so
+    they make no race contested (``medsl._uncontested``).
 
 Nothing is decided by the size of a row. A label that reads like a ballot count and is not
 listed here stops the build.

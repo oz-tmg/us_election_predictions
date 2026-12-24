@@ -36,6 +36,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ..features.candidate_crosswalk import is_person
 from ..geography import reference as ref
 from . import acquire, ballot_labels, party_labels
 from .privacy import PrivacyTier
@@ -848,14 +849,17 @@ def _uncontested(df: pd.DataFrame) -> pd.Series:
 
     Write-ins are excluded from the contender count so a safe seat with a handful of
     write-in votes is still recorded as uncontested (CLAUDE.md §6 — uncontested races
-    are handled explicitly, never as 100-0 truth). Ballots without a valid vote are no
-    contender either: a row "BLANK" does not make a race contested. A race with no reported count is
-    uncontested by the same test: its lone candidate never clears the >0 threshold.
+    are handled explicitly, never as 100-0 truth). Only a named person is a contender
+    (``is_person``): ballots without a valid vote are none, and neither is a row that names
+    nobody, such as "OTHER" or "BLANK VOTE/SCATTERING". The official books were read for all
+    106 House races of 1978 to 2024 that such a row alone had made contested; none had a
+    second name on the ballot. A race with no reported count is uncontested by the same
+    test: its lone candidate never clears the >0 threshold.
     """
     contender = (
         (df["candidatevotes"] > 0).fillna(False)
         & (~df["writein"])
-        & (df["candidate"] != "")
+        & df["candidate"].map(is_person).astype(bool)
         & (df["ballot_kind"] != ballot_labels.NO_VOTE)
     )
     n_contenders = df[contender].groupby("race_id")["candidate"].nunique()
