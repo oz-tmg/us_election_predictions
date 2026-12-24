@@ -4,14 +4,17 @@ _Written 2026-12-24, before any of the formulas below was tested. The commit tim
 the proof. Changes are allowed only until the first score is seen. This plan continues Track D (NE-004) of the
 [national environment plan](national-environment-plan.md). Where the two differ, this one holds._
 
-> **Result, December 24, 2026:** the test ran twice, with the same rules. After the first run, errors were found in two
-> prices and in the past results. They were corrected as section 12 says, and the test ran again. Both runs lead to the
-> same decision: no national formula and no state formula passed. Nothing is promoted. See the
-> [report](../reports/economics_2028_backtest.md) with both runs side by side, the
-> [first run](../reports/economics_2028_2026-12-24/economics_2028_backtest.md) and the
+> **Result, December 24, 2026:** the test ran three times, with the same rules. After the first run, errors were found in
+> two prices and in the past results. After the second run, a document proved one more past result wrong. Each time the
+> error was corrected as section 12 says, and the test ran again. All three runs lead to the same decision: no national
+> formula and no state formula passed. Nothing is promoted. See the
+> [report](../reports/economics_2028_backtest.md) with the three runs side by side, the
+> [first run](../reports/economics_2028_2026-12-24/economics_2028_backtest.md), the
+> [second run](../reports/economics_2028_2026-12-24_run2/economics_2028_backtest.md) and the
 > [model card](../reports/model_cards/economics_2028.md). Since the first run, only section 12 and one note in
-> deviation 2 were added below. The last part of section 12, and the two notes in brackets that point there, came after
-> the second run. The order of plan and runs stands only in the git history of the project; nobody outside can check it.
+> deviation 2 were added below. The last three parts of section 12, and the notes in brackets that point there, came
+> after the second run. The order of plan and runs stands only in the git history of the project; nobody outside can
+> check it.
 
 **In short.** Six national formulas and two state formulas are fixed here. They are tested on past
 elections, always predicting a later election from earlier ones. The rule for using one of them in
@@ -412,6 +415,23 @@ the test runs once more, as section 5 says.
 - **The doubtful case of step 12.** Mario Biaggi's resignation of August 5, 1988 (New York 19) was now read in the
   Congressional Record. He still stood in November, and the rule asks who stands. So nothing changes here, and the
   question goes to the owner.
+
+### Added After the Third Run
+
+_Written 2026-12-24, after the third run. No input and no rule changed after it. The text above was left as it stood
+before the run._
+
+- **Result.** The same decision as in the first two runs: no formula passed, and nothing is promoted. Every number of the
+  nine national methods is the same as in the second run.
+- **What moved.** The error of the present Senate model in this test goes from 5.498 to 5.496 points. With S1 it goes
+  from 5.510 to 5.506, with S2 from 5.512 to 5.507. Both still make the error larger, and both still have the wrong
+  direction in every estimate. The errors of the House and presidential lines did not move.
+- **S1 for the Senate now meets two of the six conditions, not one.** The new one: its error is "not larger without this
+  step", that is, before the average error of each election is taken out. It is now 5.940 points with S1 and 5.942
+  without. In the second run it was 5.942 with S1 and 5.938 without. The four other conditions still fail.
+- **One sentence above was not exact.** It said that the House lines must come out as in the second run. All of them did,
+  except one number: the adjusted p of S1 for the House went from 0.782 to 0.776 (both are 0.78 in the report). It is
+  calculated for all four state formulas together, so the Senate has a part in it. The limit is 0.10.
 
 [cpi1974]: https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf
 [cpi2016]: https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_201606.pdf

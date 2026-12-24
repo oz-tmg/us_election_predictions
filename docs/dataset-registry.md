@@ -14,9 +14,10 @@ copy is replaced by a new dated one, never edited. Information date: August 15 o
 second quarter.
 
 The test also reads four tables of past results (`race_results`, `house_panel`, `senate_panel`, `presidential_panel`).
-The result file of each run names their checksums. The two runs used different tables, because the history was corrected
-between them. Copies belong in `data/raw/_backups/gold_of_the_first_economics_run_2026-12-24` and
-`data/raw/_backups/gold_of_the_second_economics_run_2026-12-24` (not in git).
+The result file of each run names their checksums. The three runs used different tables, because the history was corrected
+between them. Copies belong in `data/raw/_backups/gold_of_the_first_economics_run_2026-12-24`,
+`data/raw/_backups/gold_of_the_second_economics_run_2026-12-24` and
+`data/raw/_backups/gold_of_the_third_economics_run_2026-12-24` (not in git).
 
 | dataset_id | Primary provider/source | Terms and permitted use | Coverage and gate |
 |---|---|---|---|
