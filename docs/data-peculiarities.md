@@ -1,7 +1,7 @@
 # Data Peculiarities
 
 What is odd in the data of this project, what it does to the numbers, and what the project does about it. Read
-it before you quote a figure, add up a file or compare two years. _Position on December 23, 2026._
+it before you quote a figure, add up a file or compare two years. _Position on December 24, 2026._
 
 **The rule for this page.** Whoever finds an oddity adds it here on the same day, with what is odd (in figures),
 what it does to a number, what the project does about it, and the source. A solved entry stays.
@@ -19,8 +19,9 @@ end](#open). *Watch for it*: the project is not affected, but a reader can be mi
 ## The Ones That Change a Number
 
 1. [Nevada hides some votes](#nv-rule). A hidden or missing county figure is not zero.
-2. [Blank ballots are counted as votes](#blank) in 725 races of the history, so totals are too high.
-3. [The winner's share is too low](#winner-share) in the same races, by up to 40 points.
+2. [Blank ballots are counted as votes](#blank) in 554 races of the history, mostly of New York and Massachusetts
+   before 2016. In 262 others this is corrected since December 24.
+3. [The winner's share is too low](#winner-share) in the same 554 races, by up to 40 points.
 4. [One House seat was "won" by exhausted ballots](#me02-2022): Maine 2 in 2022.
 5. [A party label is wrong or missing](#labels) in some races; a clear win can read as a total defeat.
 6. [A share of 0 or 100 percent](#one-party) often says who was on the ballot, not how a place votes.
@@ -111,12 +112,25 @@ change ([review][evidence]).
 
 ## Totals That Count Different Things
 
-<a id="blank"></a>**Blank and spoiled ballots counted as votes** (1992 to 2024). The MIT files list blank, void,
-over- and undervoted ballots like candidates, and the history adds them to "other votes" and "total votes": in
-634 House, 47 Senate and 44 presidential races. The true number is probably higher: the row "write-in" of New
-York in 1990 and 1994 and the row "other" of Massachusetts in 1986 and 1990 hold up to 45 percent of a race,
-which looks like blank ballots under another name (not proven). In many older files one row holds blank ballots
-and scattered write-ins together. In the House of 2024:
+<a id="blank"></a>**Blank and spoiled ballots counted as votes** (1976 to 2024). The MIT files list blank, void,
+over- and undervoted ballots like candidates, and until December 24, 2026 the history added all of them to "other
+votes" and "total votes". Since then three groups are kept apart, by the label of the row and not by its size:
+
+- *No valid vote:* `BLANK`, `BLANKS`, `BLANK VOTE(S)`, `VOID`, `VOID VOTE`, `SPOILED`, `OVER VOTE(S)`,
+  `OVERVOTES`, `UNDER VOTES`, `UNDERVOTES`, `EXHAUSTED`, `EXHAUSTED BALLOT(S)`. They stand in 207 House, 26 Senate
+  and 29 presidential races from 2000 on, 6.4 million ballots. They are no votes any more: a column of their own
+  (`no_vote_ballots`) holds them, and no total, share, runner-up or mark for a contested race counts them.
+- *Mixed:* `BLANK VOTE/SCATTERING` and `BLANK VOTE/VOID VOTE/SCATTERING` hold blank ballots and write-in votes in one
+  row: 427 House, 21 Senate and 15 presidential races from 1992 to 2014. The file does not say how many are which.
+- *Doubtful:* the row "write-in" of New York's House races in 1990 and 1994, the row "other" of Massachusetts in
+  1986 and 1990, and four Senate rows of the same kind (New York 1976, 1986 and 1994, Massachusetts 1990). For 1990
+  and 1994 the books of the Federal Election Commission show what they are. In Massachusetts 1 in 1990 they
+  list 145 write-in votes and the row holds 10,533. In New York's Senate race of 1994 they list none, and the row,
+  538,150, is exactly what the file's total has too much ([1990][fec90], PDF pages 12, 35 and 43; [1994][fec94], PDF
+  pages 23 and 103). So nearly all of it is blank ballots.
+
+Mixed and doubtful rows still count as votes, as before: 554 races. The column `doubtful_votes` shows how many
+votes that concerns. An unknown label that reads like a count of ballots stops the build. In the House of 2024:
 
 | State | Ballots without a valid choice | Part of the total | State | Ballots | Part |
 |---|---:|---:|---|---:|---:|
@@ -126,25 +140,31 @@ and scattered write-ins together. In the House of 2024:
 | Hawaii | 43,470 | 8.3% | Wyoming | 9,575 | 3.5% |
 | New Hampshire | 26,360 | 3.2% | | | |
 
-- *Totals:* in these races total votes and other votes are too high, and so is any turnout worked out from them.
-  The 2026 readers leave these ballots out, so in the states of this table the totals of 2024 and 2026 cannot be
-  compared. The two-party share is not touched.
-- <a id="winner-share"></a>*The winner's share is too low.* `winner_share` and `margin_share` divide by the
-  inflated total. New York 18 in 2002 shows 52.1 percent; without the blank ballots it is 92.0. In 57 races the
-  winner moves from under half to over half. No model reads these columns; do not publish them.
-- <a id="nat-average"></a>*The national average leans to New York and Massachusetts.* It weighs each race by its
-  total votes. The Democratic House share comes out too high by 0.43 points in 2002 and 0.22 in 2024, and the
-  models measure each seat against it. The effect on the forecast has not been measured.
-- *Rivals:* in 164 House races, mostly in New York and Massachusetts, the "runner-up" is a row of blank ballots.
-  In 56 of them no other person is named, so an unopposed seat is marked as contested.
+- *Totals:* the totals of 2024 no longer hold these ballots, and those of the 2026 readers never did. In the 554
+  races total votes and other votes are still too high, and so is any turnout worked out from them. The two-party
+  share is not touched in any race.
+- <a id="winner-share"></a>*The winner's share is too low* in the 554 races. `winner_share` and `margin_share` divide
+  by a total with blank ballots. New York 18 in 2002 shows 52.1 percent; without the mixed row it is 92.0. The
+  correction moved the winner from under half to over half in 11 races; it would do so in 57 more if the mixed
+  and doubtful rows were left out too. No model reads these columns. Do not publish them where
+  `doubtful_votes` is not zero.
+- <a id="nat-average"></a>*The national average leaned to New York and Massachusetts*, because each race weighs as
+  much as its total votes. The Democratic House share was too high by 0.25 points in 2014, 0.39 in 2016, 0.31 in 2020,
+  0.10 in 2022 and 0.22 in 2024; this is corrected. By the mixed rows it is still too high by 0.43 points in 2002.
+- *Rivals:* in 27 House races the "runner-up" was a row of blank ballots, and in three of them (New York 17 in 2016,
+  New York 5 and Massachusetts 3 in 2020) there was no other rival, so an unopposed seat was marked as contested.
+  Corrected. In 137 House races the runner-up is still a mixed row, and 14 of them count as contested only because
+  of it.
 - <a id="ny-2024"></a>*All of New York was once left out.* In 28 races of 2024, among them all 26 House races of
   New York, the printed total leaves the blank ballots out while the rows hold them. Until October 7, 2026 the
   project set such races aside. So the sealed forecast for 2026 rests on the New York results of 2022, and four
   seats that Democrats had won in 2024 got a chance below 30 percent. With the correction the same forecast counts
   4.6 to 4.7 more Democratic House seats on average. Handled in code since then; the sealed forecast stays
   ([findings, F-2 and F-3][findings]).
-- *Status:* known, not handled: `race_table.py` in `src/election_prediction/features/` adds every row, and
-  `src/election_prediction/models/baseline/house.py` uses the totals as weights.
+- *Status:* handled in code since December 24, 2026 for the rows that hold no valid vote
+  ([list of labels][ballot-labels]). Known, not handled for the mixed and doubtful rows: whether they
+  should leave the totals too is a decision for the owner. The sealed forecast of November 3 was made before the
+  correction and is not rebuilt.
 
 <a id="nv-none"></a>**"None of these candidates" is a real choice** (Nevada, statewide contests). It had 44,380
 votes, 3.0 percent, for Senate in 2024. The line is not a person. Handled in code: it counts as other votes, and
@@ -458,7 +478,7 @@ Known, not handled.
 
 By name, so that each can become a task. The first six change numbers that the models or readers use.
 
-1. [Blank and spoiled ballots counted as votes](#blank), with the [national average](#nat-average).
+1. [Blank ballots in mixed and doubtful rows](#blank), with the [national average](#nat-average) of those years.
 2. [Maine 2 in 2022: the winner is not a person](#me02-2022).
 3. [Wrong or missing party labels in the history](#labels).
 4. [Contests with only one of the large parties](#one-party), in the House model and the averages.
@@ -491,6 +511,9 @@ covers a county's part of a district there; why Maine 2 has so many exhausted ba
 [pipelines]: ../pipelines/README.md
 [nv]: ../src/election_prediction/data/state_layouts/nv.py
 [corrections]: ../data/reference/party_line_corrections.csv
+[ballot-labels]: ../src/election_prediction/data/ballot_labels.py
+[fec90]: https://www.fec.gov/documents/1551/federalelections90.pdf
+[fec94]: https://www.fec.gov/documents/1553/federalelections94.pdf
 [unopposed]: ../data/reference/unopposed_seats_2026.csv
 [unresolved]: ../data/reference/unresolved_seats_2026.csv
 [specials-table]: ../data/reference/special_elections_2025_2026.csv

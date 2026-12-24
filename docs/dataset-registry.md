@@ -261,6 +261,13 @@ This registry is the control document for every dataset acquired, downloaded, li
 >   sensitivity test in the forecast report (presidential MAE moves +0.000089). Causes are
 >   heterogeneous and state-specific (Louisiana's all-party primary, New York's inconsistent
 >   `BLANK` ballot rows), so no cause-specific correction is applied.
+> - **Rows of blank, void, over- and undervoted ballots are not votes** (since 2026-12-24). The
+>   labels are listed in `data/ballot_labels.py`. Silver marks each row in `ballot_kind`
+>   (`vote`, `no_vote`, `doubtful`); the race table counts these ballots in `no_vote_ballots`
+>   and leaves them out of totals, shares, runner-up and contested flag. Rows that mix blank
+>   ballots with write-ins stay in the totals and are counted in `doubtful_votes`. An
+>   unlisted label of this kind stops the build
+>   ([data peculiarities](data-peculiarities.md#blank)).
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.

@@ -37,7 +37,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..geography import reference as ref
-from . import acquire
+from . import acquire, ballot_labels
 from .privacy import PrivacyTier
 
 DATAVERSE_ACCESS = "https://dataverse.harvard.edu/api/access/datafile"
@@ -65,6 +65,7 @@ SILVER_COLUMNS = [
     "totalvotes",
     "vote_share",
     "writein",
+    "ballot_kind",
     "fusion_flag",
     "uncontested_flag",
     "certified_flag",
@@ -132,18 +133,12 @@ KNOWN_PARTY_NAMES = {
 
 # One-word entries of the candidate column that are neither a person nor a party: ballots for
 # nobody, write-ins and other counts reported without names.
-TALLY_NAMES = {
-    "BLANK",
-    "BLANKS",
+TALLY_NAMES = ballot_labels.NO_VOTE_LABELS | {
     "MISCELLANEOUS",
     "OTHER",
     "OTHERS",
-    "OVERVOTES",
     "SCATTER",
     "SCATTERING",
-    "SPOILED",
-    "UNDERVOTES",
-    "VOID",
     "WRITE IN",
     "WRITEIN",
 }
@@ -734,6 +729,8 @@ def standardize_silver_with_stats(
     out["snapshot_date"] = b["snapshot_date"] if "snapshot_date" in b.columns else pd.NaT
 
     out["race_id"] = _race_id(out)
+    ballot_labels.refuse_unknown_labels(out)
+    out["ballot_kind"] = ballot_labels.ballot_kind(out)
     if corrections is None:
         corrections = _corrections_for(bronze, office)
     out, party_line_stats = _apply_party_line_corrections(out, corrections)
@@ -825,8 +822,8 @@ def _mask_unreported_races(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
 
 
 def _vote_share(df: pd.DataFrame) -> pd.Series:
-    """Share of the race's counted vote; NA where the jurisdiction reported no count."""
-    votes = df["candidatevotes"].astype("Float64")
+    """Share of the race's valid votes; NA for blank ballots and where no count was reported."""
+    votes = df["candidatevotes"].astype("Float64").where(df["ballot_kind"] != ballot_labels.NO_VOTE)
     tot = votes.groupby(df["race_id"]).transform("sum", min_count=1)
     return votes / tot.where(tot > 0)
 
@@ -836,10 +833,16 @@ def _uncontested(df: pd.DataFrame) -> pd.Series:
 
     Write-ins are excluded from the contender count so a safe seat with a handful of
     write-in votes is still recorded as uncontested (CLAUDE.md §6 — uncontested races
-    are handled explicitly, never as 100-0 truth). A race with no reported count is
+    are handled explicitly, never as 100-0 truth). Ballots without a valid vote are no
+    contender either: a row "BLANK" does not make a race contested. A race with no reported count is
     uncontested by the same test: its lone candidate never clears the >0 threshold.
     """
-    contender = (df["candidatevotes"] > 0).fillna(False) & (~df["writein"]) & (df["candidate"] != "")
+    contender = (
+        (df["candidatevotes"] > 0).fillna(False)
+        & (~df["writein"])
+        & (df["candidate"] != "")
+        & (df["ballot_kind"] != ballot_labels.NO_VOTE)
+    )
     n_contenders = df[contender].groupby("race_id")["candidate"].nunique()
     return df["race_id"].map(n_contenders).fillna(0) < 2
 

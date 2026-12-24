@@ -42,33 +42,16 @@ from __future__ import annotations
 
 import pandas as pd
 
-#: Rows that are not votes for anybody: blank ballots, void ballots, over- and
-#: under-votes, exhausted ranked ballots, and administrative counts. MEDSL carries them as
-#: pseudo-candidates, and **whether its ``totalvotes`` includes them varies by state and by
-#: year**, which is the whole problem. New York's 2024 House files exclude them from the
-#: total (BLANK + VOID is exactly the 6-10% gap on all 26 districts); the District of
-#: Columbia's 2024 presidential file excludes OVERVOTES + UNDERVOTES, exactly its 2,535-vote
-#: gap; New York's 2024 presidential file *includes* UNDERVOTES and VOID. Nothing in the data
-#: says which convention a given race used.
-#:
-#: Note ``SCATTERING`` and ``WRITE-IN`` are deliberately absent: those are votes somebody
-#: cast for somebody, and MEDSL's totals include them.
-NON_VOTE_LABELS = frozenset(
-    {
-        "BLANK",
-        "BLANKS",
-        "BLANK VOTES",
-        "VOID",
-        "SPOILED",
-        "OVERVOTES",
-        "OVER VOTES",
-        "UNDERVOTES",
-        "UNDER VOTES",
-        "EXHAUSTED",
-        "BALLOTS CAST",
-        "REGISTERED VOTERS",
-    }
-)
+from .ballot_labels import is_no_vote
+
+# Rows that are not votes for anybody are listed in ``ballot_labels.NO_VOTE_LABELS``. MEDSL
+# carries them as pseudo-candidates, and **whether its ``totalvotes`` includes them varies by
+# state and by year**, which is the whole problem. New York's 2024 House files exclude them
+# from the total (BLANK + VOID is exactly the 6-10% gap on all 26 districts); the District of
+# Columbia's 2024 presidential file excludes OVERVOTES + UNDERVOTES, exactly its 2,535-vote
+# gap; New York's 2024 presidential file *includes* UNDERVOTES and VOID. Nothing in the data
+# says which convention a given race used. ``SCATTERING`` and ``WRITE-IN`` are votes somebody
+# cast for somebody, and MEDSL's totals include them.
 
 #: A race reconciles if it lands within this of its reported total under *either*
 #: convention. Absolute floor for transcription noise; relative floor for a residual too
@@ -135,9 +118,8 @@ def find_reconciliation_failures(returns: pd.DataFrame) -> pd.DataFrame:
     sentinel handled in :func:`.medsl._mask_unreported_races` and are left alone.
     """
     df = returns.copy()
-    label = df.get("candidate", pd.Series("", index=df.index)).fillna("").astype(str).str.upper().str.strip()
-    df["_is_vote"] = ~label.isin(NON_VOTE_LABELS)
-    df["_vote_only"] = df["candidatevotes"].where(df["_is_vote"], 0)
+    no_vote = is_no_vote(df.get("candidate", pd.Series("", index=df.index)))
+    df["_vote_only"] = df["candidatevotes"].where(~no_vote, 0)
 
     # Reconciliation needs only race_id, candidatevotes, totalvotes and candidate. The rest
     # is reporting metadata, and it is optional so that this predicate can be shared with
