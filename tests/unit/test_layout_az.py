@@ -1,6 +1,7 @@
-"""Arizona All Results workbook: summary rows read, county rows required to add up (synthetic)."""
+"""Arizona: the 2026 All Results workbook and the text of the 2024 State canvass (synthetic)."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from openpyxl import Workbook
@@ -128,3 +129,100 @@ def test_registered_parser_reads_the_workbook(tmp_path: Path) -> None:
     book.save(path)
     with pytest.raises(ValueError, match="not an All Results workbook"):
         se.extract("AZ", [path])
+
+
+# --- 2024: the signed State canvass, a scan with a text layer (synthetic page text)
+
+HEAD = "2024 General Election - Nov 05, 2024"
+SENATE_PAGE = [
+    "STA TE OF ARIZONA OFFICIAL CANVASS Report Datemme:11/22/2024 7:04:17 PM",
+    HEAD,
+    "U.S. Senator",
+    "(REP) Arr Ee 10 20 30 40 50 60 70 80 90 100 110 120 130 140 1 ,150 2,200",
+    "(DEM) Dee Em • 20 20 30 40 50 60 70 80 90 100 110 120 130 140 1,150 2,210",
+    # Two of the fifteen counties gave this candidate one vote: the text layer lost both figures.
+    '(LBT) Wright "Wright" Inn (Write-In) 0 0 0 0 0 0 0 5 0 0 0 0 0 7',
+    "• Winner",
+    "Page 5",
+]
+
+
+def _house(district: int, *lines: str) -> list[str]:
+    return [
+        f"U.S. Representative in Congress - District No. {district}",
+        *(lines or ("(REP) Arr Ee 1,000 1,000", "(DEM) Dee Em• 2,000 2,000")),
+    ]
+
+
+SECOND = _house(
+    2,
+    "(REP) Arr Ee • 9,792 24,602 34,394",
+    "(DEM) Dee Em 22,012 868 22,880",
+    "(DEM) Wright Inn (Write-In) 4 5",
+    '(NON) Longe "Longie" Name Jr. 0 2 2 (Write-In)',
+)
+
+
+def _pages(senate: list[str] = SENATE_PAGE, second: list[str] = SECOND, head: str = HEAD) -> list[str]:
+    house = [head, *_house(1), *second, *(line for d in range(3, 10) for line in _house(d)), "• Winner"]
+    other = [HEAD, "State Senator - District No. 1", "(REP) Sen Arr • 737 94,210 94,947", "(DEM) Not Read"]
+    return ["\n".join(senate), " \n".join([*house, "Page 6 "]), "\n".join(other)]
+
+
+def test_canvass_totals_are_read_and_lost_ones_are_counted() -> None:
+    rows = az.canvass_2024_rows(_pages())
+    assert len(rows) == 10
+    senate, first, second = rows[:3]
+    assert (senate["office"], senate["district_num"]) == ("us_senate", None)
+    assert (senate["dem_votes"], senate["rep_votes"], senate["other_votes"]) == (2210, 2200, 7)
+    assert (first["dem_votes"], first["rep_votes"], first["winner_party"]) == (2000, 1000, "DEMOCRAT")
+    # A write-in candidate counts for the party the canvass prints before the name.
+    assert (second["dem_votes"], second["rep_votes"], second["other_votes"]) == (22885, 34394, 2)
+    assert second["winner_party"] == "REPUBLICAN"
+
+
+@pytest.mark.parametrize(
+    ("line", "message"),
+    [
+        ("(DEM) Wright Inn (Write-In) 4 6", "add up to 4, the total is 6 and 1 figures are missing"),
+        ("(DEM) Wright Inn (Write-In) 2 4 5", "add up to 6, the total is 5 and 0 figures are missing"),
+        ("(DEM) Wright Inn (Write-In) 4 1 4 9", "missing"),
+        ("(DEM) Wright Inn (Write-In) 4,5 5", "are not vote figures"),
+        ("(DEIVI) Wright Inn (Write-In) 4 5", "unknown party code 'DEIVI'"),
+        ("(DEM) Wright 1nn (Write-In) 4 5", "are not vote figures|not a candidate's line"),
+        ("(DEM) Wright Inn (Write-In)", "not a candidate's line"),
+        ("U.S. Representat ive in Congress - District No. 3", "not a candidate's line"),
+        ("(DEM) Wright Inn • 4 5", "winner mark"),
+    ],
+)
+def test_a_canvass_line_that_cannot_be_proved_is_refused(line: str, message: str) -> None:
+    second = [line if "Wright" in old else old for old in SECOND]
+    with pytest.raises(ValueError, match=message):
+        az.canvass_2024_rows(_pages(second=second))
+
+
+def test_canvass_needs_every_contest_once_and_the_winner_mark() -> None:
+    with pytest.raises(ValueError, match="expected the Senate and House districts 1 to 9"):
+        az.canvass_2024_rows(_pages(second=[]))
+    with pytest.raises(ValueError, match="expected the Senate and House districts 1 to 9"):
+        az.canvass_2024_rows(["", ""])  # a scan without a text layer, as in 2026
+    with pytest.raises(ValueError, match="a second contest"):
+        az.canvass_2024_rows(_pages(second=[*SECOND, *_house(1)]))
+    with pytest.raises(ValueError, match="winner mark"):
+        az.canvass_2024_rows(_pages(second=[line.replace(" •", "") for line in SECOND]))
+    with pytest.raises(ValueError, match="not headed"):
+        az.canvass_2024_rows(_pages(head="2026 General Election - November 3, 2026"))
+
+
+def test_canvass_senate_contest_needs_fifteen_counties() -> None:
+    short = [*SENATE_PAGE[:3], "(REP) Arr Ee 10 20 30", "(DEM) Dee Em • 20 20 40", "• Winner"]
+    with pytest.raises(ValueError, match="2 county figures on the fullest line"):
+        az.canvass_2024_rows(_pages(senate=short))
+
+
+def test_registered_2024_reader_takes_the_text_of_each_page(monkeypatch: pytest.MonkeyPatch) -> None:
+    pages = [SimpleNamespace(extract_text=lambda text=text: text) for text in _pages()]
+    monkeypatch.setattr("pypdf.PdfReader", lambda path: SimpleNamespace(pages=pages))
+    frame = se.extract_historical("AZ", [Path("canvass.pdf")])
+    assert frame["district_num"].dropna().tolist() == list(range(1, 10))
+    assert (frame["office"] == "us_senate").sum() == 1

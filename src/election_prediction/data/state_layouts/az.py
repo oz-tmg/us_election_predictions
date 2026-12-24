@@ -1,23 +1,43 @@
-"""Arizona: Secretary of State results-site "All Results" workbook (``All_Results_<id>.xlsx``).
+"""Arizona: the "All Results" workbook of 2026 and the State canvass PDF of 2024.
 
-Four sheets. ``Summary Results`` has one row per contest and choice (``Office Name``,
-``Contest ID``, ``Ballot Name``, ``Choice ID``, ``Party``, ``Total``); ``Precinct Results``
-has the same rows once per county (its ``Precinct`` column holds county names); the two
-``... by Group`` sheets split both by how the ballot was cast. A contest block starts with
-a ``Ballots Cast`` row and ends with ``Over Votes`` and ``Under Votes``. Between them come
-the candidates, registered write-in candidates (named, with a party) and two write-in
-tally lines, ``Unassigned Write-in`` and ``Unofficial Write-in``.
+**2026**, ``All_Results_<id>.xlsx`` from the Secretary of State's results site, has four sheets.
+``Summary Results`` has one row per contest and choice (``Office Name``, ``Contest ID``,
+``Ballot Name``, ``Choice ID``, ``Party``, ``Total``); ``Precinct Results`` has the same rows
+once per county (its ``Precinct`` column holds county names); the two ``... by Group`` sheets
+split both by how the ballot was cast. A contest block starts with a ``Ballots Cast`` row and
+ends with ``Over Votes`` and ``Under Votes``. Between them come the candidates, registered
+write-in candidates (named, with a party) and two write-in tally lines, ``Unassigned Write-in``
+and ``Unofficial Write-in``.
 
-Only named candidates are counted. The two write-in tally lines are write-ins credited to
-no registered candidate: counties use one line or the other for the same thing, and a
-contest with no registered write-in candidate still carries them. They are left out, as
-over and under votes are.
+Only named candidates are counted. The two write-in tally lines are write-ins credited to no
+registered candidate: counties use one line or the other for the same thing, and a contest with
+no registered write-in candidate still carries them. They are left out, as over and under votes
+are. The signed State canvass of 2026 does the same: it has the same candidates with the same
+votes in every county, write-in candidates included, and no line for these other write-ins.
 
 The summary row is what is read; the county sheet has to add up to it, row for row, for
 every U.S. House and Senate contest. Within a county, the candidates, write-in lines, over
 votes and under votes have to equal ``Ballots Cast`` wherever the county reports that
 figure (some counties leave it at zero). The workbook prints no election name, date or
 status word.
+
+**2024**, the signed State canvass, is a scan with a text layer made by character recognition.
+Each candidate has one line: the party in brackets, the name, ``•`` for the winner, the votes in
+each county of the contest and the total. The text layer lost the dashes of the counties outside
+the contest, some spaces, and every figure that is a lone ``1``. The total printed on the line is
+what is read, and a line is accepted only if
+
+* a space beside a comma is the only thing mended inside a figure;
+* its county figures add up to the total, with 1 counted for each figure it has fewer than the
+  fullest line of its contest: one lost figure of another size would make the sum wrong;
+* its party code is one the document uses, and every line of a contest is understood.
+
+Each contest needs one winner mark, on the candidate with the most votes, and the document has to
+hold the Senate contest, with 15 counties, and all nine House districts. The text cannot show a
+candidate whose whole line was lost, which counties the lost figures belong to, or a lost total
+where the figure of the last county happens to fit the sum. This reader serves the test against
+certified 2024 returns. The signed canvass of 2026 is a scan without a text layer and is not
+read here.
 """
 
 from __future__ import annotations
@@ -28,7 +48,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ..state_extraction import from_candidates, register
+from ..state_extraction import from_candidates, register, register_historical
 
 SUMMARY_SHEET, COUNTY_SHEET = "Summary Results", "Precinct Results"
 _SUMMARY_HEADER = ("Office Name", "Contest ID", "Ballot Name", "Choice ID", "Party", "Total")
@@ -39,6 +59,16 @@ _FEDERAL = re.compile(r"\b(U\.S\.|United States|Congress)", re.IGNORECASE)
 _BALLOTS, _OVER, _UNDER = "Ballots Cast", "Over Votes", "Under Votes"
 _WRITE_IN_LINES = ("Unassigned Write-in", "Unofficial Write-in")
 _NOT_CANDIDATES = {_BALLOTS, _OVER, _UNDER, *_WRITE_IN_LINES}
+
+COUNTIES, HOUSE_SEATS = 15, 9
+_CANVASS_ELECTION = "2024 General Election - Nov 05, 2024"
+_CANVASS_PARTIES = {"REP", "DEM", "GRN", "LBT", "IND", "NON", "UAT"}
+#: A name on two lines leaves its second line, "(Write-In)", after the figures.
+_CANVASS_LINE = re.compile(
+    r"^\((?P<party>[^()]+)\) (?P<name>\D+?) ?(?P<winner>[•*]?) (?P<figures>\d[\d, ]*)(?: \(Write-In\))?$"
+)
+_CANVASS_END = re.compile(r"^[•*] ?Winner$")
+_FIGURE = re.compile(r"^\d{1,3}(?:,\d{3})*$")
 
 Seat = tuple[str, int | None]
 Choice = tuple[str, str]
@@ -170,4 +200,78 @@ def arizona(paths: Sequence[Path]) -> pd.DataFrame:
             rows.extend(arizona_rows(summary, counties, source=path.name))
         finally:
             book.close()
+    return pd.DataFrame(rows)
+
+
+def _canvass_line(line: str, where: str) -> tuple[str, bool, list[int]]:
+    """Party code, winner mark and figures (the last one is the total) of a candidate's line."""
+    found = _CANVASS_LINE.match(line)
+    if not found:
+        raise ValueError(f"{where}: not a candidate's line: {line!r}")
+    if found["party"] not in _CANVASS_PARTIES:
+        raise ValueError(f"{where}: unknown party code {found['party']!r}")
+    figures = re.sub(r" ?, ?", ",", found["figures"]).split()
+    if bad := [f for f in figures if not _FIGURE.match(f)]:
+        raise ValueError(f"{where}: {bad} in {line!r} are not vote figures")
+    return found["party"], bool(found["winner"]), [int(f.replace(",", "")) for f in figures]
+
+
+def _canvass_race(seat: Seat, lines: Sequence[str], where: str) -> dict[str, object]:
+    read = [_canvass_line(line, where) for line in lines]
+    counties = max((len(figures) for _, _, figures in read), default=0) - 1
+    if counties < 1 or (seat[1] is None and counties != COUNTIES):
+        raise ValueError(f"{where}: {counties} county figures on the fullest line")
+    for line, (_, _, (*parts, total)) in zip(lines, read, strict=True):
+        lost = counties - len(parts)
+        if sum(parts) + lost != total:
+            raise ValueError(
+                f"{where}: {len(parts)} county figures add up to {sum(parts)}, the total is {total} "
+                f"and {lost} figures are missing: {line!r}"
+            )
+    votes = [figures[-1] for _, _, figures in read]
+    if [won for _, won, _ in read] != [v == max(votes) for v in votes] or votes.count(max(votes)) != 1:
+        raise ValueError(f"{where}: the winner mark is not on the one candidate with the most votes")
+    candidates = pd.DataFrame({"party": [party for party, _, _ in read], "votes": votes})
+    return from_candidates(candidates, state_po="AZ", office=seat[0], district_num=seat[1])
+
+
+def canvass_2024_rows(pages: Sequence[str], *, source: str = "AZ canvass") -> list[dict[str, object]]:
+    """One race row per U.S. House and Senate contest, from the text of the canvass's pages."""
+    contests: dict[Seat, list[str]] = {}
+    for number, page in enumerate(pages, start=1):
+        lines = [" ".join(line.split()) for line in page.splitlines()]
+        seat: Seat | None = None
+        for line in filter(None, lines):
+            if _HOUSE.match(line) or _SENATE.match(line):
+                seat = _seat(line, source)
+                if seat is None or seat in contests:
+                    raise ValueError(f"{source} page {number}: a second contest {line!r}")
+                if _CANVASS_ELECTION not in lines:
+                    raise ValueError(f"{source} page {number}: not headed {_CANVASS_ELECTION!r}")
+                contests[seat] = []
+            elif _CANVASS_END.match(line):
+                seat = None
+            elif seat is not None:
+                contests[seat].append(line)
+    expected: set[Seat] = {("us_senate", None), *(("us_house", d) for d in range(1, HOUSE_SEATS + 1))}
+    if set(contests) != expected:
+        found = sorted(f"{office} {district or ''}".strip() for office, district in contests)
+        raise ValueError(
+            f"{source}: expected the Senate and House districts 1 to {HOUSE_SEATS}, found {found}"
+        )
+    return [
+        _canvass_race(seat, lines, f"{source} {seat[0]} {seat[1] or ''}".rstrip())
+        for seat, lines in contests.items()
+    ]
+
+
+@register_historical("AZ")
+def arizona_2024(paths: Sequence[Path]) -> pd.DataFrame:
+    """The signed State canvass of the 2024 general election (PDF, text layer)."""
+    from pypdf import PdfReader
+
+    rows: list[dict[str, object]] = []
+    for path in paths:
+        pages = [page.extract_text() or "" for page in PdfReader(path).pages]
+        rows.extend(canvass_2024_rows(pages, source=path.name))
     return pd.DataFrame(rows)
