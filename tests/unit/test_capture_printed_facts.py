@@ -430,3 +430,12 @@ def test_a_failed_year_check_does_not_mark_the_parser_tested(rehearsal_dir: Path
     summary, status = _rehearse()
     assert summary["states"][STATE]["printed_election_year"][0]["passed"]
     assert status[STATE] == "parser_tested_2024" and status["SD"] == "manual_review_pending"
+
+
+def test_a_rehearsal_does_not_raise_the_status_of_a_cross_checked_state() -> None:
+    """Their 2024 file has another layout than the 2026 one, so passing on it proves less."""
+    catalog = results_sources.load_catalog()
+    checked = catalog.loc[catalog.extraction_status.eq("parser_cross_checked_2026"), "state_po"]
+    rehearsed = [state for state in checked if state in rehearsal.STATES]
+    assert {"AZ", "NV"} <= set(rehearsed)
+    assert [s for s in rehearsed if rehearsal.STATES[s].get("tests_2026_source", True)] == []

@@ -366,6 +366,7 @@ STATES: dict[str, dict] = {
         "urls_verified": False,
         "note": "The signed statewide canvass, a PDF from a browser, was read on 2026-12-23 with its own "
         "reader (reports/extraction_cross_check_2026-12-23/AZ.json). No 2024 file exists in the 2026 layout.",
+        "tests_2026_source": False,
     },
     "ME": {
         "access": "blocked_manual_download",
@@ -614,8 +615,10 @@ STATES.update(
             "official": "official (the page is headed '2024 Official Statewide General Election Results')",
             "note": "Operator's browser print of the results page, 2026-12-23: the host refuses the research "
             "client. The page prints no parties, so those of 2024 come from the certified history and the test "
-            "proves the votes only. The 2026 print has the same tables, but is the unofficial count of "
-            "November 4, 2026.",
+            "proves the votes only. The 2026 capture reads the state's official abstract of votes, a different "
+            "layout, which this file does not test; its record is "
+            "reports/extraction_cross_check_2026-12-23/NV.json.",
+            "tests_2026_source": False,
         },
         "OH": {
             "access": "automated_ok",
