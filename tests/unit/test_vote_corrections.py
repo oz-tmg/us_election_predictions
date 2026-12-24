@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from election_prediction.data import medsl, quarantine, vote_corrections
+from election_prediction.data import medsl, party_labels, quarantine, vote_corrections
 from election_prediction.data.vote_corrections import VoteCorrectionError
 from election_prediction.features.race_table import build_race_table
 
@@ -186,3 +186,27 @@ def test_california_36_in_1992_loses_the_votes_of_district_37(tracked):
     assert int(votes.sum()) == 259757 and set(silver["totalvotes"]) == {259757}
     race = build_race_table(silver).iloc[0]
     assert (race["runner_up"], race["total_votes"]) == ("JOAN MILKE FLORES", 259757)
+
+
+def test_the_republican_of_virginia_9_in_2002_was_on_the_ballot(tracked):
+    """FEC, Federal Elections 2002, PDF page 127: "Katzen, Jay K. R 52,076"."""
+    case = {"state": "VA", "year": "2002", "district": "9", "total": "152183"}
+    rows = [
+        _line("RICK BOUCHER", "DEMOCRAT", 100075, **case),
+        _line("J KATZEN", None, 52076, writein="TRUE", **case),
+        _line("WRITEIN", None, 32, writein="TRUE", **case),
+    ]
+    labels = party_labels.load_party_label_corrections()
+    silver, _ = medsl.standardize_silver_with_stats(
+        pd.DataFrame(rows),
+        "us_house",
+        figure_corrections=tracked[tracked["state_po"].eq("VA")],
+        label_corrections=labels[labels["state_po"].eq("VA")],
+    )
+    assert not silver["uncontested_flag"].any()
+    assert build_race_table(silver).iloc[0]["two_party_dem_share"] == pytest.approx(100075 / 152151)
+    assert silver.set_index("candidate")["writein"].to_dict() == {
+        "RICK BOUCHER": False,
+        "J KATZEN": False,
+        "WRITEIN": True,
+    }
