@@ -276,6 +276,7 @@ _Written 2026-12-24, before any formula was run on real numbers._
    (CPI Detailed Report, June 2000, on FRASER). The test uses 172.3. All monthly values from 1970 to 1999 were
    compared with the same report and are equal. The old-base series fits them in all 228 months of 1969 to 1987.
    Later years were not compared with old prints.
+   _(This point is not complete: June 2000 was not the only later correction. See section 12.)_
 3. **Unemployment in 1994.** The household survey was changed in January 1994. The release of June 1994 warns that
    its rates are not directly comparable with those of 1993. The values are used as planned (E3 in 1994, S1 in 1994).
 4. **South Dakota in 1994.** The seasonally adjusted table shows 4.6 percent more jobs in a year, the unadjusted
@@ -292,6 +293,58 @@ _Written 2026-12-24, before any formula was run on real numbers._
 
 No series was missing. The 16 state releases each have 51 rows; two separate readings of every page agree, and every
 unemployment rate follows from its two printed counts.
+
+## 12. Corrections Before the Second Run
+
+_Written 2026-12-24, after the first run and before the second. The scores of the first run were known. The rules did
+not change: the formulas, the benchmarks, the thresholds and sections 4, 5 and 10 hold word for word._
+
+Section 5 says: "If an error is found later, it is corrected, the test runs again, and both versions stay." Checks of
+the first run found errors in the inputs. Each correction follows from a document, not from its effect on a score.
+
+| Input | First run | Second run | What it enters | Document |
+|---|---:|---:|---|---|
+| Consumer prices, June 1974 (1967 = 100) | 146.9 | 147.1 | 1974: E2 from 10.39 to 10.53, E4 from 9.89 to 9.98 | BLS, Consumer Price Index for June 1974, file pages 2 and 11 ([FRASER][cpi1974]) |
+| Consumer prices, June 2016 (1982-84 = 100) | 241.018 | 241.038 | 2016: E2 from 0.992 to 1.001, E4 from 1.334 to 1.336 | BLS, CPI Detailed Report, June 2016, file pages 6 and 74 ([FRASER][cpi2016]) |
+| House vote 2006, Democratic share | 54.07% | 54.03% | The result of 2006, and "last time" for 2008 | Texas 22 in 2006, step 10 of the [corrected history][history] |
+| Races behind S1 and S2 | History after step 5 | History after step 15 | House: 109 races change between contested and uncontested, one share changes, 399 seats change between open and defended. Senate: 49 seats change between open and defended | [Corrected history][history], steps 6 to 15, with a document for each |
+
+- **Deviation 2 was not complete.** It named one price that BLS corrected after the information date. There are three.
+  BLS recalculated April to October 1974 in December 1974, corrected January to August 2000 on September 28, 2000, and
+  May to August 2016 on October 18, 2016. The comparison with the report of June 2000 could not show the first one,
+  because that report already held the corrected number. June 2000 stays at 172.3 as in the first run.
+- **What is compared now.** The test uses 84 prices: three for each of 28 elections. For 78 of them a print of the
+  time shows the value, or BLS states that the index was not corrected in those years. The three of 1970 were read in a
+  print of February 1971, half a year after the date. **Three are open:** June 1971 and June 1972 (election 1972) and
+  January 1973 (election 1974). They were compared only with a print of 2000. If one proves wrong, it is corrected and
+  the test runs again. The list with document, page and checksum is
+  [`data/reference/cpi_known_on_august_15.csv`](../data/reference/cpi_known_on_august_15.csv).
+- **The base of 1970.** Until the end of 1970 BLS printed the index with 1957-59 = 100. The plan names the series with
+  1967 = 100, and that stays. The print of February 1971 is on this base (Economic Report of the President, table C-45).
+- **A wrong label.** The input table of the first run says "release of July" beside each price. The values came from
+  today's BLS file, with June 2000 replaced. The second table says for each election what was compared.
+- **Nothing else changes.** The file with the rules, `src/election_prediction/evaluation/economics_2028.py`, is the
+  same in both runs, byte for byte. The other economic values and the votes for President are the same.
+- **What was known about the effect.** The check of the first run had tried the price of 2016 and the uncorrected
+  history: no decision changed. The report on the history shows what steps 6 to 15 do to the present models. Their
+  effect on S1 and S2, and the effect of the price of 1974, were not calculated before this was written.
+- **Which run decides.** The second one, by the same rule. Both are published. If a formula passes now, that is
+  reported first and the owner is asked before anything uses it.
+- **Two more facts are shown, for information only.** For each formula with one number: in which elections the
+  estimate had the expected sign, and the estimate over all elections with its 90 percent range.
+
+**What the commit times prove.** The top of this page calls the commit time "the proof". That says too much. The plan
+(`cf403a2`, 00:29), its additions (`cb5e653`, 01:56) and the first run (01:56 to 01:57) stand in this order in the git
+history of one computer. Nothing had been pushed to a server when the test ran, and git takes its times from the
+computer that makes the commit. So a person outside the project cannot check the order. The same holds for this section.
+
+**A name.** This plan calls benchmark 3 "the present rule". It is only the stand-in for the national vote inside the
+project's tests on past elections (`national_history_forecast`). It is not the national number of the live forecast:
+in 2026 that was a band made from special elections. The reports now call it "stand-in of the backtests".
+
+[cpi1974]: https://fraser.stlouisfed.org/files/docs/publications/cpi/1970s/cpi_061974.pdf
+[cpi2016]: https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_201606.pdf
+[history]: ../reports/history_corrections_2026-12-24.md
 
 ## Pages Read on December 24, 2026
 
