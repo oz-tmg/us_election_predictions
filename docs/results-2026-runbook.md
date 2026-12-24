@@ -184,7 +184,7 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
     Later additions: NC and CO (from their certified documents) and RI. Since December 23
     Alabama is read from the certified canvass of November 23 by a reviewed transcription
     bound to the PDF; a changed PDF is refused until it is reviewed again.
-  - As of December 23 the ledger can take 42 states, 428 of the 470 seats. The status table
+  - As of December 23 the ledger can take 47 states, 458 of the 470 seats. The status table
     below is the position of November 13; see "Work of December 23" for the present one.
   - Each capture report names every state's `parser_status`; a state whose catalog row
     is still `manual_review_pending` is refused.
@@ -305,7 +305,7 @@ Seven states passed the 2024 test and are in `data/raw/manual_inbox/<STATE>/`:
 | SD | 2 | saved "Statewide Races" results page | certified 2024 (1 of 1 within tolerance) | unofficial |
 
 Four states were **held** that day (Iowa, Tennessee and Texas were released on December 23,
-see "Work of December 23"; Arizona is still held): their release, sidecar and a passed 2026
+see "Work of December 23", and so was Arizona, on the evidence described there): their release, sidecar and a passed 2026
 cross-check existed, but no 2024 file in the layout the parser reads could be obtained, and
 `parser_cross_checked_2026` requires a 2024 reconciliation as well as the 2026 cross-check
 (`scripts/record_cross_checks.py`; enforced by `tests/unit/test_results_sources.py`).
@@ -329,7 +329,7 @@ cross-checks in `reports/extraction_cross_check_2026-12-21/`. Points to keep in 
 
 - **What a file prints about itself is checked.** A layout module may register a reader
   of the election year and status word its file prints
-  (`state_extraction.register_printed_facts`; AK, CT, IL, KS, ME, MO, MS, NJ, NM, NY, OH, OK,
+  (`state_extraction.register_printed_facts`; AK, CT, IL, KS, KY, ME, MI, MO, MS, NH, NJ, NM, NY, OH, OK,
   OR, RI, SD, TN, TX and WI have one). The capture refuses a results file that prints a year other than
   2026, or no year where the state has a reader, and one whose printed status word
   differs from the `labelled` value in its sidecar (so a South Dakota sidecar edited to
@@ -479,7 +479,7 @@ doctored files; the reviews added refusals and changed no number read from a rea
 
 ### Source checks on 2026-12-21: Kentucky, Michigan, Ohio, Wisconsin
 
-(Ohio and Wisconsin files arrived on December 23, see below.) On that day none of these four
+(All four files arrived on December 23, see below.) On that day none of these four
 had a 2026 file on hand. Each refuses the research client, also over
 a United States connection, so each needs a browser download by the operator.
 
@@ -489,7 +489,7 @@ a United States connection, so each needs a browser download by the operator.
   file was fetched. A reader for 120 county PDFs would need them as one zip in the inbox
   (the capture parses each inbox file on its own); one statewide official results
   document would be far less work, if the State Board posts one.
-- **Michigan:** the catalog's `mielections.us` address is retired. The state index
+- **Michigan (statewide file obtained on December 23, see below):** the catalog's `mielections.us` address is retired. The state index
   (`michigan.gov/sos/elections/election-results-and-data`) links the 2026 November General
   to `https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026`, which
   answers with a challenge. The page of county links is a directory of 83 county clerk
@@ -506,20 +506,23 @@ a United States connection, so each needs a browser download by the operator.
   workbook in either layout has to come from a browser; cell B2 of a contest sheet should
   read "2026 General Election".
 
-### Work of December 23: ten more states, 121 seats
+### Work of December 23: thirteen more states, 151 seats
 
 On December 22 the operator asked for the missing files to be collected over a United
 States VPN connection. The project's client asked each official address once, stated what it
 is, and stopped at every refusal. The operator then saved the refused files in a browser on
-December 23. Ten states now have a reader with a recorded check and a 2026 file in the
-inbox, so the next daily capture can hold 428 of 470 seats (307 before).
-**None of the ten is attested certified.**
+December 23. Thirteen states now have a reader with a recorded check and a 2026 file in the
+inbox, so the next daily capture can hold 458 of 470 seats (307 before).
+**None of the thirteen is attested certified.**
 
 | State | Seats | 2024 test (`reports/extraction_rehearsal_2026-12-23/`) | 2026 file compared with a second document |
 |---|---|---|---|
+| AZ | 9 | the 2024 canvass, another layout: 9 House seats exact, Senate within tolerance | signed canvass of November 23, 9 of 9 (`parser_cross_checked_2026`) |
 | CT | 5 | 6 of 6 exact, after the correction of the certified history below | no |
 | IA | 5 | 4 of 4 exact | detail report, 5 of 5 |
+| KY | 7 | 6 of 6 exact; no Senate contest in 2024 | no |
 | ME | 3 | District 1 exact, Senate within tolerance, District 2 exact on the last round | District 2 with its ranked-choice report |
+| MI | 14 | 14 of 14 exact | in part: eight county reports, 127 of 133 figures |
 | NY | 26 | 26 House seats exact, Senate within tolerance | no |
 | OH | 16 | 16 of 16 exact | certified canvass of December 6, 16 of 16 |
 | OK | 6 | 4 of 4 exact; District 3 was unopposed and not on the ballot | no |
@@ -529,14 +532,14 @@ inbox, so the next daily capture can hold 428 of 470 seats (307 before).
 | WI | 8 | 9 of 9 exact | no |
 
 The same run repeated the 2024 test for the 27 other states with a 2024 file on hand,
-because most readers were tightened that day. All 37 pass.
+because most readers were tightened that day. All 39 pass.
 
-Still outside the ledger, 42 seats:
+Still outside the ledger, 12 seats:
 
 | State | Seats | What is needed |
 |---|---|---|
-| MI, KY, NV, NH | 14, 7, 4, 3 | 2026 results from a browser |
-| AZ | 9 | the signed 2026 State canvass PDF from a browser, see below |
+| NV | 4 | the official 2026 canvass from a browser, see below |
+| NH | 3 | the two 2024 U.S. House workbooks from a browser, see below |
 | MS | 5 | the operator's decision on one revised county sheet, see below |
 
 **Cross-endorsement lines in the certified history.** Connecticut and New York let one
@@ -578,6 +581,33 @@ figures on the "Master" sheet.
   of Elections". Weigh that before attesting Ohio, and look for a later amendment.
 - Two PDFs in the operator's downloads named for Williams County are Adams County documents.
   Neither is used.
+
+**Michigan** (`state_layouts/mi.py`). The state's results pages offer one tab-separated text
+file for all contests, `2026STATE_GENERAL_MI_CENR_BY_COUNTY.txt`, with a row per candidate
+and county. Its last line says "RESULTS: OFFICIAL". The first line is headed "TOTAL VOTER
+TURNOUT", but its figure, 105,411,299, is the sum of every vote in the file and not a number of
+voters. The reader uses it as the file's own total. It also requires the number of rows the
+last line prints, all 83 counties, one row per candidate in each county of a contest, all 13
+districts, and one Democrat and one Republican in each contest.
+
+- The voters-by-county file (`..._TURNOUT.txt`) is kept as evidence and not read. For 2026 it
+  lists 2,280 more voters than Senate votes in Clare County and 3,109 more in St. Joseph,
+  about 12 to 14 percent where other counties have at most 4. The votes in both counties
+  changed from 2024 as in the counties around them, so the voter figures look wrong, not the
+  votes.
+- The files came through chat, which drops the browser's record of the address. The record
+  gives the state's results page for the election and the time of the hand-over.
+- Eight official county reports (Bay, Genesee, Macomb, Midland, Oakland, Saginaw, St. Clair,
+  Tuscola) agree with the 2026 file in 127 of 133 figures for candidates on the ballot. The
+  other six are in Midland County, where the state's file is 1 to 13 votes higher; the
+  county's site was last updated on November 4. House districts 10 and 11 are equal in every
+  county, and House 8 differs only by the 15 votes in Midland. The Senate and House 2, 6, 7,
+  9 and 12 were compared only in part, and House 1, 3, 4, 5 and 13 not at all
+  (`reports/extraction_cross_check_2026-12-23/MI.json`).
+- The draft minutes of the Board of State Canvassers of November 23 say that the election was
+  certified, 4 to 0. They are unsigned and the certified reports are not attached. Petitions
+  for a recount were due on November 25; no document on hand says whether one was filed.
+  Look for the signed minutes before attesting Michigan.
 
 **Texas and Tennessee.** The 2024 Texas report prints upright pages where the 2026 one is
 rotated, and the 2024 Tennessee workbook has no column that marks a precinct's second row.
@@ -643,10 +673,50 @@ after the PDF was made. With the revised sheet all five contests are exact. The 
 the PDF alone as a failure, so admitting Mississippi needs the operator to accept this as a
 documented exception.
 
-**Arizona.** The platform that serves the 2026 "All Results" workbook lists no 2024
-election, so the 2024 file this runbook asked for does not exist there. The 2026 workbook
-agrees with the state's summary PDF and its media export (9 of 9), but all three come from
-one database. The signed canvass PDF needs a browser.
+**Arizona** (`state_layouts/az.py`). The results platform lists no 2024 election, so no 2024
+file exists in the layout of the 2026 "All Results" workbook. The operator's browser copies of
+the signed State canvass for both years closed the gap on December 23.
+
+- The 2026 canvass is a scan without text. It was read twice from the page images, separately,
+  and both readings agree in all 496 cells. The workbook then equals it for all 31 candidates, in every
+  county and in every total. Both documents publish one count, so this checks the reading and
+  the publication, not the count.
+- The 2024 canvass gives the certified history exactly in the nine House contests. In the
+  Senate contest it has 82 more Republican votes, all for a write-in candidate whom the source
+  of the history does not list. That is 0.005 percent, inside the project's limit of 10 votes
+  or 0.1 percent, under which Colorado, Maine, New York and South Dakota were also admitted.
+- The workbook has two lines for write-ins credited to nobody, 4,409 votes. The canvass leaves
+  them out, and so does the reader.
+- The canvass prints its own certification, signed on November 23 by the Secretary of State,
+  the Governor and the Attorney General, and nothing about a recount. It is in the evidence
+  store. It would be the document to cite if the operator attests Arizona.
+
+**Kentucky** (`state_layouts/ky.py`). The State Board posts one PDF of all contests by county,
+so the 120 county sheets named above are not needed. The words "Certification", "Final" and
+"Amended" are in the names of the files only; the pages say "Official 2026 General Election
+Results" and carry no signature.
+
+- The order of the text in the PDF misleads, so the reader uses the place of each figure on the
+  page. It requires the printed total of every column, candidates in falling order of votes,
+  120 counties for the Senate, and the known number of counties for each district.
+- Both files were read a second time by another method, without the reader: every candidate and
+  all 1,162 county figures are equal. No separate 2026 document was on hand to compare with.
+- Kentucky had no Senate contest in 2024. The 2026 Senate table rests on its own totals and on
+  the House votes, which are 96.9 to 101.8 percent of the Senate votes in every county.
+
+**New Hampshire** (`state_layouts/nh.py`), held. The 2026 workbooks for the Senate (by county)
+and both House districts (by town) are in `data/raw/manual_inbox_held/NH/` and are read without
+an error. No 2024 workbook is on hand. The two House files from
+`https://www.sos.nh.gov/2024-general-election-results` would complete the test. They cannot test
+the Senate table, because 2024 had no Senate contest; the "US Senator Summary" of 2022 could.
+The workbooks print no status word, and the House files were last changed on November 5 and 6.
+
+**Nevada**, not on file. The operator's copy of the 2026 results page is not usable: it says
+"Unofficial results", "Prepared Nov 4, 2026", and leaves out the votes of Lincoln County in
+District 2. What is needed is the official canvass, which the state's 2026 election page is
+said to link as "Official 2026 General Election Canvass". The 2024 copy is the official one and
+can test a reader if the 2026 document has its layout. Neither prints parties, so a reader will
+need the state's candidate list.
 
 **One request that should not have been made.** The Kentucky results host
 `vrsws.sos.ky.gov` had refused in November and was asked once more on December 23. It refused
@@ -2506,7 +2576,7 @@ its own 2024 official release and reconciled race by race with certified 2024 re
 | ME | not run | **blocked** (CloudFront) | Manual town-level Excel; CD2 RCV rounds separately. |
 
 *Update, December 23:* OH, TN, AK and ME now pass the 2024 test from files saved in a browser
-or fetched over a United States connection; MI, NH and AZ are still open.
+or fetched over a United States connection; NH and NV are still open.
 
 What this does and does not settle: four states now have a parser proven against a past
 certified result, so their certified 2026 releases can be parsed rather than retyped. The
