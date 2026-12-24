@@ -36,6 +36,11 @@ race for a bookkeeping choice its publisher never declared. Four House races sti
 all four are structurally wrong rather than conventionally different: Louisiana's 2002
 all-party primary, the two court-ordered Texas 2006 re-runs, and Maine's 2018 ranked-choice
 count.
+
+**Position on 2026-12-24.** Only Maine's 2018 count still fails. A figure that an official
+document prints differently is not patched here: it is corrected before this step, one line
+for each value with document, page and checksum, in :mod:`.vote_corrections`. Such a
+correction needs a document; this step still guesses nothing.
 """
 
 from __future__ import annotations

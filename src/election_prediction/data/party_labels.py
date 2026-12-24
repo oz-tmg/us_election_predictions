@@ -4,7 +4,9 @@ The MIT files give some main candidates no party, or a label that is not counted
 it names ("DEMOCRATIC"). Their votes then end up as votes for others, and a clear win reads as a
 total defeat. ``data/reference/party_label_corrections.csv`` lists each such candidate with the
 official document that names the party. Nothing is guessed: a candidate of this kind who is not
-in the table stops the build, and so does an entry that no longer fits the source.
+in the table stops the build, and so does an entry that no longer fits the source. Where the
+document names no party for this contest and a person decided from another one, the entry says so
+("judgement") and must give the reason.
 """
 
 from __future__ import annotations
@@ -19,6 +21,10 @@ from . import ballot_labels
 PARTY_LABEL_CORRECTIONS = Path(__file__).resolve().parents[3] / "data/reference/party_label_corrections.csv"
 CORRECTED = "corrected"
 AS_FILED = "as_filed"
+#: The documents name no party for this very contest. A person decided which party the votes count for.
+JUDGEMENT = "judgement"
+#: The treatments that give the candidate a party.
+SETS_PARTY = {CORRECTED, JUDGEMENT}
 COLUMNS = [
     "year",
     "state_po",
@@ -77,10 +83,14 @@ def load_party_label_corrections(path: str | Path = PARTY_LABEL_CORRECTIONS) -> 
         where = f"{Path(path).name}, entry {n}"
         if blank := [c for c in COLUMNS if c not in _OPTIONAL and not row[c]]:
             raise PartyLabelError(f"{where}: {blank} must be filled in")
-        if row["treatment"] not in {CORRECTED, AS_FILED}:
+        if row["treatment"] not in {*SETS_PARTY, AS_FILED}:
             raise PartyLabelError(f"{where}: unknown treatment {row['treatment']!r}")
-        if (row["treatment"] == CORRECTED) != (row["party"] in MAJOR_PARTIES):
-            raise PartyLabelError(f"{where}: a corrected row names a large party, any other row names none")
+        if (row["treatment"] in SETS_PARTY) != (row["party"] in MAJOR_PARTIES):
+            raise PartyLabelError(
+                f"{where}: a corrected row and a judgement name a large party, any other row names none"
+            )
+        if row["treatment"] == JUDGEMENT and not row["note"]:
+            raise PartyLabelError(f"{where}: a judgement needs a note that gives the reason")
         if row["special"] not in {"true", "false"}:
             raise PartyLabelError(f"{where}: special must be true or false")
         if (row["office"] == "us_house") != bool(row["district"]):
@@ -136,7 +146,7 @@ def apply_party_label_corrections(
         if hit.sum() != 1:
             problems.append(f"{c.year} {c.state_po} {c.candidate!r} matches {int(hit.sum())} source rows")
             continue
-        if c.treatment == CORRECTED:
+        if c.treatment in SETS_PARTY:
             out.loc[hit, ["party", "party_simplified"]] = c.party
         reviewed |= hit
     if problems:
@@ -156,4 +166,4 @@ def apply_party_label_corrections(
             "Look each one up in the official results and add it to "
             f"data/reference/{PARTY_LABEL_CORRECTIONS.name}."
         )
-    return out, {"party_labels_corrected": int((corrections["treatment"] == CORRECTED).sum())}
+    return out, {"party_labels_corrected": int(corrections["treatment"].isin(SETS_PARTY).sum())}

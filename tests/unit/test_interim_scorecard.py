@@ -100,8 +100,8 @@ def test_the_page_shows_every_assumption_the_split_and_the_comparators(tmp_path:
             "failure condition",
         ):
             assert words in run
-        assert run.count("| shrinkage=0.33 | own history |") == 2  # metrics, comparators
-        assert run.count("| House, all |") == run.count("| Senate |") == 5
+        assert run.count("| shrinkage=0.33 | own history |") == 3  # metrics, both parties, comparators
+        assert run.count("| House, all |") == run.count("| Senate |") == 10
 
 
 def test_an_uncontested_seat_from_the_reviewed_list_never_adds_to_the_share_error(tmp_path: Path) -> None:
@@ -120,6 +120,65 @@ def test_a_one_party_seat_nobody_looked_up_is_named(tmp_path: Path) -> None:
     card = _card(tmp_path, frame)
     assert card["coverage"]["one_party_seats_to_review"] == ["state:30|district:cong_01"]
     assert "**To review:**" in card_mod.to_markdown(card)
+
+
+def test_the_page_says_what_an_incomplete_senate_means(tmp_path: Path) -> None:
+    card = _card(tmp_path)
+    assert card["interim"] is True
+    sections = card_mod.to_markdown(card).split("\n## ")[1:5]
+    assert "Senate seats with a certified winner: 1 of 33. This run made no forecast" in sections[0]
+    assert "special elections in FL and OH. The Senate seat error waits" in sections[0]
+    assert "Senate seats with a certified winner: 1 of 35. The Senate seat error waits" in sections[2]
+
+
+def test_a_complete_house_without_the_senate_is_still_interim(tmp_path: Path, monkeypatch) -> None:
+    done = card_mod.sp._chamber
+    monkeypatch.setattr(card_mod.sp, "_chamber", lambda *a: {**done(*a), "complete": True})
+    card = _card(tmp_path)
+    assert card["interim"] is True and "The Senate is not complete" in card["what_this_is"]
+    assert card_mod.to_markdown(card).startswith("# Interim scorecard")
+
+
+def test_a_race_without_a_democrat_is_shown_apart_for_the_senate_too(tmp_path: Path) -> None:
+    frame = pd.concat([_snapshot(True), _snapshot(True).iloc[2:].assign(state_po="NE", dem_votes=0)])
+    card = _card(tmp_path, frame.assign(other_votes=9))
+    for run in card["runs"].values():
+        senate = run["results"]["shrinkage=1"]["by_office"]["us_senate"]
+        assert (senate["n_vote_share"], senate["both_large_parties"]["n_vote_share"]) == (2, 1)
+    assert "| shrinkage=1 | Senate | 1 |" in card_mod.to_markdown(card)
+
+
+def test_seats_that_lost_their_certification_are_named(tmp_path: Path) -> None:
+    results_2026.write_snapshot(_snapshot(True), observed_on="2026-11-20", directory=tmp_path)
+    results_2026.write_snapshot(
+        _snapshot(False).assign(retrieved_on="2026-11-21"), observed_on="2026-11-21", directory=tmp_path
+    )
+    card = card_mod.build(as_of="2026-11-21", ledger_dir=tmp_path)
+    assert card["coverage"]["seats_no_longer_certified"] == ["MT", "MT-01", "MT-02"]
+    assert "**No longer certified:**" in card_mod.to_markdown(card)
+    before = card_mod.build(as_of="2026-11-20", ledger_dir=tmp_path)
+    assert before["coverage"]["seats_no_longer_certified"] == []
+
+
+def test_a_changed_map_voids_the_seats_of_that_state_and_no_other(tmp_path: Path) -> None:
+    registration = card_mod.sp.load_registration("reports/preregistration_2026-11-03.json")
+    assert card_mod.void_seats(registration) == {}
+    maps = pd.read_csv(card_mod.MAPS_USED, dtype=str)
+    assert set(maps["state_po"]) == {"AL", "LA", "MO", "TN"}
+    path = tmp_path / "maps.csv"
+    maps.assign(changed_after_seal=maps["state_po"].eq("TN").map({True: "yes", False: "no"})).to_csv(path)
+    assert set(card_mod.void_seats(registration, path)) == {
+        f"state:47|district:cong_{d:02d}" for d in range(1, 10)
+    }
+    maps.assign(changed_after_seal="perhaps").to_csv(path)
+    with pytest.raises(ValueError, match="yes or no"):
+        card_mod.void_seats(registration, path)
+
+
+def test_the_literal_reading_of_each_seat_is_on_the_page(tmp_path: Path) -> None:
+    text = card_mod.to_markdown(_card(tmp_path))
+    assert text.count('The registration says "each seat".') == 4
+    assert "0.0787, comes from seats with an earlier result" in text
 
 
 def test_the_texas_poll_average_waits_for_a_certified_result(tmp_path: Path) -> None:
@@ -153,5 +212,5 @@ def test_the_page_shows_texas_apart_for_the_sealed_run_too(tmp_path: Path) -> No
     sections = card_mod.to_markdown(_card(tmp_path, frame)).split("\n## ")[1:4]
     for section in sections:
         sealed = section.startswith("preregistration")
-        assert section.count("| shrinkage=1 | - of which Texas |") == (2 if sealed else 0)
-        assert section.count("| shrinkage=1 | transferred |") == (0 if sealed else 2)
+        assert section.count("| shrinkage=1 | - of which Texas |") == (3 if sealed else 0)
+        assert section.count("| shrinkage=1 | transferred |") == (0 if sealed else 3)

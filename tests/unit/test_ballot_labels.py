@@ -83,6 +83,20 @@ def test_a_candidate_whose_only_rival_is_a_blank_row_is_unopposed():
     assert race["winner_share"] == 1.0
 
 
+@pytest.mark.parametrize("label", ["OTHER", "ALL OTHERS", "SCATTERING", *sorted(ballot_labels.MIXED_LABELS)])
+def test_a_row_that_names_nobody_makes_no_race_contested(label):
+    """Its votes stay in the total, but it is no opponent."""
+    alone = _race(_line("ANN ABLE", "DEMOCRAT", 700), _line(label, None, 300))
+    assert alone["uncontested_flag"]
+    assert (alone["total_votes"], alone["runner_up"]) == (1000, label)
+    # A write-in with a name is on no printed ballot, so nothing changes.
+    write_in = _line("BOB BAKER", "INDEPENDENT", 200, writein="TRUE")
+    assert _race(_line("ANN ABLE", "DEMOCRAT", 500), _line(label, None, 300), write_in)["uncontested_flag"]
+    # A named opponent makes the race contested, whatever else is in the file.
+    rival = _line("BLANKENSHIP, SUE", "REPUBLICAN", 200)
+    assert not _race(_line("ANN ABLE", "DEMOCRAT", 500), _line(label, None, 300), rival)["uncontested_flag"]
+
+
 @pytest.mark.parametrize("label", sorted(ballot_labels.NO_VOTE_LABELS))
 def test_every_listed_label_is_kept_apart(label):
     race = _race(

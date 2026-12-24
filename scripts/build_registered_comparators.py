@@ -3,7 +3,13 @@
 
     python scripts/build_registered_comparators.py --sealed-panels <dir>
 
-Run once; the output is committed and never overwritten. Reads no 2026 result.
+Run once; the output is committed and never overwritten. Reads no 2026 result. To check it, give
+another ``--out``: the files must come out the same, byte for byte.
+
+Every input is found by the checksum in the committed manifest, not by its place. The tables of
+October lay in ``data/gold`` and ``data/silver``; a rebuild with a corrected history writes others
+under the same names. So the script looks there first and then in ``--frozen-copy``, the copy made
+on December 24, 2026 before the first such rebuild. If neither place has the file, it stops.
 
 Writes ``reports/registered_comparators_2026-11-03/``:
 
@@ -38,7 +44,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from election_prediction.data.manifest import sha256_file  # noqa: E402
+from election_prediction.data.manifest import find_by_checksum, sha256_file  # noqa: E402
 from election_prediction.evaluation import comparators as cmp  # noqa: E402
 from election_prediction.models.baseline import house, senate  # noqa: E402
 
@@ -46,6 +52,7 @@ COMPARISON_SET = Path("reports/comparison_set_2026-11-03.json")
 SEALED = "preregistration_2026-11-03"
 SCENARIO = "scenario_south_texas_2026-10-29"
 SCENARIO_BASE = "refresh_2026-10-29"
+FROZEN_COPY = Path("data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24")
 #: Rows of the 2024 MIT file that count ballots without a choice, not a candidate. The
 #: backtest's flag took them for an opponent, so five unopposed Massachusetts seats of 2024
 #: read as contested (docs/data-peculiarities.md, "Blank and spoiled ballots").
@@ -191,25 +198,41 @@ def own_2024(races: pd.DataFrame, returns: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values(["state_po", "district_num"]).reset_index(drop=True)
 
 
+def find_inputs(sealed_panels: Path, gold: Path, returns: Path, frozen_copy: Path) -> dict[str, Path]:
+    """Each input of the committed manifest, found by its checksum."""
+    tables = {
+        "october_house_panel": "house_panel.parquet",
+        "october_senate_panel": "senate_panel.parquet",
+        "presidential_panel": "presidential_panel.parquet",
+        "texas_transfer": "plan_transfer_tx_2024.parquet",
+        "race_results_corrected": "race_results.parquet",
+    }
+    places = {
+        "sealed_house_panel": [sealed_panels / "house_panel_sealed.parquet"],
+        "sealed_senate_panel": [sealed_panels / "senate_panel_sealed.parquet"],
+        **{name: [gold / file, frozen_copy / "gold" / file] for name, file in tables.items()},
+        "election_returns_corrected": [returns, frozen_copy / "silver/election_returns.parquet"],
+    }
+    checksums = cmp.verify()["inputs"]
+    if set(checksums) != set(places):
+        raise SystemExit(f"the manifest names other inputs: {sorted(set(checksums) ^ set(places))}")
+    try:
+        return {name: find_by_checksum(name, checksums[name], places[name]) for name in places}
+    except FileNotFoundError as exc:
+        raise SystemExit(f"{exc}; nothing written") from exc
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sealed-panels", type=Path, required=True)
     ap.add_argument("--gold", type=Path, default=Path("data/gold"))
     ap.add_argument("--returns", type=Path, default=Path("data/silver/election_returns.parquet"))
+    ap.add_argument("--frozen-copy", type=Path, default=FROZEN_COPY)
     ap.add_argument("--out", type=Path, default=cmp.DIRECTORY)
     args = ap.parse_args(argv)
     if args.out.exists():
         raise SystemExit(f"{args.out} exists; the comparators are built once and never overwritten")
-    paths = {
-        "sealed_house_panel": args.sealed_panels / "house_panel_sealed.parquet",
-        "sealed_senate_panel": args.sealed_panels / "senate_panel_sealed.parquet",
-        "october_house_panel": args.gold / "house_panel.parquet",
-        "october_senate_panel": args.gold / "senate_panel.parquet",
-        "presidential_panel": args.gold / "presidential_panel.parquet",
-        "texas_transfer": args.gold / "plan_transfer_tx_2024.parquet",
-        "race_results_corrected": args.gold / "race_results.parquet",
-        "election_returns_corrected": args.returns,
-    }
+    paths = find_inputs(args.sealed_panels, args.gold, args.returns, args.frozen_copy)
     panel = pd.read_parquet(paths["october_house_panel"])
     pres = pd.read_parquet(paths["presidential_panel"])
     pres = pres[pres["cycle"].eq(2024)]
@@ -308,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
         notes={
             "largest_gap_to_the_frozen_fallback_seats": gaps,
             "reads_2026_results": False,
-            "seats_without_a_2024_share": int(own["uncontested_2024"].sum()),
+            "seats_unopposed_or_without_a_count_in_2024": int(own["uncontested_2024"].sum()),
         },
     )
     print(json.dumps({"out": str(args.out), "gaps": gaps}, indent=2))

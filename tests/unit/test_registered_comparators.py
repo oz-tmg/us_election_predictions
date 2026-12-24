@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from election_prediction.data.manifest import sha256_file
 from election_prediction.evaluation import comparators as cmp
 
 SPEC = importlib.util.spec_from_file_location(
@@ -107,6 +108,45 @@ def test_the_builder_never_overwrites_and_refuses_a_fit_that_is_not_the_frozen_o
         builder.main(["--sealed-panels", str(tmp_path)])
     with pytest.raises(SystemExit, match="nothing written"):
         builder.require("a sigma", 0.112, 0.113)
+
+
+def test_the_builder_takes_each_input_by_its_checksum_not_by_its_place(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A rebuild writes other tables under the names of October; the copy still has the frozen ones."""
+    gold, copy, sealed = tmp_path / "gold", tmp_path / "copy", tmp_path / "sealed"
+    for folder in (gold, copy / "gold", copy / "silver", sealed):
+        folder.mkdir(parents=True)
+    names = ["house_panel", "senate_panel", "presidential_panel", "plan_transfer_tx_2024", "race_results"]
+    for name in names:
+        (copy / "gold" / f"{name}.parquet").write_text(f"frozen {name}")
+        (gold / f"{name}.parquet").write_text(f"rebuilt {name}")
+    # Not rebuilt, so the usual place still has the right one.
+    (gold / "plan_transfer_tx_2024.parquet").write_text("frozen plan_transfer_tx_2024")
+    (copy / "silver/election_returns.parquet").write_text("frozen returns")
+    for office in ("house", "senate"):
+        (sealed / f"{office}_panel_sealed.parquet").write_text(f"sealed {office}")
+    keys = ["october_house_panel", "october_senate_panel", "presidential_panel", "texas_transfer"]
+    checksums = {
+        key: sha256_file(copy / "gold" / f"{name}.parquet")
+        for key, name in zip([*keys, "race_results_corrected"], names, strict=True)
+    }
+    checksums["election_returns_corrected"] = sha256_file(copy / "silver/election_returns.parquet")
+    for office in ("house", "senate"):
+        checksums[f"sealed_{office}_panel"] = sha256_file(sealed / f"{office}_panel_sealed.parquet")
+    monkeypatch.setattr(cmp, "verify", lambda: {"inputs": checksums})
+
+    found = builder.find_inputs(sealed, gold, tmp_path / "no_returns.parquet", copy)
+    assert {name: sha256_file(path) for name, path in found.items()} == checksums
+    assert found["texas_transfer"].parent == gold
+    assert found["october_house_panel"].parent == copy / "gold"
+    # The manifest written from these paths keeps the order of the committed one.
+    committed = json.loads((cmp.DIRECTORY / cmp.MANIFEST_FILE).read_text())["inputs"]
+    assert list(found) == list(committed)
+
+    (copy / "gold/house_panel.parquet").unlink()
+    with pytest.raises(SystemExit, match=r"october_house_panel .* is another file .* is not there; nothing"):
+        builder.find_inputs(sealed, gold, tmp_path / "no_returns.parquet", copy)
 
 
 def test_standard_errors_match_the_textbook_case() -> None:

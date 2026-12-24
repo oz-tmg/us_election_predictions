@@ -116,6 +116,14 @@ def test_a_reviewed_independent_stays_as_filed(tmp_path):
     assert stats["party_labels_corrected"] == 0
 
 
+def test_a_judgement_counts_for_the_party_it_names(tmp_path):
+    rows = [_line("ANN ABLE", None, 600, simplified="OTHER"), RACE[1]]
+    entry = {"source_party": "", "treatment": "judgement", "official_party": "Write-in", "note": "a reason"}
+    silver, stats = _silver(rows, _table(tmp_path, entry))
+    assert build_race_table(silver).iloc[0]["two_party_dem_share"] == pytest.approx(0.6)
+    assert stats["party_labels_corrected"] == 1
+
+
 @pytest.mark.parametrize("change", [{"source_votes": 601, "official_votes": 601}, {"source_party": ""}])
 def test_an_entry_that_no_longer_fits_the_source_stops_the_build(tmp_path, change):
     with pytest.raises(PartyLabelError, match="do not fit the source"):
@@ -129,6 +137,8 @@ def test_an_entry_that_no_longer_fits_the_source_stops_the_build(tmp_path, chang
         ({"party": "GREEN"}, "large party"),
         ({"treatment": "as_filed"}, "large party"),
         ({"treatment": "guessed"}, "unknown treatment"),
+        ({"treatment": "judgement"}, "gives the reason"),
+        ({"treatment": "judgement", "party": "", "note": "a reason"}, "large party"),
         ({"official_votes": 599}, "a note must say why"),
         ({"evidence_url": "a file"}, "https"),
     ],
@@ -161,6 +171,21 @@ def test_the_tracked_table_holds_the_known_races():
     # Only Alaska's ranked choice table differs from the count the Clerk prints.
     differs = table[table["source_votes"] != table["official_votes"]]
     assert set(zip(differs["year"], differs["state_po"], strict=True)) == {(2022, "AK")}
+
+
+def test_the_only_judgement_is_texas_22_in_2006():
+    """The books print her as a write-in here and as a Republican in the special election of that day."""
+    table = party_labels.load_party_label_corrections()
+    row = table[table["treatment"] == "judgement"].squeeze()
+    assert (row["year"], row["state_po"], row["district"]) == (2006, "TX", 22)
+    assert (row["candidate"], row["party"]) == ("SHELLEY SEKULA GIBBS", "REPUBLICAN")
+
+
+def test_every_document_of_the_tracked_table_has_its_checksum():
+    table = party_labels.load_party_label_corrections()
+    second = table[table["second_evidence_url"].ne("")]
+    checksums = pd.concat([table["evidence_sha256"], second["second_evidence_sha256"]])
+    assert checksums.str.fullmatch("[0-9a-f]{64}").all()
 
 
 def test_the_tracked_table_applies_to_the_published_file_only():

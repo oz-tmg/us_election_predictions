@@ -15,6 +15,9 @@ selected: every assumption of every run is reported, with its denominators.
 - Chamber error, the directional claim and the registered failure condition stay
   ``not_evaluable`` until every registered House seat has a scoreable outcome (the scorer
   enforces this). An uncontested seat has an outcome, its winner, but no vote share.
+- The page is called interim until every House **and** every Senate seat is scored.
+- What a reader could miss is said on the page: seats that lost their certification since an
+  earlier day, seats decided in a runoff, one-party seats that nobody has looked up.
 - The registered comparators (``evaluation.comparators``) are scored beside the model on the
   same seats, for the whole House and for each prior source.
 - The registered plan and its failure condition bind the October runs too (post 7); the
@@ -46,6 +49,8 @@ COMPARISON_SET = Path("reports/comparison_set_2026-11-03.json")
 OUT_DIR = Path("reports/scorecards")
 TEXAS_POLLS = Path("reports/poll_cross_check_texas_2026-10-29/poll_average.json")
 SCENARIO_ROLE = "scenario"
+#: One line per state whose map was in court when the forecast was sealed: did it change?
+MAPS_USED = Path("data/reference/house_maps_used_2026-11-03.csv")
 SOURCE_NAMES = {
     "model": "own history",
     "model_transferred": "transferred",
@@ -92,6 +97,35 @@ def load_run(run: dict, plan: dict | None = None) -> tuple[dict, str]:
     return registration, "frozen run: file SHA-256 verified against the comparison set"
 
 
+def void_seats(registration: dict, path: Path = MAPS_USED) -> dict[str, str]:
+    """House seats whose map changed after the seal, each with its source. None did."""
+    maps = pd.read_csv(path, dtype=str)
+    if not maps["changed_after_seal"].isin(["yes", "no"]).all() or maps["source_url"].isna().any():
+        raise ValueError(f"{path}: every state needs yes or no, and a source")
+    moved = maps[maps["changed_after_seal"].eq("yes")]
+    fips = _state_fips_map()
+    sources = {
+        f"state:{fips[s]}|": url for s, url in zip(moved["state_po"], moved["source_url"], strict=True)
+    }
+    seats = {s["geography_id"] for s in registration["predictions"]["seats"] if s["office"] == "us_house"}
+    return {seat: url for seat in sorted(seats) for start, url in sources.items() if seat.startswith(start)}
+
+
+def _seat_name(state: str, district: object) -> str:
+    return state if pd.isna(district) else f"{state}-{int(district):02d}"
+
+
+def _no_longer_certified(snapshots: pd.DataFrame, ledger: pd.DataFrame, as_of: str) -> list[str]:
+    """Seats that an earlier day held as certified and this day does not."""
+    held = snapshots[pd.to_datetime(snapshots["observed_on"]) <= pd.Timestamp(as_of)]
+    held = held[results_2026._boolean(held["certified"], "certified")]
+    before = {_seat_name(s, d) for s, d in zip(held["state_po"], held["district_num"], strict=True)}
+    now = ledger[ledger["certified_on"].isna()]
+    return sorted(
+        before & {_seat_name(s, d) for s, d in zip(now["state_po"], now["district_num"], strict=True)}
+    )
+
+
 def actual_frame(ledger_dir: Path | None, as_of: str) -> tuple[pd.DataFrame, dict]:
     snapshots = results_2026.read_snapshots(ledger_dir)
     if not len(snapshots):
@@ -99,11 +133,23 @@ def actual_frame(ledger_dir: Path | None, as_of: str) -> tuple[pd.DataFrame, dic
     ledger = results_2026.certification_ledger(snapshots, as_of=as_of)
     frame = results_2026.mark_uncontested(results_2026.to_actual(ledger, state_fips=_state_fips_map()))
     certified = pd.to_datetime(frame["certified_on"], errors="coerce")
-    scoreable = certified.notna() & (certified <= pd.Timestamp(as_of))
+    certified_by_then = certified.notna() & (certified <= pd.Timestamp(as_of))
+    # The scorer's own rule: a share, or an uncontested seat whose winner is known.
+    outcome = frame["actual_dem_share"].notna() | (frame["uncontested"] & frame["actual_dem_win"].notna())
+    scoreable = certified_by_then & outcome
+    rounds = ledger.get("election_round", pd.Series("", index=ledger.index)).astype(str).str.lower()
+    in_runoff = ledger[rounds.eq("runoff") & ledger["certified_on"].notna()]
     observed = pd.to_datetime(snapshots["observed_on"]) <= pd.Timestamp(as_of)
     coverage = {
         "seats_observed": int(len(frame)),
         "seats_certified_by_as_of": int(scoreable.sum()),
+        "certified_without_a_scoreable_outcome": sorted(
+            frame.loc[certified_by_then & ~outcome, "geography_id"]
+        ),
+        "seats_no_longer_certified": _no_longer_certified(snapshots, ledger, as_of),
+        "seats_decided_in_a_runoff": sorted(
+            _seat_name(s, d) for s, d in zip(in_runoff["state_po"], in_runoff["district_num"], strict=True)
+        ),
         "states_observed": sorted(frame["state_po"].unique()),
         "states_with_certified_seats": sorted(frame.loc[scoreable, "state_po"].unique()),
         "one_party_seats_to_review": sorted(frame.loc[frame["one_party_unreviewed"], "geography_id"]),
@@ -136,15 +182,25 @@ def build(*, as_of: str, ledger_dir: Path | None, comparison_set: Path = COMPARI
     frozen = json.loads(comparison_set.read_text())
     actual, coverage = actual_frame(ledger_dir, as_of)
     plan = registered_plan(frozen)
-    runs = {}
+    loaded = {run["run_id"]: load_run(run, plan) for run in frozen["runs"]}
+    senate = {
+        run_id: {
+            s["geography_id"] for s in registration["predictions"]["seats"] if s["office"] == "us_senate"
+        }
+        for run_id, (registration, _) in loaded.items()
+    }
+    postal = {f"state:{fips}": state for state, fips in _state_fips_map().items()}
+    runs: dict[str, dict] = {}
+    void: dict[str, str] = {}
     for run in frozen["runs"]:
-        registration, verified = load_run(run, plan)
+        registration, verified = loaded[run["run_id"]]
+        void |= void_seats(registration)
         result = sp.score(
             sp.ScoringInputs(
                 registration,
                 actual,
                 as_of,
-                void_geographies={},
+                void_geographies=void_seats(registration),
                 comparators=comparators.load(run["run_id"]),
             )
         )
@@ -152,21 +208,29 @@ def build(*, as_of: str, ledger_dir: Path | None, comparison_set: Path = COMPARI
             "role": run["role"],
             "verified": verified,
             "information_only": run["role"].startswith(SCENARIO_ROLE),
+            "senate_races_only_in_other_runs": sorted(
+                postal[s] for s in set().union(*senate.values()) - senate[run["run_id"]]
+            ),
             **result,
         }
-    complete = all(run["chamber"].get("complete") for run in runs.values())
+    house_complete = all(run["chamber"].get("complete") for run in runs.values())
+    complete = house_complete and all(run["senate_chamber"].get("complete") for run in runs.values())
     return {
         "as_of": as_of,
         "interim": not complete,
         "what_this_is": (
-            "Every registered House seat has a certified outcome, so the chamber measures and the "
-            "registered failure condition are evaluated. Scores use certified results only."
+            "Every registered seat of both chambers has a certified outcome, so the chamber measures "
+            "and the registered failure condition are evaluated. Scores use certified results only."
             if complete
+            else "Every registered House seat has a certified outcome, so the House measures and the "
+            "registered failure condition are evaluated. The Senate is not complete: its figures cover "
+            "the certified races only. Scores use certified results only."
+            if house_complete
             else "Scores on seats certified by the as-of date only. Not a verdict on any run: the "
             "certified subset is not a random sample of seats, and chamber-level error and the "
             "registered failure condition are not evaluable until every House seat is scoreable."
         ),
-        "void_geographies": "none asserted (no map changed after sealing has been recorded)",
+        "void_geographies": void or f"none: no map changed after the seal (sources in {MAPS_USED})",
         "coverage": coverage,
         "scoring_rule": frozen["scoring"],
         "comparator_files": comparators.verify(comparators.DIRECTORY)["files"],
@@ -185,7 +249,8 @@ def _table(head: list[str], rows: list[list[str]], text_columns: int = 1) -> lis
     return [lines[0], rule, *lines[1:], ""]
 
 
-METRIC_HEAD = ["Winners", "Shares", "MAE", "Brier", "Log score", "ECE", "90% cov.", "95% cov."]
+METRIC_HEAD = ["Winners", "Shares", "MAE", "Brier", "Log score", "ECE", "90% cov.", "95% cov.", "Called"]
+SHARE_HEAD = ["Shares", "MAE", "90% cov.", "95% cov."]
 
 
 def _metric_cells(m: dict) -> list[str]:
@@ -200,7 +265,27 @@ def _metric_cells(m: dict) -> list[str]:
         _f(m["ece"]),
         _f(m["coverage_90"], 3),
         _f(m["coverage_95"], 3),
+        _f(m["winner_accuracy"], 3),
     ]
+
+
+def _share_cells(m: dict) -> list[str]:
+    return [str(m["n_vote_share"]), _f(m["mae_vote_share"]), _f(m["coverage_90"], 3), _f(m["coverage_95"], 3)]
+
+
+def _both_parties_rows(assumption: str, entry: dict) -> list[list[str]]:
+    """Each group of the tables above, without the races that had only one large party."""
+    groups = [("House, all", entry["by_office"].get("us_house", {})), *_seat_groups(entry, "house")]
+    groups.append(("Senate", entry["by_office"].get("us_senate", {})))
+    rows = []
+    for name, m in groups:
+        if not m.get("n"):
+            continue
+        both, votes = m["both_large_parties"], m["votes_for_both_large_parties"]
+        rows.append([assumption, name, *_share_cells(both)])
+        if name == "House, all" and votes["n_vote_share"] != both["n_vote_share"]:
+            rows.append([assumption, "House, all, by votes", *_share_cells(votes)])
+    return rows
 
 
 def _comparator_rows(results: dict) -> list[list[str]]:
@@ -222,6 +307,8 @@ def _comparator_rows(results: dict) -> list[list[str]]:
                     str(lean["n"]),
                     _f(lean["model_mae_same_seats"]),
                     _f(lean["mae"]),
+                    str(lean.get("n_winner", 0)),
+                    _f(lean.get("model_brier_same_seats")),
                     _f(lean.get("brier")),
                 ]
             )
@@ -273,35 +360,64 @@ def _run_section(run_id: str, run: dict) -> list[str]:
     lines += [*_table(head, rows, 2)]
     lines += [
         "House seats by how races without a real opponent are treated. The first row of each "
-        "assumption repeats the table above; the share error never uses an uncontested seat. "
-        '"Both parties" leaves out every race with only one large party on the ballot; the '
-        "backtest behind the reference 0.0787 kept them.",
+        "assumption repeats the table above; the share error never uses an uncontested seat.",
         "",
     ]
-    rows = []
-    for a, entry in results.items():
-        if not entry["uncontested"]["included"]["n"]:
-            continue
-        for key in ("included", "alone", "excluded"):
-            rows.append([a, f"uncontested {key}", *_metric_cells(entry["uncontested"][key])])
-        both = entry["uncontested"]["included"]["both_large_parties"]
-        rows.append(
-            [a, "both parties", "-", str(both["n_vote_share"]), _f(both["mae_vote_share"]), "-", "-", "-"]
-            + [_f(both["coverage_90"], 3), _f(both["coverage_95"], 3)]
-        )
+    rows = [
+        [a, f"uncontested {key}", *_metric_cells(entry["uncontested"][key])]
+        for a, entry in results.items()
+        if entry["uncontested"]["included"]["n"]
+        for key in ("included", "alone", "excluded")
+    ]
     lines += [*_table(head, rows, 2)]
     lines += [
-        "Comparators fixed in September, each beside the model on the same House seats "
-        f"(in-sample reference, all seats: {sp.BACKTEST_HOUSE_MAE:.4f}):",
+        "The share figures again, without every race that had only one large party on the ballot. The "
+        "backtest behind the reference 0.0787 kept such races. A write-in candidate does not count as "
+        'an opponent here; a row "by votes" appears where counting them changes the seats.',
         "",
     ]
-    comparator_head = ["Assumption", "Seats", "n", "Model MAE", "Own 2024 share MAE"]
-    comparator_head += ["n", "Model MAE", "State lean MAE", "State lean Brier"]
+    rows = [row for a, entry in results.items() for row in _both_parties_rows(a, entry)]
+    lines += _table(["Assumption", "Seats", *SHARE_HEAD], rows, 2)
+    lines += [
+        "The comparators named in the registration, each beside the model on the same House seats. "
+        "The first repeats a seat's own 2024 share and leaves out the seats without an opponent in "
+        "2024, whose share would be 100-0; the second uses only the state's lean. The in-sample "
+        f"reference, {sp.BACKTEST_HOUSE_MAE:.4f}, comes from seats with an earlier result on the same "
+        'lines, so it belongs beside "own history".',
+        "",
+    ]
+    comparator_head = ["Assumption", "Seats", "Shares", "Model MAE", "Own 2024 share MAE"]
+    comparator_head += ["Shares", "Model MAE", "State lean MAE", "Winners", "Model Brier", "State lean Brier"]
     lines += _table(comparator_head, _comparator_rows(results), 2)
+    literal = [
+        [a, str(c["n"]), _f(c["model_mae_same_seats"]), _f(c["mae"])]
+        for a, entry in results.items()
+        if entry["comparators"]
+        for c in [entry["comparators"]["naive_persistence"]["repeating_unopposed_2024_shares_too"]]
+    ]
+    if literal:
+        lines += [
+            'The registration says "each seat". Read to the letter, with the unopposed 2024 seats '
+            "repeated as 100-0, all House seats:",
+            "",
+            *_table(["Assumption", "Shares", "Model MAE", "Own 2024 share MAE"], literal),
+        ]
     chamber, claim, failure = run["chamber"], run["directional_claim"], run["failure_condition"]
     senate = run["senate_chamber"]
     scored, registered = chamber.get("scored_seats", 0), chamber.get("registered_house_seats", 435)
     lines += [f"House seats with a certified winner: {scored} of {registered}.", ""]
+    others = run["senate_races_only_in_other_runs"]
+    lines += [
+        f"Senate seats with a certified winner: {senate.get('scored_seats', 0)} of "
+        f"{senate.get('registered_senate_seats', 0)}."
+        + (
+            f" This run made no forecast for the special elections in {' and '.join(others)}."
+            if others
+            else ""
+        )
+        + ("" if senate.get("complete") else " The Senate seat error waits for all of them."),
+        "",
+    ]
     if chamber.get("complete"):
         rows = [
             [a, str(v["predicted_mean_seats"]), str(chamber["realised_dem_seats_among_scored"])]
@@ -344,14 +460,26 @@ def to_markdown(card: dict) -> str:
         "",
         "Every assumption is shown and none is preferred. MAE is the mean error of the two-party "
         "Democratic share; Brier, log score and ECE (calibration over ten bins) judge the win "
-        "probability; lower is better for all four. The coverage columns should be near 0.90 and 0.95.",
+        "probability; lower is better for all four. The coverage columns should be near 0.90 and 0.95. "
+        '"Called" is the part of the winners called right; it is not a registered measure. The '
+        "calibration curves and the other figures of the comparators are in the JSON file beside this page.",
         "",
     ]
+    if cov.get("seats_no_longer_certified"):
+        lines += [
+            "**No longer certified:** an earlier day counted these seats and this page does not: "
+            f"{', '.join(cov['seats_no_longer_certified'])}.",
+            "",
+        ]
+    if cov.get("seats_decided_in_a_runoff"):
+        lines += [f"Scored on the votes of the runoff: {', '.join(cov['seats_decided_in_a_runoff'])}.", ""]
     if cov.get("one_party_seats_to_review"):
         lines += [
-            "**To review:** votes for only one large party, and not listed in "
-            f"`{results_2026.UNCONTESTED_REVIEW}`: {', '.join(cov['one_party_seats_to_review'])}. "
-            "Scored as contested until they are.",
+            "**To review:** the votes and the list of one-party seats "
+            f"(`{results_2026.UNCONTESTED_REVIEW}`) do not agree: "
+            f"{', '.join(cov['one_party_seats_to_review'])}. Either one large party has almost no votes "
+            "and nobody has looked at the ballot (scored as contested until then; without any votes, "
+            "not scored), or the list calls a seat uncontested that has votes for both.",
             "",
         ]
     for run_id, run in card["runs"].items():

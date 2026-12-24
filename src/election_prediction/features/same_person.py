@@ -20,12 +20,17 @@ and nothing speaks against it:
    before. Otherwise the new name may be the son: Harold Ford was followed by Harold Ford
    Jr., John Duncan by John Duncan Jr. If both have a suffix, it must be the same.
 
-**The exception.** ``OTHER_PERSON`` names the contests in which the rule fits and is wrong. All
-changes the rule makes in the history of 1976 to 2024 were checked against the service
-terms of the members of Congress; one was wrong. It is listed there with its source.
+**What was looked up.** ``data/reference/sitting_member_decisions.csv`` lists the contests in which
+the names give a wrong answer or none, each with its proof, mostly the candidate number of the
+Federal Election Commission. Its verdict "other" goes before the names, also before equal
+ones: in California 41 in 1980 a Democrat named Bob Wilson stood for the seat of the
+Republican Bob Wilson, who did not run again. So does its verdict "not_running": the name is
+that of the last winner, but the person was no candidate on election day. Senator Paul
+Wellstone died before the election of 2002, and the returns still hold votes for his name.
+Its verdict "same" comes last and adds the members that the names miss.
 
-First names must be equal, so ``BOB`` and ``ROBERT`` stay two people. So do a full middle
-name and a missing one, and a married name and the name before.
+First names must be equal, so for the rule ``BOB`` and ``ROBERT`` are two people. So are a full
+middle name and a missing one, and a married name and the name before.
 """
 
 from __future__ import annotations
@@ -33,7 +38,11 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Collection
+from functools import lru_cache
+from pathlib import Path
 from typing import NamedTuple
+
+import pandas as pd
 
 from .candidate_crosswalk import _APOSTROPHE, _NICKNAME, _repair_mojibake
 
@@ -45,13 +54,34 @@ INITIALS_DIFFER = "different middle initials"
 SUFFIXES_DIFFER = "different suffixes"
 SUFFIX_IS_NEW = "a suffix that was not there before"
 KNOWN_OTHER = "known to be another person"
+KNOWN_NOT_RUNNING = "known not to be a candidate on election day"
 
-# (contest, name) -> why the candidate is not the last winner, although the rule says so.
-OTHER_PERSON = {
-    ("2008_us_house_ca_52_gen", "DUNCAN D HUNTER"): (
-        "The son of the member. FEC, Federal Elections 2006, p. 56: '(I) Hunter, Duncan'; Federal "
-        "Elections 2008, p. 97: 'Hunter, Duncan D.' without the mark of a sitting member."
-    ),
+SITTING_MEMBER_DECISIONS = Path(__file__).resolve().parents[3] / "data/reference/sitting_member_decisions.csv"
+DECIDED_SAME, DECIDED_OTHER, DECIDED_NOT_RUNNING = "same", "other", "not_running"
+# The verdicts that go before the names, with the reason they give in the list of open seats.
+RULED_OUT = {DECIDED_OTHER: KNOWN_OTHER, DECIDED_NOT_RUNNING: KNOWN_NOT_RUNNING}
+DECISION_COLUMNS = [
+    "race_id",
+    "last_winner",
+    "candidate",
+    "verdict",
+    "fec_id_last_winner",
+    "fec_id_candidate",
+    "basis",
+    "evidence",
+    "evidence_page",
+    "evidence_sha256",
+    "second_evidence",
+    "second_evidence_page",
+    "second_evidence_sha256",
+    "added_on",
+]
+_MAY_BE_BLANK = {
+    "fec_id_last_winner",
+    "fec_id_candidate",
+    "second_evidence",
+    "second_evidence_page",
+    "second_evidence_sha256",
 }
 
 
@@ -62,6 +92,52 @@ class NameParts(NamedTuple):
     words: int
     initials: tuple[str, ...]
     suffix: str
+
+
+class DecisionError(ValueError):
+    """An entry of the table of decisions is incomplete or does not fit the returns."""
+
+
+def name_letters(name: object) -> str:
+    """The letters of a name in capitals; everything else is left out."""
+    return re.sub(r"[^A-Z]", "", str(name).upper())
+
+
+def load_decisions(path: str | Path = SITTING_MEMBER_DECISIONS) -> pd.DataFrame:
+    """Read and check the table of the contests that were looked up one by one."""
+    df = pd.read_csv(path, dtype=str, comment="#", keep_default_na=False)
+    if list(df.columns) != DECISION_COLUMNS:
+        raise DecisionError(f"{Path(path).name} must have the columns {DECISION_COLUMNS}")
+    for n, row in enumerate(df.to_dict("records"), start=1):
+        where = f"{Path(path).name}, entry {n}"
+        if blank := [c for c in DECISION_COLUMNS if c not in _MAY_BE_BLANK and not row[c].strip()]:
+            raise DecisionError(f"{where}: {blank} must be filled in")
+        if row["verdict"] not in {DECIDED_SAME, *RULED_OUT}:
+            raise DecisionError(f"{where}: unknown verdict {row['verdict']!r}")
+        checksums = [row["evidence_sha256"]] + [row["second_evidence_sha256"]] * bool(row["second_evidence"])
+        if not all(re.fullmatch("[0-9a-f]{64}", c) for c in checksums):
+            raise DecisionError(f"{where}: every document needs its sha256")
+    if df.duplicated(["race_id", "candidate"]).any():
+        raise DecisionError(f"{Path(path).name} lists the same candidate twice")
+    return df
+
+
+@lru_cache(maxsize=1)
+def _decisions() -> dict[tuple[str, str, str], str]:
+    return {
+        (r.race_id, name_letters(r.last_winner), name_letters(r.candidate)): str(r.verdict)
+        for r in load_decisions().itertuples(index=False)
+    }
+
+
+def decided(race_id: str, last_winner: object, candidate: object) -> str | None:
+    """What the table of decisions says about these two names in this contest, if anything."""
+    return _decisions().get((race_id, name_letters(last_winner), name_letters(candidate)))
+
+
+def ruled_out(race_id: str, last_winner: object, candidate: object) -> str | None:
+    """Why this candidate is known not to be the sitting member, whatever the names say."""
+    return RULED_OUT.get(decided(race_id, last_winner, candidate) or "")
 
 
 def _words(text: str) -> list[str]:

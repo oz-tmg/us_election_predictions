@@ -312,6 +312,8 @@ def build(base: Path, *, allow_network: bool = True, require_live: bool = False)
         office: incumbency_features.build_incumbency(p0["returns"], office, plans=plans)
         for office in ("us_house", "us_senate")
     }
+    if all(p0["modes"].get(office) in {"live", "manual"} for office in incumbency_tables):
+        incumbency_features.check_decisions(p0["returns"], pd.concat(incumbency_tables.values()))
     for office, table in incumbency_tables.items():
         table.to_parquet(gold_dir / f"incumbency_{office}.parquet", index=False)
     # Open seats with a candidate of the same surname: the rule does not decide them, a person can.

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -28,6 +29,23 @@ def sha256_file(path: str | Path, *, chunk: int = 1 << 20) -> str:
         for block in iter(lambda: f.read(chunk), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def find_by_checksum(name: str, sha256: str, places: Iterable[Path]) -> Path:
+    """The first of ``places`` that holds the file with this checksum.
+
+    A frozen input is known by its checksum, not by its place: a rebuild writes other tables under
+    the same names. No place with the right file is an error, never a reason to take another one.
+    """
+    seen = []
+    for place in places:
+        if not place.is_file():
+            seen.append(f"{place} is not there")
+        elif (found := sha256_file(place)) == sha256:
+            return place
+        else:
+            seen.append(f"{place} is another file (sha256 {found})")
+    raise FileNotFoundError(f"{name} with sha256 {sha256} was not found: " + "; ".join(seen))
 
 
 def _utcnow_iso() -> str:

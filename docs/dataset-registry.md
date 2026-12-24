@@ -282,35 +282,75 @@ This registry is the control document for every dataset acquired, downloaded, li
 > - **The house file is comma-separated despite its `.tab` name.** Dataverse serves both an
 >   original and an ingested representation; `expected_size` was recorded from the original.
 >   The parser now confirms the delimiter from the file's header rather than its extension.
-> - **34 races (0.274%) are quarantined** for failing vote-total reconciliation, with a
->   documented exclusion, a per-race reason in `data/silver/quarantined_races.csv`, and a
->   sensitivity test in the forecast report (presidential MAE moves +0.000089). Causes are
->   heterogeneous and state-specific (Louisiana's all-party primary, New York's inconsistent
->   `BLANK` ballot rows), so no cause-specific correction is applied.
+> - **One race (Maine 2 in 2018) is quarantined** for failing vote-total reconciliation, with a
+>   documented exclusion, a reason in `data/silver/quarantined_races.csv`, and a sensitivity
+>   test in the forecast report. Until October 7, 2026 it was 34 races (0.274%), most
+>   of them only because the printed total left out blank ballots that the rows hold.
 > - **Rows of blank, void, over- and undervoted ballots are not votes** (since 2026-12-24). The
 >   labels are listed in `data/ballot_labels.py`. Silver marks each row in `ballot_kind`
 >   (`vote`, `no_vote`, `doubtful`); the race table counts these ballots in `no_vote_ballots`
 >   and leaves them out of totals, shares, runner-up and contested flag. Rows that mix blank
->   ballots with write-ins stay in the totals and are counted in `doubtful_votes`. An
->   unlisted label of this kind stops the build
->   ([data peculiarities](data-peculiarities.md#blank)).
+>   ballots with write-ins stay in the totals and are counted in `doubtful_votes`. An unlisted
+>   label of this kind stops the build ([data peculiarities](data-peculiarities.md#blank)).
+> - **A row that names nobody makes no race contested** (since 2026-12-24,
+>   `data/medsl.py`). 106 House races with one named candidate lost the mark. Every
+>   one was looked up; the pages stand in
+>   `reports/history_corrections_2026-12-24_one_name_races.csv` ([data
+>   peculiarities](data-peculiarities.md#one-name)).
+> - **Wrong vote figures and write-in marks are corrected from official documents** (since
+>   2026-12-24): `data/reference/vote_corrections.csv`, 16 lines for six contests (California
+>   36 in 1992, Pennsylvania 3 in 1998, Virginia 9 in 2002, Arizona 6 in 2006, President in the
+>   District of Columbia in 2020, Maine 2 in 2022), read by `data/vote_corrections.py`. Each
+>   line holds the value of the source, the printed value, document, page and checksum. The
+>   build stops if the source no longer holds the old value ([data
+>   peculiarities](data-peculiarities.md#wrong-rows)).
 > - **Only a named person can win, and the last round decides** (since 2026-12-24,
 >   `features/winners.py`). The race table, the sitting members of the history and the 2026
 >   list of seats use the same rule. A contest led by a row of unnamed votes stops the build.
-> - **Missing and wrong party labels are corrected from official documents** (since 2026-12-24):
->   `data/reference/party_label_corrections.csv`, 13 candidates in nine races, with the
->   document, page and checksum for each. It also lists 17 strong candidates who were looked up
->   and are left as filed. The documents are the Clerk of the House's "Statistics of the
->   Congressional Election" and the Federal Election Commission's "Federal Elections", both
->   works of the United States government. A strong candidate without a party who is not listed
->   stops the build ([data peculiarities](data-peculiarities.md#labels)).
-> - **Sitting members are found under another spelling** (since 2026-12-24) by the written rule in
->   `features/same_person.py`. `incumbent_match` in the incumbency tables says `exact` or
->   `by_rule`; `data/gold/open_seats_to_check.parquet` lists the open seats with a candidate of
->   the same surname. The rule was checked against the public list of members of Congress at
+> - **Missing and wrong party labels are corrected from official documents** (since
+>   2026-12-24): `data/reference/party_label_corrections.csv`, 14 candidates in ten races, with
+>   the document, page and checksum for each. One of them, Texas 22 in 2006, is marked
+>   `judgement`: no document prints a party for her in that contest. The table also lists 16
+>   strong candidates who were looked up and are left as filed. The documents are the Clerk of
+>   the House's "Statistics of the Congressional Election", the Federal Election Commission's
+>   "Federal Elections" and two statements of candidacy filed there, all public records of the
+>   United States government. The two statements hold home addresses, so they are kept outside
+>   git and no address is copied. A strong candidate without a party who is not listed stops
+>   the build ([data peculiarities](data-peculiarities.md#labels)).
+> - **Sitting members are found under another name** (since 2026-12-24) by the written rule in
+>   `features/same_person.py` and by `data/reference/sitting_member_decisions.csv`, 483 cases
+>   that were looked up: 445 the same person, 37 another one, and one member who had died before
+>   the election (Paul Wellstone, 2002). The evidence is the candidate number in the stored
+>   files of the Federal Election Commission (`source=fec_api`); one case of 1978 rests on a
+>   page of the House historian, and that of 2002 on the books of the commission and of the
+>   Clerk of the House. `incumbent_match` in the incumbency tables says `exact`, `by_rule` or
+>   `looked_up`. `data/gold/open_seats_to_check.parquet` lists the open seats with a candidate
+>   of the same surname: 37, of which 36 are known to be another person and one is the member
+>   who had died. The rule was checked against the public list of members of Congress at
 >   `unitedstates.github.io/congress-legislators` (public domain; two files fetched 2026-12-24,
->   SHA-256 `fe721d14f7a1...` and `bb62b4e82121...`). That list is a check, not an input
->   ([data peculiarities](data-peculiarities.md#incumbents)).
+>   SHA-256 `fe721d14f7a1...` and `bb62b4e82121...`). That list is a check, not an input ([data
+>   peculiarities](data-peculiarities.md#incumbents)).
+> - **A member who runs for the other large party counts for the party on today's ballot**
+>   (since 2026-12-24). `incumbent_party` holds it, and the new column `last_win_party` keeps
+>   the party of the last win ([data peculiarities](data-peculiarities.md#party-changers)).
+> - **The tables of October are kept by checksum.** The panels behind the forecast of October
+>   29 exist only as files outside git, and a new build writes other ones.
+>   `scripts/build_registered_comparators.py` therefore looks for its inputs by checksum, first
+>   in the usual place and then in a frozen copy (`--frozen-copy`, by default
+>   `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`). Eight other
+>   scripts of October do not check. Run after a new build, they mix the corrected history into
+>   dated work. **Do not run them for October again:**
+>   - Three always write into a folder of October. `evaluate_full_chamber.py` and
+>     `audit_map_transfers.py` write into `reports/refresh_2026-10-21`,
+>     `audit_priority_transfers.py` into `reports/refresh_2026-10-22`.
+>   - Five write under the date given with `--as-of`: `refresh_2026.py`, `project_2026.py`,
+>     `scenario_south_texas.py`, `texas_context.py` and `poll_cross_check_texas.py`. The first
+>     two take the present day if none is given; the other three ask for one. With a date in
+>     October they write over what is stored for that day, also in sealed folders such as
+>     `reports/refresh_2026-10-29` and `reports/scenario_south_texas_2026-10-29`.
+>   - `refresh_2026.py` also writes files without a date, whatever date is given: the three
+>     panels in `data/gold` (`presidential_panel`, `house_panel`, `senate_panel`) and
+>     `data/reference/special_elections_2025_2026.csv`.
 > - **MEDSL's `-1` is a 'not reported' sentinel, not zero.** It marks unopposed candidates in
 >   states that elect without placing the race on the ballot. Those races keep their winner
 >   and are flagged uncontested; the vote counts are null.
@@ -353,7 +393,7 @@ This registry is the control document for every dataset acquired, downloaded, li
 |---|---|---|---|---|---|---|---|---|---:|---|
 | `mit_us_president_returns` | U.S. President 1976-2024 Returns (`medsl_president_1976_2024`) | MIT Election Data and Science Lab | Open, **guestbook-gated** (Harvard Dataverse doi:10.7910/DVN/42MVDX) | **validated** (manual snapshot 2026-08-31, md5-verified; 4,775 silver rows; reconciles after quarantine) | public_aggregate | State | Race/candidate result | 1976-2024 | High | One-time manual download per `pipelines/README.md`, then `ep-build-p0 --require-live` |
 | `mit_us_senate_returns` | U.S. Senate 1976-2024 Returns (`medsl_senate_1976_2024`) | MIT Election Data and Science Lab | Open (Harvard Dataverse doi:10.7910/DVN/PEJ5QU) | **validated** (3,749 rows / 860 races; totals reconcile 860/860; AL/AZ/OH 2022 totals match FEC) | public_aggregate | State | Race/candidate result | 1976-2024 | High | Extend official spot-checks across cycles during model validation |
-| `mit_us_house_returns` | U.S. House 1976-2024 Returns (`medsl_house_1976_2024`) | MIT Election Data and Science Lab | Open, **guestbook-gated** (Harvard Dataverse doi:10.7910/DVN/IG0UN2) | **validated** (manual snapshot 2026-08-31, size-verified; 32,148 silver rows; reconciles after quarantine) | public_aggregate | Congressional district | Race/candidate result | 1976-2024 | High | One-time manual download (tab-separated) per `pipelines/README.md`, then `ep-build-p0 --require-live` |
+| `mit_us_house_returns` | U.S. House 1976-2024 Returns (`medsl_house_1976_2024`) | MIT Election Data and Science Lab | Open, **guestbook-gated** (Harvard Dataverse doi:10.7910/DVN/IG0UN2) | **validated** (manual snapshot 2026-08-31, size-verified; 32,141 silver rows; reconciles after quarantine) | public_aggregate | Congressional district | Race/candidate result | 1976-2024 | High | One-time manual download (tab-separated) per `pipelines/README.md`, then `ep-build-p0 --require-live` |
 | `medsl_state_office_2016` | State Office-Level Returns 2016 (incl. governor) | MIT Election Data and Science Lab | Open **CC0**, but **guestbook-gated** (doi:10.7910/DVN/XSOFHD) | **acquired_raw + profiled** 2026-09-01 (manual guestbook download; 66 governor rows / 12 states, plus ~12.4k state-legislative rows) | public_aggregate | State | Race/candidate result | 2016 only | High | **One-time manual download** to `data/raw/source=medsl/dataset=governor/manual/stateoffices2016.tab`, then wire a `MedslSource`. Schema is our exact silver layout (`office, candidate, party, candidatevotes, totalvotes, stage, special, writein, mode`). `office` values unconfirmed — verify GOVERNOR is present on first download. |
 | `medsl_precinct_by_state` | Precinct-Level Returns by Individual State, 2018/2020/2022/2024 | MIT Election Data and Science Lab | Open (doi:10.7910/DVN/NVQYMG, NT66Z3, UYQIEP, NYTPDU) | **acquired_raw + profiled** 2026-09-01 for 2020 and 2024 (53 + 50 state files, 5.3 GB; governor in 11 states each). 2018/2022 download pending | public_aggregate | Precinct | Precinct/candidate result | 2018, 2020, 2022, 2024 | Medium | Only route to governor returns for 2018-2024. ~53 files/cycle, **2.5 GB for 2022 alone**; vote column is `votes`, not `candidatevotes`. Needs precinct→state aggregation. 2022 filenames say `local`, so confirm statewide offices are included before committing to it. **Per-state coverage defects found 2026-10-02 while reconciling CD baselines** (`tests/data_quality/test_cd_baseline_reconciliation.py`): (a) **Indiana 2020 is incomplete at source** — 53 of 92 counties, 2,149,019 of ~3,030,000 presidential votes, and the gap is disproportionately Republican (Trump 1,168,807 of a certified 1,729,519; Biden 937,215 of 1,242,416). It fails the reconciliation gate and must not be used for 2020 district baselines; re-download or substitute before any use. (b) **North Carolina 2020 ships twice** — `2020-nc-precinct-general.csv` and a `-sorted` re-cut whose finer mode breakdown totals 5,548,545 against a certified 5,524,802. The canonical file reconciles exactly; the variant is excluded by `governor.REDUNDANT_STEM_MARKERS`. Since 2026-12-24 `build_governor` also stops when a state arrives in two files. The stored `governor_county_returns.parquet` of 2026-09-04 still holds the state twice until it is built again; a build on 2026-12-24 gives the certified 2,684,292 Democratic votes and changes no other row. (c) **Fusion voting is per state** — New York reports a candidate's Working Families and Conservative lines as separate rows with `party_simplified = OTHER`, so classifying by party label alone discarded 386,627 Biden and 296,360 Trump votes and recovered 92.2% of New York's certified two-party vote. `features/cd_baseline._major_party` now propagates a major-party label by candidate. (d) **A single-district state's district label changes between drops** — the 2020 files write Alaska, Delaware, Vermont and Wyoming as district `000`; the 2024 files write `STATEWIDE` (AK, VT) or `AT-LARGE` (DE, WY). Parsing the field as a number dropped seven states out of the 2024 national build while every other state reconciled; `cd_baseline.AT_LARGE_LABELS` maps them to 0, the convention the rest of the stack uses. (e) **Louisiana 2024 and Kansas 2024 are incomplete at source** — Louisiana's file carries 1,038,976 presidential votes against ~1,975,375 certified (its six districts recover 49–57% of their certified House vote) and Kansas has no 2024 file in the drop at all. Both are flagged, not used. (f) **Oklahoma 2024 omits its 3rd district's House race**, so no precinct in a county wholly inside OK-03 can be resolved and 191,273 presidential votes are reported unallocatable — which biases the state's recovered share toward the Democrats (0.339 against a certified 0.3253) because OK-03 is its most Republican seat. Flagged; a fix needs the district's own boundary, not an inference. (g) **New Jersey 2024 mixes two geographic levels** — Bergen County publishes 562 real precinct rows (`Allendale 1`, `Allendale 2`, …) carrying mode breakdowns and a matching `TOTAL`, **plus** 144 municipality rows (`Allendale`, `Allendale Provisional`) carrying only a `TOTAL`: the same 241,958 votes a second time. The state lands **+13.4%** over its certified two-party total while its *share* is within 0.4%, so a share-only gate passes it. Flagged `fails_vote_total`, never de-duplicated: the only structural discriminator is "a key with a `TOTAL` and no breakdowns in a county where other keys have both", and a genuine small precinct whose votes all arrived by one mode would match that rule and be deleted. (h) **Indiana 2024 is +5.1% over its certified two-party total** at a share of 0.4037 against 0.4035 — another proportional defect only the total check can see. (i) **A runoff is a separate contest and the flag for it was being discarded.** Louisiana's 2002 5th district ran an all-party primary in October and a runoff in December, both under `stage = GEN`. The file's `runoff` column separates them perfectly — seven candidates to 184,657 and two to 172,462, each matching its own reported total exactly — but neither `_race_id` nor `collapse_vote_modes` used it, so the rounds were merged and the race summed 357,119 against 184,657. **No new data was needed; a column that was already read was being thrown away.** Fixed 2026-10-07, and it matters forward because `score_preregistration` registered the rule that Georgia and Louisiana can run to a December runoff. (j) **Maine 2018's 2nd district candidate votes are wrong at source and the correct numbers are public.** MEDSL reports Golden 139,231 and Poliquin 136,326, summing to 275,557 against its own `totalvotes` of 281,371. The certified final-round result is **Golden 142,440 and Poliquin 138,931**, which sums to exactly 281,371 — so MEDSL's total is right and its candidate figures are short by precisely the 5,814 gap, matching neither round 1 nor the final round. Alaska's ranked-choice races reconcile exactly (2022 and 2024, five candidates), so this is specific to this row rather than inherent to ranked-choice reporting. It is the **last remaining quarantined race** of 12,392. Resolving it needs a decision, not data: see the note below. (k) **Early/absentee granularity varies by state and cycle** — VA/GA/MI/CO/NV/FL/PA/WI 2024 report one `TOTAL` per precinct, while AZ and NC 2024 break out early voting per precinct and VA/AL/WA 2020 report it only county-wide. County-wide blocks are allocated within their county by `features/cd_baseline.allocate_within_county`; the error that introduces is measured in `reports/cd_allocation_backtest.json`. |
 | `kaplan_us_governors` | United States Governors 1775-2020 | Jacob Kaplan (Harvard Dataverse doi:10.7910/DVN/RYY3OW) | Open **CC BY 4.0**, ungated | profiled 2026-09-01 (12,345 x 5 downloaded and inspected) | public_aggregate | State | Governor-year officeholder | 1775-2020 | Low-Medium | **No vote totals** — `governor, state, time_in_office, party, year`. Useful for incumbency/party-control features, not for a vote-share baseline. Attribution required (CC BY). |
@@ -536,9 +576,10 @@ this project can make, and CLAUDE.md §5 forbids presenting anything as certifie
 1. **Leave it quarantined, with the discrepancy documented against the certified result.**
    One race of 12,392 is already excluded and the exclusion is now explained rather than
    merely labelled. Costs nothing and asserts nothing. *Recommended as the default.*
-2. **Carry a registered one-row override**, following the `special_elections_compiled`
-   pattern: `source_url`, `retrieved_on`, and a note, applied as a documented correction and
-   reversible by deleting the row. Compliant, auditable, and makes the race usable.
+2. **Carry a registered override.** Since December 24, 2026 the place for it exists:
+   `data/reference/vote_corrections.csv` corrects six other contests in this way, with the source's
+   value, the printed value, document, page and checksum, and is reversible by deleting the lines.
+   Two lines would make this race usable.
 3. Ask MEDSL to correct the row upstream. Right in the long run, useless on this timescale.
 
 The modelling stake is nil either way — one district-cycle in 12,392 — so this is about what

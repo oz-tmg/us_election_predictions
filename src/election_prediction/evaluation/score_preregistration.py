@@ -217,9 +217,17 @@ def _both_large_parties(frame: pd.DataFrame) -> pd.DataFrame:
     A handful of write-ins does not make a race a contest of two parties (the backtest's own
     flag, ``medsl._uncontested``, counts printed candidates only). So a seat from the reviewed
     list is left out even where write-ins give it a share just short of 0 or 1: Arizona 3.
+
+    ``evaluation.chronological`` reads "both parties" by votes alone and would keep that seat.
+    ``_metrics`` reports that reading beside this one (``votes_for_both_large_parties``).
     """
+    by_votes = _votes_for_both(frame)
+    return by_votes[~by_votes["one_large_party"]]
+
+
+def _votes_for_both(frame: pd.DataFrame) -> pd.DataFrame:
     share = frame["actual_dem_share"].astype(float)
-    return frame[frame["has_share"] & (share > 0) & (share < 1) & ~frame["one_large_party"]]
+    return frame[frame["has_share"] & (share > 0) & (share < 1)]
 
 
 def _metrics(frame: pd.DataFrame) -> dict:
@@ -240,6 +248,7 @@ def _metrics(frame: pd.DataFrame) -> dict:
         "ece": fe.expected_calibration_error(prob, outcome),
         **_share_metrics(frame[frame["has_share"]]),
         "both_large_parties": _share_metrics(_both_large_parties(frame)),
+        "votes_for_both_large_parties": _share_metrics(_votes_for_both(frame)),
         "calibration_curve": fe.calibration_curve(prob, outcome).to_dict(orient="records"),
         "winner_accuracy": float(((prob > 0.5).astype(float) == outcome).mean()),
     }
@@ -302,6 +311,7 @@ def _comparators(house: pd.DataFrame) -> dict:
             won = _dem_wins(house).to_numpy(float)
             lean["n_winner"] = int(len(house))
             lean["brier"] = fe.brier_score(prob, won)
+            lean["model_brier_same_seats"] = fe.brier_score(house["dem_win_prob"].to_numpy(float), won)
             lean["log_score"] = fe.log_score(prob, won)
             lean["ece"] = fe.expected_calibration_error(prob, won)
             as_forecast = shares.assign(
@@ -483,9 +493,15 @@ def main(argv: list[str] | None = None) -> int:
     voids = parser.add_mutually_exclusive_group(required=True)
     voids.add_argument("--no-void-geographies", action="store_true")
     voids.add_argument("--void-geographies", type=Path, help="JSON geography -> official source URL mapping")
-    parser.add_argument(
+    against = parser.add_mutually_exclusive_group(required=True)
+    against.add_argument(
         "--comparators-run",
         help="run_id of this registration in reports/registered_comparators_2026-11-03",
+    )
+    against.add_argument(
+        "--no-comparators",
+        action="store_true",
+        help="say on purpose that the two registered seat-level comparators are not reported",
     )
     args = parser.parse_args(argv)
     reasons = json.loads(args.void_geographies.read_text()) if args.void_geographies else {}
@@ -507,7 +523,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(result, handle, indent=2, default=str)
     print(f"Scored {result['audit']['scored']} registered seats -> {args.out}")
     if not args.comparators_run:
-        print("NOT reported: the two registered seat-level comparators (pass --comparators-run)")
+        print("NOT reported: the two registered seat-level comparators (--no-comparators was given)")
     return 0
 
 
