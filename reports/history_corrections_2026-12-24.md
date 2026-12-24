@@ -185,6 +185,8 @@ The stored tables in the main folder are still the old ones. They change when so
 1. `.venv/bin/ep-build-p1 --require-live` (it downloads the Census tables and maps again and needs the Census key);
 2. `.venv/bin/python -m election_prediction.build_governor` (about 20 minutes).
 
+The first command also leaves seven new files in `data/manifests`, which describe the files it read.
+
 A copy of the old `data/gold` and `data/silver` exists in
 `data/raw/_backups/gold_and_silver_before_history_corrections_2026-12-24`. **Keep it.** The tables behind the
 October 29 projection and the registered comparators exist only there and in `data/gold`, and a new build writes
