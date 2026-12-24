@@ -518,7 +518,8 @@ States VPN connection. The project's client asked each official address once, st
 is, and stopped at every refusal. The operator then saved the refused files in a browser on
 December 23. Sixteen more states now have a 2026 file in the inbox and a reader with a recorded
 check. One of them, Mississippi, is a recorded exception. The next daily capture can
-hold all 470 seats (307 before). **None of the sixteen is attested certified.**
+hold all 470 seats (307 before). **Of the sixteen, only Nevada is
+attested certified**, since late that evening.
 
 | State | Seats | 2024 test (`reports/extraction_rehearsal_2026-12-23/`) | 2026 file compared with a second document |
 |---|---|---|---|
@@ -766,7 +767,9 @@ of the Supreme Court canvassed the votes on November 24.
   names. Only the Justices' certificate has a date. The file itself was last changed on December 2,
   and does not say what was changed. The operator opened
   `https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000` on December 23 and found
-  the same document there. Nobody has attested Nevada yet.
+  the same document there. On December 23 the operator attested Nevada on this abstract
+  (4 seats). The row is in `data/reference/certifications_2026.csv`; the first capture after that,
+  the one of December 25 (UTC), applies it and writes its date.
 - The abstract prints the parties. They agree with `data/reference/NV_2026_house_candidates.csv`, which
   gives a county document for each candidate and a campaign-finance record for 13 of the 14.
 - *Earlier on the same day* only an older page of the state was on hand: "Unofficial results",
