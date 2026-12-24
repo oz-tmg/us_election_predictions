@@ -10,6 +10,7 @@ import pytest
 
 from election_prediction.data import medsl, party_labels, quarantine, vote_corrections
 from election_prediction.data.vote_corrections import VoteCorrectionError
+from election_prediction.features.incumbency import build_incumbency, open_seats_to_check
 from election_prediction.features.race_table import build_race_table
 
 
@@ -167,6 +168,42 @@ def test_maine_2_in_2022_holds_the_second_round(tracked):
     assert (race["total_votes"], race["dem_votes"], race["rep_votes"]) == (311278, 165136, 146142)
     assert (race["no_vote_ballots"], race["other_votes"]) == (11500, 0)
     assert quarantine.find_reconciliation_failures(silver).empty
+
+
+def _wyoming_senate(tracked):
+    """The contests of 1978 and 1984 as the source has them, with the tracked corrections."""
+    rows = [
+        _line("RAYMOND B. WHITAKER", "DEMOCRAT", 82908, state="WY", year="1978", total="133364"),
+        _line("ALAN KOOI SIMPSON", "REPUBLICAN", 50456, state="WY", year="1978", total="133364"),
+        _line("AL SIMPSON", "REPUBLICAN", 146373, state="WY", year="1984", total="186898"),
+        _line("VICTOR A. RYAN", "DEMOCRAT", 40525, state="WY", year="1984", total="186898"),
+    ]
+    rows = [row | {"office": "US SENATE", "district": "statewide"} for row in rows]
+    silver, stats = medsl.standardize_silver_with_stats(
+        pd.DataFrame(rows), "us_senate", figure_corrections=tracked[tracked["state_po"].eq("WY")]
+    )
+    return silver, stats
+
+
+def test_wyoming_in_1978_was_won_by_the_republican(tracked):
+    """Congressional Directory 1979, printed page 383: Democrat 50,456, Republican 82,908."""
+    silver, stats = _wyoming_senate(tracked)
+    assert stats["vote_figures_corrected"] == 2
+    race = build_race_table(silver).set_index("cycle").loc[1978]
+    assert (race["winner"], race["winner_party"]) == ("ALAN KOOI SIMPSON", "REPUBLICAN")
+    assert (race["dem_votes"], race["rep_votes"], race["total_votes"]) == (50456, 82908, 133364)
+    assert race["two_party_dem_share"] == pytest.approx(50456 / 133364)
+    assert quarantine.find_reconciliation_failures(silver).empty
+
+
+def test_the_senator_elected_in_1978_is_the_sitting_member_in_1984(tracked):
+    """The names alone do not say it: he is ALAN KOOI in 1978 and AL in 1984."""
+    silver, _ = _wyoming_senate(tracked)
+    seats = build_incumbency(silver, "us_senate")
+    seat = seats.set_index("cycle").loc[1984]
+    assert (seat["incumbent_running"], seat["open_seat"], seat["incumbent_won"]) == (True, False, True)
+    assert (seat["incumbent_party"], seat["incumbent_match"]) == ("REPUBLICAN", "looked_up")
+    assert open_seats_to_check(silver, seats).empty
 
 
 def test_california_36_in_1992_loses_the_votes_of_district_37(tracked):
