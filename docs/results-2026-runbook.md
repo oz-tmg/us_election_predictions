@@ -181,7 +181,9 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
     state publishes separately (`reports/extraction_cross_check_2026-11-13/`). This is
     weaker: treat these seats' counts with that in mind, and re-run
     `scripts/record_cross_checks.py` if a state changes its page. AL, CA, ID, ND, NE, WA.
-    Later additions: NC and CO (from their certified documents) and RI. Since December 23
+    Later additions: NC and CO (from their certified documents), RI, AZ and NV. For Nevada the second
+    documents are the final documents of 12 counties, not a summary of the state. They cover Districts
+    1 and 3 completely, and 91 and 99 percent of the votes of Districts 2 and 4. Since December 23
     Alabama is read from the certified canvass of November 23 by a reviewed transcription
     bound to the PDF; a changed PDF is refused until it is reviewed again.
   - `operator_exception` (since December 23): the operator accepted the state although it fails
@@ -744,18 +746,21 @@ of the Supreme Court canvassed the votes on November 24.
   Lander, Pershing, Lincoln and Mineral no document with figures by candidate was found.
 - The status is `parser_cross_checked_2026`. The reader's other layout, a browser's print of the
   state's results page, gives certified 2024 exactly (5 of 5). The abstract is another layout, and
-  that of 2024 is not on file.
+  that of 2024 is not on file. The check is a little less than the rule for this status asks: where
+  a county of Districts 2 and 4 has no document, only the abstract's own sums and percentages speak
+  for the reading.
 - **Lincoln County stays hidden.** The abstract hides the county's votes in District 2 to protect
   voters' privacy, and leaves them out of the totals. The certified total of the district is therefore
   a few votes short. What is known of the rule is in [Data peculiarities](data-peculiarities.md#nv-rule).
 - *To attest Nevada:* the abstract would be the document to cite. Two of its sheets are scans, which
   the reader cannot see. Read by eye, they are the signed certificate of the Secretary of State and that of the
   Justices as the State Board of Canvassers, dated November 24, 2026, with six signatures over seven
-  names. The file came without the browser's record of its address. The address on record is
-  `https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000`; open it in a browser
-  and compare before citing it. Nobody has attested Nevada yet.
+  names. Only the Justices' certificate has a date. The file itself was last changed on December 2,
+  and does not say what was changed. The operator opened
+  `https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000` on December 23 and found
+  the same document there. Nobody has attested Nevada yet.
 - The abstract prints the parties. They agree with `data/reference/NV_2026_house_candidates.csv`, which
-  gives a county document and the campaign-finance record for each candidate.
+  gives a county document for each candidate and a campaign-finance record for 13 of the 14.
 - *Earlier on the same day* only an older page of the state was on hand: "Unofficial results",
   prepared on November 4 and 119,979 votes (11 percent) short, with the same four winners. The
   operator accepted it as an exception. The abstract replaced it before any daily record was made, and

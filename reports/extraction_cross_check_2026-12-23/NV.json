@@ -7,8 +7,8 @@
             "parsed_file_url": "https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000",
             "parsed_file_sha256": "cecfb0dbc00f4818e3999177d769b02c4fe242c1df24b007e5da58207ea02787",
             "parsed_file_retrieved_at": "2026-12-23T19:48:00-07:00",
-            "parsed_file_note": "2026_Official_Statewide_General_Election_Results_FINAL.pdf, 37 sheets, saved in a browser by the operator and handed over through chat on December 23, 2026, without the browser's record of its address. The address given is the one cited elsewhere for the state's 'Official Abstract of Votes'. The number at its end is a time, December 2, 2026, 08:41, five minutes after the last change recorded in the file. That fits, but the project did not see the file there: the site refuses its client. The time of retrieval is the time of the handover.",
-            "parsed_file_prints": "Cover: 'State of Nevada, 2026 Official General Election Returns. This is the official abstract of the votes cast at the November 3, 2026, General Election, as canvassed by the Justices of the Supreme Court on Tuesday, November 24, 2026'. Two sheets are scans without text, read by eye: the certificate of the Secretary of State ('a true and correct abstract of the votes cast'), signed; and that of the Justices as the State Board of Canvassers, dated November 24, 2026, with six signatures over seven names.",
+            "parsed_file_note": "2026_Official_Statewide_General_Election_Results_FINAL.pdf, 37 sheets, saved in a browser by the operator and handed over through chat on December 23, 2026, without the browser's record of its address. The operator then opened the address given here and found the same document. The project itself did not see the file there: the site refuses its client. The time of retrieval is the time of the handover. The file was last changed on December 2, 2026, after the certificates were signed; it does not say what was changed.",
+            "parsed_file_prints": "Cover: 'State of Nevada, 2026 Official General Election Returns. This is the official abstract of the votes cast at the November 3, 2026, General Election, as canvassed by the Justices of the Supreme Court on Tuesday, November 24, 2026'. Two sheets are scans without text, read by eye: the certificate of the Secretary of State ('a true and correct abstract of the votes cast'), signed, without a date; and that of the Justices as the State Board of Canvassers, dated November 24, 2026, with six signatures over seven names.",
             "summary_source_url": "https://elections.clarkcountynv.gov/ElectionResults_NV/EnrEng/EnrMain",
             "summary_sha256_or_note": "final documents of twelve counties, see county_documents",
             "reconciliation_2024": {
@@ -29,17 +29,20 @@
             },
             "cross_check_2026": {
                 "passed": true,
+                "rule": "Every figure that a county gives in its own final document must be the same in the abstract. This is less than a summary of the state for every contest: Districts 1 and 3 are covered completely, Districts 2 and 4 in part.",
+                "covers_every_contest": false,
                 "races": 4,
                 "status_counts": {
-                    "exact": 4
+                    "compared_in_every_county_equal": 2,
+                    "compared_in_some_counties_equal": 2
                 },
-                "max_abs_share_diff": 0.0,
+                "max_abs_share_diff_in_complete_contests": 0.0,
                 "how": "Every county figure of the abstract for which a county published its own final document, candidate by candidate. The county figures were written down before the abstract was on hand.",
                 "county_figures_compared": 54,
                 "county_figures_equal": 54,
                 "votes_in_the_abstract": 1090568,
                 "share_of_these_votes_in_the_county_documents_pct": 97.0,
-                "without_a_county_document": "No document with figures by candidate was found for Carson City, Lander, Pershing, Lincoln and Mineral. Their figures in the abstract add up to its totals, and those totals are the ones already published by The Green Papers and Wikipedia before the abstract was on hand.",
+                "without_a_county_document": "For Lander, Pershing, Lincoln and Mineral no document with figures by candidate was found. Carson City's results page refused the project's client, so a document may exist; the city's minutes give ballots only. The figures of these five counties add up to the totals of the abstract. The same totals stood on https://www.thegreenpapers.com/G26/NV and https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nevada before the abstract was on hand. They were read there once, no copy is on file, and Wikipedia cites the abstract itself, so this is not independent.",
                 "against_the_state's_page_of_november_4": "The same 14 candidates; no figure of any county is lower in the abstract.",
                 "parties": "The abstract prints them. All 14 agree with data/reference/NV_2026_house_candidates.csv, which rests on county documents and campaign-finance records.",
                 "limit": "County and state publish one count, so this checks the reading and the publication, not the count."
@@ -54,7 +57,7 @@
                     "counties_with_a_document": "1 of 1",
                     "counties_without_candidate_figures": [],
                     "winner": "TITUS, DINA",
-                    "status": "exact",
+                    "status": "compared_in_every_county_equal",
                     "share_diff": 0.0
                 },
                 {
@@ -70,8 +73,8 @@
                         "Pershing"
                     ],
                     "winner": "BENITEZ-THOMPSON, TERESA F.",
-                    "status": "exact",
-                    "share_diff": 0.0
+                    "status": "compared_in_some_counties_equal",
+                    "share_diff": null
                 },
                 {
                     "office": "us_house",
@@ -81,7 +84,7 @@
                     "counties_with_a_document": "1 of 1",
                     "counties_without_candidate_figures": [],
                     "winner": "LEE, SUSIE",
-                    "status": "exact",
+                    "status": "compared_in_every_county_equal",
                     "share_diff": 0.0
                 },
                 {
@@ -95,8 +98,8 @@
                         "Mineral"
                     ],
                     "winner": "HORSFORD, STEVEN A",
-                    "status": "exact",
-                    "share_diff": 0.0
+                    "status": "compared_in_some_counties_equal",
+                    "share_diff": null
                 }
             ],
             "county_documents": [
