@@ -1,0 +1,128 @@
+{
+  "what_this_is": "Leave-one-out test of the covariates. Average error in points of two-party share.",
+  "house": {
+    "features": [
+      "district_lean",
+      "national_dem_share",
+      "incumbent_dem",
+      "incumbent_rep"
+    ],
+    "races": 5638,
+    "elections": 15,
+    "first_election": 1988,
+    "last_election": 2024,
+    "simple_rule_error_points": 7.942,
+    "full_model": {
+      "error_points": 6.431,
+      "winners_named_percent": 92.4,
+      "inside_90_percent": 90.3
+    },
+    "without": {
+      "district's past lean": {
+        "error_points": 8.335,
+        "winners_named_percent": 88.5,
+        "inside_90_percent": 88.9,
+        "covariate_lowers_error_by": 1.904,
+        "elections_in_which_it_helped": 15
+      },
+      "incumbent running": {
+        "error_points": 7.308,
+        "winners_named_percent": 91.8,
+        "inside_90_percent": 94.0,
+        "covariate_lowers_error_by": 0.877,
+        "elections_in_which_it_helped": 12
+      },
+      "national vote": {
+        "error_points": 6.253,
+        "winners_named_percent": 92.5,
+        "inside_90_percent": 91.0,
+        "covariate_lowers_error_by": -0.178,
+        "elections_in_which_it_helped": 5
+      }
+    },
+    "error_points_if_national_vote_were_known": 6.003
+  },
+  "senate": {
+    "features": [
+      "state_pres_lean",
+      "incumbent_dem",
+      "incumbent_rep",
+      "midterm_penalty",
+      "open_dem_held",
+      "open_rep_held"
+    ],
+    "races": 667,
+    "elections": 21,
+    "first_election": 1986,
+    "last_election": 2024,
+    "simple_rule_error_points": 8.408,
+    "full_model": {
+      "error_points": 6.213,
+      "winners_named_percent": 85.5,
+      "inside_90_percent": 93.6
+    },
+    "without": {
+      "state's presidential lean": {
+        "error_points": 7.254,
+        "winners_named_percent": 82.3,
+        "inside_90_percent": 91.6,
+        "covariate_lowers_error_by": 1.041,
+        "elections_in_which_it_helped": 19
+      },
+      "incumbent running": {
+        "error_points": 7.493,
+        "winners_named_percent": 76.6,
+        "inside_90_percent": 93.4,
+        "covariate_lowers_error_by": 1.28,
+        "elections_in_which_it_helped": 15
+      },
+      "party that holds an open seat": {
+        "error_points": 6.268,
+        "winners_named_percent": 84.3,
+        "inside_90_percent": 93.6,
+        "covariate_lowers_error_by": 0.055,
+        "elections_in_which_it_helped": 11
+      },
+      "midterm": {
+        "error_points": 6.216,
+        "winners_named_percent": 84.0,
+        "inside_90_percent": 93.7,
+        "covariate_lowers_error_by": 0.003,
+        "elections_in_which_it_helped": 9
+      }
+    }
+  },
+  "president": {
+    "features": [
+      "lag_dem_share",
+      "national_dem_share"
+    ],
+    "races": 408,
+    "elections": 8,
+    "first_election": 1996,
+    "last_election": 2024,
+    "simple_rule_error_points": 3.205,
+    "full_model": {
+      "error_points": 4.674,
+      "winners_named_percent": 81.4,
+      "inside_90_percent": 88.7
+    },
+    "without": {
+      "state's last result": {
+        "error_points": 9.098,
+        "winners_named_percent": 48.8,
+        "inside_90_percent": 88.2,
+        "covariate_lowers_error_by": 4.424,
+        "elections_in_which_it_helped": 8
+      },
+      "national vote": {
+        "error_points": 3.419,
+        "winners_named_percent": 88.2,
+        "inside_90_percent": 96.8,
+        "covariate_lowers_error_by": -1.255,
+        "elections_in_which_it_helped": 2
+      }
+    },
+    "error_points_if_national_vote_were_known": 3.828
+  }
+}

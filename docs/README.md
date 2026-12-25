@@ -4,6 +4,10 @@ A nonpartisan analytics project for forecasting, explaining, and auditing U.S. e
 
 The project combines public election returns, district geography, Census demographics, polling, campaign-finance data, historical race context, and carefully governed licensed data sources when available. The intended result is a reproducible election analytics platform that can produce forecasts, district profiles, source-quality assessments, and post-election diagnostics without becoming a black-box partisan targeting system.
 
+## Which Models and Covariates Were Tried
+
+**[Models and covariates](model-and-covariate-overview.md)** lists each one, how it did, and whether it was chosen.
+
 ## Before You Use a Number
 
 Election data is full of cases where a correct-looking figure means something else. They are listed, with their effect and what the project does about each, in **[Data peculiarities](data-peculiarities.md)**. The ones that mislead most often:
