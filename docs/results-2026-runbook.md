@@ -852,6 +852,14 @@ only from the inbox or from a fetcher.
   (<https://www.cbsnews.com/miami/news/democrat-nicole-locklin-files-lawsuit-contesting-floridas-district-26-results-claiming-2553-votes-were-left-out/>);
   the court's own file was not seen.
 
+- **A line of the scorecards was untrue.** Pages up to December 25 say that Minnesota 1 is "no longer
+  certified" and that an earlier day counted it. No day did: its state was certified while the seat
+  was already open. The page now lists such seats as "not counted". The older pages stay as they are.
+- **Reading the scorecard of December 26:** Idaho and South Dakota enter, and neither Senate contest had
+  a Democrat. The Senate error over all seats therefore rises (in a trial, from 0.094 to 0.129 for the
+  frozen final run at shrinkage 0.5), while the error over contests with both large parties stays at
+  0.071. The forecast did not change.
+
 ### Operator confirmation of certification rows (2026-12-22)
 
 Every row of `data/reference/certifications_2026.csv` was first written by an automated job.

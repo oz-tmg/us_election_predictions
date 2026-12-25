@@ -116,9 +116,16 @@ def _seat_name(state: str, district: object) -> str:
 
 
 def _no_longer_certified(snapshots: pd.DataFrame, ledger: pd.DataFrame, as_of: str) -> list[str]:
-    """Seats that an earlier day held as certified and this day does not."""
+    """Seats that an earlier day held as certified and settled, and this day does not.
+
+    A seat that was open on every day its state was certified was never counted.
+    """
     held = snapshots[pd.to_datetime(snapshots["observed_on"]) <= pd.Timestamp(as_of)]
-    held = held[results_2026._boolean(held["certified"], "certified")]
+    settled = held.get("outcome_resolved", pd.Series(True, index=held.index)).fillna(True)
+    held = held[
+        results_2026._boolean(held["certified"], "certified")
+        & results_2026._boolean(settled, "outcome_resolved")
+    ]
     before = {_seat_name(s, d) for s, d in zip(held["state_po"], held["district_num"], strict=True)}
     now = ledger[ledger["certified_on"].isna()]
     return sorted(
@@ -147,6 +154,10 @@ def actual_frame(ledger_dir: Path | None, as_of: str) -> tuple[pd.DataFrame, dic
             frame.loc[certified_by_then & ~outcome, "geography_id"]
         ),
         "seats_no_longer_certified": _no_longer_certified(snapshots, ledger, as_of),
+        "open_seats_of_certified_states": sorted(
+            _seat_name(r.state_po, r.district_num)
+            for r in ledger[ledger["certified"] & ~ledger["outcome_resolved"]].itertuples()
+        ),
         "seats_decided_in_a_runoff": sorted(
             _seat_name(s, d) for s, d in zip(in_runoff["state_po"], in_runoff["district_num"], strict=True)
         ),
@@ -469,6 +480,12 @@ def to_markdown(card: dict) -> str:
         lines += [
             "**No longer certified:** an earlier day counted these seats and this page does not: "
             f"{', '.join(cov['seats_no_longer_certified'])}.",
+            "",
+        ]
+    if cov.get("open_seats_of_certified_states"):
+        lines += [
+            "**Not counted:** the state is certified, but the outcome of the seat is open: "
+            f"{', '.join(cov['open_seats_of_certified_states'])}.",
             "",
         ]
     if cov.get("seats_decided_in_a_runoff"):

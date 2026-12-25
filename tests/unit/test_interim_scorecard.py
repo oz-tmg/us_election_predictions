@@ -160,6 +160,17 @@ def test_seats_that_lost_their_certification_are_named(tmp_path: Path) -> None:
     assert before["coverage"]["seats_no_longer_certified"] == []
 
 
+def test_a_seat_that_was_always_open_is_not_said_to_have_been_counted(tmp_path: Path) -> None:
+    frame = _snapshot(True)
+    frame["outcome_resolved"] = [False, True, True]
+    frame["winner_party"] = [None, "DEMOCRAT", "DEMOCRAT"]
+    card = _card(tmp_path, frame)
+    assert card["coverage"]["seats_no_longer_certified"] == []
+    assert card["coverage"]["open_seats_of_certified_states"] == ["MT-01"]
+    text = card_mod.to_markdown(card)
+    assert "**Not counted:**" in text and "**No longer certified:**" not in text
+
+
 def test_a_changed_map_voids_the_seats_of_that_state_and_no_other(tmp_path: Path) -> None:
     registration = card_mod.sp.load_registration("reports/preregistration_2026-11-03.json")
     assert card_mod.void_seats(registration) == {}
