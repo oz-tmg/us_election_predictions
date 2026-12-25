@@ -796,6 +796,9 @@ connection, both states' results hosts answered HTTP 202 with no content, which 
 challenge and not a file. The daily captures up to that day had no such answer. A trial run
 stores nothing, so the ledger keeps the last observation of both states. If the scheduled
 capture gets the same answer without the VPN, move both to a browser download.
+The scheduled capture over the VPN got the same answer on December 24 (UTC). The next one, with
+the VPN off, read all 11 seats, with the votes of December 23. So the fetchers stay, and the VPN
+must be off when the capture runs. One night without it fits that cause but does not prove it.
 
 ### Work of December 24: Illinois and Kansas compared with a second document
 
