@@ -66,7 +66,7 @@ ATTESTATIONS = Path("data/reference/certifications_2026.csv")
 ATTESTATION_COLUMNS = ["state_po", "certification_evidence", "first_captured_on"]
 UNRESOLVED = Path("data/reference/unresolved_seats_2026.csv")
 #: States whose release still calls itself unofficial after a certification that the operator
-#: accepts, with the votes of every contest on that day. Other votes are refused.
+#: accepts, with the party totals of every contest on that day. Other totals are refused.
 ACCEPTED_LABELS = Path("data/reference/accepted_labels_2026.csv")
 VOTE_COLUMNS = ["dem_votes", "rep_votes", "other_votes"]
 ACCEPTED_LABEL_COLUMNS = ["state_po", "office", "district_num", *VOTE_COLUMNS, "reason"]
@@ -335,11 +335,22 @@ def load_accepted_labels(path: Path | None) -> pd.DataFrame:
     frame = pd.read_csv(path)
     if list(frame.columns) != ACCEPTED_LABEL_COLUMNS or frame.reason.isna().any():
         raise SystemExit(f"{path}: expected columns {ACCEPTED_LABEL_COLUMNS}, each row with a reason")
+    whole = frame[VOTE_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    if whole.isna().any(axis=None) or (whole % 1 != 0).any(axis=None):
+        raise SystemExit(f"{path}: every vote must be a whole number")
+    if not frame.state_po.isin(se.PARSERS).all() or not frame.office.isin({"us_house", "us_senate"}).all():
+        raise SystemExit(f"{path}: unknown state or office")
+    if frame.duplicated(["state_po", "office", "district_num"]).any():
+        raise SystemExit(f"{path}: a contest is listed twice")
     return frame
 
 
 def check_accepted_label(extracted: pd.DataFrame, accepted: pd.DataFrame, state: str) -> None:
-    """Refuse a state's accepted label if any contest differs from the votes accepted with it."""
+    """Refuse a listed state if a party total of any contest differs from the accepted votes.
+
+    This holds whatever the release calls itself today: a feed that turned its label off can
+    turn it on again.
+    """
 
     def votes(frame: pd.DataFrame) -> dict[tuple[str, int], tuple[int, ...]]:
         rows = frame.assign(district_num=pd.to_numeric(frame.district_num).fillna(0))
@@ -350,7 +361,7 @@ def check_accepted_label(extracted: pd.DataFrame, accepted: pd.DataFrame, state:
     if now != then:
         changed = sorted(k for k in now.keys() | then.keys() if now.get(k) != then.get(k))
         raise ValueError(
-            f"{state}: release labels itself unofficial and {changed} differ from the accepted votes; "
+            f"{state}: {changed} differ from the votes accepted with the state's certification; "
             "refusing --certified"
         )
 
@@ -516,7 +527,7 @@ def run(
                 extracted["_url"] = extracted["_url"].fillna(first[0])
                 extracted["_retrieved_on"] = extracted["_retrieved_on"].fillna(first[1])
             check_coverage(extracted, expected_races(universe, state), state)
-            if state in certified and "unofficial" in labels:
+            if state in certified and label_accepted:
                 check_accepted_label(extracted, accepted, state)
             extracted, marked = mark_unresolved(extracted, pending, state)
             for (url, day), group in extracted.groupby(["_url", "_retrieved_on"]):

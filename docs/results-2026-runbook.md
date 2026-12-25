@@ -220,9 +220,10 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
   attestation, with the URL of the certification evidence; it is refused if the release
   labels itself unofficial (Montana's export always does: certify MT from its canvass).
   The one way around this is `data/reference/accepted_labels_2026.csv`: the operator accepts
-  the label of a state, and the file lists the votes of all its contests on that day. If one
-  vote differs later, the state fails and is not captured, until someone has looked. Only
-  Idaho is listed.
+  the label of a state, and the file lists the party totals of all its contests on that day. If
+  one total differs later, the state fails and is not captured until someone has looked,
+  whatever its release calls itself then. The ledger and the scorecard keep its last certified
+  votes meanwhile. Only Idaho is listed.
 - **An attestation carries forward.** A captured `--certified` state is written to
   `data/reference/certifications_2026.csv` and applied to every later run, so a plain
   `python scripts/capture_daily.py` keeps those seats certified. Without this the ledger
@@ -838,11 +839,13 @@ only from the inbox or from a fetcher.
   "The Idaho Board of Canvassers officially certified the results of the November 3, 2026 General
   Election today"
   (<https://press.sos.idaho.gov/press-release/2026-results-certified-and-audit-report/>; a copy is in
-  the evidence store). The release prints no vote totals. The state's feed carried its official flag
-  until early December and has been without it since December 4, while the state's results page
-  still says "Official Results". The reason is not stated anywhere we found. The votes of all three
+  the evidence store). The release prints no vote totals. The certification rests on this release
+  alone. The feed's own flag says little: it was already on in the capture of November 20, before the
+  Board met, and has been off since December 4. The state's results page said "Official Results", but
+  the saved copy was last edited on December 3, before the flag went off. The reason is not stated
+  anywhere we found. The votes of all three
   contests are the same in every daily record from November 14 to December 25. They are listed in
-  `data/reference/accepted_labels_2026.csv`, so a changed vote stops the state's capture.
+  `data/reference/accepted_labels_2026.csv`, so a changed party total stops the state's capture.
 - **Florida House 26.** The Democratic candidate contests the result in Leon County Circuit Court,
   saying that 2,553 votes were left out. The margin on file is 1,670 votes for the Republican candidate
   (114,581 to 112,911). On the operator's instruction the seat stays pending: it is in

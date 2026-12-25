@@ -104,18 +104,24 @@ def test_certified_needs_an_operator_flag_and_a_non_unofficial_release(
         )
 
 
-@pytest.mark.parametrize(("dem_votes", "captured"), [(60_000, True), (59_999, False)])
-def test_an_accepted_unofficial_label_holds_only_for_the_accepted_votes(
-    env: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dem_votes: int, captured: bool
+ACCEPTED_HEAD = "state_po,office,district_num,dem_votes,rep_votes,other_votes,reason\n"
+
+
+@pytest.mark.parametrize("label", ["unofficial", "official", "unknown"])
+@pytest.mark.parametrize("change", ["none", "one vote", "another contest"])
+def test_an_accepted_label_holds_only_for_the_accepted_votes(
+    env: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, label: str, change: str
 ) -> None:
     capture_daily.run(states=["MA"], certified={}, dry_run=False, **env)
     row = pd.read_csv(env["ledger_dir"] / f"snapshot={TODAY}.csv").iloc[0]
+    votes = f"{row.dem_votes - (change == 'one vote')},{row.rep_votes},{row.other_votes}"
     accepted = tmp_path / "accepted.csv"
     accepted.write_text(
-        "state_po,office,district_num,dem_votes,rep_votes,other_votes,reason\n"
-        f"MA,us_senate,,{dem_votes},{row.rep_votes},{row.other_votes},flag withdrawn after the canvass\n"
+        ACCEPTED_HEAD
+        + f"MA,us_senate,,{votes},flag withdrawn after the canvass\n"
+        + ("MA,us_house,3,1,2,3,not in the release\n" if change == "another contest" else "")
     )
-    monkeypatch.setitem(state_fetchers.FETCHERS, "MA", _fake_ma(labelled="unofficial"))
+    monkeypatch.setitem(state_fetchers.FETCHERS, "MA", _fake_ma(labelled=label))
     arguments = {
         "states": ["MA"],
         "certified": {"MA": "https://sec.example/cert.pdf"},
@@ -123,18 +129,39 @@ def test_an_accepted_unofficial_label_holds_only_for_the_accepted_votes(
         "accepted_labels": accepted,
         **env,
     }
-    if captured:
+    if change == "none":
         report = capture_daily.run(**arguments)
-        assert report["certified_seats"] == 1 and report["states"]["MA"]["labelled"] == "unofficial"
+        assert report["certified_seats"] == 1 and report["states"]["MA"]["labelled"] == label
     else:
-        with pytest.raises(SystemExit, match="differ from the accepted votes"):
+        with pytest.raises(SystemExit, match="differ from the votes accepted"):
             capture_daily.run(**arguments)
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        ("ID,us_house,1,5,6,7,x\nID,us_house,1,5,6,8,x\n", "listed twice"),
+        ("ID,us_house,1,5,,7,x\n", "whole number"),
+        ("id,us_house,1,5,6,7,x\n", "unknown state"),
+        ("ID,us_house,1,5,6,7,\n", "with a reason"),
+    ],
+)
+def test_a_faulty_list_of_accepted_labels_is_refused(tmp_path: Path, rows: str, message: str) -> None:
+    path = tmp_path / "accepted.csv"
+    path.write_text(ACCEPTED_HEAD + rows)
+    with pytest.raises(SystemExit, match=message):
+        capture_daily.load_accepted_labels(path)
 
 
 def test_every_accepted_label_belongs_to_a_certified_state() -> None:
     accepted = capture_daily.load_accepted_labels(capture_daily.ACCEPTED_LABELS)
     certified = capture_daily.load_attestations(capture_daily.ATTESTATIONS)
     assert set(accepted.state_po) <= set(certified.state_po)
+    for state, rows in accepted.groupby("state_po"):
+        listed = {
+            (r.office, None if pd.isna(r.district_num) else int(r.district_num)) for r in rows.itertuples()
+        }
+        assert listed == capture_daily.expected_races(capture_daily.UNIVERSE, state)
 
 
 def test_incomplete_coverage_is_refused(env: dict) -> None:
