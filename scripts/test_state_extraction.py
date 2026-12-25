@@ -496,6 +496,8 @@ STATES.update(
             "note": "The page was not updated after the 2024 state canvass: it shows 117,785 and "
             "303,479 where the canvass certified 117,818 and 303,630, inside the reconciliation "
             "tolerance. A capture from this page labels itself unofficial.",
+            # The 2026 capture reads the signed State Canvass, which this 2024 page does not test.
+            "tests_2026_source": False,
         },
         "OR": {
             "access": "automated_ok",

@@ -1,0 +1,71 @@
+{
+  "states": {
+    "SD": {
+      "extraction_status": "parser_cross_checked_2026",
+      "state": "SD",
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 1,
+        "status_counts": {
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 4.376867133798479e-05,
+        "source_url": "https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY&eid=684",
+        "sha256": "8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af",
+        "note": "Taken over from reports/extraction_rehearsal_2026-12-23/summary.json. It tests the reader of the saved results page, not the certified canvass, and was not run again."
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "contests": 2,
+        "candidate_columns": 4,
+        "county_rows": 264,
+        "counties": 66,
+        "county_sums_reconciled": true,
+        "max_abs_vote_diff_from_the_results_page": 0,
+        "contests_compared": [
+          {
+            "office": "us_senate",
+            "district_num": null,
+            "printed_totals": {
+              "Mike Rounds": 184590,
+              "Brian L Bengs": 120513
+            },
+            "results_page": {
+              "Mike Rounds": 184590,
+              "Brian L Bengs": 120513
+            },
+            "winner_party": "REPUBLICAN"
+          },
+          {
+            "office": "us_house",
+            "district_num": 0,
+            "printed_totals": {
+              "Marty Jackley": 195589,
+              "Nicole \"Nikki\" Gronli": 109997
+            },
+            "results_page": {
+              "Marty Jackley": 195589,
+              "Nicole \"Nikki\" Gronli": 109997
+            },
+            "winner_party": "REPUBLICAN"
+          }
+        ],
+        "source_PDF_url": "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Assets/General/2026GeneralElectionStateCanvassandCertificate.pdf",
+        "source_PDF_sha256": "9406805cb88883ce9b39aaf71cc266343419326a32cc9c7f4e2e67cba7a43855",
+        "source_PDF_retrieved_at": "2026-12-21T22:26:09+00:00",
+        "candidate_reference_sha256": "85bb58d8ae297eca7d369bff047e7fe0f6c0f511d4a7c0ca64851e779ad756c8",
+        "county_reference_sha256": "a24d3d0b7309675659be79a1b1292aba0f76e0109d2bf178fba08e1652b8f367",
+        "results_page_url": "https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY",
+        "results_page_sha256": "8c8eec4095f796d814bc7ad84c617da84bda5e0a9cb8f6d73fd30ee4ebbd6595",
+        "results_page_retrieved_at": "2026-12-21T22:27:15+00:00",
+        "PDF_pages_read": [
+          1,
+          2,
+          3
+        ],
+        "method": "Visual transcription of an image-only certified PDF, bound to the checksums of the PDF and of both transcription files. Passed means that the 66 county rows add up to each of the four printed totals and that the totals equal the state's results page. The county figures were read once; two misread counties of one candidate whose errors cancel out would not be noticed, and would not change a total. The PDF layout has not been tested on a 2024 document."
+      },
+      "notes": "The results page keeps the heading 'Unofficial Results' after the canvass, so a capture from it cannot be marked certified. The canvass PDF is the signed document and gives the same totals. This record does not certify the state."
+    }
+  }
+}

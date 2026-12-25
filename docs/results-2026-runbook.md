@@ -308,7 +308,7 @@ Seven states passed the 2024 test and are in `data/raw/manual_inbox/<STATE>/`:
 | MO | 8 | "Results by County" PDF | certified 2024, both layouts (9 of 9 exact each) | official |
 | NJ | 13 | U.S. House and U.S. Senate "Official List", address-free text | certified 2024 (13 of 13 exact) | official |
 | NM | 4 | saved "Federal" results page | certified 2024 (4 of 4 exact) | official |
-| SD | 2 | saved "Statewide Races" results page | certified 2024 (1 of 1 within tolerance) | unofficial |
+| SD | 2 | saved "Statewide Races" results page | certified 2024 (1 of 1 within tolerance) | unofficial (replaced on December 24 by the signed canvass, see below) |
 
 Four states were **held** that day (Iowa, Tennessee and Texas were released on December 23,
 see "Work of December 23", and so was Arizona, on the evidence described there): their release, sidecar and a passed 2026
@@ -338,8 +338,8 @@ cross-checks in `reports/extraction_cross_check_2026-12-21/`. Points to keep in 
   (`state_extraction.register_printed_facts`; AK, CT, IL, KS, KY, ME, MI, MO, MS, NH, NJ, NM, NY, OH, OK,
   OR, RI, SD, TN, TX and WI have one). The capture refuses a results file that prints a year other than
   2026, or no year where the state has a reader, and one whose printed status word
-  differs from the `labelled` value in its sidecar (so a South Dakota sidecar edited to
-  "official" no longer passes, and a sidecar must say what the file says, not "unknown").
+  differs from the `labelled` value in its sidecar (so a sidecar of South Dakota's results page edited to
+  "official" does not pass, and a sidecar must say what the file says, not "unknown").
   The 2024 rehearsal requires 2024 the same way. A state without a reader (AZ, FL, IA,
   MA, PA) is not checked: the operator has to confirm the year by eye. The readers match
   the year, not the election type, so a 2026 primary file in the same layout would pass
@@ -390,9 +390,15 @@ cross-checks in `reports/extraction_cross_check_2026-12-21/`. Points to keep in 
   - The rule is for the ledger. The certified history for Maine's District 2 holds
     last-round figures and was not changed.
 - **South Dakota:** the results page keeps the heading "Unofficial Results" after the
-  canvass, and the 2024 page was never updated to the canvassed totals. The signed 2026
-  State Canvass is a scanned PDF; its federal totals were read by eye and equal the page.
-  A capture from this page cannot be passed to `--certified`.
+  canvass, and the 2024 page was never updated to the canvassed totals. A capture from this
+  page cannot be passed to `--certified`. Since December 24 the capture reads the State
+  Canvass that the Board of Canvassers signed on November 10 instead. It is a scanned PDF, so
+  it was transcribed with all its county rows (66 counties, both contests), bound to the PDF
+  by checksum (`data/reference/SD_2026_certified_candidates.source.json`). The rows add up to
+  the four printed totals, and those equal the page
+  (`reports/extraction_cross_check_2026-12-24/SD.json`). The county figures were read once.
+  If the state replaces the PDF, the reader stops until the new one is reviewed. The page can
+  still be read, but not together with the PDF. South Dakota is not attested certified.
 - **New Jersey:** the PDFs print each candidate's address. The inbox holds the text layer
   with those lines replaced by a marker (`state_layouts.nj.without_addresses`, which checks
   that it parses to the same rows); the PDFs themselves are not kept in the evidence store.

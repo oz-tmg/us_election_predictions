@@ -376,7 +376,8 @@ decision: accepted as an exception ([check][ms-check]). Look for corrected sheet
   ledger ([open seats][unresolved]).
 
 <a id="labels-status"></a>**Status words and "100 percent reported" are not proof** (2026). South Dakota's page
-says "Unofficial Results" even after the canvass, and Montana's download always does. About ten states print no
+says "Unofficial Results" even after the canvass, and Montana's download always does. South Dakota is therefore
+read from its signed State Canvass, a scan with the same totals ([check][sd-check]). About ten states print no
 such word. New York's page showed 100 percent in some districts while emergency ballots from Westchester were
 missing. Handled in code: certification is never taken from a label; a person enters it ([runbook][runbook]).
 
@@ -661,6 +662,7 @@ covers a county's part of a district there; whether 27,852 blank ballots are rig
 [cd2020]: ../reports/cd_baseline_2020.json
 [alloc]: ../reports/cd_allocation_backtest.json
 [ms-check]: ../reports/extraction_cross_check_2026-12-23/MS.json
+[sd-check]: ../reports/extraction_cross_check_2026-12-24/SD.json
 [nv-check]: ../reports/extraction_cross_check_2026-12-23/NV.json
 [nac357]: https://www.law.cornell.edu/regulations/nevada/NAC-293-357
 [nac358]: https://www.law.cornell.edu/regulations/nevada/NAC-293-358
