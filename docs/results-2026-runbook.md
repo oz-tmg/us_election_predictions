@@ -398,7 +398,8 @@ cross-checks in `reports/extraction_cross_check_2026-12-21/`. Points to keep in 
   the four printed totals, and those equal the page
   (`reports/extraction_cross_check_2026-12-24/SD.json`). The county figures were read once.
   If the state replaces the PDF, the reader stops until the new one is reviewed. The page can
-  still be read, but not together with the PDF. South Dakota is not attested certified.
+  still be read, but not together with the PDF. The owner attested South Dakota on December 25
+  on this document.
 - **New Jersey:** the PDFs print each candidate's address. The inbox holds the text layer
   with those lines replaced by a marker (`state_layouts.nj.without_addresses`, which checks
   that it parses to the same rows); the PDFs themselves are not kept in the evidence store.
