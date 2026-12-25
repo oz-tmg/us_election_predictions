@@ -474,10 +474,10 @@ def page_results(store: BundleStore, run_id: str, assumption: str) -> list[Any]:
     total = cov.get("seats_in_universe")
     observed = f"{cov['seats_observed']} of {total}" if total else f"{cov['seats_observed']}"
     # An unresolved seat is never certified, so it is counted inside the unofficial seats. The
-    # ledger says only that no outcome is recorded, not whether the runoff, the recount or the
-    # ranked-choice count (a first round without a majority) is over.
+    # ledger says only that no outcome is recorded, not whether the runoff, the recount, the
+    # court case or the ranked-choice count (a first round without a majority) is over.
     unresolved = cov["seats_unresolved"]
-    why = "runoff, recount or ranked-choice count"
+    why = "runoff, recount, court case or ranked-choice count"
     pending = f", of which {unresolved} recorded as unresolved ({why})" if unresolved else ""
     absent = len(joined) - len(plotted)
     unplotted = (

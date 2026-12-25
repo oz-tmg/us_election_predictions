@@ -931,7 +931,8 @@ def test_results_page_renders_beside_a_run(bundles: Path, tmp_path: Path) -> Non
         "Coverage",
         "4 of 6 House and Senate seats observed",
         "1 certified",
-        "3 unofficial, of which 1 recorded as unresolved (runoff, recount or ranked-choice count)",
+        "3 unofficial, of which 1 recorded as unresolved "
+        "(runoff, recount, court case or ranked-choice count)",
         "Observed against predicted",
         "unresolved",
         "VA-01",
