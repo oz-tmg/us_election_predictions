@@ -374,12 +374,19 @@ decision: accepted as an exception ([check][ms-check]). Look for corrected sheet
 - *Minnesota 1, 2026:* the state certified its results before the recount of this contest. The latest figures on
   file, with a margin of 317 votes, are marked incomplete and unofficial, so the seat has no winner in the
   ledger ([open seats][unresolved]).
+- *Florida 26, 2026:* contested in court. The case names 2,553 votes, more than the margin of 1,670, so the
+  seat has no winner in the ledger from December 26 on ([open seats][unresolved]).
 
 <a id="labels-status"></a>**Status words and "100 percent reported" are not proof** (2026). South Dakota's page
 says "Unofficial Results" even after the canvass, and Montana's download always does. South Dakota is therefore
 read from its signed State Canvass, a scan with the same totals ([check][sd-check]). About ten states print no
 such word. New York's page showed 100 percent in some districts while emergency ballots from Westchester were
 missing. Handled in code: certification is never taken from a label; a person enters it ([runbook][runbook]).
+
+<a id="id-label"></a>**An official label can disappear** (Idaho, 2026). The state announced its certification on
+November 24. Its feed dropped the official flag on December 4 and has not restored it, and no vote changed.
+Recorded decision: the owner accepts the announcement. Handled in code: the label is accepted only while every
+contest has the votes [listed that day][accepted-labels] ([runbook][runbook]).
 
 <a id="weak-certs"></a>**23 seats counted as certified without a certificate** (Massachusetts 10, Virginia 12,
 Vermont 1, in 2026). Their entries rest on a publication rule or on the word "Official". The scorecards since
@@ -649,6 +656,7 @@ covers a county's part of a district there; whether 27,852 blank ballots are rig
 [fec90]: https://www.fec.gov/documents/1551/federalelections90.pdf
 [fec94]: https://www.fec.gov/documents/1553/federalelections94.pdf
 [unopposed]: ../data/reference/unopposed_seats_2026.csv
+[accepted-labels]: ../data/reference/accepted_labels_2026.csv
 [unresolved]: ../data/reference/unresolved_seats_2026.csv
 [specials-table]: ../data/reference/special_elections_2025_2026.csv
 [plans]: ../data/reference/house_plan_versions.csv

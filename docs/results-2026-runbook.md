@@ -219,6 +219,10 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
 - **Certification is never inferred.** `--certified STATE=URL` is the operator's
   attestation, with the URL of the certification evidence; it is refused if the release
   labels itself unofficial (Montana's export always does: certify MT from its canvass).
+  The one way around this is `data/reference/accepted_labels_2026.csv`: the operator accepts
+  the label of a state, and the file lists the votes of all its contests on that day. If one
+  vote differs later, the state fails and is not captured, until someone has looked. Only
+  Idaho is listed.
 - **An attestation carries forward.** A captured `--certified` state is written to
   `data/reference/certifications_2026.csv` and applied to every later run, so a plain
   `python scripts/capture_daily.py` keeps those seats certified. Without this the ledger
@@ -230,10 +234,10 @@ python scripts/capture_daily.py --certified NC=https://<certification evidence U
   successful capture fills that blank with its actual observation date. Failed states
   and dry runs leave it blank, and an existing nonblank date is never replaced.
 - **A recount keeps one seat unresolved.** A state can certify while one contest is
-  being recounted. List that seat in `data/reference/unresolved_seats_2026.csv`
+  being recounted or contested in court. List that seat in `data/reference/unresolved_seats_2026.csv`
   (state, office, district, reason, evidence URL) and it is captured with
   `outcome_resolved=False` and no winner, so certifying the state does not make it
-  scoreable. Remove the row when the recount is final.
+  scoreable. Remove the row when the recount or the case is final.
 - Each run writes `reports/captures/capture_<date>.json` (seats, certification flags and
   evidence URLs, release checksums, failures): commit it, as the index of the git-ignored
   ledger, and add a line to the Capture Log below.
@@ -827,6 +831,26 @@ notices, status pages, a few laws and county reports. Beside each file and its u
 note named `<file>.filing.json`. It says how the file was fetched, what status words it prints, and
 what it does and does not show. The daily capture does not read these files. It takes a results file
 only from the inbox or from a fetcher.
+
+### Work of December 25: Idaho attested, Florida House 26 kept open
+
+- **Idaho (3 seats).** The operator accepts the Secretary of State's release of November 24, 2026:
+  "The Idaho Board of Canvassers officially certified the results of the November 3, 2026 General
+  Election today"
+  (<https://press.sos.idaho.gov/press-release/2026-results-certified-and-audit-report/>; a copy is in
+  the evidence store). The release prints no vote totals. The state's feed carried its official flag
+  until early December and has been without it since December 4, while the state's results page
+  still says "Official Results". The reason is not stated anywhere we found. The votes of all three
+  contests are the same in every daily record from November 14 to December 25. They are listed in
+  `data/reference/accepted_labels_2026.csv`, so a changed vote stops the state's capture.
+- **Florida House 26.** The Democratic candidate contests the result in Leon County Circuit Court,
+  saying that 2,553 votes were left out. The margin on file is 1,670 votes for the Republican candidate
+  (114,581 to 112,911). On the operator's instruction the seat stays pending: it is in
+  `data/reference/unresolved_seats_2026.csv`, so later captures give it no winner, and it is not
+  scored even if Florida is attested. Until it is settled, no final House total can be stated. The
+  source is a news report
+  (<https://www.cbsnews.com/miami/news/democrat-nicole-locklin-files-lawsuit-contesting-floridas-district-26-results-claiming-2553-votes-were-left-out/>);
+  the court's own file was not seen.
 
 ### Operator confirmation of certification rows (2026-12-22)
 

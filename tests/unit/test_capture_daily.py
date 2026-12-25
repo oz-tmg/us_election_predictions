@@ -104,6 +104,39 @@ def test_certified_needs_an_operator_flag_and_a_non_unofficial_release(
         )
 
 
+@pytest.mark.parametrize(("dem_votes", "captured"), [(60_000, True), (59_999, False)])
+def test_an_accepted_unofficial_label_holds_only_for_the_accepted_votes(
+    env: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dem_votes: int, captured: bool
+) -> None:
+    capture_daily.run(states=["MA"], certified={}, dry_run=False, **env)
+    row = pd.read_csv(env["ledger_dir"] / f"snapshot={TODAY}.csv").iloc[0]
+    accepted = tmp_path / "accepted.csv"
+    accepted.write_text(
+        "state_po,office,district_num,dem_votes,rep_votes,other_votes,reason\n"
+        f"MA,us_senate,,{dem_votes},{row.rep_votes},{row.other_votes},flag withdrawn after the canvass\n"
+    )
+    monkeypatch.setitem(state_fetchers.FETCHERS, "MA", _fake_ma(labelled="unofficial"))
+    arguments = {
+        "states": ["MA"],
+        "certified": {"MA": "https://sec.example/cert.pdf"},
+        "dry_run": True,
+        "accepted_labels": accepted,
+        **env,
+    }
+    if captured:
+        report = capture_daily.run(**arguments)
+        assert report["certified_seats"] == 1 and report["states"]["MA"]["labelled"] == "unofficial"
+    else:
+        with pytest.raises(SystemExit, match="differ from the accepted votes"):
+            capture_daily.run(**arguments)
+
+
+def test_every_accepted_label_belongs_to_a_certified_state() -> None:
+    accepted = capture_daily.load_accepted_labels(capture_daily.ACCEPTED_LABELS)
+    certified = capture_daily.load_attestations(capture_daily.ATTESTATIONS)
+    assert set(accepted.state_po) <= set(certified.state_po)
+
+
 def test_incomplete_coverage_is_refused(env: dict) -> None:
     pd.DataFrame(
         {

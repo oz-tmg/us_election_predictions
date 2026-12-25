@@ -1,0 +1,4 @@
+state_po,office,district_num,dem_votes,rep_votes,other_votes,reason
+ID,us_house,1,110112,244717,26527,Certified on 2026-11-24; the feed withdrew its official flag on 2026-12-04 without changing a vote
+ID,us_house,2,133156,170868,26643,Certified on 2026-11-24; the feed withdrew its official flag on 2026-12-04 without changing a vote
+ID,us_senate,,0,402983,310298,Certified on 2026-11-24; the feed withdrew its official flag on 2026-12-04 without changing a vote

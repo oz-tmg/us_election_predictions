@@ -19,11 +19,12 @@ recorded for it, is refused before it is read.
 
 Certification is never inferred. A state is marked certified only when the operator
 passes ``--certified STATE=<URL of the certification evidence>``, and never when the
-release labels itself unofficial. An accepted attestation is written to
-``data/reference/certifications_2026.csv`` and applied to every later capture, because
-the ledger reads a certified seat that later appears uncertified as a revocation. To
-revoke, remove the state's row from that file and say why in the commit. A seat listed
-in ``data/reference/unresolved_seats_2026.csv`` (a pending recount) is captured as
+release labels itself unofficial, unless the operator accepted the label and every contest
+still has the votes listed in ``data/reference/accepted_labels_2026.csv``. An accepted
+attestation is written to ``data/reference/certifications_2026.csv`` and applied to every
+later capture, because the ledger reads a certified seat that later appears uncertified as
+a revocation. To revoke, remove the state's row from that file and say why in the commit. A seat listed
+in ``data/reference/unresolved_seats_2026.csv`` (a pending recount or court case) is captured as
 unresolved, so certifying its state does not make that seat scoreable.
 An operator may record a reviewed attestation before the next free daily slot, leaving
 ``first_captured_on`` blank; only a successful capture fills that date.
@@ -64,6 +65,11 @@ REPORT_DIR = Path("reports/captures")
 ATTESTATIONS = Path("data/reference/certifications_2026.csv")
 ATTESTATION_COLUMNS = ["state_po", "certification_evidence", "first_captured_on"]
 UNRESOLVED = Path("data/reference/unresolved_seats_2026.csv")
+#: States whose release still calls itself unofficial after a certification that the operator
+#: accepts, with the votes of every contest on that day. Other votes are refused.
+ACCEPTED_LABELS = Path("data/reference/accepted_labels_2026.csv")
+VOTE_COLUMNS = ["dem_votes", "rep_votes", "other_votes"]
+ACCEPTED_LABEL_COLUMNS = ["state_po", "office", "district_num", *VOTE_COLUMNS, "reason"]
 UNOPPOSED = Path("data/reference/unopposed_seats_2026.csv")
 UNOPPOSED_COLUMNS = ["state_po", "office", "district_num", "winner_party", "evidence_url"]
 INBOX = Path("data/raw/manual_inbox")
@@ -281,9 +287,9 @@ UNRESOLVED_COLUMNS = ["state_po", "office", "district_num", "reason", "evidence_
 
 
 def load_unresolved(path: Path | None) -> pd.DataFrame:
-    """Seats whose outcome is not final (a pending recount, say), one row per seat.
+    """Seats whose outcome is not final (a pending recount or court case), one row per seat.
 
-    A state can certify while one of its contests is still being recounted. Such a seat
+    A state can certify while one of its contests is still recounted or contested. Such a seat
     stays unscoreable: it is captured with ``outcome_resolved=False`` and no winner until
     its row is removed from this file.
     """
@@ -320,6 +326,33 @@ def mark_unresolved(extracted: pd.DataFrame, pending: pd.DataFrame, state: str) 
         out.loc[hit, "winner_party"] = None
         marked.append({"office": row.office, "district_num": district, "reason": row.reason})
     return out, marked
+
+
+def load_accepted_labels(path: Path | None) -> pd.DataFrame:
+    """Contests of states certified although their release calls itself unofficial."""
+    if path is None or not path.is_file():
+        return pd.DataFrame(columns=ACCEPTED_LABEL_COLUMNS)
+    frame = pd.read_csv(path)
+    if list(frame.columns) != ACCEPTED_LABEL_COLUMNS or frame.reason.isna().any():
+        raise SystemExit(f"{path}: expected columns {ACCEPTED_LABEL_COLUMNS}, each row with a reason")
+    return frame
+
+
+def check_accepted_label(extracted: pd.DataFrame, accepted: pd.DataFrame, state: str) -> None:
+    """Refuse a state's accepted label if any contest differs from the votes accepted with it."""
+
+    def votes(frame: pd.DataFrame) -> dict[tuple[str, int], tuple[int, ...]]:
+        rows = frame.assign(district_num=pd.to_numeric(frame.district_num).fillna(0))
+        rows = rows[["office", "district_num", *VOTE_COLUMNS]]
+        return {(r[0], int(r[1])): tuple(int(v) for v in r[2:]) for r in rows.itertuples(index=False)}
+
+    now, then = votes(extracted), votes(accepted[accepted.state_po == state])
+    if now != then:
+        changed = sorted(k for k in now.keys() | then.keys() if now.get(k) != then.get(k))
+        raise ValueError(
+            f"{state}: release labels itself unofficial and {changed} differ from the accepted votes; "
+            "refusing --certified"
+        )
 
 
 def load_attestations(path: Path) -> pd.DataFrame:
@@ -394,6 +427,7 @@ def run(
     observed_on: str | None = None,
     attestations: Path | None = None,
     unresolved: Path | None = None,
+    accepted_labels: Path | None = None,
     unopposed: Path | None = None,
     inbox: Path | None = None,
 ) -> dict:
@@ -408,6 +442,7 @@ def run(
     )
     certified = {**certified, **carried}
     pending = load_unresolved(unresolved)
+    accepted = load_accepted_labels(accepted_labels)
     walkovers = load_unopposed(unopposed)
     slot = ledger / f"snapshot={observed_on}.csv"
     if slot.exists() and not dry_run:
@@ -441,7 +476,8 @@ def run(
             check_roles(state, releases)
             supports = supported_files(state, releases) if from_inbox else {}
             labels = {r.labelled for r in releases}
-            if state in certified and "unofficial" in labels:
+            label_accepted = bool(accepted.state_po.eq(state).any())
+            if state in certified and "unofficial" in labels and not label_accepted:
                 raise ValueError(f"{state}: release labels itself unofficial; refusing --certified")
             # Each release is preserved and extracted on its own, so every row names the
             # file it came from; a later release (e.g. a recount) replaces the same race.
@@ -480,6 +516,8 @@ def run(
                 extracted["_url"] = extracted["_url"].fillna(first[0])
                 extracted["_retrieved_on"] = extracted["_retrieved_on"].fillna(first[1])
             check_coverage(extracted, expected_races(universe, state), state)
+            if state in certified and "unofficial" in labels:
+                check_accepted_label(extracted, accepted, state)
             extracted, marked = mark_unresolved(extracted, pending, state)
             for (url, day), group in extracted.groupby(["_url", "_retrieved_on"]):
                 frames.append(
@@ -559,6 +597,7 @@ def main(argv: list[str] | None = None) -> int:
         universe=args.universe,
         attestations=ATTESTATIONS,
         unresolved=UNRESOLVED,
+        accepted_labels=ACCEPTED_LABELS,
         unopposed=UNOPPOSED,
         inbox=INBOX,
     )
