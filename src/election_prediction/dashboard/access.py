@@ -1,6 +1,6 @@
 """Cloudflare Access verification for the vault service.
 
-Cloudflare Access sits in front of ``vault.elections.alexoswald.ca`` and adds a signed JWT
+Cloudflare Access sits in front of ``elections-vault.alexoswald.ca`` and adds a signed JWT
 (``Cf-Access-Jwt-Assertion``) to every request it lets through. Access alone is not enough:
 the Cloud Run service also answers on its ``*.run.app`` URL, which bypasses Cloudflare. So
 the vault app verifies the token itself on every request — signature against the team's

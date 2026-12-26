@@ -295,3 +295,56 @@ def test_interrupted_csv_write_does_not_publish_partial_observation(tmp_path, mo
     monkeypatch.setattr(pd.DataFrame, "to_csv", original)
     r26.write_snapshot(_rows([("VA", 1, 100, 90)]), observed_on="2026-11-05", directory=tmp_path)
     assert len(r26.read_snapshots(tmp_path)) == 1
+
+
+# ---- which one-party seats were uncontested (reviewed seat by seat) ---------------------
+
+
+def _one_party_actual() -> pd.DataFrame:
+    rows = _rows([("MA", 1, 10, 0), ("MA", 2, 10, 0), ("MA", 3, 9, 0), ("MA", 4, 6, 4)])
+    rows["other_votes"] = [5, 1, 1, 0]
+    ledger = r26.certification_ledger(rows.assign(observed_on="2026-12-01"))
+    return r26.to_actual(ledger, state_fips={"MA": "25"})
+
+
+def test_the_reviewed_list_says_which_one_party_seats_were_uncontested():
+    """Party totals cannot tell a write-in from a minor-party opponent; the list can."""
+    out = r26.mark_uncontested(_one_party_actual()).set_index("district_num")
+    assert out["uncontested"].to_dict() == {1: False, 2: True, 3: False, 4: False}
+    # Nobody has looked at MA-3 in this test: scored as contested, and named.
+    assert out["one_party_unreviewed"].to_dict() == {1: False, 2: False, 3: True, 4: False}
+    assert out["one_large_party"].to_dict() == {1: True, 2: True, 3: False, 4: False}
+
+
+def test_a_handful_of_write_ins_does_not_hide_a_one_party_seat():
+    """Three write-in votes make a share of 0.99999, which is 100-0 by another way."""
+    rows = _rows([("MA", 2, 60, 40), ("MA", 3, 90000, 3), ("MA", 4, 90, 10), ("MA", 5, 90000, 3)])
+    ledger = r26.certification_ledger(rows.assign(observed_on="2026-12-01"))
+    out = r26.mark_uncontested(r26.to_actual(ledger, state_fips={"MA": "25"})).set_index("district_num")
+    # MA-2 is on the list as uncontested, but here it has votes for both parties: look again.
+    assert out["one_party_unreviewed"].to_dict() == {2: True, 3: True, 4: False, 5: False}
+
+
+def test_the_reviewed_list_is_refused_when_it_is_damaged(tmp_path):
+    good = pd.read_csv(r26.UNCONTESTED_REVIEW, dtype=str)
+    path = tmp_path / "list.csv"
+    for frame, message in (
+        (good.drop(columns="evidence_url"), "missing column"),
+        (good.assign(evidence_url="seen on television"), "https evidence_url"),
+        (good.assign(uncontested="maybe"), "uncontested"),
+        (pd.concat([good, good.iloc[:1]]), "twice"),
+    ):
+        frame.to_csv(path, index=False)
+        with pytest.raises(r26.SnapshotRejected, match=message):
+            r26.mark_uncontested(_one_party_actual(), path)
+
+
+def test_a_seat_without_votes_or_a_named_winner_has_no_winner():
+    """Zero against zero is not a Republican win."""
+    rows = _rows([("FL", 9, 0, 0), ("FL", 10, 0, 0), ("FL", 11, 4, 6)])
+    rows["winner_party"] = ["", "DEMOCRAT", ""]
+    actual = r26.to_actual(
+        rows.assign(certified_on="2026-12-01", election_round="general"), state_fips={"FL": "12"}
+    )
+    assert actual["actual_dem_win"].tolist() == [None, True, False]
+    assert actual["actual_dem_share"].isna().tolist() == [True, True, False]

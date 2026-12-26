@@ -1,0 +1,25 @@
+office,district_num,candidate,party,votes,pdf_page,write_in,winner
+us_senate,,Everett Wess,D,759018,7,0,0
+us_senate,,Barry Moore,R,918207,7,0,1
+us_senate,,Write-In,,2042,7,1,0
+us_house,1,Clyde Jones,D,95812,21,0,0
+us_house,1,Jerry Carl,R,137578,21,0,1
+us_house,1,Write-In,,191,21,1,0
+us_house,2,Shomari C. Figures,D,124822,23,0,1
+us_house,2,Rhett Marques,R,107209,23,0,0
+us_house,2,Write-In,,339,23,1,0
+us_house,3,Lee McInnis,D,80124,25,0,0
+us_house,3,Mike Rogers,R,141964,25,0,1
+us_house,3,Write-In,,306,25,1,0
+us_house,4,Amanda N. Pusczek,D,53740,27,0,0
+us_house,4,Robert B. Aderholt,R,160203,27,0,1
+us_house,4,Write-In,,271,27,1,0
+us_house,5,Andrew Sneed,D,125311,29,0,0
+us_house,5,Dale W. Strong,R,142386,29,0,1
+us_house,5,Write-In,,294,29,1,0
+us_house,6,Maurice Mercer,D,111203,31,0,0
+us_house,6,Gary Palmer,R,150107,31,0,1
+us_house,6,Write-In,,258,31,1,0
+us_house,7,Terri Sewell,D,173034,33,0,1
+us_house,7,Ammie Akin,R,75872,33,0,0
+us_house,7,Write-In,,170,33,1,0

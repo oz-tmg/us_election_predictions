@@ -1,0 +1,23 @@
+state_po,office,district_num,uncontested,opponents,evidence_url
+AZ,us_house,3,False,Green and No Labels candidates on the ballot; the Republican only as a write-in,https://app.enhancedvoting.com/cdn/results/01000000-0496-9e5d-0291-08dbda35db79/All%20Results_615b7b36-8aa0-4d53-b794-893ba26c4528.xlsx
+CA,us_house,4,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,6,False,a candidate without party preference,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,7,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,11,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,12,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,14,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,29,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,34,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,37,False,a second Democrat,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+CA,us_house,40,False,a second Republican,https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/43-us-rep.xlsx
+FL,us_house,10,True,none; Florida keeps an unopposed candidate off the ballot (the address is the state's search form and does not name the district),https://dos.elections.myflorida.com/candidates/CanList.asp
+ID,us_senate,,False,two independents and a Libertarian; no Democrat,https://results.voteidaho.gov/results/public/api/elections/id/nov2026/ballot-items
+MA,us_house,1,False,an unenrolled candidate,https://electionstats.state.ma.us/elections/download/173553/precincts_include:0/
+MA,us_house,2,True,write-ins only,https://electionstats.state.ma.us/elections/download/173571/precincts_include:0/
+MA,us_house,5,True,write-ins only,https://electionstats.state.ma.us/elections/download/173582/precincts_include:0/
+MA,us_house,7,True,write-ins only,https://electionstats.state.ma.us/elections/download/173639/precincts_include:0/
+NE,us_senate,,False,a candidate by petition and minor parties; no Democrat,https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY
+NJ,us_house,8,False,three minor-party or independent candidates,https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house.pdf
+PA,us_house,3,False,a minor-party candidate,https://www.electionreturns.pa.gov/ReportCenter/Reports
+SD,us_senate,,False,an independent; no Democrat,https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY
+WI,us_house,2,True,write-ins only (the SCATTERING column),https://elections.wi.gov/sites/default/files/documents/November%203%202026%20General%20Election%20Ward%20by%20Ward%20Report.xlsx

@@ -1,0 +1,40 @@
+{
+  "state_po": "ME",
+  "checked_at": "2026-12-22T06:17:10.369474+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The reader reads the 2026 file and an independent tally agrees with it, but the state's 2024 file in this layout could not be fetched, so the reader has not been run against certified 2024 returns. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The reader takes the final row of each contest workbook and requires municipal rows to add to county totals, county totals and state UOCAVA to add to the final row, and candidates, others and blanks to add to ballots cast in every row. An independent tally that reads the sheet XML directly and re-adds the municipal rows gives the same totals for the U.S. Senate and District 1. This is a check of the reading, not of the figures: no second document from the state was compared. Only two of Maine's three contests are on file: the District 2 workbook was not handed over. The workbooks are first-choice tabulations; a contest whose leader lacks more than half of all ballots cast is refused and needs the ranked-choice tabulation, which no reader reads yet. The workbooks print the election date in the sheet's page header and no status word. The 2024 workbooks could not be fetched (maine.gov answers the project's client with a block).",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=ME/retrieved=20261222T052818000000Z/sha256=d2bdced144e80007dd32ed19ac206469d367b2fbec19cb56cedba3467fe80101/ME_2026GE_us_senate_final.xlsx.source.json",
+      "source_url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/US%20Senate%20-%20FINAL.xlsx",
+      "retrieved_at": "2026-12-21T19:05:10-07:00",
+      "checksum_sha256": "d2bdced144e80007dd32ed19ac206469d367b2fbec19cb56cedba3467fe80101",
+      "role": "parsed_release"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=ME/retrieved=20261222T052818000000Z/sha256=faf7a1011bdb3bcd64f4ad2f510b3d94be967cf05f54c9324cc4bd1b6dea995a/ME_2026GE_rep_to_congress_district_1_final.xlsx.source.json",
+      "source_url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/Rep%20to%20Congress%20District%201%20-%20FINAL.xlsx",
+      "retrieved_at": "2026-12-21T19:05:56-07:00",
+      "checksum_sha256": "faf7a1011bdb3bcd64f4ad2f510b3d94be967cf05f54c9324cc4bd1b6dea995a",
+      "role": "parsed_release"
+    }
+  ],
+  "contests": 2,
+  "retally_matches": 2,
+  "retally_2026_agrees": true,
+  "second_document_compared": false,
+  "reconciliation_2024_run": false,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "retally_agrees"
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "retally_agrees"
+    }
+  ]
+}

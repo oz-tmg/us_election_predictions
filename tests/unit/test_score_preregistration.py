@@ -285,8 +285,10 @@ def test_scoring_cli_requires_a_void_decision_and_never_overwrites(tmp_path):
         "--out",
         str(out),
     ]
-    with pytest.raises(SystemExit):
-        sp.main(args)
+    for incomplete in ([], ["--no-void-geographies"], ["--no-comparators"]):
+        with pytest.raises(SystemExit):  # nothing is left out of a grade without saying so
+            sp.main([*args, *incomplete])
+    args.append("--no-comparators")
     assert sp.main([*args, "--no-void-geographies"]) == 0
     assert json.loads(out.read_text())["audit"]["scored"] == N
     with pytest.raises(FileExistsError):
@@ -300,3 +302,231 @@ def test_third_party_winner_changes_win_score_not_two_party_share_score():
     assert result["chamber"]["realised_dem_seats_among_scored"] == 0
     ordinary = sp.score(_inputs(_registration(), _actual(0.6)))
     assert ordinary["chamber"]["realised_dem_seats_among_scored"] == N
+
+
+# ---- what the registration promised and the first version did not keep (December 2026) ---
+
+
+def _with(actual: pd.DataFrame, **changes) -> pd.DataFrame:
+    """The frame with single cells changed: ``column=[(row, value), ...]``."""
+    out = actual.astype({c: object for c in changes if c in actual})
+    for column, cells in changes.items():
+        if column not in out:
+            out[column] = False
+            out[column] = out[column].astype(object)
+        for row, value in cells:
+            out.loc[row, column] = value
+    return out
+
+
+def _comparator_frame(naive=0.5, lean=0.5, sigma=0.15) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {
+                "assumption": a,
+                "geography_id": f"g{i}",
+                "office": "us_house",
+                "naive_prior_dem_share": naive,
+                "naive_prior_uncontested": False,
+                "state_lean_share": lean,
+                "state_lean_sigma": sigma,
+            }
+            for a in ("shrinkage=0.25", "shrinkage=1")
+            for i in range(N)
+        ]
+    )
+
+
+def _score(actual, reg=None, comparators=None, as_of="2026-12-01"):
+    return sp.score(
+        sp.ScoringInputs(reg or _registration(), actual, as_of, void_geographies={}, comparators=comparators)
+    )
+
+
+def test_an_unopposed_seat_without_votes_is_scored_on_its_winner_and_completes_the_house():
+    """Florida 10: a certified winner, no count. It has an outcome, but no share."""
+    actual = _actual(0.52)
+    actual["actual_dem_win"] = True
+    actual = _with(actual, actual_dem_share=[(3, np.nan)], uncontested=[(3, True)])
+    out = _score(actual)
+    entry = out["results"]["shrinkage=0.25"]["overall"]
+    assert entry["n"] == N and entry["n_vote_share"] == N - 1
+    assert out["audit"]["winner_scored_without_a_vote_share"] == ["g3"]
+    assert out["audit"]["unscored_missing_vote_share"] == 0
+    assert out["chamber"]["complete"] is True
+    assert out["chamber"]["realised_dem_seats_among_scored"] == N
+
+
+def test_an_uncontested_share_of_one_never_enters_a_share_metric():
+    """The registration: "uncontested races handled as in the backtest, never as 100-0"."""
+    contested = _actual(np.linspace(0.35, 0.65, N))
+    without = _score(contested)["results"]["shrinkage=0.25"]["overall"]
+    assert without["mae_vote_share"] == pytest.approx(0.0)
+    out = _score(_with(contested, actual_dem_share=[(0, 1.0)], uncontested=[(0, True)]))
+    entry = out["results"]["shrinkage=0.25"]
+    assert entry["overall"]["mae_vote_share"] == pytest.approx(0.0)
+    assert entry["overall"]["coverage_90"] == 1.0
+    assert entry["overall"]["n"] == N  # its winner is still scored
+    assert entry["overall"]["brier"] > without["brier"]
+    unc = entry["uncontested"]
+    assert (unc["included"]["n"], unc["alone"]["n"], unc["excluded"]["n"]) == (N, 1, N - 1)
+    assert unc["alone"]["mae_vote_share"] is None
+
+
+def test_a_flag_on_partly_reported_results_does_not_break_the_scorer():
+    """The join leaves gaps for seats without a result, and `~` on such a column failed."""
+    actual = _actual(0.52, n=N - 5)
+    actual["uncontested"] = [i < 2 for i in range(N - 5)]
+    unc = _score(actual)["results"]["shrinkage=0.25"]["uncontested"]
+    assert (unc["included"]["n"], unc["alone"]["n"], unc["excluded"]["n"]) == (N - 5, 2, N - 7)
+
+
+def test_a_contest_with_one_large_party_is_kept_as_in_the_backtest_and_also_left_out():
+    shares = np.linspace(0.35, 0.65, N)
+    out = _score(_with(_actual(shares), actual_dem_share=[(N - 1, 1.0)]))
+    entry = out["results"]["shrinkage=0.25"]["overall"]
+    assert entry["n_vote_share"] == N
+    assert entry["mae_vote_share"] == pytest.approx(0.35 / N)
+    assert entry["both_large_parties"]["n_vote_share"] == N - 1
+    assert entry["both_large_parties"]["mae_vote_share"] == pytest.approx(0.0)
+
+
+def test_an_uncertified_unopposed_seat_is_still_not_scored():
+    actual = _actual(0.52)
+    actual["actual_dem_win"] = True
+    actual = _with(
+        actual, actual_dem_share=[(3, np.nan)], uncontested=[(3, True)], certified_on=[(3, np.nan)]
+    )
+    out = _score(actual)
+    assert out["audit"]["scored"] == N - 1 and out["audit"]["unscored_not_certified"] == 1
+    assert out["chamber"]["complete"] is False
+    assert out["failure_condition"]["triggered"] is None
+
+
+def test_a_certified_seat_without_an_outcome_is_counted_not_scored():
+    actual = _actual(0.52)
+    actual["actual_dem_win"] = True
+    # Neither does a contested seat whose count is missing, even if the winner is named.
+    for won, unopposed in ((None, True), (True, False)):
+        cells = {"actual_dem_win": [(3, won)], "uncontested": [(3, unopposed)]}
+        out = _score(_with(actual, actual_dem_share=[(3, np.nan)], **cells))
+        assert out["audit"]["unscored_missing_vote_share"] == 1
+        assert out["chamber"]["complete"] is False
+
+
+def test_a_blank_or_unclear_winner_beside_a_share_is_refused():
+    actual = _actual(0.52)
+    actual["actual_dem_win"] = True
+    for bad in (None, "perhaps"):
+        with pytest.raises(ValueError, match="explicit boolean"):
+            _score(_with(actual, actual_dem_win=[(3, bad)]))
+    with pytest.raises(ValueError, match="uncontested must be an explicit boolean"):
+        _score(actual.assign(uncontested="perhaps"))
+
+
+def test_comparators_and_model_are_scored_on_the_same_seats():
+    """A 2024 race without an opponent is no share to repeat: left out, counted, and shown."""
+    frame = _comparator_frame(naive=0.50, lean=0.60)
+    unopposed = frame["geography_id"].eq("g0")
+    frame.loc[unopposed, "naive_prior_dem_share"] = 1.0
+    frame.loc[unopposed, "naive_prior_uncontested"] = True
+    frame.loc[frame["geography_id"].eq("g1"), "naive_prior_dem_share"] = np.nan
+    frame.loc[frame["geography_id"].eq("g1"), "naive_prior_uncontested"] = True
+    out = _score(_actual(0.55), comparators=frame)["results"]["shrinkage=0.25"]
+    naive, lean = out["comparators"]["naive_persistence"], out["comparators"]["state_lean_all_seats"]
+    model = np.abs(np.linspace(0.35, 0.65, N) - 0.55)
+    assert naive["n"] == N - 2 and naive["left_out_unopposed_or_no_count_in_2024"] == 2
+    assert naive["mae"] == pytest.approx(0.05)
+    assert naive["model_mae_same_seats"] == pytest.approx(model[2:].mean())
+    kept = naive["repeating_unopposed_2024_shares_too"]
+    assert kept["n"] == N - 1 and kept["mae"] == pytest.approx((0.05 * (N - 2) + 0.45) / (N - 1))
+    assert lean["n"] == N and lean["mae"] == pytest.approx(0.05)
+    assert lean["model_mae_same_seats"] == pytest.approx(model.mean())
+    assert 0 < lean["brier"] < 0.25 and lean["coverage_95"] == 1.0
+    by_source = out["comparators_by_source"]
+    assert sum(c["state_lean_all_seats"]["n"] for c in by_source.values()) == N
+
+
+def test_the_audit_says_whether_the_registered_comparators_were_there():
+    assert _score(_actual(0.52))["audit"]["registered_comparators_supplied"] is False
+    out = _score(_actual(0.52), comparators=_comparator_frame())
+    assert out["audit"]["registered_comparators_supplied"] is True
+    with pytest.raises(ValueError, match="comparators miss"):
+        _score(_actual(0.52), comparators=_comparator_frame().iloc[1:])
+
+
+def _registration_with(band: dict | None = None, senate: bool = False) -> dict:
+    reg = _registration()
+    if senate:
+        for a in ("shrinkage=0.25", "shrinkage=1"):
+            for i in range(3):
+                row = dict(reg["predictions"]["seats"][0])
+                row |= {"assumption": a, "office": "us_senate", "geography_id": f"s{i}", "source": "model"}
+                row["boundary_confidence"] = "n/a"
+                reg["predictions"]["seats"].append(row)
+    for entry in reg["predictions"]["band"]:
+        entry |= band or {}
+    reg["predictions_sha256"] = prereg._digest(reg["predictions"])
+    return reg
+
+
+def test_the_directional_claim_holds_only_with_a_democratic_majority():
+    reg = _registration_with({"house_p_dem": 0.6})
+    for seats, held in ((N // 2 + 1, True), (N // 2, False)):
+        claim = _score(_actual(np.where(np.arange(N) < seats, 0.6, 0.4)), reg)["directional_claim"]
+        assert (claim["status"], claim["held"], claim["majority"]) == ("evaluated", held, N // 2 + 1)
+
+
+def test_the_directional_claim_waits_for_every_house_seat():
+    reg = _registration_with({"house_p_dem": 0.6})
+    claim = _score(_actual(0.9, n=N - 1), reg)["directional_claim"]
+    assert claim["status"] == "not_evaluable_incomplete_chamber" and claim["held"] is None
+    # A band that does not favour one party at every assumption made no such claim.
+    for reg in (_registration(), _registration_with({"house_p_dem": 0.5})):
+        assert _score(_actual(0.9), reg)["directional_claim"]["status"] == "no_such_claim_registered"
+
+
+def test_the_senate_seat_error_is_reported_and_no_interval_is_invented():
+    reg = _registration_with({"sen_dem_seats_up": 1.4}, senate=True)
+    senate = _actual(0.6, n=3).assign(geography_id=["s0", "s1", "s2"], office="us_senate")
+    # An independent wins the third seat: the share stands, the Democratic win does not.
+    senate["actual_dem_win"] = [True, True, False]
+    house = _actual(0.52).assign(actual_dem_win=True)
+    out = _score(pd.concat([house, senate], ignore_index=True), reg)["senate_chamber"]
+    assert out["complete"] is True and out["realised_dem_wins_among_scored"] == 2
+    assert out["by_assumption"]["shrinkage=1"]["absolute_error"] == pytest.approx(0.6)
+    assert "none registered" in out["interval"]
+    part = _score(pd.concat([house, senate.iloc[:2]], ignore_index=True), reg)["senate_chamber"]
+    assert part["complete"] is False and part["by_assumption"]["shrinkage=1"]["absolute_error"] is None
+
+
+def test_a_seat_with_only_write_ins_against_it_is_no_contest_of_two_parties():
+    """Arizona 3: 2,020 Republican write-in votes make a share of 0.985, not a contest."""
+    shares = np.linspace(0.35, 0.65, N)
+    actual = _with(_actual(shares), actual_dem_share=[(N - 1, 0.985)], one_large_party=[(N - 1, True)])
+    entry = _score(actual)["results"]["shrinkage=0.25"]["overall"]
+    assert entry["n_vote_share"] == N  # three names were printed: contested, and its share stays
+    assert entry["both_large_parties"]["n_vote_share"] == N - 1
+    assert entry["both_large_parties"]["mae_vote_share"] == pytest.approx(0.0)
+
+
+def test_the_published_split_shows_texas_apart_for_a_run_that_did_not():
+    """Post 7: the 262, the 38 and the 135 are reported separately, for both runs."""
+    reg = _registration()
+    for seat in reg["predictions"]["seats"]:
+        i = int(seat["geography_id"].removeprefix("g"))
+        seat["source"] = "model" if i < 3 else "fallback_state_lean"
+        if i in (3, 4):
+            seat["geography_id"] = f"state:48|district:cong_{i:02d}"
+    reg["predictions_sha256"] = prereg._digest(reg["predictions"])
+    actual = _with(_actual(0.52), geography_id=[(i, f"state:48|district:cong_{i:02d}") for i in (3, 4)])
+    entry = _score(actual, reg)["results"]["shrinkage=0.25"]
+    assert {k: m["n"] for k, m in entry["house_by_source"].items()} == {
+        "model": 3,
+        "fallback_state_lean": N - 3,
+    }
+    assert {k: m["n"] for k, m in entry["house_by_published_group"].items()} == {
+        "own_history": 3,
+        "texas_redrawn": 2,
+        "other_redrawn": N - 5,
+    }

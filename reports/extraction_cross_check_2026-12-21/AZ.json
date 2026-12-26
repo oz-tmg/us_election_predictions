@@ -1,0 +1,95 @@
+{
+  "state_po": "AZ",
+  "checked_at": "2026-12-22T03:32:01.814824+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The 2026 cross-check below passed, but the catalog's parser_cross_checked_2026 status also requires a 2024 reconciliation with certified returns, and no 2024 file in this layout was available. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The parser reads the workbook's Summary Results sheet and requires the Precinct Results sheet (one row per county) to add up to it row for row. Its totals agree, contest by contest, with the workbook's two by-group sheets (Summary Results by Group, and Precinct Results by Group added up over counties and ballot groups), read by an independent reader. This is a weaker check than the other states' cross-checks: all four tabulations are sheets of one workbook from one export, not separately published documents. The state canvass document and a 2024 export in this format could not be fetched (azsos.gov and results.arizona.vote answer the project's client with a challenge), so the totals have not been compared with the official canvass and the parser has not been run against certified 2024 returns. The workbook prints no status word. Write-in tally lines (Unassigned Write-in, Unofficial Write-in) are not counted as votes for a candidate; whether the official canvass treats them the same way is unconfirmed.",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=AZ/retrieved=20261222T012900000000Z/sha256=adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3/AZ_2026GE_all_results_statewide_and_county.xlsx.source.json",
+      "source_url": "https://app.enhancedvoting.com/cdn/results/01000000-0496-9e5d-0291-08dbda35db79/All%20Results_615b7b36-8aa0-4d53-b794-893ba26c4528.xlsx",
+      "retrieved_at": "2026-12-21T18:26:32-07:00",
+      "checksum_sha256": "adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=AZ/retrieved=20261222T012900000000Z/sha256=adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3/AZ_2026GE_all_results_statewide_and_county.xlsx",
+      "role": "parsed_release_and_by_group_sheets"
+    }
+  ],
+  "contests": 9,
+  "exact_matches": 9,
+  "candidate_rows_checked": 31,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "exact",
+      "candidates": 5,
+      "counties_added_up": 1,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "exact",
+      "candidates": 3,
+      "counties_added_up": 9,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "exact",
+      "candidates": 4,
+      "counties_added_up": 1,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "exact",
+      "candidates": 4,
+      "counties_added_up": 1,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "status": "exact",
+      "candidates": 2,
+      "counties_added_up": 2,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "status": "exact",
+      "candidates": 5,
+      "counties_added_up": 5,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "status": "exact",
+      "candidates": 2,
+      "counties_added_up": 6,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "status": "exact",
+      "candidates": 2,
+      "counties_added_up": 1,
+      "ballot_groups_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "status": "exact",
+      "candidates": 4,
+      "counties_added_up": 4,
+      "ballot_groups_added_up": 5
+    }
+  ],
+  "cross_check_2026_passed": true
+}

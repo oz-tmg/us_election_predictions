@@ -24,6 +24,12 @@ def test_catalog_exact_fifty_states():
     for row in frame[frame.extraction_status.eq("parser_cross_checked_2026")].itertuples():
         entry = json.loads(Path(row.extraction_evidence).read_text())["states"][row.state_po]
         assert entry["reconciliation_2024"]["passed"] and entry["cross_check_2026"]["passed"], row.state_po
+    # An exception says what failed, what was compared instead, and that the operator accepted it.
+    for row in frame[frame.extraction_status.eq("operator_exception")].itertuples():
+        entry = json.loads(Path(row.extraction_evidence).read_text())["states"][row.state_po]
+        accepted = entry["operator_exception"]
+        assert all(accepted[k] for k in ("accepted_on", "rule_not_met", "reason", "limits")), row.state_po
+        assert entry["corroboration"], row.state_po
 
 
 def test_catalog_refuses_untested_upgrade_and_unknown_access(tmp_path):

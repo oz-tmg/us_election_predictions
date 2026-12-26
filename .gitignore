@@ -90,6 +90,11 @@ htmlcov/
 *CLAUDE.md
 *COMPANY_CONTEXT.md
 *PROJECT_CONTEXT.md
+
+# --- Agent tooling: per-machine state (session worktrees, local permissions) --
+.claude/worktrees/
+.claude/settings.local.json
+
 # --- Dashboard deploy: local per-operator config (docs/deployment-plan.md) ---
 deploy/gcp/env.sh
 deploy/cloudflare/wrangler.toml

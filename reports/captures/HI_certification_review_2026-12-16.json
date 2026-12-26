@@ -1,0 +1,209 @@
+{
+  "state_po": "HI",
+  "actual_source_review_date": "2026-12-16",
+  "certification_evidence_url": "https://elections.hawaii.gov/election-results/",
+  "basis": "Current official November 3 general-election index explicitly labels the linked summary PDF and text certified; both federal contests and all six candidate names, parties and votes reconcile.",
+  "legal_certification_date_not_asserted": true,
+  "publisher_index_last_updated_display": "November 24, 2026 7:37 am",
+  "raw_index": {
+    "state_po": "HI",
+    "source_url": "https://elections.hawaii.gov/election-results/",
+    "readable": true,
+    "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220525598920Z/sha256=0275849dcac2f1ba70ccb6fd1eeef8761a05fbba0f662aad0a4a0b1317656f18/HI_certified_index.html",
+    "retrieved_at": "2026-12-16T22:05:25.598920+00:00",
+    "sha256": "0275849dcac2f1ba70ccb6fd1eeef8761a05fbba0f662aad0a4a0b1317656f18",
+    "access_challenge": false
+  },
+  "raw_summary_PDF": {
+    "state_po": "HI",
+    "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/histatewide.pdf",
+    "readable": true,
+    "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220635706775Z/sha256=f59ac156768347faf26fa2ff71a02227b66625c3461058ddbc3e65647c276fec/HI_certified_summary_pdf.pdf",
+    "retrieved_at": "2026-12-16T22:06:35.706775+00:00",
+    "sha256": "f59ac156768347faf26fa2ff71a02227b66625c3461058ddbc3e65647c276fec",
+    "access_challenge": false
+  },
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220407475583Z/sha256=b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4/HI_2026GE_summary.txt.source.json",
+      "role": "results",
+      "reused_existing_receipt": false,
+      "state_po": "HI",
+      "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+      "retrieved_at": "2026-12-16T22:04:07.475583+00:00",
+      "retrieved_on": "2026-12-16",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220407475583Z/sha256=b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4/HI_2026GE_summary.txt",
+      "checksum_sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220525598920Z/sha256=0275849dcac2f1ba70ccb6fd1eeef8761a05fbba0f662aad0a4a0b1317656f18/HI_certified_index.html.source.json",
+      "role": "HI_certified_index",
+      "reused_existing_receipt": false,
+      "state_po": "HI",
+      "source_url": "https://elections.hawaii.gov/election-results/",
+      "retrieved_at": "2026-12-16T22:05:25.598920+00:00",
+      "retrieved_on": "2026-12-16",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220525598920Z/sha256=0275849dcac2f1ba70ccb6fd1eeef8761a05fbba0f662aad0a4a0b1317656f18/HI_certified_index.html",
+      "checksum_sha256": "0275849dcac2f1ba70ccb6fd1eeef8761a05fbba0f662aad0a4a0b1317656f18",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220635706775Z/sha256=f59ac156768347faf26fa2ff71a02227b66625c3461058ddbc3e65647c276fec/HI_certified_summary_pdf.pdf.source.json",
+      "role": "HI_certified_summary_pdf",
+      "reused_existing_receipt": false,
+      "state_po": "HI",
+      "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/histatewide.pdf",
+      "retrieved_at": "2026-12-16T22:06:35.706775+00:00",
+      "retrieved_on": "2026-12-16",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220635706775Z/sha256=f59ac156768347faf26fa2ff71a02227b66625c3461058ddbc3e65647c276fec/HI_certified_summary_pdf.pdf",
+      "checksum_sha256": "f59ac156768347faf26fa2ff71a02227b66625c3461058ddbc3e65647c276fec",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220635876356Z/sha256=e229512feedef2bc2b3fd80fa67d8aedd3339f3347bb09e839ba259234c4d526/HI_certified_sov_pdf.pdf.source.json",
+      "role": "HI_certified_sov_pdf",
+      "reused_existing_receipt": false,
+      "state_po": "HI",
+      "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/sov.pdf",
+      "retrieved_at": "2026-12-16T22:06:35.876356+00:00",
+      "retrieved_on": "2026-12-16",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261216T220635876356Z/sha256=e229512feedef2bc2b3fd80fa67d8aedd3339f3347bb09e839ba259234c4d526/HI_certified_sov_pdf.pdf",
+      "checksum_sha256": "e229512feedef2bc2b3fd80fa67d8aedd3339f3347bb09e839ba259234c4d526",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "checks": [
+    {
+      "district_num": 1,
+      "dem_votes": 126337,
+      "rep_votes": 40308,
+      "other_votes": 9359,
+      "winner_identity_from_unique_highest_certified_candidate_count": "(D) CASE, Ed",
+      "winner_party": "DEMOCRAT",
+      "all_candidate_counts_match_certified_PDF_and_text": true
+    },
+    {
+      "district_num": 2,
+      "dem_votes": 129931,
+      "rep_votes": 65441,
+      "other_votes": 0,
+      "winner_identity_from_unique_highest_certified_candidate_count": "(D) TOKUDA, Jill N.",
+      "winner_party": "DEMOCRAT",
+      "all_candidate_counts_match_certified_PDF_and_text": true
+    }
+  ],
+  "candidate_checks": [
+    {
+      "district_num": 1,
+      "candidate_name_with_party": "(D) CASE, Ed",
+      "votes": 126337,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    },
+    {
+      "district_num": 1,
+      "candidate_name_with_party": "(R) LAM, Adriel C.",
+      "votes": 40308,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    },
+    {
+      "district_num": 1,
+      "candidate_name_with_party": "(G) CONLEY, Jordan S.",
+      "votes": 7011,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    },
+    {
+      "district_num": 1,
+      "candidate_name_with_party": "(N) BERNING, Nathan M.",
+      "votes": 2348,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    },
+    {
+      "district_num": 2,
+      "candidate_name_with_party": "(D) TOKUDA, Jill N.",
+      "votes": 129931,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    },
+    {
+      "district_num": 2,
+      "candidate_name_with_party": "(R) AWA, Brenton",
+      "votes": 65441,
+      "summary_PDF_page": 1,
+      "matches_certified_summary_PDF": true
+    }
+  ],
+  "review_only_compilation": {
+    "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-16/HI_certified_review.csv",
+    "sha256": "b7991a5194b621745857547bcc952388834adb5a1c2efa527e9eff1eee37664e",
+    "manifest": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-16/HI_certified_review.manifest.json",
+    "capture_with_source_evidence_passed": true,
+    "certified_only_actual_contests": 2,
+    "temporary_directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/CA-HI-certified-rehearsal-20261216-8k1u9_m8/HI"
+  },
+  "production_daily_slot_unchanged": true,
+  "first_captured_on": null,
+  "visual_review_complete": true,
+  "visual_review_details": {
+    "certificate_page_1_reviewed": false,
+    "complete_House_PDF_pages_reviewed": [
+      1
+    ],
+    "source_index_explicitly_labels_certified": true,
+    "candidate_counts_verified_from_native_sources_without_OCR": true
+  },
+  "production_pending_attestation_added": true,
+  "pending_attestation_applies_only_after_successful_actual_daily_capture": true,
+  "production_eligible_unchanged": 92,
+  "new_path_status": "parser_tested_2024",
+  "new_workbook_path_not_claimed_historically_tested": false,
+  "queued_attestation_cache_check": {
+    "dry_run": true,
+    "offline_rehearsal_not_fresh_network_retrieval": true,
+    "original_retrieval_preserved": "2026-12-16T22:04:07.475583+00:00",
+    "certified_contests": 2,
+    "result": {
+      "observed_on": "2026-12-16",
+      "dry_run": true,
+      "seats": 2,
+      "certified_seats": 2,
+      "states": {
+        "HI": {
+          "seats": 2,
+          "parser_status": "parser_tested_2024",
+          "certified": true,
+          "certification_evidence": "https://elections.hawaii.gov/election-results/",
+          "certification_carried_forward": true,
+          "unresolved_seats": [],
+          "unopposed_seats": [],
+          "manual_download": false,
+          "labelled": "unknown",
+          "releases": [
+            {
+              "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+              "retrieved_at": "2026-12-16T22:04:07.475583+00:00",
+              "sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4"
+            }
+          ]
+        }
+      },
+      "failures": {},
+      "snapshot_sha256": "0fafc5ac5fbcb22e66d37f0d1e159cf6f5f0c3d5446117c38b6dcf7f793c4949",
+      "universe": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-29/projection_seats.csv"
+    },
+    "cache_not_changed_by_dry_run": true,
+    "checked_at": "2026-12-16T22:15:14.876888+00:00"
+  }
+}

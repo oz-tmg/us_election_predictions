@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "election_date": "2026-11-03",
+  "pdf_url": "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Assets/General/2026GeneralElectionStateCanvassandCertificate.pdf",
+  "pdf_sha256": "9406805cb88883ce9b39aaf71cc266343419326a32cc9c7f4e2e67cba7a43855",
+  "candidate_file": "SD_2026_certified_candidates.csv",
+  "candidate_sha256": "85bb58d8ae297eca7d369bff047e7fe0f6c0f511d4a7c0ca64851e779ad756c8",
+  "candidate_rows": 4,
+  "county_file": "SD_2026_certified_counties.csv",
+  "county_sha256": "a24d3d0b7309675659be79a1b1292aba0f76e0109d2bf178fba08e1652b8f367",
+  "county_rows": 264,
+  "federal_contests": 2,
+  "pdf_pages": 22,
+  "pdf_pages_read_in_full": [
+    1,
+    2,
+    3
+  ],
+  "other_pages": "Pages 4 to 22 hold state offices and ballot questions and are not used.",
+  "extraction_method": "Read by eye from the page pictures of a scanned PDF without a text layer, every county row, bound to the SHA-256 of the PDF and of both CSV files.",
+  "arithmetic_checks": "The 66 county rows add up to the printed Total of each of the 4 candidate columns.",
+  "winner_basis": "The larger printed total. The document holds no certificate of election.",
+  "authority_certification_date_printed": "2026-11-10",
+  "labelled": "official",
+  "label_basis": "PDF page 1, signed by the four members of the Board of Canvassers and sworn on November 10, 2026: 'hereby certify that the attached is a true and correct record of the votes for the candidates as shown by returns certified to the Secretary of State of South Dakota'.",
+  "reviewed_on": "2026-12-24",
+  "original_pdf_retrieved_at": "2026-12-21T22:26:09+00:00",
+  "review_report": "reports/extraction_cross_check_2026-12-24/SD.json"
+}

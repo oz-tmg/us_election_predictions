@@ -1,6 +1,6 @@
 # Source Validation Report
 
-_Generated: 2026-10-07T23:23:16+00:00_
+_Generated: 2026-12-24T11:10:14+00:00_
 
 > Tier 0 public aggregate benchmarks; no personal records.
 

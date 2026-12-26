@@ -142,6 +142,7 @@ def build(base: Path, *, vintages: tuple[int, ...] = PRECINCT_VINTAGES) -> dict:
 
         print(f"[{vintage}] {len(files)} state files…", flush=True)
         parts, gov_states = [], set()
+        file_of: dict[str | None, str] = {}
         for path in files:
             try:
                 raw = governor.read_precinct_file(path)
@@ -150,6 +151,16 @@ def build(base: Path, *, vintages: tuple[int, ...] = PRECINCT_VINTAGES) -> dict:
                 continue
             if raw.empty:
                 continue
+            state_po = governor.state_of(raw, path)
+            if state_po is not None and state_po in file_of:
+                # Adding both files counts every vote of the state twice, as happened to North
+                # Carolina 2020 in the table of September 4, 2026.
+                raise RuntimeError(
+                    f"{vintage}: {state_po} arrives in two files, {file_of[state_po]} and {path.name}. "
+                    "They must not be added up. Keep the one that agrees with the certified total and "
+                    "add the other to governor.REDUNDANT_STEM_MARKERS."
+                )
+            file_of[state_po] = path.name
             collapsed, _ = governor.collapse_precinct_modes(raw)
             county = governor.aggregate_to_county(collapsed)
             if county.empty:

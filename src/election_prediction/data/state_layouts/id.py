@@ -116,7 +116,7 @@ def _english(texts: object, *, where: str) -> str:
 def ballot_item_races(payload: object, *, source: str) -> pd.DataFrame:
     """Race rows from the ``/ballot-items`` response: ``data`` is the list of contests,
     each with ``summaryResults.ballotOptions`` (name, ``voteCount``, ``party``) and the
-    contest's ``voteTotal``, which the options must add up to."""
+    contest's ``voteTotal``, which must be there and which the options must add up to."""
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise ValueError(f"{source}: expected an object with a 'data' list of contests")
     if payload.get("totalRecordCount") != len(payload["data"]):
@@ -149,8 +149,8 @@ def ballot_item_races(payload: object, *, source: str) -> pd.DataFrame:
             candidates.append({"party": party, "votes": votes})
             counted += votes
         total = item.get("voteTotal")
-        if total is not None and total != counted:
-            raise ValueError(f"{source}: {name!r} options do not add up to voteTotal {total}")
+        if isinstance(total, bool) or not isinstance(total, int) or total != counted:
+            raise ValueError(f"{source}: {name!r} options ({counted}) do not add up to voteTotal {total}")
         rows.append(
             from_candidates(
                 pd.DataFrame(candidates), state_po="ID", office=contest[0], district_num=contest[1]

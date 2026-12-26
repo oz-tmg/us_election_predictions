@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T09:29:28+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "814377035ecb01ae5c0aa4b0c615d3a09190906c8fa1ad506db9a289b8c114b7",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_20110715.pdf",
+  "election_cycle": "2011",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Reissue of August 18, 2011. The text of July 15, 2011 did not change; it prints 225.722.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_news_release/retrieved=2026-12-24/cpi_20110715.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, Consumer Price Index news release, day of publication (FRASER).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_news_release_814377035ecb",
+  "source_owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/publications/bls/newsreleases/cpi/cpi_20110715.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

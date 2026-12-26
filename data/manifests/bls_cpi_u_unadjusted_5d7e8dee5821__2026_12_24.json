@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T08:30:02+00:00",
+  "acquisition_method": "api",
+  "checksum_sha256": "5d7e8dee582164ec3e98b47d0f1451eedda0fd100d3fd075fb278df9c1d27667",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_2019_2024.json",
+  "election_cycle": "2019-2024",
+  "file_format": "json",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Series CUUR0000SA0 and CUUR0000AA0, no registration key. BLS corrected January to August 2000 on September 28, 2000; June 2000 is taken from the report of that month.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and the date of access.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_u_unadjusted/retrieved=2026-12-24/cpi_2019_2024.json",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, CPI-U, series CUUR0000SA0 and CUUR0000AA0.",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_u_unadjusted_5d7e8dee5821",
+  "source_owner": "U.S. Bureau of Labor Statistics",
+  "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

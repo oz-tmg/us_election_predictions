@@ -23,6 +23,14 @@
 
 > ⚠️ **82 counties across 4 state-cycles are flagged `two_party_suspect`** and are excluded from the means above. A major party shows zero votes there because the nominee ran on a fusion or joint ticket that MEDSL's `party_simplified` records as OTHER — not because nobody ran. Affected: ND 2020, VT 2020, IN 2024, VT 2024. Two-party share and `ticket_split` are meaningless for these rows; Vermont 2024 otherwise computes a -0.66 'split' that is pure artefact. Fixing this needs the candidate/party alias crosswalk (backlog P0-003), not a substring rule.
 
+## ⚠️ State-cycles with an unrecognised major party
+
+**6 of 103 state-cycles** show a major party at zero votes. The nominee ran; the precinct files' `party_simplified` did not recognise the line — Minnesota's DFL, and New Mexico 2022 where *neither* major party is labelled. Two-party share is meaningless for these and they carry `two_party_suspect = True`.
+
+Affected: ND 2020, VT 2020, MN 2022, NM 2022, WY 2022, VT 2024.
+
+The *federal* MEDSL files handle DFL correctly, so this is specific to the precinct releases. Fixing it needs the candidate/party alias crosswalk (backlog P0-003).
+
 ## Known limitations
 
 - Only ~11 states elect governors in presidential years, and that set skews small and rural, so on-cycle vs off-cycle comparisons rest on a small, non-random sample.

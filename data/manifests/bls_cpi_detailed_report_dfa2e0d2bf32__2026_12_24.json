@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T09:25:14+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "dfa2e0d2bf32f135e739af55053024244405cf3872f6eae8a085cdeb8d508557",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "cpi_200506.pdf",
+  "election_cycle": "2005",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Print of the time. Compared with the BLS file for the prices of the 2028 plan; no difference in the months used.",
+  "license_or_terms": "Federal work in the public domain; cite BLS and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_cpi_detailed_report/retrieved=2026-12-24/cpi_200506.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, CPI Detailed Report, month and year (FRASER).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_cpi_detailed_report_dfa2e0d2bf32",
+  "source_owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/publications/cpidr/cpi_200506.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

@@ -1,0 +1,265 @@
+{
+  "state_po": "TX",
+  "checked_at": "2026-12-22T01:27:06.160333+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The 2026 cross-check below passed, but the catalog's parser_cross_checked_2026 status also requires a 2024 reconciliation with certified returns, and no 2024 file in this layout was available. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The Official Canvass Report tabulation inside the Governor's Statement of Canvass (the file the parser reads) agrees, contest by contest, with the separately published County by County Canvass Report, whose county rows were added up by an independent reader and equal its printed TOTAL VOTES rows. No 2024 release in this format could be fetched (the 2024 canvass is not on www.sos.texas.gov; results.texas-election.com was not requested), so this parser has not been run against certified 2024 returns.",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=TX/retrieved=20261221T222502000000Z/sha256=6d9ff3ababb2ba27d334f885470f85f15ef8f8682c1bb864a8d5c4377f5e51ab/governor-statement-of-canvass-nov-3-2026-general-elec.pdf.source.json",
+      "source_url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "retrieved_at": "2026-12-21T22:25:02+00:00",
+      "checksum_sha256": "6d9ff3ababb2ba27d334f885470f85f15ef8f8682c1bb864a8d5c4377f5e51ab",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=TX/retrieved=20261221T222502000000Z/sha256=6d9ff3ababb2ba27d334f885470f85f15ef8f8682c1bb864a8d5c4377f5e51ab/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "role": "parsed_release"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=TX/retrieved=20261221T222504000000Z/sha256=f4dc77dae488d33edf63cadebf708c9803a102c4191edf0fb453812ecdc15434/county-by-county-canvass-report-nov-3-2026-general-elec.pdf.source.json",
+      "source_url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/county-by-county-canvass-report-nov-3-2026-general-elec.pdf",
+      "retrieved_at": "2026-12-21T22:25:04+00:00",
+      "checksum_sha256": "f4dc77dae488d33edf63cadebf708c9803a102c4191edf0fb453812ecdc15434",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=TX/retrieved=20261221T222504000000Z/sha256=f4dc77dae488d33edf63cadebf708c9803a102c4191edf0fb453812ecdc15434/county-by-county-canvass-report-nov-3-2026-general-elec.pdf",
+      "role": "independent_county_report"
+    }
+  ],
+  "contests": 39,
+  "exact_matches": 39,
+  "county_rows_checked": 564,
+  "checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "exact",
+      "counties_added_up": 254
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "exact",
+      "counties_added_up": 13
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "exact",
+      "counties_added_up": 7
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "exact",
+      "counties_added_up": 7
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "status": "exact",
+      "counties_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "status": "exact",
+      "counties_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "status": "exact",
+      "counties_added_up": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "status": "exact",
+      "counties_added_up": 13
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "status": "exact",
+      "counties_added_up": 20
+    },
+    {
+      "office": "us_house",
+      "district_num": 12,
+      "status": "exact_by_candidate_totals (a party tag is cut off in the county report)",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 13,
+      "status": "exact",
+      "counties_added_up": 38
+    },
+    {
+      "office": "us_house",
+      "district_num": 14,
+      "status": "exact",
+      "counties_added_up": 6
+    },
+    {
+      "office": "us_house",
+      "district_num": 15,
+      "status": "exact",
+      "counties_added_up": 11
+    },
+    {
+      "office": "us_house",
+      "district_num": 16,
+      "status": "exact",
+      "counties_added_up": 1
+    },
+    {
+      "office": "us_house",
+      "district_num": 17,
+      "status": "exact",
+      "counties_added_up": 11
+    },
+    {
+      "office": "us_house",
+      "district_num": 18,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 19,
+      "status": "exact",
+      "counties_added_up": 33
+    },
+    {
+      "office": "us_house",
+      "district_num": 20,
+      "status": "exact",
+      "counties_added_up": 1
+    },
+    {
+      "office": "us_house",
+      "district_num": 21,
+      "status": "exact",
+      "counties_added_up": 9
+    },
+    {
+      "office": "us_house",
+      "district_num": 22,
+      "status": "exact",
+      "counties_added_up": 3
+    },
+    {
+      "office": "us_house",
+      "district_num": 23,
+      "status": "exact",
+      "counties_added_up": 27
+    },
+    {
+      "office": "us_house",
+      "district_num": 24,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 25,
+      "status": "exact",
+      "counties_added_up": 13
+    },
+    {
+      "office": "us_house",
+      "district_num": 26,
+      "status": "exact",
+      "counties_added_up": 3
+    },
+    {
+      "office": "us_house",
+      "district_num": 27,
+      "status": "exact",
+      "counties_added_up": 17
+    },
+    {
+      "office": "us_house",
+      "district_num": 28,
+      "status": "exact",
+      "counties_added_up": 12
+    },
+    {
+      "office": "us_house",
+      "district_num": 29,
+      "status": "exact",
+      "counties_added_up": 1
+    },
+    {
+      "office": "us_house",
+      "district_num": 30,
+      "status": "exact",
+      "counties_added_up": 2
+    },
+    {
+      "office": "us_house",
+      "district_num": 31,
+      "status": "exact",
+      "counties_added_up": 7
+    },
+    {
+      "office": "us_house",
+      "district_num": 32,
+      "status": "exact",
+      "counties_added_up": 8
+    },
+    {
+      "office": "us_house",
+      "district_num": 33,
+      "status": "exact",
+      "counties_added_up": 1
+    },
+    {
+      "office": "us_house",
+      "district_num": 34,
+      "status": "exact",
+      "counties_added_up": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 35,
+      "status": "exact",
+      "counties_added_up": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 36,
+      "status": "exact",
+      "counties_added_up": 9
+    },
+    {
+      "office": "us_house",
+      "district_num": 37,
+      "status": "exact",
+      "counties_added_up": 1
+    },
+    {
+      "office": "us_house",
+      "district_num": 38,
+      "status": "exact",
+      "counties_added_up": 1
+    }
+  ],
+  "cross_check_2026_passed": true
+}

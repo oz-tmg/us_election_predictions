@@ -1,0 +1,91 @@
+{
+  "state_po": "TN",
+  "checked_at": "2026-12-22T01:32:16.884989+00:00",
+  "extraction_status": "manual_review_pending",
+  "status_reason": "The 2026 cross-check below passed, but the catalog's parser_cross_checked_2026 status also requires a 2024 reconciliation with certified returns, and no 2024 file in this layout was available. The state stays at manual review and its release is held out of the capture inbox.",
+  "basis": "The Results by Precinct workbook (the file the parser reads; precinct rows added up per candidate) agrees, contest by contest, with the state's separately published Results by Office PDF, read by an independent reader whose candidates add up to each printed Total Votes. The 2024 workbook could not be fetched (CloudFront 403 on the file host, also from a United States egress on 2026-12-22 UTC), so this parser has not been run against certified 2024 returns. Neither file prints a status word.",
+  "source_receipts": [
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=TN/retrieved=20261222T012342000000Z/sha256=367234345fb1143c7db8573cf32ce20d0fb4d5672b622b34753b25d0f76c357a/20261103ResultsbyPrecinct.xlsx.source.json",
+      "source_url": "https://sos.tn.gov/elections/results",
+      "retrieved_at": "2026-12-21T18:23:42-07:00",
+      "checksum_sha256": "367234345fb1143c7db8573cf32ce20d0fb4d5672b622b34753b25d0f76c357a",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=TN/retrieved=20261222T012342000000Z/sha256=367234345fb1143c7db8573cf32ce20d0fb4d5672b622b34753b25d0f76c357a/20261103ResultsbyPrecinct.xlsx",
+      "role": "parsed_release"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=TN/retrieved=20261222T012342000000Z/sha256=7cc4eb68d91285b15ffe090a083c86ddf7dc14065fdb007a332fc722f522012d/20261103ResultsbyOffice.pdf.source.json",
+      "source_url": "https://sos.tn.gov/elections/results",
+      "retrieved_at": "2026-12-21T18:23:42-07:00",
+      "checksum_sha256": "7cc4eb68d91285b15ffe090a083c86ddf7dc14065fdb007a332fc722f522012d",
+      "raw_path": "data/raw/source=state_canvass_evidence/state=TN/retrieved=20261222T012342000000Z/sha256=7cc4eb68d91285b15ffe090a083c86ddf7dc14065fdb007a332fc722f522012d/20261103ResultsbyOffice.pdf",
+      "role": "independent_statewide_totals"
+    }
+  ],
+  "contests": 10,
+  "exact_matches": 10,
+  "candidate_rows_checked": 59,
+  "checks": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "status": "exact",
+      "candidates": 7
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "status": "exact",
+      "candidates": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "status": "exact",
+      "candidates": 7
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "status": "exact",
+      "candidates": 5
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "status": "exact",
+      "candidates": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "status": "exact",
+      "candidates": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "status": "exact",
+      "candidates": 4
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "status": "exact",
+      "candidates": 8
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "status": "exact",
+      "candidates": 5
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "status": "exact",
+      "candidates": 11
+    }
+  ],
+  "cross_check_2026_passed": true
+}

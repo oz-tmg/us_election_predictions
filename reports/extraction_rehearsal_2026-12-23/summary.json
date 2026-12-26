@@ -1,0 +1,1321 @@
+{
+  "as_of": "2026-12-23",
+  "states": {
+    "WV": {
+      "access": "automated_ok",
+      "source": "https://results.enr.clarityelections.com/WV/122766/356048/reports/summary.zip",
+      "release_page": "https://results.enr.clarityelections.com/WV/122766/web.345435/#/summary (linked from https://sos.wv.gov/elections/election-data/historical-election-results-and-turnout)",
+      "official": "official (banner 'Official Results'; websiteupdatedat 12/18/2024 8:58:00 AM EST)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "WV_2024_122766_v356048_summary.zip",
+          "sha256": "b969d26eb6fbd294b0d78f117ec899f6350e07e650bb5b2a8356d4a4ae324025",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=WV/sha256=b969d26eb6fbd294b0d78f117ec899f6350e07e650bb5b2a8356d4a4ae324025/WV_2024_122766_v356048_summary.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "UT": {
+      "access": "automated_ok",
+      "source": "https://electionresults.utah.gov/cdn/results/Utah/export-general11052024.json",
+      "release_page": "https://electionresults.utah.gov/results/public/Utah/elections/general11052024",
+      "official": "official (isOfficialResults=true; lastUpdated 2024-11-22T22:37:41Z; export regenerated 2025-11-04)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "UT_2024_export-general11052024_official.json",
+          "sha256": "85b2f1af2c360f2b597ef54e470812299860c4cc14915eeaadfbad798ced6aee",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=UT/sha256=85b2f1af2c360f2b597ef54e470812299860c4cc14915eeaadfbad798ced6aee/UT_2024_export-general11052024_official.json"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 5,
+        "status_counts": {
+          "exact": 5
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "VT": {
+      "access": "automated_ok",
+      "source": "https://static.electionresults.vermont.gov/elections/67a35c79-05a2-4ae3-a77d-97812256188b-f-20260611153112.json",
+      "release_page": "https://electionresults.vermont.gov/ (GENERAL ELECTION 2024-11-05, guid 67a35c79-05a2-4ae3-a77d-97812256188b)",
+      "official": "official (isOfficial=true; lastUpdatedDate 06/11/2026 03:31 PM; carries an election note on a Bennington state-senate correction)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "VT_2024_ENR_federal_official.json",
+          "sha256": "2269e68ae1f7a9d3b8389ddfccd2f6fbcc1e83c7a0b891624e29537df6684812",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=VT/sha256=2269e68ae1f7a9d3b8389ddfccd2f6fbcc1e83c7a0b891624e29537df6684812/VT_2024_ENR_federal_official.json"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 2,
+        "status_counts": {
+          "exact": 2
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "WY": {
+      "access": "automated_ok",
+      "source": "https://sos.wyo.gov/Elections/Docs/2024/Results/General/2024_Wyoming_General_Results.zip",
+      "release_page": "https://sos.wyo.gov/Elections/Docs/2024/2024GeneralResults.aspx",
+      "official": "official/certified",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "WY_2024_Wyoming_General_Results.zip",
+          "sha256": "71d1918528e25f2c39e4274b57b6ca608a4463776d5ab29079a6456ce7a22541",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=WY/sha256=71d1918528e25f2c39e4274b57b6ca608a4463776d5ab29079a6456ce7a22541/WY_2024_Wyoming_General_Results.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 2,
+        "status_counts": {
+          "exact": 2
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "MN": {
+      "access": "automated_ok",
+      "source": "https://electionresultsfiles.sos.mn.gov/20241105/USHouseCty.txt",
+      "release_page": "https://electionresults.sos.mn.gov/ (2024 General media files)",
+      "official": "certified (post-canvass; Last-Modified 2024-12-19)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "MN_2024_20241105_USHouseCty.txt",
+          "sha256": "e4729469ea9e701e70798b00e6b25bd8ff49d27ac0f747d5bb485c8cf1d43bdd",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MN/sha256=e4729469ea9e701e70798b00e6b25bd8ff49d27ac0f747d5bb485c8cf1d43bdd/MN_2024_20241105_USHouseCty.txt"
+        },
+        {
+          "file": "MN_2024_20241105_ushouse.txt",
+          "sha256": "b62944ddc9debc68edc20792f2da11720bfef7310dbb1faee50f7245b07969b0",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MN/sha256=b62944ddc9debc68edc20792f2da11720bfef7310dbb1faee50f7245b07969b0/MN_2024_20241105_ushouse.txt"
+        },
+        {
+          "file": "MN_2024_20241105_ussenate.txt",
+          "sha256": "8d513ac8b45c445d6f78dbc498253695bef1e357be2d3e9cad4d3e32fa10fdc9",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MN/sha256=8d513ac8b45c445d6f78dbc498253695bef1e357be2d3e9cad4d3e32fa10fdc9/MN_2024_20241105_ussenate.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 9,
+        "status_counts": {
+          "exact": 9
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "SC": {
+      "access": "automated_ok",
+      "source": "https://www.enr-scvotes.org/SC/122436/359624/reports/summary.zip",
+      "release_page": "https://www.enr-scvotes.org/SC/122436/web.345435/#/summary ('2024 General Election')",
+      "official": "certified/final (ENR archived; detail.xml Timestamp '7/30/2025 10:46:52 AM EDT')",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "SC_2024_122436_v359624_summary.zip",
+          "sha256": "a6bb8202f6bedb13075d0b6b64cd51fa8f73e81f82b76a8d2727a1ae2a1474f5",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=SC/sha256=a6bb8202f6bedb13075d0b6b64cd51fa8f73e81f82b76a8d2727a1ae2a1474f5/SC_2024_122436_v359624_summary.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 7,
+        "status_counts": {
+          "exact": 7
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "LA": {
+      "access": "automated_ok",
+      "source": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20241105/csv/ByParish_67171.csv",
+      "release_page": "https://voterportal.sos.la.gov/graphical (election 11/05/2024, PKElectionID 331)",
+      "official": "certified (ResultsOfficial='1'); WriteTime 2026-01-10",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "LA_2024_20241105_ByParish_67171_USHouse_CD1.csv",
+          "sha256": "146e4689555fdbc78f02347606a8f10e3bcd2963e208ef468a74046834ad8217",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=146e4689555fdbc78f02347606a8f10e3bcd2963e208ef468a74046834ad8217/LA_2024_20241105_ByParish_67171_USHouse_CD1.csv"
+        },
+        {
+          "file": "LA_2024_20241105_ByParish_67174_USHouse_CD4.csv",
+          "sha256": "c9a97a5726e876fa4bf32885215f4b633f4b09d4fd7dc4f24cd9d4b49f4bb5f0",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=c9a97a5726e876fa4bf32885215f4b633f4b09d4fd7dc4f24cd9d4b49f4bb5f0/LA_2024_20241105_ByParish_67174_USHouse_CD4.csv"
+        },
+        {
+          "file": "LA_2024_20241105_ByParish_67175_USHouse_CD5.csv",
+          "sha256": "16109738461c13f7624c0dbd343374fa2550f3ad16ffe72d4b1914f352047209",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=16109738461c13f7624c0dbd343374fa2550f3ad16ffe72d4b1914f352047209/LA_2024_20241105_ByParish_67175_USHouse_CD5.csv"
+        },
+        {
+          "file": "LA_2024_20241105_ByParish_67187_USHouse_CD2.csv",
+          "sha256": "1352970de575a1292acf807beee9b8f2cc6c967093f4a3ad8409e4b76a652e89",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=1352970de575a1292acf807beee9b8f2cc6c967093f4a3ad8409e4b76a652e89/LA_2024_20241105_ByParish_67187_USHouse_CD2.csv"
+        },
+        {
+          "file": "LA_2024_20241105_ByParish_67188_USHouse_CD3.csv",
+          "sha256": "eea019fc93d7b6eadbd0487764278c22c847e96d4d4f6fb815773faeec98f25d",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=eea019fc93d7b6eadbd0487764278c22c847e96d4d4f6fb815773faeec98f25d/LA_2024_20241105_ByParish_67188_USHouse_CD3.csv"
+        },
+        {
+          "file": "LA_2024_20241105_ByParish_67189_USHouse_CD6.csv",
+          "sha256": "1c83221c39d9159ab843a7f03aa79f4756b82de553ae217d89adec8ac61940bb",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=LA/sha256=1c83221c39d9159ab843a7f03aa79f4756b82de553ae217d89adec8ac61940bb/LA_2024_20241105_ByParish_67189_USHouse_CD6.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 6,
+        "status_counts": {
+          "exact": 6
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "GA": {
+      "access": "automated_ok",
+      "source": "https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_3675bf50-5eeb-4407-b538-c04b909ccd08.xlsx",
+      "release_page": "https://results.sos.ga.gov/results/public/Georgia/elections/2024NovGen",
+      "official": "CERTIFIED/OFFICIAL (isOfficialResults=true)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "GA_2024_TotalVotes.xlsx",
+          "sha256": "eb7eac1a24b93334102e1dd227cac07f7f8d0d1d6d510a6311554d2790c603c7",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=GA/sha256=eb7eac1a24b93334102e1dd227cac07f7f8d0d1d6d510a6311554d2790c603c7/GA_2024_TotalVotes.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "VA": {
+      "access": "automated_ok",
+      "source": "https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_e5b689ae-a931-4b8a-a5f7-7392e9571c61.csv",
+      "release_page": "https://enr.elections.virginia.gov/results/public/virginia/elections/2024NovemberGeneral",
+      "official": "OFFICIAL/CERTIFIED (isOfficialResults=true)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "VA_2024_ElectionResults.csv",
+          "sha256": "95e1128a9aa40b72a22ac6be6a5a6b5c1238722b6473070fab5969616c3d43db",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=VA/sha256=95e1128a9aa40b72a22ac6be6a5a6b5c1238722b6473070fab5969616c3d43db/VA_2024_ElectionResults.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 12,
+        "status_counts": {
+          "exact": 12
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "CO": {
+      "access": "automated_ok",
+      "source": "https://results.enr.clarityelections.com/CO/122598/367167/reports/detailxml.zip",
+      "release_page": "https://results.enr.clarityelections.com/CO/122598/ (EID 122598 '2024 General'); certified abstract: https://www.coloradosos.gov/pubs/elections/Results/Archives.html -> 2023-2024 Biennial abstract",
+      "official": "Clarity ENR final (re-published 11/25/2025, after state certification 2024-12-06; not itself labeled 'certified'); Biennial Abstract PDF = official certified results (General Election from p.103)",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "tests_2026_source": false,
+      "preserved": [
+        {
+          "file": "CO_2024_detailxml.zip",
+          "sha256": "9192e20abd974825ec49b387d5a2c242534090fe56fd0226d99f136d32acea7c",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=CO/sha256=9192e20abd974825ec49b387d5a2c242534090fe56fd0226d99f136d32acea7c/CO_2024_detailxml.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 8,
+        "status_counts": {
+          "exact": 7,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 5.7039442419304365e-05
+      }
+    },
+    "PA": {
+      "access": "automated_ok",
+      "source": "POST https://www.electionreturns.pa.gov/api/Reports/GenerateReport body={\"ElectionID\":105,\"ElectionsubType\":\"G\",\"OfficeIds\":[1,2,11],\"RetOfficeIds\":[],\"PartyIds\":[],\"DistrictIds\":[],\"CandidateIds\":[],\"CountyIds\":[],\"ReferendumIds\":[],\"ReferendumDetailIds\":[],\"ExportType\":\"C\",\"ReportType\":\"C\",\"FileName\":\"Official\"}",
+      "release_page": "https://www.electionreturns.pa.gov/ReportCenter/Reports (ElectionID 105 '2024 Presidential Election')",
+      "official": "OFFICIAL (ElectionStatus='O')",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "PA_2024_county_USP_USS_USC.csv",
+          "sha256": "8b8b03f0fa52b11b0131af303a6deeaf6b7834f08b153d73bcedb6e7098b8819",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=PA/sha256=8b8b03f0fa52b11b0131af303a6deeaf6b7834f08b153d73bcedb6e7098b8819/PA_2024_county_USP_USS_USC.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 18,
+        "status_counts": {
+          "exact": 18
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "AR": {
+      "access": "automated_ok",
+      "source": "https://enr-results-api.totalresults.com/Contest/GetContestResults?cId=arkansas&electionID=1846&contestType=FED",
+      "release_page": "https://arkansas.tally-enr.com/#election=1846 ; https://www.sos.arkansas.gov/elections/research/election-results",
+      "official": "certified/official: Tally isOfficial=true, versionID v1-1, lastUpdated 2025-12-16 (legacy archive). SOS precinct XLSX is the certified precinct file.",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "AR_2024_general_tally_contestlist.json",
+          "sha256": "abe481a0197d7337e25322d7314afe5a679d8e9709fd434d61cf983ce6105edd",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=AR/sha256=abe481a0197d7337e25322d7314afe5a679d8e9709fd434d61cf983ce6105edd/AR_2024_general_tally_contestlist.json"
+        },
+        {
+          "file": "AR_2024_general_tally_electioninfo.json",
+          "sha256": "ec1317f0d3ed92630928210e6f486c56d227186846bfa8344d523968cfc6e730",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=AR/sha256=ec1317f0d3ed92630928210e6f486c56d227186846bfa8344d523968cfc6e730/AR_2024_general_tally_electioninfo.json"
+        },
+        {
+          "file": "AR_2024_general_tally_federal_results.json",
+          "sha256": "028eb2b4b7ab63be24f39cd88b1215f60160a485821185b8651b8e20c36b5cb4",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=AR/sha256=028eb2b4b7ab63be24f39cd88b1215f60160a485821185b8651b8e20c36b5cb4/AR_2024_general_tally_federal_results.json"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "DE": {
+      "access": "automated_ok",
+      "source": "https://data.delaware.gov/resource/4hbv-7brf.csv?electiondate=2024-11-05T00:00:00.000",
+      "release_page": "https://elections.delaware.gov/reports/GE2024.html (archive 'Results Report')",
+      "official": "official: report shows 'OFFICIAL RESULTS', 'Data as of 11/12/2024 12:59:37'; open-data xmlreporttime 2024-11-12T12:59:37.",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "DE_2024_general_statewide_opendata.csv",
+          "sha256": "afd764d1d96f9a3374e5ac5d66d2014c5a53ccc510508aa85611de41b5761059",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=DE/sha256=afd764d1d96f9a3374e5ac5d66d2014c5a53ccc510508aa85611de41b5761059/DE_2024_general_statewide_opendata.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 2,
+        "status_counts": {
+          "exact": 2
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "IN": {
+      "access": "automated_ok",
+      "source": "https://enr.indianavoters.in.gov/archive/2024General/download/AllOfficeResults.csv",
+      "release_page": "https://enr.indianavoters.in.gov/archive/2024General/index.html (same ENR app, archived; pattern follows the SOS-linked https://enr.indianavoters.in.gov/archive/2020General/index.html)",
+      "official": "certified: archive settings.json Certified='T', VersionCode 20241213_160047, WriteTime 2025-04-17T18:32:33",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "IN_2024_general_enr_archive_AllOfficeResults.csv",
+          "sha256": "aa4d206b529185e7908e89660960babf31a60756070de1ed9948118373486a90",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=IN/sha256=aa4d206b529185e7908e89660960babf31a60756070de1ed9948118373486a90/IN_2024_general_enr_archive_AllOfficeResults.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 10,
+        "status_counts": {
+          "exact": 10
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "HI": {
+      "access": "automated_ok",
+      "source": "https://files.hawaii.gov/elections/files/results/2024/General/summary.txt",
+      "release_page": "https://elections.hawaii.gov/election-results/ (2024 General section: 'Certified Reports' / 'Certified Text Files', Last Updated November 27, 2024 10:15 am)",
+      "official": "certified; statewide PDF 'SUMMARY REPORT Final', printed 11/13/2024 06:51:06 pm",
+      "note": "2026 fetcher in data/state_fetchers.py; tested 2026-11-12.",
+      "preserved": [
+        {
+          "file": "HI_2024_general_certified_summary.txt",
+          "sha256": "e8d80cdd62ec5cd18f6e4c2b399c3b06c5b251527c67f5043e640c58176be238",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=HI/sha256=e8d80cdd62ec5cd18f6e4c2b399c3b06c5b251527c67f5043e640c58176be238/HI_2024_general_certified_summary.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "KY": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://elect.ky.gov/results/2020-2029/Pages/2024.aspx",
+      "release_page": "https://elect.ky.gov/results/2020-2029/Pages/2024.aspx",
+      "official": "official (every title page prints 'Official 2024 General Election Results'; the words 'Certification as Amended' are in the file's name only)",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The file came through chat without the browser's record of its address, so the results page is cited. Six House contests; Kentucky had no U.S. Senate contest in 2024. Parties are matched to votes by the place on the page. The 2026 file has the same layout.",
+      "preserved": [
+        {
+          "file": "KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf",
+          "sha256": "69f32f69255f65c9e9ed7b05a1a60a7c17f6bcc8444548a1a34e6f936b42c6b1",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=KY/sha256=69f32f69255f65c9e9ed7b05a1a60a7c17f6bcc8444548a1a34e6f936b42c6b1/KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 6,
+        "status_counts": {
+          "exact": 6
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "KY_2024_General_Election_Certification_as_Amended_on_December_9th_2024.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "NY": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://elections.ny.gov/system/files/documents/2024/12/2024-ge-results-certification.xlsx",
+      "release_page": "https://elections.ny.gov/certified-november-5-2024-general-election-results-approved-12092024",
+      "official": "first State Board certification, approved 2024-12-09 by the page address (the workbook prints no status word)",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The 26 House seats are exact. The Senate is within tolerance (371 and 576 votes): the Allegany, Nassau and Yates corrections of the later amended workbook, which the certified reference holds. The amended workbook is refused: its District 4 sheet does not add up.",
+      "preserved": [
+        {
+          "file": "2024-ge-results-certification.xlsx",
+          "sha256": "2396fff93354b0d650ea14166bde581f22d7b9e749c29d23ebbb6e88aeaf2bed",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NY/sha256=2396fff93354b0d650ea14166bde581f22d7b9e749c29d23ebbb6e88aeaf2bed/2024-ge-results-certification.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 27,
+        "status_counts": {
+          "exact": 26,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 2.383465055810774e-05
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024-ge-results-certification.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "NV": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+      "release_page": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+      "official": "official (the page is headed '2024 Official Statewide General Election Results')",
+      "note": "Operator's browser print of the results page, 2026-12-23: the host refuses the research client. The page prints no parties, so those of 2024 come from the certified history and the test proves the votes only. The 2026 capture reads the state's official abstract of votes, a different layout, which this file does not test; its record is reports/extraction_cross_check_2026-12-23/NV.json.",
+      "tests_2026_source": false,
+      "preserved": [
+        {
+          "file": "NV_2024_Results.pdf",
+          "sha256": "84e1c316dfc3c89ad85a5547a195e7bfc2c9535726a04a6389c9a8932b031a3e",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NV/sha256=84e1c316dfc3c89ad85a5547a195e7bfc2c9535726a04a6389c9a8932b031a3e/NV_2024_Results.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 5,
+        "status_counts": {
+          "exact": 5
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "NV_2024_Results.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "OK": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://results.okelections.gov/OKER/?elecDate=20241105",
+      "release_page": "https://results.okelections.gov/OKER/?elecDate=20241105",
+      "official": "none printed in the export",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The page builds the export in the browser, so the page is cited. District 3 was unopposed and not on the ballot.",
+      "preserved": [
+        {
+          "file": "20241105_CountyResults_csv.zip",
+          "sha256": "94ddfe44e9ea5869598b1ee2bfaedc6cc0506bb1e665e5a3fdf1b9a26e50a470",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=OK/sha256=94ddfe44e9ea5869598b1ee2bfaedc6cc0506bb1e665e5a3fdf1b9a26e50a470/20241105_CountyResults_csv.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 5,
+        "status_counts": {
+          "exact": 4,
+          "unopposed_no_votes": 1
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "20241105_CountyResults_csv.zip"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "FL": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://results.elections.myflorida.com/ResultsExtract.Asp",
+      "release_page": "https://results.elections.myflorida.com/downloadresults.asp?ElectionDate=11/5/2024&DATAMODE=",
+      "official": "official (the page's own download form posts OfficialResults=Y)",
+      "note": "Tested 2026-11-25. Same tab-delimited layout as the 2026 file from Florida Election Watch (contest column OfficeDesc in 2024, RaceName in 2026). CD20 was unopposed in 2024 and has no rows; unopposed candidates are not on the ballot.",
+      "preserved": [
+        {
+          "file": "FL_2024_general_ResultsExtract_official.txt",
+          "sha256": "c2d4756803a9a051fabf30a42699d455ee7218ec62208846e87d4967b0bcf3e3",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=FL/sha256=c2d4756803a9a051fabf30a42699d455ee7218ec62208846e87d4967b0bcf3e3/FL_2024_general_ResultsExtract_official.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 29,
+        "status_counts": {
+          "exact": 28,
+          "unopposed_no_votes": 1
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "KS": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://sos.ks.gov/elections/24elec/2024-General-Election-Official-Vote-Totals.pdf",
+      "release_page": "https://sos.ks.gov/elections/elections-statistics-data.html",
+      "official": "official (header 'Kansas Secretary of State / 2024 General Election / Official Vote Totals')",
+      "note": "Refused a Canadian egress on 2026-11-12 (apparently geographic); answered a United States one on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "2024-General-Election-Official-Vote-Totals.pdf",
+          "sha256": "0f0d5cdf0f6a03dbc2557cf2cb820fbd729cadc1ef484e85986fe41771cc2813",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=KS/sha256=0f0d5cdf0f6a03dbc2557cf2cb820fbd729cadc1ef484e85986fe41771cc2813/2024-General-Election-Official-Vote-Totals.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024-General-Election-Official-Vote-Totals.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "NM": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=FED&map=CTY&eid=2882",
+      "release_page": "https://www.sos.nm.gov/sos-archive/election-results-archive/2024-election-results/",
+      "official": "official (page header 'Official Results', last updated 5/30/2025)",
+      "note": "In 2024 the U.S. Senate contest is on the statewide page, in 2026 on the federal page. Refused on 2026-11-12 (F5 403); answered a United States egress on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "nm_2024_general_federal_resultsSW_eid2882.html",
+          "sha256": "eedfac25536647d42b1eea6bd53c22ac2b80c686fe43cccf1e4c8d12a5fcf71f",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NM/sha256=eedfac25536647d42b1eea6bd53c22ac2b80c686fe43cccf1e4c8d12a5fcf71f/nm_2024_general_federal_resultsSW_eid2882.html"
+        },
+        {
+          "file": "nm_2024_general_statewide_resultsSW_typeSW_eid2882.html",
+          "sha256": "455f24c4301ac40db8a2a51ececabad85e7fdf9e69a9775a48cd44165272743e",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NM/sha256=455f24c4301ac40db8a2a51ececabad85e7fdf9e69a9775a48cd44165272743e/nm_2024_general_statewide_resultsSW_typeSW_eid2882.html"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "nm_2024_general_federal_resultsSW_eid2882.html",
+            "nm_2024_general_statewide_resultsSW_typeSW_eid2882.html"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "RI": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2024-12/Gen24SummaryReport.pdf",
+      "release_page": "https://elections.ri.gov/elections/previous-election-results",
+      "official": "official (every page is headed 'OFFICIAL RESULTS / General Election 2024 / November 5, 2024')",
+      "note": "The 2026 capture reads the Board's results application, a different layout, which this file does not test; its record is reports/extraction_cross_check_2026-12-23/RI.json.",
+      "tests_2026_source": false,
+      "preserved": [
+        {
+          "file": "Gen24SummaryReport.pdf",
+          "sha256": "2a616df01fae3e53ec3587671ca19bdfcd464278bd996b7f9ab6f7526fef2c7f",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=RI/sha256=2a616df01fae3e53ec3587671ca19bdfcd464278bd996b7f9ab6f7526fef2c7f/Gen24SummaryReport.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "Gen24SummaryReport.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "MA": {
+      "access": "automated_ok",
+      "source": "https://electionstats.state.ma.us/elections/download/<election_id>/precincts_include:0/",
+      "release_page": "https://electionstats.state.ma.us/elections/search/year_from:2024/year_to:2024/stage:General",
+      "official": "Certified (linked by the Secretary of the Commonwealth as certified results)",
+      "note": "sec.state.ma.us is behind an Imperva bot wall; electionstats.state.ma.us is not. Certified results post weeks after the election; election night has no state feed here.",
+      "preserved": [
+        {
+          "file": "MA_2024GE_CD1_165323_by_town.csv",
+          "sha256": "f6ad4a3ff495ceca194f4d01265b85ffd1d9e0fb083c30b64a0886fb419cb98b",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=f6ad4a3ff495ceca194f4d01265b85ffd1d9e0fb083c30b64a0886fb419cb98b/MA_2024GE_CD1_165323_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD2_165343_by_town.csv",
+          "sha256": "3ab74efdb3efe25d03b47b54ecb63899efddc1a83086688b65866c05401d7c97",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=3ab74efdb3efe25d03b47b54ecb63899efddc1a83086688b65866c05401d7c97/MA_2024GE_CD2_165343_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD3_165309_by_town.csv",
+          "sha256": "1d20a3f617977bef173357e8aae9a071734c098732905adcb1775c72e6f54ab6",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=1d20a3f617977bef173357e8aae9a071734c098732905adcb1775c72e6f54ab6/MA_2024GE_CD3_165309_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD4_165373_by_town.csv",
+          "sha256": "d13f8854a6d0715d071813f53c23e6c57eeccd39b7c92e822042cbc11b7974cf",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=d13f8854a6d0715d071813f53c23e6c57eeccd39b7c92e822042cbc11b7974cf/MA_2024GE_CD4_165373_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD5_165353_by_town.csv",
+          "sha256": "ee4351ac6e60b8eaf0e03c181e20849eb3916f1075c20eaf442edb5605394e8a",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=ee4351ac6e60b8eaf0e03c181e20849eb3916f1075c20eaf442edb5605394e8a/MA_2024GE_CD5_165353_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD6_165336_by_town.csv",
+          "sha256": "21534b2a8c96ba3e35792e23fc1e780a94c3e64ba92c005f8f6cdd9f717be40c",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=21534b2a8c96ba3e35792e23fc1e780a94c3e64ba92c005f8f6cdd9f717be40c/MA_2024GE_CD6_165336_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD7_165413_by_town.csv",
+          "sha256": "f3da0112bd3833b0d24a4a574afbebcdfc2ecbecd6725c621c7df7d51945daee",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=f3da0112bd3833b0d24a4a574afbebcdfc2ecbecd6725c621c7df7d51945daee/MA_2024GE_CD7_165413_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD8_165302_by_town.csv",
+          "sha256": "243e329b7148a1f0a5eee80b5759cf4309e393f3edf709d7a5490ec3516fa897",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=243e329b7148a1f0a5eee80b5759cf4309e393f3edf709d7a5490ec3516fa897/MA_2024GE_CD8_165302_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_CD9_165316_by_town.csv",
+          "sha256": "78322b4499330dd7fa5dd98a09a9e3609d5298aab6da4558027cfa7e8fb4c0dd",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=78322b4499330dd7fa5dd98a09a9e3609d5298aab6da4558027cfa7e8fb4c0dd/MA_2024GE_CD9_165316_by_town.csv"
+        },
+        {
+          "file": "MA_2024GE_SEN_165304_by_town.csv",
+          "sha256": "3b05bac222dc8639b32a5797e2ebc68239d2821219313f6d1dd3f560fb1eff52",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MA/sha256=3b05bac222dc8639b32a5797e2ebc68239d2821219313f6d1dd3f560fb1eff52/MA_2024GE_SEN_165304_by_town.csv"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 10,
+        "status_counts": {
+          "exact": 10
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "WI": {
+      "access": "automated_ok",
+      "source": "https://elections.wi.gov/sites/default/files/documents/WardbyWard_byCD_20241105.xlsx",
+      "release_page": "https://elections.wi.gov/election-result/2024-general-election-results",
+      "official": "Certified canvass, 2024-11-29 (Canvass_Congress.pdf, Canvass_Senate.pdf)",
+      "note": "HTML pages sit behind a Cloudflare challenge but /sites/default/files/documents/ files download. WEC publishes no statewide election-night feed; the canvass follows certification. File-name suffixes (_0, _1) can change on re-upload.",
+      "preserved": [
+        {
+          "file": "WardbyWard_byCD_20241105.xlsx",
+          "sha256": "d23ebca4e718274c3890bfc4db9454573ecb6e2048a58b18b70a57d4c6094c67",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=WI/sha256=d23ebca4e718274c3890bfc4db9454573ecb6e2048a58b18b70a57d4c6094c67/WardbyWard_byCD_20241105.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 9,
+        "status_counts": {
+          "exact": 9
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "WardbyWard_byCD_20241105.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "MO": {
+      "access": "automated_ok",
+      "source": "https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/2024GeneralElection.pdf",
+      "release_page": "https://www.sos.mo.gov/elections/s_default",
+      "official": "Certified canvass returns, announced 2024-12-05 (PDF, text layer); the by-county PDF prints 'OFFICIAL RESULTS' on every page",
+      "note": "sos.mo.gov answers the honest research user agent (200) but refuses curl's default (403); enr.sos.mo.gov (election-night) is behind a Cloudflare challenge. Two layouts, one registered parser: the Grand Totals PDF (candidates sum to each printed contest total) and the Results by County PDF, the only one posted for 2026 as of 2026-12-21 (county rows sum to each printed Total row).",
+      "preserved": [
+        {
+          "file": "2024GeneralElection.pdf",
+          "sha256": "fd3e58901873bde13552b06c2a48b1e47e94f9da6529d174a3e2fb51cccb7ebf",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MO/sha256=fd3e58901873bde13552b06c2a48b1e47e94f9da6529d174a3e2fb51cccb7ebf/2024GeneralElection.pdf"
+        },
+        {
+          "file": "ActualResults-November52024.pdf",
+          "sha256": "0ddbfb6f895e25cddb0769f1a179e8e4d9085fdc844b670576fe5060e5f2fc69",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MO/sha256=0ddbfb6f895e25cddb0769f1a179e8e4d9085fdc844b670576fe5060e5f2fc69/ActualResults-November52024.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 9,
+        "status_counts": {
+          "exact": 9
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "other_layouts": {
+        "results_by_county": {
+          "passed": true,
+          "races": 9,
+          "status_counts": {
+            "exact": 9
+          },
+          "max_abs_share_diff": 0.0
+        }
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024GeneralElection.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        },
+        {
+          "files": [
+            "ActualResults-November52024.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "MT": {
+      "access": "automated_ok",
+      "source": "https://electionresults.mt.gov/ResultsExport.aspx?eid=450002785",
+      "release_page": "https://electionresults.mt.gov/ResultsExport.aspx?eid=450002785",
+      "official": "Results-site export labelled 'Unofficial' (last updated 2024-12-19, after the canvass); the certified canvass PDF sits behind a Cloudflare-challenged page",
+      "note": "sosmt.gov and the results root are Cloudflare-challenged; the export page works and the workbook is fetched by posting back the page's own form fields (__EVENTTARGET=ctl00$MainContent$Statewide), the request a browser click makes. The file embeds a download timestamp, so its hash changes on every fetch. Never mark a snapshot certified from this file; certification must come from the canvass.",
+      "preserved": [
+        {
+          "file": "mt_2024gen_Statewide_Results.xlsx",
+          "sha256": "058fe1ce5bdc682eda65026c48847012ccff295c49f3a2271ec0ba32901994a7",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MT/sha256=058fe1ce5bdc682eda65026c48847012ccff295c49f3a2271ec0ba32901994a7/mt_2024gen_Statewide_Results.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "NC": {
+      "access": "automated_ok",
+      "source": "https://dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip",
+      "release_page": "https://www.ncsbe.gov/results-data/election-results/historical-election-results-data",
+      "official": "NCSBE published precinct results (original administrative precincts), certified canvass",
+      "note": "Same file the registered nc_official_precinct_returns source holds. The 2026 file (ENRS/2026_11_03/results_pct_20261103.zip) downloads with the honest client; it is updated in place until certification, so preserve each retrieval.",
+      "tests_2026_source": false,
+      "preserved": [
+        {
+          "file": "results_pct_20241105.zip",
+          "sha256": "2fab44e9b12e03c0d88ef832c2e6dc8c569e2b020d64df06a8b551b62bbdb426",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NC/sha256=2fab44e9b12e03c0d88ef832c2e6dc8c569e2b020d64df06a8b551b62bbdb426/results_pct_20241105.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "MI": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://mvic.sos.state.mi.us/votehistory/",
+      "release_page": "https://www.michigan.gov/sos/elections/election-results-and-data",
+      "official": "official (the last line prints 'RESULTS: OFFICIAL')",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The file came through chat without the browser's record of its address, so the state's results pages are cited. The 2026 file has the same layout.",
+      "preserved": [
+        {
+          "file": "2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt",
+          "sha256": "4378742b9214d6c05ba87bcdba867000951acb43a308537ae9e619947fc3d1eb",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=MI/sha256=4378742b9214d6c05ba87bcdba867000951acb43a308537ae9e619947fc3d1eb/2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 14,
+        "status_counts": {
+          "exact": 14
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024STATE_GENERAL_MI_CENR_BY_COUNTY.txt"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "NH": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.sos.nh.gov/2024-general-election-results",
+      "release_page": "https://www.sos.nh.gov/2024-general-election-results",
+      "official": "none printed (the workbooks print no status word)",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. Votes by town and city ward, added up. The files came through chat without the browser's record of their address, so the results page is cited. New Hampshire had no U.S. Senate contest in 2024. The reader's other table, the Senate summary by county, was tried on the 2022 file: 332,490 and 275,631 votes, equal to the certified history.",
+      "preserved": [
+        {
+          "file": "2024-ge-congressional-district-1_3.xlsx",
+          "sha256": "c64241138e9e81a2cc851a786e19acba3cf261543b035bd4fcaba6706e456d26",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NH/sha256=c64241138e9e81a2cc851a786e19acba3cf261543b035bd4fcaba6706e456d26/2024-ge-congressional-district-1_3.xlsx"
+        },
+        {
+          "file": "2024-ge-congressional-district-2_4.xlsx",
+          "sha256": "e74e500ac54fa623c0464b596668d15cbd26fdaacb22a805bd0d7b6b6d2fe275",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NH/sha256=e74e500ac54fa623c0464b596668d15cbd26fdaacb22a805bd0d7b6b6d2fe275/2024-ge-congressional-district-2_4.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 2,
+        "status_counts": {
+          "exact": 2
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024-ge-congressional-district-1_3.xlsx",
+            "2024-ge-congressional-district-2_4.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "OH": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://publicfiles.ohiosos.gov/election-results/past-elections/2024/General%20Election:%20November%205,%202024/group1/statewide-race-summary.xlsx",
+      "release_page": "https://data.ohiosos.gov/portal/past-election-results",
+      "official": "official (every contest sheet is headed 'Official Canvass')",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. The 2026 workbook has the same layout; its figures equal the certified canvass of December 6, 2026, a separate document.",
+      "preserved": [
+        {
+          "file": "statewide-race-summary.xlsx",
+          "sha256": "ef2f8050e1779a905d602ce34facad510394ac5500ae76ce374f7f73420115e8",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=OH/sha256=ef2f8050e1779a905d602ce34facad510394ac5500ae76ce374f7f73420115e8/statewide-race-summary.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 16,
+        "status_counts": {
+          "exact": 16
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "statewide-race-summary.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "TN": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20241105AllbyPrecinct.xlsx",
+      "release_page": "https://sos.tn.gov/elections/results",
+      "official": "none printed (the workbook prints no status word)",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. Precinct rows are added up; they agree with the state's Results by County PDF in all 1,902 county figures.",
+      "preserved": [
+        {
+          "file": "20241105AllbyPrecinct.xlsx",
+          "sha256": "3f6d59526136c208ce53f36ed5d7c83c58f1af04637ff5d403ec4d59fcd20a0c",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=TN/sha256=3f6d59526136c208ce53f36ed5d7c83c58f1af04637ff5d403ec4d59fcd20a0c/20241105AllbyPrecinct.xlsx"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 10,
+        "status_counts": {
+          "exact": 10
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "20241105AllbyPrecinct.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "AK": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://www.elections.alaska.gov/results/24GENR/ElectionSummaryReport.pdf",
+      "release_page": "https://www.elections.alaska.gov/election-results/e/?id=24genr",
+      "official": "official (page 'Results Status: Official'; the PDF prints 'OFFICIAL RESULTS')",
+      "note": "The certified 2024 reference holds first-choice votes, and so does a capture: the votes are the summary's first choices, and the RCV Detailed Report gives only the winner of the final round. The summary report is what is reconciled here. The report's reader is checked by the report's own round totals; on the 2024 file it gives the final round 164,861 to 156,985. The host refused a Canadian egress on 2026-10-29 and answered a United States one on 2026-12-21.",
+      "preserved": [
+        {
+          "file": "ElectionSummaryReport.pdf",
+          "sha256": "28ad3a6eac9a0976965995060f2223249f0a31d49da31fa1bfdcb4ee0a0d8953",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=AK/sha256=28ad3a6eac9a0976965995060f2223249f0a31d49da31fa1bfdcb4ee0a0d8953/ElectionSummaryReport.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 1,
+        "status_counts": {
+          "exact": 1
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "ElectionSummaryReport.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "ME": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://lldc.mainelegislature.org/Open/Elections/Returns/2024/20241105/elec_20241105c.xlsx",
+      "final_round": {
+        "file": "elec_20241105n.pdf",
+        "office": "us_house",
+        "district_num": 2,
+        "parties": {
+          "Golden, Jared Forrest": "DEMOCRAT",
+          "Theriault, Austin": "REPUBLICAN"
+        }
+      },
+      "release_page": "https://lldc.mainelegislature.org/Open/Elections/Returns/2024/20241105/",
+      "official": "none printed (the Secretary of State's files, kept by the Maine State Law and Legislative Reference Library)",
+      "note": "The Senate and District 1 rows come from the first-choice workbooks, the District 2 row from the last round of the ranked-choice report, because the certified reference holds the last round there. The District 2 first-choice workbook of 2024 was not found, so first choices are tested on the other two contests. The Senate differs by 16 and 96 votes, one town, inside the tolerance.",
+      "preserved": [
+        {
+          "file": "elec_20241105b.xlsx",
+          "sha256": "a00847ca38acb0eb3d78f726115723344c415be9252ac1c08eff43e0d275928c",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=ME/sha256=a00847ca38acb0eb3d78f726115723344c415be9252ac1c08eff43e0d275928c/elec_20241105b.xlsx"
+        },
+        {
+          "file": "elec_20241105c.xlsx",
+          "sha256": "3d6a93bd051ab3837d3c66ba38e2464bd2b119b20657c2abccd61aa8daa50479",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=ME/sha256=3d6a93bd051ab3837d3c66ba38e2464bd2b119b20657c2abccd61aa8daa50479/elec_20241105c.xlsx"
+        },
+        {
+          "file": "elec_20241105n.pdf",
+          "sha256": "91d9749cbeabc8d62450846296044f9c2b3330e4ae8f6dd0d7709586471a46b4",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=ME/sha256=91d9749cbeabc8d62450846296044f9c2b3330e4ae8f6dd0d7709586471a46b4/elec_20241105n.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 2,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 9.389914567375923e-05
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "elec_20241105b.xlsx",
+            "elec_20241105c.xlsx"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "CT": {
+      "access": "automated_ok",
+      "source": "https://ctemspublic.tgstg.net/ng-app/data/election/91/80741/stateVotes_Electiondata.json",
+      "release_page": "https://ctemspublic.tgstg.net/",
+      "official": "none printed (precincts reported 759 of 759; the JSON carries no status wording)",
+      "note": "Lookup file rehearsed from a copy with the candidate-address key removed. The certified reference used to leave a candidate's cross-endorsement line out of the candidate's votes in districts 1, 3 and 5 (10,861, 5,018 and 8,931 votes). The reference is corrected from the state's official figures (data/reference/party_line_corrections.csv), and all six contests now match exactly.",
+      "preserved": [
+        {
+          "file": "ems_91_v80741_Lookupdata.REDACTED-no-addresses.json",
+          "sha256": "f5b17797dcb9bb8403048cc7135a00f25a9b7e113273af66d1ca1fa0694bf030",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=CT/sha256=f5b17797dcb9bb8403048cc7135a00f25a9b7e113273af66d1ca1fa0694bf030/ems_91_v80741_Lookupdata.REDACTED-no-addresses.json"
+        },
+        {
+          "file": "ems_91_v80741_stateVotes_Electiondata.json",
+          "sha256": "cce1f41cc4f6d2c5e934b1950695321b324e4c41058e7c937daaf51f4dfba345",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=CT/sha256=cce1f41cc4f6d2c5e934b1950695321b324e4c41058e7c937daaf51f4dfba345/ems_91_v80741_stateVotes_Electiondata.json"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 6,
+        "status_counts": {
+          "exact": 6
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "ems_91_v80741_Lookupdata.REDACTED-no-addresses.json",
+            "ems_91_v80741_stateVotes_Electiondata.json"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "IL": {
+      "access": "automated_ok",
+      "source": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+      "release_page": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+      "official": "official (cover prints 'OFFICIAL CANVASS / General Election / November 5, 2024')",
+      "note": "The download link carries a per-session token, so the form page is cited. Read in pypdf layout mode; checks are the printed plurality and percentages.",
+      "preserved": [
+        {
+          "file": "2024GEOfficialVote.pdf",
+          "sha256": "29d14130213472e0c9e5a4c829ccb295d7c9001e75ae001970e1fc4d02b93512",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=IL/sha256=29d14130213472e0c9e5a4c829ccb295d7c9001e75ae001970e1fc4d02b93512/2024GEOfficialVote.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 17,
+        "status_counts": {
+          "exact": 17
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "2024GEOfficialVote.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "NJ": {
+      "access": "automated_ok",
+      "source": "https://www.nj.gov/state/elections/assets/pdf/election-results/2024/2024-official-general-results-us-house.pdf",
+      "release_page": "https://www.nj.gov/state/elections/election-information-2024.shtml",
+      "official": "official (the PDFs print 'Official List', dated 12/05/2024)",
+      "note": "The PDFs print each candidate's address, so the rehearsal reads the text layer with the name-and-address lines removed (state_layouts.nj.without_addresses); the same parser reads the PDFs directly and gives identical rows.",
+      "preserved": [
+        {
+          "file": "NJ_2024_official_general_results_us_house.no-addresses.txt",
+          "sha256": "4270acd457ad11b2d779ea49c85c7d751c560a0a5818985c1a5f115d25395b2f",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NJ/sha256=4270acd457ad11b2d779ea49c85c7d751c560a0a5818985c1a5f115d25395b2f/NJ_2024_official_general_results_us_house.no-addresses.txt"
+        },
+        {
+          "file": "NJ_2024_official_general_results_us_senate.no-addresses.txt",
+          "sha256": "2924d8df917e95bd8129514797b10e72587ce201cb2ca2e2aeb609f04145c8e4",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=NJ/sha256=2924d8df917e95bd8129514797b10e72587ce201cb2ca2e2aeb609f04145c8e4/NJ_2024_official_general_results_us_senate.no-addresses.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 13,
+        "status_counts": {
+          "exact": 13
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "NJ_2024_official_general_results_us_house.no-addresses.txt",
+            "NJ_2024_official_general_results_us_senate.no-addresses.txt"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "SD": {
+      "access": "automated_ok",
+      "source": "https://electionresults.sd.gov/resultsSW.aspx?type=SWR&map=CTY&eid=684",
+      "release_page": "https://sdsos.gov/elections-voting/election-resources/election-history/default.aspx",
+      "official": "unofficial (the page header still reads 'Unofficial Results' after the canvass)",
+      "note": "The page was not updated after the 2024 state canvass: it shows 117,785 and 303,479 where the canvass certified 117,818 and 303,630, inside the reconciliation tolerance. A capture from this page labels itself unofficial.",
+      "preserved": [
+        {
+          "file": "sd_2024_general_statewide_resultsSW_eid684.html",
+          "sha256": "8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=SD/sha256=8f69de8f3783b7c91844df912c16110825b8acf928cdc1f28b3b072dcd77a6af/sd_2024_general_statewide_resultsSW_eid684.html"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 1,
+        "status_counts": {
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 4.376867133798479e-05
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "sd_2024_general_statewide_resultsSW_eid684.html"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "OR": {
+      "access": "automated_ok",
+      "catalog_access": "automated_ok",
+      "source": "https://digitalcollections.library.oregon.gov/assets/downloadwiz/1418465",
+      "release_page": "https://digitalcollections.library.oregon.gov/nodes/view/292513",
+      "official": "none printed on the pages (every page is titled 'November 5, 2024, General Election Abstract of Votes'; the State Library of Oregon lists it as the Secretary of State's abstract of votes)",
+      "note": "The Secretary of State's 2024 abstract, taken from the State Library of Oregon's depository copy: the Secretary of State's own results list is loaded by script and gave the research client no document link. Columns are matched to parties by position on the page, not by text order. There was no U.S. Senate contest in 2024, so the test covers the six House tables; the statewide table path is covered by unit tests only. The 2026 abstract is served to the research client at sos.oregon.gov/elections/Documents/statistics/2026-November-General-Election-Official-Results.pdf.",
+      "preserved": [
+        {
+          "file": "OR_2024-11-05_general_election_abstract_of_votes.pdf",
+          "sha256": "0f363d746a15bfe1f1c2d36d1f97487520b95504457e7946d001804092563b97",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=OR/sha256=0f363d746a15bfe1f1c2d36d1f97487520b95504457e7946d001804092563b97/OR_2024-11-05_general_election_abstract_of_votes.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 6,
+        "status_counts": {
+          "exact": 6
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "OR_2024-11-05_general_election_abstract_of_votes.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    },
+    "IA": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://electionresults.iowa.gov//IA//122322/356043/reports/summary.zip",
+      "release_page": "https://electionresults.iowa.gov/IA/122322/web.345435/",
+      "official": "none printed in the export",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. Four House contests; Iowa had no U.S. Senate contest in 2024.",
+      "preserved": [
+        {
+          "file": "summary.zip",
+          "sha256": "0722fdeeaedcf29f5e1db4f5a40c56114edd20e4fcb2ce66b913a438c38d726c",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=IA/sha256=0722fdeeaedcf29f5e1db4f5a40c56114edd20e4fcb2ce66b913a438c38d726c/summary.zip"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 4,
+        "status_counts": {
+          "exact": 4
+        },
+        "max_abs_share_diff": 0.0
+      }
+    },
+    "TX": {
+      "access": "automated_ok",
+      "source": "https://results.texas-election.com/static/data/Reports/49664/OfficialCanvassReport.pdf",
+      "release_page": "https://results.texas-election.com/races",
+      "official": "official (every page is headed 'Official Canvass Report')",
+      "note": "Operator browser download, 2026-12-23: the host refuses the research client. Agrees with the County by County Canvass Report of the same page in all 592 contests.",
+      "preserved": [
+        {
+          "file": "OfficialCanvassReport.pdf",
+          "sha256": "65dfb268bc87c673c30dd9e62022af29a97cdc90a1d33a20e8ff236875234383",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=TX/sha256=65dfb268bc87c673c30dd9e62022af29a97cdc90a1d33a20e8ff236875234383/OfficialCanvassReport.pdf"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 39,
+        "status_counts": {
+          "exact": 39
+        },
+        "max_abs_share_diff": 0.0
+      },
+      "printed_election_year": [
+        {
+          "files": [
+            "OfficialCanvassReport.pdf"
+          ],
+          "passed": true,
+          "election_years": [
+            2024
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+    "states": {
+        "NV": {
+            "extraction_status": "parser_cross_checked_2026",
+            "state": "NV",
+            "checked_at_utc": "2026-12-24T02:55:06+00:00",
+            "parsed_file_url": "https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000",
+            "parsed_file_sha256": "cecfb0dbc00f4818e3999177d769b02c4fe242c1df24b007e5da58207ea02787",
+            "parsed_file_retrieved_at": "2026-12-23T19:48:00-07:00",
+            "parsed_file_note": "2026_Official_Statewide_General_Election_Results_FINAL.pdf, 37 sheets, saved in a browser by the operator and handed over through chat on December 23, 2026, without the browser's record of its address. The operator then opened the address given here and found the same document. The project itself did not see the file there: the site refuses its client. The time of retrieval is the time of the handover. The file was last changed on December 2, 2026, after the certificates were signed; it does not say what was changed.",
+            "parsed_file_prints": "Cover: 'State of Nevada, 2026 Official General Election Returns. This is the official abstract of the votes cast at the November 3, 2026, General Election, as canvassed by the Justices of the Supreme Court on Tuesday, November 24, 2026'. Two sheets are scans without text, read by eye: the certificate of the Secretary of State ('a true and correct abstract of the votes cast'), signed, without a date; and that of the Justices as the State Board of Canvassers, dated November 24, 2026, with six signatures over seven names.",
+            "summary_source_url": "https://elections.clarkcountynv.gov/ElectionResults_NV/EnrEng/EnrMain",
+            "summary_sha256_or_note": "final documents of twelve counties, see county_documents",
+            "reconciliation_2024": {
+                "passed": true,
+                "rule": "The project's reconciliation rule: every contest within max(10 votes, 0.1%). All five contests are exact.",
+                "races": 5,
+                "status_counts": {
+                    "exact": 5
+                },
+                "max_abs_share_diff": 0.0,
+                "document": "2024 Official Statewide General Election Results, the Secretary of State's results page printed from a browser (NV_2024_Results.pdf, 12 sheets)",
+                "source_url": "https://www.nvsos.gov/SOSelectionPages/results/2024StateWideGeneral/ElectionSummary.aspx",
+                "sha256": "84e1c316dfc3c89ad85a5547a195e7bfc2c9535726a04a6389c9a8932b031a3e",
+                "other_votes_and_winners_equal": true,
+                "how_read": "The registered reader takes the text layer of the print. A reading by eye from the page images agrees in all 399 cells of the 21 candidates for the Senate and the House, and so does a third reading by place on the page.",
+                "hidden_vote": "In District 2 the totals count a few votes that no county shows, because the state hid the votes of one precinct. The reader accepts up to nine, the state's own limit, and does not say how many there are or whose they are.",
+                "layout": "The 2024 document is a browser's print of the results page, the reader's other layout. The state's abstract of 2024 was not obtained, so the layout of the abstract is not tested on a certified year."
+            },
+            "cross_check_2026": {
+                "passed": true,
+                "rule": "Every figure that a county gives in its own final document must be the same in the abstract. This is less than a summary of the state for every contest: Districts 1 and 3 are covered completely, Districts 2 and 4 in part.",
+                "covers_every_contest": false,
+                "races": 4,
+                "status_counts": {
+                    "compared_in_every_county_equal": 2,
+                    "compared_in_some_counties_equal": 2
+                },
+                "max_abs_share_diff_in_complete_contests": 0.0,
+                "how": "Every county figure of the abstract for which a county published its own final document, candidate by candidate. The county figures were written down before the abstract was on hand.",
+                "county_figures_compared": 54,
+                "county_figures_equal": 54,
+                "votes_in_the_abstract": 1090568,
+                "share_of_these_votes_in_the_county_documents_pct": 97.0,
+                "without_a_county_document": "For Lander, Pershing, Lincoln and Mineral no document with figures by candidate was found. Carson City's results page refused the project's client, so a document may exist; the city's minutes give ballots only. The figures of these five counties add up to the totals of the abstract. The same totals stood on https://www.thegreenpapers.com/G26/NV and https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections_in_Nevada before the abstract was on hand. They were read there once, no copy is on file, and Wikipedia cites the abstract itself, so this is not independent.",
+                "against_the_state's_page_of_november_4": "The same 14 candidates; no figure of any county is lower in the abstract.",
+                "parties": "The abstract prints them. All 14 agree with data/reference/NV_2026_house_candidates.csv, which rests on county documents and campaign-finance records.",
+                "limit": "County and state publish one count, so this checks the reading and the publication, not the count."
+            },
+            "hidden_votes": "The abstract hides Lincoln County's votes in District 2 ('Data Hidden *') and says that totals and percentages leave them out. So does the project. They are unknown, not zero, and are not estimated here.",
+            "races_2026": [
+                {
+                    "office": "us_house",
+                    "district_num": 1,
+                    "votes_in_the_abstract": 239488,
+                    "votes_in_the_county_documents": 239488,
+                    "counties_with_a_document": "1 of 1",
+                    "counties_without_candidate_figures": [],
+                    "winner": "TITUS, DINA",
+                    "status": "compared_in_every_county_equal",
+                    "share_diff": 0.0
+                },
+                {
+                    "office": "us_house",
+                    "district_num": 2,
+                    "votes_in_the_abstract": 324866,
+                    "votes_in_the_county_documents": 296207,
+                    "counties_with_a_document": "9 of 13",
+                    "counties_without_candidate_figures": [
+                        "Carson City",
+                        "Lander",
+                        "Lincoln",
+                        "Pershing"
+                    ],
+                    "winner": "BENITEZ-THOMPSON, TERESA F.",
+                    "status": "compared_in_some_counties_equal",
+                    "share_diff": null
+                },
+                {
+                    "office": "us_house",
+                    "district_num": 3,
+                    "votes_in_the_abstract": 272539,
+                    "votes_in_the_county_documents": 272539,
+                    "counties_with_a_document": "1 of 1",
+                    "counties_without_candidate_figures": [],
+                    "winner": "LEE, SUSIE",
+                    "status": "compared_in_every_county_equal",
+                    "share_diff": 0.0
+                },
+                {
+                    "office": "us_house",
+                    "district_num": 4,
+                    "votes_in_the_abstract": 253675,
+                    "votes_in_the_county_documents": 250028,
+                    "counties_with_a_document": "5 of 7",
+                    "counties_without_candidate_figures": [
+                        "Lincoln",
+                        "Mineral"
+                    ],
+                    "winner": "HORSFORD, STEVEN A",
+                    "status": "compared_in_some_counties_equal",
+                    "share_diff": null
+                }
+            ],
+            "county_documents": [
+                {
+                    "from": "Clark County",
+                    "url": "https://elections.clarkcountynv.gov/ElectionResults_NV/EnrEng/EnrMain",
+                    "read_at_utc": "2026-12-24T01:19:50Z",
+                    "checksum_sha256": "8a0b47b0d19409ebd64fe25bb52d7afed5cb44b36a4038cdd0783a8a5ae378dc",
+                    "prints": "'Official Results', 'Updated 11/13/26 01:39 PM'; no parties",
+                    "covers": "Districts 1 and 3 complete, Clark's part of District 4"
+                },
+                {
+                    "from": "Clark County",
+                    "url": "https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:1db09a57-4c1b-47e1-94d9-e7782c442571/original/as/officesup-26g.pdf",
+                    "read_at_utc": "2026-12-24T01:33:02Z",
+                    "checksum_sha256": "f9e256f97332833676ec2362fb0e80aaf16497dc568f067e616b86df52e353e6",
+                    "prints": "'All Contests and Candidates in the November 3 2026, General Election', 8/24/2026",
+                    "covers": "parties of Districts 1, 3 and 4"
+                },
+                {
+                    "from": "Clark County",
+                    "url": "https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:06aa55c1-531a-4118-a1fa-52d805b1cd91/original/as/Elected-Cands-2026.pdf",
+                    "read_at_utc": "2026-12-24T01:33:08Z",
+                    "checksum_sha256": "b04f25295bfb343e3a29aa67d8498e116e342e0f29247e476546e7ec2792059d",
+                    "prints": "'Candidates Elected in the 2026 Elections in Clark County, Nevada', 12/21/2026; no votes",
+                    "covers": "winners of Districts 1, 3 and 4"
+                },
+                {
+                    "from": "Washoe County",
+                    "url": "https://www.washoecounty.gov/voters/results/datafiles/Washoe2026GENERALSummaryFinal.pdf",
+                    "read_at_utc": "2026-12-24T01:18:46Z",
+                    "checksum_sha256": "08e188d73957e7c180f63ad27b691f8a001fa465161af11080e89941ccffeeaf",
+                    "prints": "'FINAL OFFICIAL RESULTS', 11/13/2026 12:02:48 PM",
+                    "covers": "District 2, with parties"
+                },
+                {
+                    "from": "Douglas County",
+                    "url": "https://cltr.douglascountynv.gov/UserFiles/Servers/Server_18102038/File/Elections/2026/26%20General%20Results/GE26%20Canvass%20Final%20Documents.pdf",
+                    "read_at_utc": "2026-12-24T01:21:43Z",
+                    "checksum_sha256": "fd5ddf84de48dab85676734a921d44db52f56d1b37d9b04280b3c0f56d03242a",
+                    "prints": "canvass documents sent to the Secretary of State, November 13, 2026",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "Elko County",
+                    "url": "https://cms2.revize.com/revize/elkocounty/departments/clerk/2026/2026%20General%20Canvass%20and%20Abstract%20signed.pdf?t=202611131831570",
+                    "read_at_utc": "2026-12-24T01:24:30Z",
+                    "checksum_sha256": "e83753ff288a35708cdb307a5c7475ca0050c29e2c9ac32f13707db746c3c484",
+                    "prints": "'CANVASS AND ABSTRACT OF THE VOTE', clerk's certificate of November 13, 2026, 'FINAL'",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "Lyon County",
+                    "url": "https://www.lyon-county.org/DocumentCenter/View/14535",
+                    "read_at_utc": "2026-12-24T01:22:14Z",
+                    "checksum_sha256": "701c7a6f61f0bd42bd4194c5928c92c9f3e3c8572f37ac76b25739391063c670",
+                    "prints": "clerk's certificate of November 13, 2026 (scan, read by eye)",
+                    "covers": "Lyon's parts of Districts 2 and 4"
+                },
+                {
+                    "from": "Churchill County",
+                    "url": "https://www.churchillcountynv.gov/Archive.aspx?ADID=1429",
+                    "read_at_utc": "2026-12-24T01:24:03Z",
+                    "checksum_sha256": "44f2db50b1353a1c89a639427968b8e32ced4537a1f1ad1104f118007fd6ad18",
+                    "prints": "'FINAL', 11/10/2026 2:40:43 PM",
+                    "covers": "Churchill's parts of Districts 2 and 4"
+                },
+                {
+                    "from": "Humboldt County",
+                    "url": "https://www.humboldtcountynv.gov/DocumentCenter/View/9040",
+                    "read_at_utc": "2026-12-24T01:22:16Z",
+                    "checksum_sha256": "b986c3daac3b2b723a2ccaafe38c554e0e40e5eb193d1cb2ccf6fdf1aa7e50c1",
+                    "prints": "'OFFICIAL RESULTS', 11/12/2026 1:17:56 PM",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "White Pine County",
+                    "url": "https://www.whitepinecounty.net/DocumentCenter/View/14330/WhitePine-2026-GENERAL-Summary-03",
+                    "read_at_utc": "2026-12-24T01:22:13Z",
+                    "checksum_sha256": "44cafdd581e6440692448896a162dd57301746cd998938b2aa302c9c08e8a763",
+                    "prints": "'Official Results', 11/10/2026 10:42:17 AM",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "Storey County",
+                    "url": "https://www.storeycounty.org/DocumentCenter/View/23417",
+                    "read_at_utc": "2026-12-24T01:24:01Z",
+                    "checksum_sha256": "d8fcd02e0609f93b73668ae98b5608d93a62f850d24ac136b427ebbe94f96a50",
+                    "prints": "'Election Summary Report - Official Results', 11/10/2026 11:11:42 AM",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "Eureka County",
+                    "url": "https://www.eurekacountynv.gov/media/shsh24ps/eureka2026generalsovcfinal.pdf",
+                    "read_at_utc": "2026-12-24T01:24:05Z",
+                    "checksum_sha256": "21016804db7077a61d76aa868879b36ebcf910df034b5143acf6dcc3e078c1b5",
+                    "prints": "'FINAL', 11/10/2026 7:32:20 PM",
+                    "covers": "District 2"
+                },
+                {
+                    "from": "Nye County",
+                    "url": "https://www.nyecountynv.gov/DocumentCenter/View/52169/2026-General-Election-Results-PDF",
+                    "read_at_utc": "2026-12-24T01:21:34Z",
+                    "checksum_sha256": "94938e2925d1d033f1854b131a43649040d27e903bfb50d1bbd39a8dd72c0348",
+                    "prints": "'ABSTRACT OF VOTE' with the clerk's certificate, filed November 12, 2026, 'FINAL'",
+                    "covers": "District 4"
+                },
+                {
+                    "from": "Esmeralda County",
+                    "url": "https://www.accessesmeralda.com/Approved%202026%20General%20Election%20Canvass.pdf",
+                    "read_at_utc": "2026-12-24T01:24:00Z",
+                    "checksum_sha256": "54be13e7ee1bb4fb89aa6cdbe6df7b9fe54c5de449d648597d0c4e0700227f96",
+                    "prints": "approved canvass of November 13, 2026, 'FINAL REPORT' (scan, read by eye)",
+                    "covers": "District 4"
+                },
+                {
+                    "from": "Carson City",
+                    "url": "https://carsoncity.granicus.com/MinutesViewer.php?view_id=2&clip_id=2967&doc_id=792ba265-fb0d-11f1-ae93-005056a84798",
+                    "read_at_utc": "2026-12-24T01:27:43Z",
+                    "checksum_sha256": "b82e30c29037bfbfd6c582f0f46dd1a433b6bd1b29c6c8f2049cff0ee27bde5d",
+                    "prints": "minutes of November 13, 2026: 25,236 ballots cast; no votes by candidate",
+                    "covers": "District 2, ballots only"
+                },
+                {
+                    "from": "Mineral County",
+                    "url": "https://mineralcountynv.us/Min%2011-13-26%20Special.pdf?t=202611181540140",
+                    "read_at_utc": "2026-12-24T01:28:45Z",
+                    "checksum_sha256": "e493347bc0c96bc6ed46b31f959a4d7a36b79fdede88d6eb49564bf4f3a4c5eb",
+                    "prints": "minutes of November 13, 2026: 1,715 ballots cast; no votes by candidate",
+                    "covers": "District 4, ballots only"
+                },
+                {
+                    "from": "Lincoln County",
+                    "url": "https://lincolncountynv.org/wp-content/uploads/bsk-pdf-manager/2026/11/mn111226.pdf",
+                    "read_at_utc": "2026-12-24T01:32:29Z",
+                    "checksum_sha256": "8cddedf9f67378bc8fdfc20317ca1106df74f4a46eb17445ff3c9945ef2561d2",
+                    "prints": "minutes of November 12, 2026: 1,981 voters; no votes by candidate",
+                    "covers": "Districts 2 and 4 together, ballots only"
+                }
+            ],
+            "history": {
+                "2026-12-23, before the abstract": "Nevada was accepted by the operator as an exception, on the state's older results page headed 'Unofficial results' and prepared on November 4, 2026 (sha256 28d9b782a16f2320367844c4677e402d450882ad535d885667e1d7699d73265e). It lacked 119,979 of the 1,090,568 votes; the four winners were the same. The operator then handed over the abstract, which replaces it. No daily record was made from the page."
+            }
+        }
+    }
+}

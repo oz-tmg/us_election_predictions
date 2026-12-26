@@ -1,0 +1,758 @@
+{
+  "state_po": "CO",
+  "reviewed_at": "2026-12-15T22:10:27.392276+00:00",
+  "basis": "Explicit November 27 completed general-election certification announcement plus the signed, sealed November 27 certificate and complete federal tables in the linked 48-page image-only state abstract.",
+  "certification_evidence_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+  "authority_certification_date_printed": "2026-11-27",
+  "actual_source_review_date": "2026-12-15",
+  "raw_PDF": {
+    "source_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+    "readable": true,
+    "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220125533219Z/sha256=c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549/CO_2026_certified_abstract.pdf",
+    "sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
+    "retrieved_at": "2026-12-15T22:01:25.533219+00:00",
+    "page_count": 48,
+    "text_path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/CO-certification-20261215-eswm9mmj/CO_abstract_text.json"
+  },
+  "PDF_physical_pages_completely_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "PDF_text_layer_empty": true,
+  "manual_transcription_anchored_to_exact_source_and_CSV_hashes": {
+    "schema_version": 1,
+    "election_date": "2026-11-03",
+    "pdf_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+    "pdf_sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
+    "candidate_file": "CO_2026_certified_candidates.csv",
+    "candidate_sha256": "27584794c5367486e31a2aa075023f8c99b7f3dd2e78acac095094729d7e3a11",
+    "candidate_rows": 47,
+    "federal_contests": 9,
+    "physical_pdf_pages_manually_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "extraction_method": "Manual visual transcription of complete federal tables in image-only certified PDF, anchored to exact PDF and candidate CSV SHA-256; no OCR result treated as source.",
+    "winner_basis": "Bold winner identities printed in the certified abstract; checked against individual candidate counts.",
+    "authority_certification_date_printed": "2026-11-27",
+    "reviewed_on": "2026-12-15",
+    "original_pdf_retrieved_at": "2026-12-15T22:01:25.533219+00:00",
+    "source_receipts": [
+      "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220055985684Z/sha256=9a3a1116e641111a418d1f0423cd140c36e9902868dcb0a534186ffd047a3cc5/CO_general_certification_2026.html.source.json",
+      "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220125533219Z/sha256=c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549/CO_2026_certified_abstract.pdf.source.json"
+    ],
+    "review_report": "reports/captures/CO_certification_review_2026-12-15.json"
+  },
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220007411112Z/sha256=e83f01db4bdb15279ff9fd622a483749aaddeabc7d28285a80e2944207e5d3bf/CO_2026GE_387525_detailxml.zip.source.json",
+      "role": "results",
+      "reused_existing_receipt": false,
+      "state_po": "CO",
+      "source_url": "https://results.enr.clarityelections.com/CO/127407/387525/reports/detailxml.zip",
+      "retrieved_at": "2026-12-15T22:00:07.411112+00:00",
+      "retrieved_on": "2026-12-15",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220007411112Z/sha256=e83f01db4bdb15279ff9fd622a483749aaddeabc7d28285a80e2944207e5d3bf/CO_2026GE_387525_detailxml.zip",
+      "checksum_sha256": "e83f01db4bdb15279ff9fd622a483749aaddeabc7d28285a80e2944207e5d3bf",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220055985684Z/sha256=9a3a1116e641111a418d1f0423cd140c36e9902868dcb0a534186ffd047a3cc5/CO_general_certification_2026.html.source.json",
+      "role": "CO_certification_announcement",
+      "reused_existing_receipt": false,
+      "state_po": "CO",
+      "source_url": "https://www.sos.state.co.us/pubs/newsRoom/pressReleases/2026/PR20261127GeneralCertified.html",
+      "retrieved_at": "2026-12-15T22:00:55.985684+00:00",
+      "retrieved_on": "2026-12-15",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220055985684Z/sha256=9a3a1116e641111a418d1f0423cd140c36e9902868dcb0a534186ffd047a3cc5/CO_general_certification_2026.html",
+      "checksum_sha256": "9a3a1116e641111a418d1f0423cd140c36e9902868dcb0a534186ffd047a3cc5",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220125533219Z/sha256=c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549/CO_2026_certified_abstract.pdf.source.json",
+      "role": "CO_certified_abstract",
+      "reused_existing_receipt": false,
+      "state_po": "CO",
+      "source_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+      "retrieved_at": "2026-12-15T22:01:25.533219+00:00",
+      "retrieved_on": "2026-12-15",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220125533219Z/sha256=c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549/CO_2026_certified_abstract.pdf",
+      "checksum_sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "federal_contests_reviewed": 9,
+  "house": 8,
+  "senate": 1,
+  "certified_candidate_rows": 47,
+  "legacy_XML_candidate_rows": 39,
+  "missing_write_in_candidates": 8,
+  "missing_write_in_votes": 342,
+  "no_reported_winner_identity_changed": true,
+  "checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "dem_votes": 1629604,
+      "rep_votes": 942168,
+      "other_votes": 121956,
+      "winner_identity": "John Hickenlooper",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 9,
+      "physical_PDF_page": 2,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [
+        {
+          "office": "us_senate",
+          "district_num": "",
+          "candidate": "Donald Willoughby",
+          "party": "UAF",
+          "votes": 25,
+          "pdf_page": 2,
+          "write_in": 1,
+          "winner": 0
+        },
+        {
+          "office": "us_senate",
+          "district_num": "",
+          "candidate": "Will Powers",
+          "party": "REP",
+          "votes": 4,
+          "pdf_page": 2,
+          "write_in": 1,
+          "winner": 0
+        },
+        {
+          "office": "us_senate",
+          "district_num": "",
+          "candidate": "Ryan Appelbaum",
+          "party": "REP",
+          "votes": 5,
+          "pdf_page": 2,
+          "write_in": 1,
+          "winner": 0
+        }
+      ],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 9,
+        "other_votes": 25
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "dem_votes": 239087,
+      "rep_votes": 43070,
+      "other_votes": 22971,
+      "winner_identity": "Melat Kiros",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 8,
+      "physical_PDF_page": 3,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [
+        {
+          "office": "us_house",
+          "district_num": "1",
+          "candidate": "Kevin Schair",
+          "party": "DEM",
+          "votes": 2,
+          "pdf_page": 3,
+          "write_in": 1,
+          "winner": 0
+        },
+        {
+          "office": "us_house",
+          "district_num": "1",
+          "candidate": "John Wren",
+          "party": "DEM",
+          "votes": 3,
+          "pdf_page": 3,
+          "write_in": 1,
+          "winner": 0
+        },
+        {
+          "office": "us_house",
+          "district_num": "1",
+          "candidate": "Stephen Replin",
+          "party": "UAF",
+          "votes": 13,
+          "pdf_page": 3,
+          "write_in": 1,
+          "winner": 0
+        }
+      ],
+      "change_from_legacy_XML": {
+        "dem_votes": 5,
+        "rep_votes": 0,
+        "other_votes": 13
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "dem_votes": 278547,
+      "rep_votes": 87372,
+      "other_votes": 7078,
+      "winner_identity": "Joe Neguse",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 3,
+      "physical_PDF_page": 3,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 0
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "dem_votes": 159516,
+      "rep_votes": 165502,
+      "other_votes": 11049,
+      "winner_identity": "Jeff Hurd",
+      "winner_party": "REPUBLICAN",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 4,
+      "physical_PDF_page": 3,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 0
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "dem_votes": 187752,
+      "rep_votes": 184314,
+      "other_votes": 12742,
+      "winner_identity": "Eileen Laubacher",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 4,
+      "physical_PDF_page": 4,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [
+        {
+          "office": "us_house",
+          "district_num": "4",
+          "candidate": "Luis Galvan",
+          "party": "REP",
+          "votes": 88,
+          "pdf_page": 4,
+          "write_in": 1,
+          "winner": 0
+        }
+      ],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 88,
+        "other_votes": 0
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "dem_votes": 157803,
+      "rep_votes": 141986,
+      "other_votes": 11687,
+      "winner_identity": "Jessica Killin",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 5,
+      "physical_PDF_page": 4,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [
+        {
+          "office": "us_house",
+          "district_num": "5",
+          "candidate": "Steven Fuller",
+          "party": "UAF",
+          "votes": 202,
+          "pdf_page": 4,
+          "write_in": 1,
+          "winner": 0
+        }
+      ],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 202
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "dem_votes": 195047,
+      "rep_votes": 92314,
+      "other_votes": 9364,
+      "winner_identity": "Jason Crow",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 5,
+      "physical_PDF_page": 4,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 0
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "dem_votes": 230042,
+      "rep_votes": 136990,
+      "other_votes": 11883,
+      "winner_identity": "Brittany Pettersen",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 6,
+      "physical_PDF_page": 5,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 0
+      }
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "dem_votes": 160955,
+      "rep_votes": 117709,
+      "other_votes": 11268,
+      "winner_identity": "Manny Rutinel",
+      "winner_party": "DEMOCRAT",
+      "winner_from_explicit_bold_certificate_identity": true,
+      "candidate_rows": 3,
+      "physical_PDF_page": 5,
+      "all_nonwritein_candidate_rows_match_independent_XML": true,
+      "write_in_rows_verified_by_complete_PDF_visual_review": [],
+      "change_from_legacy_XML": {
+        "dem_votes": 0,
+        "rep_votes": 0,
+        "other_votes": 0
+      }
+    }
+  ],
+  "standard_candidate_checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "Mark Baisley",
+      "party": "REP",
+      "votes": 942159,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "John Hickenlooper",
+      "party": "DEM",
+      "votes": 1629604,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "Bob Chew",
+      "party": "FWD",
+      "votes": 70802,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "Christopher Baum",
+      "party": "APV",
+      "votes": 4269,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "Blake Huber",
+      "party": "LBR",
+      "votes": 33143,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "candidate": "Adam Withrow",
+      "party": "UNI",
+      "votes": 13717,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate": "Melat Kiros",
+      "party": "DEM",
+      "votes": 239082,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate": "Christy Peterson",
+      "party": "REP",
+      "votes": 43070,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate": "Critter Milton",
+      "party": "UNI",
+      "votes": 1136,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate": "Chad Humphrey",
+      "party": "LBR",
+      "votes": 5172,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "candidate": "Shimon Blau",
+      "party": "UAF",
+      "votes": 16650,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate": "Joe Neguse",
+      "party": "DEM",
+      "votes": 278547,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate": "Kelley Anne Dennison",
+      "party": "REP",
+      "votes": 87372,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "candidate": "Gaylon Kent",
+      "party": "LBR",
+      "votes": 7078,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate": "Dwayne L. Romero",
+      "party": "DEM",
+      "votes": 159516,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate": "Jeff Hurd",
+      "party": "REP",
+      "votes": 165502,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate": "Cory Robertson",
+      "party": "LBR",
+      "votes": 5648,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "candidate": "Clifton Brown",
+      "party": "UAF",
+      "votes": 5401,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate": "Lauren Boebert",
+      "party": "REP",
+      "votes": 184226,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate": "Eileen Laubacher",
+      "party": "DEM",
+      "votes": 187752,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "candidate": "Douglas Mangeris",
+      "party": "LBR",
+      "votes": 12742,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate": "Jeff Crank",
+      "party": "REP",
+      "votes": 141986,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate": "Jessica Killin",
+      "party": "DEM",
+      "votes": 157803,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate": "Christopher Mitchell",
+      "party": "ACN",
+      "votes": 5397,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "candidate": "Mark \"Marky Jr\" Elworth",
+      "party": "LBR",
+      "votes": 6088,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate": "Jason Crow",
+      "party": "DEM",
+      "votes": 195047,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate": "Jason Clark",
+      "party": "REP",
+      "votes": 92314,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate": "Patty McMahon",
+      "party": "LBR",
+      "votes": 4687,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate": "Meredith Ryan",
+      "party": "UNI",
+      "votes": 1916,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "candidate": "Samir Witta",
+      "party": "UAF",
+      "votes": 2761,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Tim Bennett",
+      "party": "REP",
+      "votes": 136990,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Brittany Pettersen",
+      "party": "DEM",
+      "votes": 230042,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Susan Hall",
+      "party": "UNI",
+      "votes": 1802,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Lawrence Kyle Clark",
+      "party": "ACN",
+      "votes": 1323,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Dan \"Kilo\" Sallis",
+      "party": "LBR",
+      "votes": 4218,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "candidate": "Joe Krzeczkowski",
+      "party": "UAF",
+      "votes": 4540,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate": "Gabe Evans",
+      "party": "REP",
+      "votes": 117709,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate": "Manny Rutinel",
+      "party": "DEM",
+      "votes": 160955,
+      "XML_matches_visually_reviewed_PDF_row": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "candidate": "Dave Wood",
+      "party": "LBR",
+      "votes": 11268,
+      "XML_matches_visually_reviewed_PDF_row": true
+    }
+  ],
+  "legacy_XML_quote_alias_review": {
+    "XML": "Dan ''Kilo'' Sallis",
+    "printed_PDF": "Dan \"Kilo\" Sallis",
+    "party": "LBR",
+    "votes": 4218
+  },
+  "prior_observations_and_scores_not_replaced": true,
+  "Dec15_production_eligible_unchanged": 83,
+  "new_capture_path_status": "parser_cross_checked_2026",
+  "historical_XML_reconciliation_2024": {
+    "passed": true,
+    "races": 8,
+    "status_counts": {
+      "exact": 7,
+      "within_tolerance": 1
+    },
+    "max_abs_share_diff": 5.7039442419304365e-05
+  },
+  "new_PDF_path_not_claimed_historically_tested": true,
+  "review_only_compilation": {
+    "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-15/CO_certified_review.csv",
+    "sha256": "19a2df5b02bb1e2b587641265f964580eab79e4acde5c24215ac9dd322c53c97",
+    "manifest": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-15/CO_certified_review.manifest.json"
+  },
+  "rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/CO-certified-rehearsal-20261215-vfj5erh0",
+    "capture_cli_passed": true,
+    "certified_only_actual_contests": 9,
+    "production_ledger_unchanged": true
+  },
+  "queued_attestation": {
+    "first_captured_on": null,
+    "fills_only_after_next_successful_daily_capture": true,
+    "no_backdating_to_authority_or_review_date": true
+  },
+  "cache_before_sha256": "aa24ced3edb6663180dbda90fd7833571f1f748c402387c8da5aaf3726d7420c",
+  "production_pending_attestation_added": true,
+  "changed_source_or_transcription_refuses_capture_without_XML_fallback": true,
+  "certification_announcement_url": "https://www.sos.state.co.us/pubs/newsRoom/pressReleases/2026/PR20261127GeneralCertified.html",
+  "cache_after_sha256": "9b064344276c7d23eb11fb272ab53a6f232f5bd75a9e4012d8deb32f32bea10c",
+  "queued_attestation_cache_check": {
+    "dry_run": true,
+    "offline_rehearsal_not_a_fresh_network_retrieval": true,
+    "used_actual_new_fetcher_parser_with_preserved_current_PDF_bytes": true,
+    "original_PDF_retrieved_at_preserved": "2026-12-15T22:01:25.533219+00:00",
+    "certified_federal_contests": 9,
+    "failures": {},
+    "first_captured_on_still_blank": true,
+    "cache_bytes_unchanged_by_dry_run": true,
+    "temporary_directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/CO-offline-queued-review-20261215-iue_srw1",
+    "capture_result": {
+      "observed_on": "2026-12-15",
+      "dry_run": true,
+      "seats": 9,
+      "certified_seats": 9,
+      "states": {
+        "CO": {
+          "seats": 9,
+          "parser_status": "parser_cross_checked_2026",
+          "certified": true,
+          "certification_evidence": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+          "certification_carried_forward": true,
+          "unresolved_seats": [],
+          "unopposed_seats": [],
+          "manual_download": false,
+          "labelled": "official",
+          "releases": [
+            {
+              "source_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+              "retrieved_at": "2026-12-15T22:01:25.533219+00:00",
+              "sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549"
+            }
+          ]
+        }
+      },
+      "failures": {},
+      "snapshot_sha256": "7186ec83d5a54899f2db795a70c3b30d3db6fffcc8d1478b3fd730c6138e8ace",
+      "universe": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-29/projection_seats.csv"
+    },
+    "checked_at": "2026-12-15T22:15:23.920284+00:00"
+  },
+  "candidate_reference_sha256": "27584794c5367486e31a2aa075023f8c99b7f3dd2e78acac095094729d7e3a11",
+  "candidate_reference_manifest_sha256": "62cf3f34e35d72150f47d869efc4812ead8dde9c5038229e21667c38c16a17f0"
+}

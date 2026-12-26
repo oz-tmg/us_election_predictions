@@ -1,0 +1,87 @@
+{
+  "states": {
+    "MS": {
+      "extraction_status": "operator_exception",
+      "state": "MS",
+      "checked_at_utc": "2026-12-24T01:20:26.506845+00:00",
+      "operator_exception": {
+        "accepted_on": "2026-12-23",
+        "rule_not_met": "The state's own 2024 file has to give the certified 2024 result within max(10 votes, 0.1%). The 2024 statewide report does so in three of five contests. The U.S. Senate and District 3 miss it.",
+        "reason": "The report was made on November 22, 2024. Pike County signed a revised sheet on December 3, 2024. The two contests differ from the certified result by exactly the change in that one sheet, and with it all five contests are exact. So the reader is right and the report was out of date.",
+        "limits": "The report is a snapshot of the county sheets on the day it was made. The 2026 report was made on November 30, 2026: a county sheet revised after that day would be missing from it in the same way. No second 2026 document of the state was compared. Mississippi is not attested certified."
+      },
+      "reconciliation_2024": {
+        "passed": false,
+        "races": 5,
+        "status_counts": {
+          "exact": 3,
+          "mismatch": 2
+        },
+        "max_abs_share_diff": 0.00018243461555117468,
+        "document": "2024 Official Statewide Results.pdf, read as it is"
+      },
+      "corroboration": {
+        "reconciliation_2024_with_the_revised_pike_sheet": {
+          "passed": true,
+          "races": 5,
+          "status_counts": {
+            "exact": 5
+          },
+          "max_abs_share_diff": 0.0
+        },
+        "change_in_pike_county": [
+          {
+            "office": "us_senate",
+            "party": "DEM",
+            "first_sheet": 5898,
+            "revised_sheet": 7130,
+            "change": 1232
+          },
+          {
+            "office": "us_senate",
+            "party": "REP",
+            "first_sheet": 6719,
+            "revised_sheet": 8205,
+            "change": 1486
+          },
+          {
+            "office": "us_house",
+            "district_num": 3,
+            "party": "REP",
+            "first_sheet": 9425,
+            "revised_sheet": 11345,
+            "change": 1920
+          }
+        ],
+        "how_read": "The two county sheets are scans; their totals were read by eye.",
+        "retally_2026": "An independent tally of the 2026 report, by another text engine and from the county cells alone, gives the same totals in all five contests (reports/extraction_cross_check_2026-12-21/MS.json)."
+      },
+      "documents": [
+        {
+          "file": "2024 Official Statewide Results.pdf",
+          "source_url": "https://www.sos.ms.gov/elections/electionresults/2024%20Official%20Statewide%20Results.pdf",
+          "retrieved_at": "2026-12-23T06:57:32+00:00",
+          "checksum_sha256": "76dd5e437005a7ade049410d6fb52008d642795d58bccb987d36c6f633713e31",
+          "what": "Statewide Recapitulation Report, general election of November 5, 2024, made on November 22, 2024."
+        },
+        {
+          "file": "Pike.pdf",
+          "source_url": "https://www.sos.ms.gov/elections/electionresults/2024General/County%20Results/Pike.pdf",
+          "retrieved_at": "2026-12-23T07:16:11+00:00",
+          "checksum_sha256": "c036b699e98807c6c80f61afbd43545aa900d07380975dac1ab75bf0d4d25c63",
+          "what": "Pike County's signed recapitulation of November 2024, scanned on November 15, 2024."
+        },
+        {
+          "file": "Pike Updated.pdf",
+          "source_url": "https://www.sos.ms.gov/elections/electionresults/2024General/County%20Results/Pike%20Updated.pdf",
+          "retrieved_at": "2026-12-23T07:17:57+00:00",
+          "checksum_sha256": "97eaca7f55efdf1db760405e74e68ae2109e895b238992930efc8a5a12cdf3b0",
+          "what": "Pike County's revised recapitulation, signed again and dated December 3, 2024."
+        }
+      ],
+      "parsed_file_sha256": "769b811e08e2fff7073b1bf59d2e0efcad196bf238fa2211cfe391c5bb24e49c",
+      "parsed_file_url": "https://www.sos.ms.gov/Content/documents/Elections/results/Statewide%20Recapitulation%20Report2026.pdf",
+      "parsed_file_retrieved_at": "2026-12-21T18:53:19-07:00"
+    }
+  }
+}

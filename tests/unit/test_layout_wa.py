@@ -16,8 +16,9 @@ CD = "Congressional District {} - U.S. Representative"
 
 
 def _contest(name: str, contest_id: str, candidates: list[tuple[str, str, str | None, int]]) -> list[tuple]:
+    ballots = sum(votes for *_, votes in candidates) + 11 + 2222
     return [
-        (name, contest_id, "Ballots Cast", "", None, 999_999),
+        (name, contest_id, "Ballots Cast", "", None, ballots),
         *[(name, contest_id, *c) for c in candidates],
         (name, contest_id, "Over Votes", "", None, 11),
         (name, contest_id, "Under Votes", "", None, 2222),
@@ -75,6 +76,29 @@ def test_2026_summary_drops_non_vote_lines_and_handles_same_party_generals() -> 
     assert (out.loc[10, "dem_votes"], out.loc[10, "rep_votes"], out.loc[10, "other_votes"]) == (300, 0, 201)
 
 
+def _counties(summary: list[tuple]) -> list[tuple]:
+    """The same lines split over two counties; the second has 1 of each count."""
+    out: list[tuple] = [("Precinct", *HEADER)]
+    for row in summary[1:]:
+        ones = sum(1 for r in summary if r[1] == row[1] and r[3]) + 2 if row[2] == "Ballots Cast" else 1
+        out += [("Adams County", *row[:5], row[5] - ones), ("Asotin County", *row[:5], ones)]
+    return out
+
+
+def test_2026_summary_is_checked_against_the_county_sheet() -> None:
+    summary, county = _sheet(), _counties(_sheet())
+    wa.check_county_rows(summary, county)
+    candidate = next(i for i, row in enumerate(summary) if row[2] == "A")
+    with pytest.raises(ValueError, match="counties do not add up to the summary"):
+        wa.check_county_rows([*summary[:candidate], *summary[candidate + 1 :]], county)
+    # Lost from both sheets, the candidate's votes are missing from the ballots cast.
+    without = [row for row in county if row[3] != "A"]
+    with pytest.raises(ValueError, match="miss ballots cast by"):
+        wa.check_county_rows([row for row in summary if row[2] != "A"], without)
+    with pytest.raises(ValueError, match="unexpected Precinct Results header"):
+        wa.check_county_rows(summary, summary)
+
+
 def test_2026_workbook_round_trip(tmp_path: Path) -> None:
     workbook = openpyxl.Workbook()
     summary = workbook.active
@@ -82,15 +106,13 @@ def test_2026_workbook_round_trip(tmp_path: Path) -> None:
     for row in _sheet():
         summary.append(row)
     precinct = workbook.create_sheet("Precinct Results")
-    precinct.append(("Precinct", *HEADER))
-    precinct.append(("Adams County", CD.format(1), "101", "A", "1", "(Prefers Democratic Party)", 1))
+    for row in _counties(_sheet()):
+        precinct.append(row)
     path = tmp_path / "WA_2026GE_AllResults.xlsx"
     workbook.save(path)
     out = se.extract("WA", [path])
     assert list(out["district_num"]) == [1, 4, 10]
-    assert (
-        int(out.loc[out["district_num"] == 1, "dem_votes"].iloc[0]) == 196859
-    )  # the precinct sheet is not read
+    assert int(out.loc[out["district_num"] == 1, "dem_votes"].iloc[0]) == 196859
     workbook.remove(summary)
     workbook.save(path)
     with pytest.raises(ValueError, match="no 'Summary Results' sheet"):

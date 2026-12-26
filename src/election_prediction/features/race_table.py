@@ -4,12 +4,19 @@ Collapses the conformed silver election-returns (one row per candidate) into the
 central modeling grain: one row per race, with winner, margin, two-party Democratic
 share, candidate count, and contest flags. Two-party share is the default comparison
 basis (CLAUDE.md §6); third-party votes are excluded from it but retained in totals.
+
+Everything here is about valid votes. Blank, void, over- and undervoted ballots are counted
+in ``no_vote_ballots`` and nowhere else (``data.ballot_labels``). ``doubtful_votes`` is the
+part of ``total_votes`` that may be blank ballots under another label.
 """
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+from ..data import ballot_labels
+from .winners import winner_rows
 
 RACE_TABLE_COLUMNS = [
     "race_id",
@@ -34,6 +41,8 @@ RACE_TABLE_COLUMNS = [
     "dem_votes",
     "rep_votes",
     "other_votes",
+    "no_vote_ballots",
+    "doubtful_votes",
     "two_party_dem_share",
     "uncontested_flag",
     "certified_flag",
@@ -57,9 +66,16 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
     ``returns`` must carry the silver schema (see data.medsl.SILVER_COLUMNS).
     """
     rows = []
-    for race_id, g in returns.groupby("race_id", sort=False):
-        g = g.sort_values("candidatevotes", ascending=False, na_position="last")
-        first = g.iloc[0]
+    returns = returns.assign(ballot_kind=ballot_labels.ballot_kind(returns)).reset_index(drop=True)
+    winners = winner_rows(returns, ["race_id"])
+    winner_of = dict(zip(winners["race_id"], winners.index, strict=True))
+    for race_id, race_rows in returns.groupby("race_id", sort=False):
+        no_vote = race_rows["ballot_kind"] == ballot_labels.NO_VOTE
+        g = race_rows[~no_vote]
+        first = g.loc[winner_of[race_id]]
+        rest = g.drop(index=winner_of[race_id]).sort_values(
+            "candidatevotes", ascending=False, na_position="last"
+        )
 
         # A race whose jurisdiction reported no count (MEDSL's -1 sentinel, typically
         # an unopposed candidate elected without appearing on the ballot) has a real
@@ -72,13 +88,15 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
         dem: int | None = None
         rep: int | None = None
         other: int | None = None
+        no_vote_ballots: int | None = None
+        doubtful_votes: int | None = None
         margin_votes: int | None = None
         two_party_dem: float = np.nan
         winner_share: float = np.nan
         margin_share: float = np.nan
 
-        if len(g) > 1:
-            second = g.iloc[1]
+        if len(rest):
+            second = rest.iloc[0]
             ru = second["candidate"]
             ru_party = second["party_simplified"]
             ru_votes = _int_or_none(second["candidatevotes"]) or 0
@@ -90,6 +108,8 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
             dem = _party_votes(g, "DEMOCRAT")
             rep = _party_votes(g, "REPUBLICAN")
             other = total - dem - rep
+            no_vote_ballots = int(race_rows.loc[no_vote, "candidatevotes"].sum())
+            doubtful_votes = int(g.loc[g["ballot_kind"] == ballot_labels.DOUBTFUL, "candidatevotes"].sum())
             margin_votes = winner_votes - ru_votes
             if dem + rep > 0:
                 two_party_dem = dem / (dem + rep)
@@ -120,6 +140,8 @@ def build_race_table(returns: pd.DataFrame) -> pd.DataFrame:
                 "dem_votes": dem,
                 "rep_votes": rep,
                 "other_votes": other,
+                "no_vote_ballots": no_vote_ballots,
+                "doubtful_votes": doubtful_votes,
                 "two_party_dem_share": two_party_dem,
                 "uncontested_flag": bool(first["uncontested_flag"]),
                 "certified_flag": bool(first["certified_flag"]),

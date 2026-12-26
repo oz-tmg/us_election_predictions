@@ -13,12 +13,12 @@ A Plotly Dash dashboard in two audiences, from one container image:
 | `dash-public` | `elections.alexoswald.ca` | Historical certified results (MEDSL, Tier 0), method note | none needed |
 | `dash-vault` | `elections-vault.alexoswald.ca` | 2026 projections (seal + refreshes + scenarios), seat band, chamber control, every race, backtest diagnostics, run registry | Cloudflare Access + in-app JWT verification |
 
-**Why the 2026 projection is vault-only.** PROJECT_CONTEXT §13 (2026-09-30) holds the 2026
-forecast. A public map of it would reverse that decision, so the bundle contract enforces it:
-`RunManifest` raises if any modelled run (pre-registration, refresh, scenario, backtest)
-claims `tier = public`. Publishing later is a code change made against the §13 revisit
-triggers (post-election evaluation, RD-003 narrowing the redrawn seats, or NE-002 resolving
-the Senate), not a deploy flag.
+**Why the 2026 projection is vault-only.** The dashboard decision of 2026-10-28
+(PROJECT_CONTEXT §13) limits the public site to historical certified results. The projection
+band was published in the project's writing on 2026-11-03; that did not change what the site
+may show. The bundle contract enforces the limit: `RunManifest` raises if any modelled run
+(pre-registration, refresh, scenario, backtest) claims `tier = public`. Showing the
+projection there is the owner's decision and a code change, not a deploy flag.
 
 **Why `elections-vault.` and not `vault.elections.`** Cloudflare's free Universal SSL
 certificate covers one level (`*.alexoswald.ca`); a second-level name needs a paid Advanced

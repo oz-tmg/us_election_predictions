@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-23T19:36:15+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "ef2f8050e1779a905d602ce34facad510394ac5500ae76ce374f7f73420115e8",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "statewide-race-summary.xlsx",
+  "election_cycle": "2024",
+  "file_format": "xlsx",
+  "geography_coverage": [
+    "state",
+    "district"
+  ],
+  "known_caveats": "",
+  "license_or_terms": "Public official election results; cite the state authority.",
+  "office_coverage": [
+    "us_house",
+    "us_senate"
+  ],
+  "owner": "Alex Oswald (data steward)",
+  "permitted_use": "Nonpartisan rehearsal of results extraction against certified history.",
+  "privacy_tier": 0,
+  "prohibited_use": "No personal data; aggregate results only.",
+  "raw_path": "data/raw/source=state_results_rehearsal_2024/state=OH/sha256=ef2f8050e1779a905d602ce34facad510394ac5500ae76ce374f7f73420115e8/statewide-race-summary.xlsx",
+  "redistribution_allowed": true,
+  "required_attribution": "",
+  "review_date": "2027-12-23",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-23",
+  "source_id": "state_results_rehearsal_2024_oh_ef2f8050e177",
+  "source_owner": "OH state election authority",
+  "source_url": "https://publicfiles.ohiosos.gov/election-results/past-elections/2024/General%20Election:%20November%205,%202024/group1/statewide-race-summary.xlsx",
+  "unique_key": [],
+  "update_cadence": "per_cycle",
+  "validation_status": "passed"
+}

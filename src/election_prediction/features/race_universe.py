@@ -56,6 +56,7 @@ from ..models.baseline.house import NON_VOTING_JURISDICTIONS, VOTING_SEATS
 from .incumbency import TERM_YEARS, plan_era
 from .plan_versions import BOUNDARY_UNVERIFIED, LITIGATION_NONE, PlanVersions
 from .senate_roster import scheduled_seats
+from .winners import winner_rows, with_deciding_round
 
 CYCLE_TABLE_COLUMNS = [
     "cycle",
@@ -113,11 +114,6 @@ def senate_states_up(returns: pd.DataFrame, cycle: int) -> list[str]:
     return sorted(sen["state_po"].dropna().unique().tolist())
 
 
-# A runoff supersedes the general election it follows, so it outranks it when deciding
-# who actually won the seat.
-_DECISIVE_RANK = {"gen": 0, "general": 0, "runoff": 1, "gen runoff": 1}
-
-
 def _regular_winners(returns: pd.DataFrame, office: str) -> pd.DataFrame:
     """Winner of every regular contest for ``office``, keyed by seat and election cycle.
 
@@ -126,24 +122,20 @@ def _regular_winners(returns: pd.DataFrame, office: str) -> pd.DataFrame:
     **2021** — so reading the November general alone names Perdue, who led that round but
     lost the seat to Ossoff. Georgia's 2022 runoff instead sits in the same cycle as its
     general. Both are handled by folding a runoff back onto the even-numbered election
-    year it decides and letting it outrank the general.
+    year it decides and letting it outrank the general (``winners.with_deciding_round``).
     """
     df = returns[returns["office"] == office].copy()
     if "special" in df.columns:
         df = df[~df["special"].fillna(False)]
 
-    stage = df["stage"].astype(str).str.strip().str.lower()
-    df["decisive_rank"] = stage.map(_DECISIVE_RANK).fillna(0).astype(int)
-    # An odd-year contest is a runoff deciding the previous even-year election.
-    df["election_cycle"] = df["cycle"].where(df["cycle"] % 2 == 0, df["cycle"] - 1)
-
+    seat = ["geography_id", "election_cycle"]
+    winners = winner_rows(with_deciding_round(df), [*seat, "decisive_rank"])
     return (
-        df.sort_values(["decisive_rank", "candidatevotes"], ascending=[False, False], na_position="last")
-        .groupby(["geography_id", "election_cycle"], as_index=False)
-        .first()[
-            ["geography_id", "election_cycle", "candidate", "party_simplified", "state_po", "district_num"]
-        ]
+        winners.sort_values("decisive_rank", ascending=False, kind="stable")
+        .drop_duplicates(seat)
+        .sort_values(seat)[[*seat, "candidate", "party_simplified", "state_po", "district_num"]]
         .rename(columns={"election_cycle": "cycle"})
+        .reset_index(drop=True)
     )
 
 

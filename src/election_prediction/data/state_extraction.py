@@ -67,6 +67,41 @@ def register(state: str) -> Callable[[Parser], Parser]:
     return wrap
 
 
+#: Optional readers of what a release prints about itself, for layouts whose file states it:
+#: ``{"election_years": {2026}, "label": "official"}`` (either key may be absent). The
+#: capture refuses a file whose printed election year is not the cycle being captured or
+#: whose printed status word differs from the label recorded beside it. A reader raises
+#: ``ValueError`` only when the file is not in its layout; it returns no key it cannot read.
+PrintedFacts = Callable[[Sequence[Path]], dict[str, object]]
+PRINTED_FACTS: dict[str, PrintedFacts] = {}
+
+
+def register_printed_facts(state: str) -> Callable[[PrintedFacts], PrintedFacts]:
+    def wrap(fn: PrintedFacts) -> PrintedFacts:
+        if state in PRINTED_FACTS:
+            raise ValueError(f"printed-facts reader for {state} already registered")
+        PRINTED_FACTS[state] = fn
+        return fn
+
+    return wrap
+
+
+def printed_facts(state: str, paths: Sequence[Path]) -> dict[str, object]:
+    """What ``state``'s release files print about themselves; ``{}`` without a reader."""
+    if state not in PRINTED_FACTS:
+        return {}
+    facts = PRINTED_FACTS[state](paths)
+    if unknown := set(facts) - {"election_years", "label"}:
+        raise ValueError(f"{state}: printed-facts reader returned unknown keys {sorted(unknown)}")
+    if "label" in facts and facts["label"] not in {"official", "unofficial"}:
+        raise ValueError(f"{state}: printed label must be official or unofficial")
+    years = facts.get("election_years")
+    well_formed = isinstance(years, set) and years and all(isinstance(y, int) for y in years)
+    if years is not None and not well_formed:
+        raise ValueError(f"{state}: election_years must be a non-empty set of years")
+    return facts
+
+
 def party_bucket(label: object) -> str:
     """Map a party label as states print it to DEMOCRAT / REPUBLICAN / OTHER."""
     text = str(label or "").strip().upper().replace(".", "")
@@ -189,7 +224,11 @@ def reconcile(extracted: pd.DataFrame, race_results: pd.DataFrame, *, state: str
         if r["_merge"] == "left_only":
             row["status"] = "extra_in_extract"
         elif r["_merge"] == "right_only":
-            row["status"] = "missing_in_extract"
+            # An unopposed race certified with no votes cast (Florida keeps unopposed
+            # candidates off the ballot) has nothing for a results file to reproduce.
+            no_votes = not (float(r["dem_votes_cert"]) or float(r["rep_votes_cert"]))
+            unopposed = bool(r["uncontested_flag"]) and no_votes
+            row["status"] = "unopposed_no_votes" if unopposed else "missing_in_extract"
         else:
             d_ext, d_cert, r_ext, r_cert = (
                 float(r[k]) for k in ("dem_votes_ext", "dem_votes_cert", "rep_votes_ext", "rep_votes_cert")
@@ -205,7 +244,8 @@ def reconcile(extracted: pd.DataFrame, race_results: pd.DataFrame, *, state: str
 
 def summarize(reconciliation: pd.DataFrame) -> dict[str, object]:
     counts = reconciliation["status"].value_counts().to_dict()
-    passed = set(counts) <= {"exact", "within_tolerance"} and len(reconciliation) > 0
+    matched = counts.get("exact", 0) + counts.get("within_tolerance", 0)
+    passed = set(counts) <= {"exact", "within_tolerance", "unopposed_no_votes"} and matched > 0
     diffs = reconciliation.get("share_diff", pd.Series(dtype=float)).dropna().abs()
     return {
         "passed": bool(passed),

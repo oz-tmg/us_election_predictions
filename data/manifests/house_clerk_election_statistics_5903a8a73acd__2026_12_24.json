@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T08:33:20+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "5903a8a73acd03f1679bdf92db418488ecf3bb99109b9d143aa3010e59d5d15d",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "1974election.pdf",
+  "election_cycle": "1974",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "national"
+  ],
+  "known_caveats": "Scan. The national totals by party were read by hand: data/reference/house_clerk_national_totals.csv.",
+  "license_or_terms": "Official federal publication; cite the Clerk, the year and the page.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=house_clerk_election_statistics/retrieved=2026-12-24/1974election.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "Clerk of the House, Statistics of the Presidential and Congressional Election.",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "house_clerk_election_statistics_5903a8a73acd",
+  "source_owner": "Clerk of the U.S. House of Representatives",
+  "source_url": "https://history.house.gov/Institution/Election-Statistics/1974election/",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

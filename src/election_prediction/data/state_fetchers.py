@@ -1,10 +1,10 @@
 """Fetch each state's official 2026 results release with an honest client.
 
 A fetcher exists for a state only when (1) the state's own release downloads with an
-honest research user agent, certificate checks on, no block evaded, and (2) the state's
-parser in ``state_parsers`` reproduced the 2024 certified result exactly
-(``scripts/test_state_extraction.py``). ``FETCHERS`` is therefore the list of states the
-daily capture can do unattended; every other state is a manual capture.
+honest research user agent, certificate checks on, no block evaded, and (2) its parser
+has a recorded historical reconciliation or an explicit, weaker current-cycle
+cross-check. The source catalog and capture report distinguish those checks.
+``FETCHERS`` lists supported collection paths; every other state is a manual capture.
 
 A fetcher returns the bytes as published plus the moment they were retrieved, and what
 the file itself says about its status (``labelled``): it never decides certification.
@@ -73,17 +73,30 @@ def _now() -> str:
 
 
 NC_URL = "https://dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+NC_CANVASS_URL = (
+    "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/"
+    "State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf"
+)
 
 
 @register("NC")
 def north_carolina(dest: Path) -> FetchedRelease:
-    """NCSBE precinct results, updated in place until certification. The file carries no
-    status label; the State Board's certification is observed separately."""
+    """Use the reviewed certified abstract from its actual publication date onward.
+
+    The precinct ZIP differs from the November 24 authenticated counts. Never fall
+    back to it if the certified abstract becomes unreadable. The publication date
+    selects a source, not certification: operator attestation is still required.
+    """
+    canvass = datetime.now(UTC).date().isoformat() >= "2026-11-24"
+    url = NC_CANVASS_URL if canvass else NC_URL
+    body = _get(_opener(), url)
     retrieved = _now()
-    body = _get(_opener(), NC_URL)
-    path = dest / "NC_2026GE_results_pct_20261103.zip"
+    if canvass and not body.startswith(b"%PDF-"):
+        raise RuntimeError("NC certified abstract did not return a PDF; no precinct fallback")
+    filename = "NC_2026GE_certified_contest_abstract.pdf" if canvass else "NC_2026GE_results_pct_20261103.zip"
+    path = dest / filename
     path.write_bytes(body)
-    return FetchedRelease("NC", path, NC_URL, retrieved, "unknown")
+    return FetchedRelease("NC", path, url, retrieved, "unknown")
 
 
 MT_URL = "https://electionresults.mt.gov/ResultsExport.aspx"
@@ -253,13 +266,30 @@ def _la_has_votes(path: Path) -> bool:
     return any(int(cell.replace(",", "") or 0) for row in rows for cell in row[2:])
 
 
+def _la_listed(race: dict) -> list[str]:
+    """Title and candidates of a race in the portal's race list, as its by-parish file prints them."""
+    choices = race.get("Choice") or []
+    names = [str(c["Desc"]).strip() for c in (choices if isinstance(choices, list) else [choices])]
+    return [str(race["SpecificTitle"]).strip(), *names]
+
+
+def _la_printed(path: Path) -> list[str]:
+    import csv
+
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.reader(handle))
+    return [rows[1][0].strip(), *(name.strip() for name in rows[0][2:])]
+
+
 @register("LA")
 def louisiana(dest: Path) -> list[FetchedRelease]:
     """Louisiana SOS voter portal: one by-parish CSV per federal race, for each posted
     2026 election. ``ElectionDates`` lists posted elections with ``ResultsOfficial``;
     each election's race list gives the federal race IDs. Future elections may already
     have empty result templates, so those are not fetched before their election day,
-    and a runoff file with no votes yet is dropped."""
+    and a runoff file with no votes yet is dropped. The race list also names each race's
+    candidates. A by-parish file prints no total that would show a missing column, so a
+    file whose title and candidates are not those of the list is refused here."""
     import json
 
     opener = _opener()
@@ -272,14 +302,14 @@ def louisiana(dest: Path) -> list[FetchedRelease]:
             continue
         labelled = "official" if str(posted[date].get("ResultsOfficial")) == "1" else "unofficial"
         races = json.loads(_get(opener, f"{LA_DATA}{blob}/RacesCandidates_Multiparish.htm"))["Races"]["Race"]
-        federal = [
-            r["ID"]
+        federal = {
+            r["ID"]: _la_listed(r)
             for r in (races if isinstance(races, list) else [races])
             if r.get("GeneralTitle") in {"U.S. Senator", "U.S. Representative"}
-        ]
+        }
         if tag == "GE" and len(federal) != 7:
             raise RuntimeError(f"Louisiana general lists {len(federal)} federal races, expected 7")
-        for race in federal:
+        for race, listed in federal.items():
             url = f"{LA_DATA}{blob}/csv/ByParish_{race}.csv"
             retrieved = _now()
             path = dest / f"LA_2026{tag}_ByParish_{race}.csv"
@@ -289,6 +319,8 @@ def louisiana(dest: Path) -> list[FetchedRelease]:
                 # empty runoff file must not replace the first-round tallies.
                 path.unlink()
                 continue
+            if (printed := _la_printed(path)) != listed:
+                raise RuntimeError(f"Louisiana race {race}: file has {printed}, the race list {listed}")
             out.append(FetchedRelease("LA", path, url, retrieved, labelled))
     return out
 
@@ -367,27 +399,27 @@ def virginia(dest: Path) -> FetchedRelease:
     )
 
 
-def _clarity(state: str, base: str, report: str, filename_prefix: str, dest: Path) -> FetchedRelease:
-    """A Clarity/Scytl election: current_ver.txt gives the live version, then that
-    version's report zip (``summary.zip`` or ``detailxml.zip``)."""
-    opener = _opener()
-    version = _get(opener, f"{base}/current_ver.txt").decode().strip()
-    if not version.isdigit():
-        raise RuntimeError(f"unexpected Clarity version {version!r} at {base}")
-    url = f"{base}/{version}/reports/{report}"
-    retrieved = _now()
-    body = _get(opener, url)
-    path = dest / f"{filename_prefix}_{version}_{report}"
-    path.write_bytes(body)
-    return FetchedRelease(state, path, url, retrieved, "unknown")
-
-
 @register("CO")
 def colorado(dest: Path) -> FetchedRelease:
-    """Colorado SOS on Clarity (election 127407): detailxml.zip (no summary report)."""
-    return _clarity(
-        "CO", "https://results.enr.clarityelections.com/CO/127407", "detailxml.zip", "CO_2026GE", dest
-    )
+    """The reviewed certified PDF; never the Clarity export.
+
+    Its image-only abstract includes qualified write-ins missing from the XML.
+    Source selection does not attest certification; the operator still must do so.
+    The parser refuses a changed PDF or altered reviewed transcription.
+    """
+    from . import colorado_certified
+    from .manifest import sha256_file
+
+    meta, _ = colorado_certified.reviewed_manifest()
+    body = _get(_opener(), colorado_certified.PDF_URL)
+    retrieved = _now()
+    if not body.startswith(b"%PDF-"):
+        raise RuntimeError("CO certified abstract did not return a PDF; no XML fallback")
+    path = dest / "CO_2026GE_certified_abstract.pdf"
+    path.write_bytes(body)
+    # What the reviewer read on exactly these bytes; other bytes have not been read.
+    label = meta["labelled"] if sha256_file(path) == meta["pdf_sha256"] else "unknown"
+    return FetchedRelease("CO", path, colorado_certified.PDF_URL, retrieved, label)
 
 
 PA_REPORT = "https://www.electionreturns.pa.gov/api/Reports/GenerateReport"

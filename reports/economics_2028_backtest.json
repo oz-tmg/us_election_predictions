@@ -1,0 +1,3494 @@
+{
+ "title": "Economic data in the 2028 forecast: held-out test",
+ "run_date": "2026-12-24",
+ "run_number": 3,
+ "reason_for_this_run": "The Republican Alan Simpson won the Senate contest of Wyoming in 1978. The source has the two numbers exchanged, and the corrected history now has them right (step 16), so in 1984 he counts as the sitting member. The three consumer prices that were still open are proven, with the same values.",
+ "folder": "economics_2028_2026-12-24_run3",
+ "earlier_run": {
+  "folder": "economics_2028_2026-12-24_run2",
+  "run_date": "2026-12-24",
+  "branch_commit": "f6e21e4dc0ee1b83988f5929d7aaf31755d37e75",
+  "result_tables": {
+   "race_results.parquet": "f6d1749e3dd68fd5e37ab23366467683aeb6c07198e0d42a01644219cc6c0793",
+   "house_panel.parquet": "62c6ab290d6313c4128ccb40da37427df260224a252d970e7f87ff6965f0e257",
+   "senate_panel.parquet": "4605d99bd6b5d9608171bb964a7da729e414df61008abcc4db0fd12dd3708bf3",
+   "presidential_panel.parquet": "1634332dd8d47522f0a249f1befff95625bfef77f250511532cfc8ec4bd1c9b8"
+  },
+  "average_error": {
+   "president": {
+    "E1": 4.4518917360591574,
+    "E2": 3.6628287814569926,
+    "E3": 3.9837923476980266,
+    "E4": 3.9063341725246663,
+    "E5": 5.050928259346206,
+    "E6": 2.188313793488339,
+    "last_time": 2.3635370512708276,
+    "midterm_rule": 2.3906536030217937,
+    "present_rule": 2.3635370512708276
+   },
+   "us_house": {
+    "E1": 2.0442141216941163,
+    "E2": 1.8326201557987811,
+    "E3": 1.892258388038329,
+    "E4": 1.8563045790497248,
+    "E5": 2.839011522328767,
+    "E6": 1.833005774914654,
+    "last_time": 2.840351371987288,
+    "midterm_rule": 1.7635795759102326,
+    "present_rule": 2.6285423742940983
+   }
+  },
+  "conditions_met": {
+   "E1": 2,
+   "E2": 1,
+   "E3": 2,
+   "E4": 1,
+   "E5": 2,
+   "E6": 2
+  },
+  "states": {
+   "S1_us_senate": {
+    "present": 5.497960927224999,
+    "corrected": 5.510204436133124,
+    "relative_gain_within": -0.002226918137503864
+   },
+   "S1_us_house": {
+    "present": 5.466430313559296,
+    "corrected": 5.460060534854833,
+    "relative_gain_within": 0.0011652538016743152
+   },
+   "S1_president": {
+    "present": 2.2434879693574676,
+    "corrected": 2.5196733061120415,
+    "relative_gain_within": -0.12310533442872584
+   },
+   "S2_us_senate": {
+    "present": 5.497960927224999,
+    "corrected": 5.511635667257288,
+    "relative_gain_within": -0.0024872384895595623
+   },
+   "S2_us_house": {
+    "present": 5.466430313559296,
+    "corrected": 5.477412310213992,
+    "relative_gain_within": -0.002008988686356572
+   },
+   "S2_president": {
+    "present": 2.2434879693574676,
+    "corrected": 2.305043572853865,
+    "relative_gain_within": -0.02743745646829887
+   }
+  },
+  "promoted": null,
+  "states_promoted": [],
+  "changed_national_inputs": [],
+  "state_releases_changed": false
+ },
+ "runs_before": [
+  {
+   "folder": "economics_2028_2026-12-24",
+   "run_date": "2026-12-24",
+   "branch_commit": "cb5e653ab99db9dc95030f02574523af9271bc45",
+   "result_tables": {
+    "race_results.parquet": "4b1854f44edcaf3f83744bd1da3efc53281ea9aff1fc0edc38613d21d8350adb",
+    "house_panel.parquet": "46500b982904aad2fce11a73802f598741b9d24643da48f0769c4ae38797a291",
+    "senate_panel.parquet": "e6746208fcba631d452a16b3731037abdbd4c875aa747766580eccf959419947",
+    "presidential_panel.parquet": "1634332dd8d47522f0a249f1befff95625bfef77f250511532cfc8ec4bd1c9b8"
+   },
+   "average_error": {
+    "president": {
+     "E1": 4.4518917360591574,
+     "E2": 3.663396825583611,
+     "E3": 3.9837923476980266,
+     "E4": 3.9064889071008198,
+     "E5": 5.050928259346206,
+     "E6": 2.1885031415305454,
+     "last_time": 2.3635370512708276,
+     "midterm_rule": 2.3906536030217937,
+     "present_rule": 2.3635370512708276
+    },
+    "us_house": {
+     "E1": 2.0466072306982728,
+     "E2": 1.8353264947870156,
+     "E3": 1.8937827695347618,
+     "E4": 1.8570497507659898,
+     "E5": 2.8376811232532098,
+     "E6": 1.835188053849905,
+     "last_time": 2.8403513719872877,
+     "midterm_rule": 1.7652924001734545,
+     "present_rule": 2.6281867276124653
+    }
+   },
+   "conditions_met": {
+    "E1": 2,
+    "E2": 1,
+    "E3": 2,
+    "E4": 1,
+    "E5": 2,
+    "E6": 2
+   },
+   "states": {
+    "S1_us_senate": {
+     "present": 5.390505606191272,
+     "corrected": 5.425593977584201,
+     "relative_gain_within": -0.006509291327445821
+    },
+    "S1_us_house": {
+     "present": 5.45622903330546,
+     "corrected": 5.451292919220298,
+     "relative_gain_within": 0.0009046750154789729
+    },
+    "S1_president": {
+     "present": 2.2434879693574676,
+     "corrected": 2.5196733061120415,
+     "relative_gain_within": -0.12310533442872584
+    },
+    "S2_us_senate": {
+     "present": 5.390505606191272,
+     "corrected": 5.422224504630364,
+     "relative_gain_within": -0.005884215833605877
+    },
+    "S2_us_house": {
+     "present": 5.45622903330546,
+     "corrected": 5.466278703868812,
+     "relative_gain_within": -0.001841871098520187
+    },
+    "S2_president": {
+     "present": 2.2434879693574676,
+     "corrected": 2.305043572853865,
+     "relative_gain_within": -0.02743745646829887
+    }
+   },
+   "promoted": null,
+   "states_promoted": [],
+   "changed_since_the_run_before": []
+  },
+  {
+   "folder": "economics_2028_2026-12-24_run2",
+   "run_date": "2026-12-24",
+   "branch_commit": "f6e21e4dc0ee1b83988f5929d7aaf31755d37e75",
+   "result_tables": {
+    "race_results.parquet": "f6d1749e3dd68fd5e37ab23366467683aeb6c07198e0d42a01644219cc6c0793",
+    "house_panel.parquet": "62c6ab290d6313c4128ccb40da37427df260224a252d970e7f87ff6965f0e257",
+    "senate_panel.parquet": "4605d99bd6b5d9608171bb964a7da729e414df61008abcc4db0fd12dd3708bf3",
+    "presidential_panel.parquet": "1634332dd8d47522f0a249f1befff95625bfef77f250511532cfc8ec4bd1c9b8"
+   },
+   "average_error": {
+    "president": {
+     "E1": 4.4518917360591574,
+     "E2": 3.6628287814569926,
+     "E3": 3.9837923476980266,
+     "E4": 3.9063341725246663,
+     "E5": 5.050928259346206,
+     "E6": 2.188313793488339,
+     "last_time": 2.3635370512708276,
+     "midterm_rule": 2.3906536030217937,
+     "present_rule": 2.3635370512708276
+    },
+    "us_house": {
+     "E1": 2.0442141216941163,
+     "E2": 1.8326201557987811,
+     "E3": 1.892258388038329,
+     "E4": 1.8563045790497248,
+     "E5": 2.839011522328767,
+     "E6": 1.833005774914654,
+     "last_time": 2.840351371987288,
+     "midterm_rule": 1.7635795759102326,
+     "present_rule": 2.6285423742940983
+    }
+   },
+   "conditions_met": {
+    "E1": 2,
+    "E2": 1,
+    "E3": 2,
+    "E4": 1,
+    "E5": 2,
+    "E6": 2
+   },
+   "states": {
+    "S1_us_senate": {
+     "present": 5.497960927224999,
+     "corrected": 5.510204436133124,
+     "relative_gain_within": -0.002226918137503864
+    },
+    "S1_us_house": {
+     "present": 5.466430313559296,
+     "corrected": 5.460060534854833,
+     "relative_gain_within": 0.0011652538016743152
+    },
+    "S1_president": {
+     "present": 2.2434879693574676,
+     "corrected": 2.5196733061120415,
+     "relative_gain_within": -0.12310533442872584
+    },
+    "S2_us_senate": {
+     "present": 5.497960927224999,
+     "corrected": 5.511635667257288,
+     "relative_gain_within": -0.0024872384895595623
+    },
+    "S2_us_house": {
+     "present": 5.466430313559296,
+     "corrected": 5.477412310213992,
+     "relative_gain_within": -0.002008988686356572
+    },
+    "S2_president": {
+     "present": 2.2434879693574676,
+     "corrected": 2.305043572853865,
+     "relative_gain_within": -0.02743745646829887
+    }
+   },
+   "promoted": null,
+   "states_promoted": [],
+   "changed_since_the_run_before": [
+    {
+     "cycle": 1974,
+     "input": "E2",
+     "before": 10.39244396769238,
+     "now": 10.528498410448384
+    },
+    {
+     "cycle": 2016,
+     "input": "E2",
+     "before": 0.9923860151565592,
+     "now": 1.0006838062893157
+    },
+    {
+     "cycle": 1974,
+     "input": "E4",
+     "before": 9.887175539388572,
+     "now": 9.983213969569286
+    },
+    {
+     "cycle": 2016,
+     "input": "E4",
+     "before": 1.3339217470436298,
+     "now": 1.3363503688385852
+    },
+    {
+     "cycle": 1974,
+     "input": "cpi_june",
+     "before": 146.9,
+     "now": 147.1
+    },
+    {
+     "cycle": 2016,
+     "input": "cpi_june",
+     "before": 241.018,
+     "now": 241.038
+    },
+    {
+     "cycle": 2006,
+     "input": "dem_us_house",
+     "before": 0.540717394179615,
+     "now": 0.5402906181616555
+    }
+   ]
+  }
+ ],
+ "plan": "docs/economics-2028-plan.md",
+ "plan_commit": "7d8ac35b40dfa28175246c452f486a2143d898cf",
+ "plan_first_commit": "cf403a2b9bada81fbeef39af5d6adb122b445287",
+ "plan_commit_time": "2026-12-24T07:27:48-07:00",
+ "code_commit": "fd22e59e852730bf35d2b8298210fa98cb51bbfb",
+ "rules_commit": "f6c38a6a68dab9196d34ad6251aa0c5a505f79ab",
+ "branch_commit": "fd22e59e852730bf35d2b8298210fa98cb51bbfb",
+ "information_date": "August 15 of each election year",
+ "elections_used": [
+  1970,
+  1972,
+  1974,
+  1976,
+  1978,
+  1980,
+  1982,
+  1984,
+  1986,
+  1988,
+  1990,
+  1992,
+  1994,
+  1996,
+  1998,
+  2000,
+  2002,
+  2004,
+  2006,
+  2008,
+  2010,
+  2012,
+  2014,
+  2016,
+  2018,
+  2020,
+  2022,
+  2024
+ ],
+ "elections_of_2026_used": false,
+ "units": "points of vote share; coverage and shares of estimates between 0 and 1",
+ "gaps": [],
+ "proof_of_the_prices": {
+  "print of the election year": 40,
+  "statement of BLS": 36,
+  "earlier print": 5,
+  "later print": 3
+ },
+ "clerk_comparison_1976_1984": [
+  {
+   "cycle": 1976,
+   "office": "president",
+   "gap_points": 0.0012760432021696744
+  },
+  {
+   "cycle": 1976,
+   "office": "us_house",
+   "gap_points": 0.34613211834841895
+  },
+  {
+   "cycle": 1978,
+   "office": "us_house",
+   "gap_points": -0.09612337880027244
+  },
+  {
+   "cycle": 1980,
+   "office": "president",
+   "gap_points": -0.1446911075550672
+  },
+  {
+   "cycle": 1980,
+   "office": "us_house",
+   "gap_points": -0.05406122277757941
+  },
+  {
+   "cycle": 1982,
+   "office": "us_house",
+   "gap_points": 0.011933201484748412
+  },
+  {
+   "cycle": 1984,
+   "office": "president",
+   "gap_points": -0.05201663094083209
+  },
+  {
+   "cycle": 1984,
+   "office": "us_house",
+   "gap_points": -0.007084907659482553
+  }
+ ],
+ "national": {
+  "scores": {
+   "president": {
+    "E1": {
+     "all": {
+      "n": 8,
+      "average_error": 4.4518917360591574,
+      "root_mean_square_error": 6.607630283758285,
+      "average_miss": 3.037116735326159,
+      "coverage_90": 0.875,
+      "average_width_90": 20.326811975487608,
+      "interval_score_90": 30.309716785033267
+     }
+    },
+    "E2": {
+     "all": {
+      "n": 8,
+      "average_error": 3.6628287814569926,
+      "root_mean_square_error": 4.070911424931556,
+      "average_miss": 3.6628287814569926,
+      "coverage_90": 1.0,
+      "average_width_90": 21.71552648256941,
+      "interval_score_90": 21.71552648256941
+     }
+    },
+    "E3": {
+     "all": {
+      "n": 8,
+      "average_error": 3.9837923476980266,
+      "root_mean_square_error": 6.622110782116599,
+      "average_miss": -1.1096487357475255,
+      "coverage_90": 0.875,
+      "average_width_90": 21.12595603757125,
+      "interval_score_90": 27.269989792343452
+     }
+    },
+    "E4": {
+     "all": {
+      "n": 8,
+      "average_error": 3.9063341725246663,
+      "root_mean_square_error": 4.393864005122886,
+      "average_miss": 3.9063341725246663,
+      "coverage_90": 1.0,
+      "average_width_90": 24.01792228824933,
+      "interval_score_90": 24.01792228824933
+     }
+    },
+    "E5": {
+     "all": {
+      "n": 8,
+      "average_error": 5.050928259346206,
+      "root_mean_square_error": 6.2514177101854775,
+      "average_miss": 2.565126723025358,
+      "coverage_90": 0.875,
+      "average_width_90": 21.0327240811042,
+      "interval_score_90": 21.42317453099721
+     }
+    },
+    "E6": {
+     "all": {
+      "n": 8,
+      "average_error": 2.188313793488339,
+      "root_mean_square_error": 2.5692214416321804,
+      "average_miss": 1.8634322603452103,
+      "coverage_90": 1.0,
+      "average_width_90": 21.056098165209423,
+      "interval_score_90": 21.056098165209423
+     }
+    },
+    "last_time": {
+     "all": {
+      "n": 8,
+      "average_error": 2.3635370512708276,
+      "root_mean_square_error": 2.789797817415472,
+      "average_miss": 1.673133147966937,
+      "coverage_90": 1.0,
+      "average_width_90": 24.09987399772152,
+      "interval_score_90": 24.09987399772152
+     }
+    },
+    "midterm_rule": {
+     "all": {
+      "n": 8,
+      "average_error": 2.3906536030217937,
+      "root_mean_square_error": 2.975851732211027,
+      "average_miss": 1.7831934681383297,
+      "coverage_90": 1.0,
+      "average_width_90": 22.837367366612412,
+      "interval_score_90": 22.837367366612412
+     }
+    },
+    "present_rule": {
+     "all": {
+      "n": 8,
+      "average_error": 2.3635370512708276,
+      "root_mean_square_error": 2.789797817415472,
+      "average_miss": 1.673133147966937,
+      "coverage_90": 1.0,
+      "average_width_90": 24.09987399772152,
+      "interval_score_90": 24.09987399772152
+     }
+    }
+   },
+   "us_house": {
+    "E1": {
+     "all": {
+      "n": 20,
+      "average_error": 2.0442141216941163,
+      "root_mean_square_error": 2.5076532245353347,
+      "average_miss": -0.76772017407709,
+      "coverage_90": 1.0,
+      "average_width_90": 13.912823910269058,
+      "interval_score_90": 13.912823910269058
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 2.4274922205188387,
+      "root_mean_square_error": 2.676449233360568,
+      "average_miss": -0.6905331258318576,
+      "coverage_90": 1.0,
+      "average_width_90": 13.680670566354502,
+      "interval_score_90": 13.680670566354502
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6609360228693941,
+      "root_mean_square_error": 2.326643266658761,
+      "average_miss": -0.8449072223223226,
+      "coverage_90": 1.0,
+      "average_width_90": 14.144977254183612,
+      "interval_score_90": 14.144977254183612
+     }
+    },
+    "E2": {
+     "all": {
+      "n": 20,
+      "average_error": 1.8326201557987811,
+      "root_mean_square_error": 2.4062089703519134,
+      "average_miss": -0.9134562407537657,
+      "coverage_90": 1.0,
+      "average_width_90": 14.443293806104185,
+      "interval_score_90": 14.443293806104185
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 1.844396241558318,
+      "root_mean_square_error": 2.2838960051532893,
+      "average_miss": -0.9258894634789137,
+      "coverage_90": 1.0,
+      "average_width_90": 13.918711475813188,
+      "interval_score_90": 13.918711475813188
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.8208440700392443,
+      "root_mean_square_error": 2.5225983143673263,
+      "average_miss": -0.9010230180286178,
+      "coverage_90": 1.0,
+      "average_width_90": 14.967876136395187,
+      "interval_score_90": 14.967876136395187
+     }
+    },
+    "E3": {
+     "all": {
+      "n": 20,
+      "average_error": 1.892258388038329,
+      "root_mean_square_error": 2.420269506675707,
+      "average_miss": -0.8433177664129422,
+      "coverage_90": 1.0,
+      "average_width_90": 14.664786735711303,
+      "interval_score_90": 14.664786735711303
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 2.1053899498081656,
+      "root_mean_square_error": 2.3887465526489926,
+      "average_miss": -1.12044254655043,
+      "coverage_90": 1.0,
+      "average_width_90": 14.706172514741656,
+      "interval_score_90": 14.706172514741656
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6791268262684915,
+      "root_mean_square_error": 2.4513871332566164,
+      "average_miss": -0.5661929862754539,
+      "coverage_90": 1.0,
+      "average_width_90": 14.62340095668095,
+      "interval_score_90": 14.62340095668095
+     }
+    },
+    "E4": {
+     "all": {
+      "n": 20,
+      "average_error": 1.8563045790497248,
+      "root_mean_square_error": 2.3006934032282405,
+      "average_miss": -0.47231678029478996,
+      "coverage_90": 1.0,
+      "average_width_90": 14.700458421722328,
+      "interval_score_90": 14.700458421722328
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 1.683361160673254,
+      "root_mean_square_error": 2.094660413861053,
+      "average_miss": -0.5550598526698931,
+      "coverage_90": 1.0,
+      "average_width_90": 14.02575245340022,
+      "interval_score_90": 14.02575245340022
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 2.0292479974261957,
+      "root_mean_square_error": 2.489734528402442,
+      "average_miss": -0.38957370791968704,
+      "coverage_90": 1.0,
+      "average_width_90": 15.375164390044436,
+      "interval_score_90": 15.375164390044436
+     }
+    },
+    "E5": {
+     "all": {
+      "n": 20,
+      "average_error": 2.839011522328767,
+      "root_mean_square_error": 4.117883102838054,
+      "average_miss": -1.342725234570055,
+      "coverage_90": 0.95,
+      "average_width_90": 12.24957335115166,
+      "interval_score_90": 16.485811536617476
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 2.5494003334849533,
+      "root_mean_square_error": 2.8820073722956336,
+      "average_miss": -0.8881037569745054,
+      "coverage_90": 1.0,
+      "average_width_90": 11.67588572003498,
+      "interval_score_90": 11.67588572003498
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.1286227111725795,
+      "root_mean_square_error": 5.060430416803685,
+      "average_miss": -1.797346712165605,
+      "coverage_90": 0.9,
+      "average_width_90": 12.82326098226834,
+      "interval_score_90": 21.295737353199968
+     }
+    },
+    "E6": {
+     "all": {
+      "n": 20,
+      "average_error": 1.833005774914654,
+      "root_mean_square_error": 2.369268700259564,
+      "average_miss": -0.8414980604145998,
+      "coverage_90": 1.0,
+      "average_width_90": 14.340301484028183,
+      "interval_score_90": 14.340301484028183
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 2.0036123210520396,
+      "root_mean_square_error": 2.3523463188077187,
+      "average_miss": -0.9122883786204005,
+      "coverage_90": 1.0,
+      "average_width_90": 14.10185151896978,
+      "interval_score_90": 14.10185151896978
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6623992287772686,
+      "root_mean_square_error": 2.3860710686086164,
+      "average_miss": -0.7707077422087989,
+      "coverage_90": 1.0,
+      "average_width_90": 14.578751449086585,
+      "interval_score_90": 14.578751449086585
+     }
+    },
+    "last_time": {
+     "all": {
+      "n": 20,
+      "average_error": 2.840351371987288,
+      "root_mean_square_error": 3.616247065385454,
+      "average_miss": 0.9942127241446519,
+      "coverage_90": 0.85,
+      "average_width_90": 12.029126123610252,
+      "interval_score_90": 16.53048507383419
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 1.884890149870543,
+      "root_mean_square_error": 2.298387935556022,
+      "average_miss": -1.3409123312165567,
+      "coverage_90": 1.0,
+      "average_width_90": 12.107024595073675,
+      "interval_score_90": 12.107024595073675
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.7958125941040324,
+      "root_mean_square_error": 4.568577303002363,
+      "average_miss": 3.3293377795058596,
+      "coverage_90": 0.7,
+      "average_width_90": 11.951227652146832,
+      "interval_score_90": 20.953945552594696
+     }
+    },
+    "midterm_rule": {
+     "all": {
+      "n": 20,
+      "average_error": 1.7635795759102326,
+      "root_mean_square_error": 2.344042037987289,
+      "average_miss": -0.8039803120826342,
+      "coverage_90": 1.0,
+      "average_width_90": 13.397969248840614,
+      "interval_score_90": 13.397969248840614
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 1.9180358564425632,
+      "root_mean_square_error": 2.3201219326574116,
+      "average_miss": -0.9398464499925401,
+      "coverage_90": 1.0,
+      "average_width_90": 13.160471139063148,
+      "interval_score_90": 13.160471139063148
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6091232953779016,
+      "root_mean_square_error": 2.3677205006725863,
+      "average_miss": -0.6681141741727286,
+      "coverage_90": 1.0,
+      "average_width_90": 13.635467358618078,
+      "interval_score_90": 13.635467358618078
+     }
+    },
+    "present_rule": {
+     "all": {
+      "n": 20,
+      "average_error": 2.6285423742940983,
+      "root_mean_square_error": 3.062206038766693,
+      "average_miss": -0.8953941355595745,
+      "coverage_90": 0.9,
+      "average_width_90": 11.094375900360015,
+      "interval_score_90": 11.70253876571854
+     },
+     "presidential_years": {
+      "n": 10,
+      "average_error": 1.884890149870543,
+      "root_mean_square_error": 2.298387935556022,
+      "average_miss": -1.3409123312165567,
+      "coverage_90": 1.0,
+      "average_width_90": 11.14131418713359,
+      "interval_score_90": 11.14131418713359
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.372194598717653,
+      "root_mean_square_error": 3.670371172702964,
+      "average_miss": -0.4498759399025925,
+      "coverage_90": 0.8,
+      "average_width_90": 11.047437613586442,
+      "interval_score_90": 12.26376334430349
+     }
+    }
+   }
+  },
+  "decision": {
+   "formulas": {
+    "E1": {
+     "ran": true,
+     "not_new": false,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": true,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": false
+     },
+     "house_average_error": 2.0442141216941163,
+     "house_lead_over": {
+      "last_time": 0.7961372502931718,
+      "midterm_rule": -0.2806345457838837,
+      "present_rule": 0.584328252599982
+     },
+     "president_average_error": 4.4518917360591574,
+     "president_lead_over": {
+      "last_time": -2.08835468478833,
+      "midterm_rule": -2.0612381330373637,
+      "present_rule": -2.08835468478833
+     },
+     "adjusted_p": 0.9999914169311523,
+     "coverage_90": 1.0,
+     "expected_sign_share": {
+      "E1": 1.0
+     },
+     "expected_sign_share_president": {
+      "E1": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -0.3445885052290277,
+     "elections_better_than_midterm_rule": 9,
+     "passed": false,
+     "promoted": false
+    },
+    "E2": {
+     "ran": true,
+     "not_new": true,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": false,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": false
+     },
+     "house_average_error": 1.8326201557987811,
+     "house_lead_over": {
+      "last_time": 1.007731216188507,
+      "midterm_rule": -0.0690405798885485,
+      "present_rule": 0.7959222184953172
+     },
+     "president_average_error": 3.6628287814569926,
+     "president_lead_over": {
+      "last_time": -1.299291730186165,
+      "midterm_rule": -1.272175178435199,
+      "present_rule": -1.299291730186165
+     },
+     "adjusted_p": 0.971501350402832,
+     "coverage_90": 1.0,
+     "expected_sign_share": {
+      "E2": 0.55
+     },
+     "expected_sign_share_president": {
+      "E2": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -0.13521026148826196,
+     "elections_better_than_midterm_rule": 8,
+     "passed": false,
+     "promoted": false
+    },
+    "E3": {
+     "ran": true,
+     "not_new": true,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": true,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": false
+     },
+     "house_average_error": 1.892258388038329,
+     "house_lead_over": {
+      "last_time": 0.9480929839489591,
+      "midterm_rule": -0.1286788121280964,
+      "present_rule": 0.7362839862557693
+     },
+     "president_average_error": 3.9837923476980266,
+     "president_lead_over": {
+      "last_time": -1.620255296427199,
+      "midterm_rule": -1.5931387446762328,
+      "present_rule": -1.620255296427199
+     },
+     "adjusted_p": 0.9999980926513672,
+     "coverage_90": 1.0,
+     "expected_sign_share": {
+      "E3": 0.95
+     },
+     "expected_sign_share_president": {
+      "E3": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -0.1489252581502635,
+     "elections_better_than_midterm_rule": 6,
+     "passed": false,
+     "promoted": false
+    },
+    "E4": {
+     "ran": true,
+     "not_new": false,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": false,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": false
+     },
+     "house_average_error": 1.8563045790497248,
+     "house_lead_over": {
+      "last_time": 0.9840467929375634,
+      "midterm_rule": -0.09272500313949217,
+      "present_rule": 0.7722377952443735
+     },
+     "president_average_error": 3.9063341725246663,
+     "president_lead_over": {
+      "last_time": -1.5427971212538387,
+      "midterm_rule": -1.5156805695028726,
+      "present_rule": -1.5427971212538387
+     },
+     "adjusted_p": 0.9689722061157227,
+     "coverage_90": 1.0,
+     "expected_sign_share": {
+      "E4": 0.75
+     },
+     "expected_sign_share_president": {
+      "E4": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -0.15710343153619857,
+     "elections_better_than_midterm_rule": 8,
+     "passed": false,
+     "promoted": false
+    },
+    "E5": {
+     "ran": true,
+     "not_new": false,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": true,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": false
+     },
+     "house_average_error": 2.839011522328767,
+     "house_lead_over": {
+      "last_time": 0.001339849658521075,
+      "midterm_rule": -1.0754319464185345,
+      "present_rule": -0.21046914803466876
+     },
+     "president_average_error": 5.050928259346206,
+     "president_lead_over": {
+      "last_time": -2.687391208075378,
+      "midterm_rule": -2.660274656324412,
+      "present_rule": -2.687391208075378
+     },
+     "adjusted_p": 0.9999990463256836,
+     "coverage_90": 0.95,
+     "expected_sign_share": {
+      "E5": 1.0
+     },
+     "expected_sign_share_president": {
+      "E5": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -1.21097535803149,
+     "elections_better_than_midterm_rule": 7,
+     "passed": false,
+     "promoted": false
+    },
+    "E6": {
+     "ran": true,
+     "not_new": false,
+     "conditions": {
+      "1_house_error_0.2_smaller_than_each_benchmark": false,
+      "2_adjusted_p_at_most_0.10": false,
+      "3_at_least_85_percent_inside": true,
+      "4_expected_sign_in_90_percent": false,
+      "5_beats_midterm_rule_without_any_one_election": false,
+      "6_presidential_error_smaller_than_benchmarks": true
+     },
+     "house_average_error": 1.833005774914654,
+     "house_lead_over": {
+      "last_time": 1.0073455970726342,
+      "midterm_rule": -0.06942619900442137,
+      "present_rule": 0.7955365993794443
+     },
+     "president_average_error": 2.188313793488339,
+     "president_lead_over": {
+      "last_time": 0.1752232577824886,
+      "midterm_rule": 0.20233980953345476,
+      "present_rule": 0.1752232577824886
+     },
+     "adjusted_p": 0.9992237091064453,
+     "coverage_90": 1.0,
+     "expected_sign_share": {
+      "E1": 1.0,
+      "E2": 0.55,
+      "E3": 0.95
+     },
+     "expected_sign_share_president": {
+      "E1": 1.0,
+      "E2": 1.0,
+      "E3": 1.0
+     },
+     "smallest_gain_with_one_election_left_out": -0.08450195634961148,
+     "elections_better_than_midterm_rule": 8,
+     "passed": false,
+     "promoted": false
+    }
+   },
+   "passed": [],
+   "promoted": null
+  },
+  "gain_over_midterm_rule_by_election": {
+   "E1": {
+    "1986": -0.3094528124180207,
+    "1988": -0.36805790424460083,
+    "1990": 0.03034087141643438,
+    "1992": -0.45430131622546943,
+    "1994": 0.2155424290697483,
+    "1996": 0.01771575273576964,
+    "1998": 0.24783793583180191,
+    "2000": 0.005936224108344046,
+    "2002": 0.9344906836738494,
+    "2004": 0.4440133049089634,
+    "2006": 0.43861495961312613,
+    "2008": -0.26953273993134363,
+    "2010": -0.04696829774847311,
+    "2012": -0.9558910096943931,
+    "2014": 0.015921533217155837,
+    "2016": -0.2606431768647277,
+    "2018": -0.20593687173683373,
+    "2020": -2.8518669856792744,
+    "2022": -1.838517705833714,
+    "2024": -0.40193578987601786
+   },
+   "E2": {
+    "1986": 1.1881833705060019,
+    "1988": 0.5541649031103713,
+    "1990": -0.1765330455111902,
+    "1992": -0.6422838043542489,
+    "1994": -0.7225100183889721,
+    "1996": -0.4805605019131409,
+    "1998": -0.42777431025677304,
+    "2000": -0.03834889792350671,
+    "2002": -0.024804309260623825,
+    "2004": 0.20744009261948193,
+    "2006": -0.06448753660920903,
+    "2008": 0.025221506488143586,
+    "2010": -0.5405340450497398,
+    "2012": 0.4094635092872281,
+    "2014": -0.3725761791124327,
+    "2016": 0.5621392694601546,
+    "2018": -0.22184937761505763,
+    "2020": 0.023417543584147715,
+    "2022": -0.7543222953154296,
+    "2024": 0.11574252848381983
+   },
+   "E3": {
+    "1986": -0.250867953434708,
+    "1988": -0.05223557194678485,
+    "1990": -0.13582307186306153,
+    "1992": -0.3786091597314578,
+    "1994": 0.2560036622930806,
+    "1996": -0.01748510053021235,
+    "1998": 0.13418856034844184,
+    "2000": -0.01989876049802186,
+    "2002": -0.3305062161889145,
+    "2004": -0.00041382586589699955,
+    "2006": -0.025818879350741897,
+    "2008": 0.01844558790822237,
+    "2010": -0.028060109049410364,
+    "2012": 0.10846841694762155,
+    "2014": -0.3519729409918404,
+    "2016": 0.015183238105043184,
+    "2018": -0.06708063924956154,
+    "2020": -1.5278164323164312,
+    "2022": 0.09990227858081568,
+    "2024": -0.0191793257281081
+   },
+   "E4": {
+    "1986": -0.8413876820393851,
+    "1988": 0.0936563395903256,
+    "1990": 0.09381169626701547,
+    "1992": -0.153105783266283,
+    "1994": -0.2462850231003455,
+    "1996": -0.12435000181021394,
+    "1998": 0.2731581491050239,
+    "2000": 0.5455711029128063,
+    "2002": 0.7464213734588547,
+    "2004": 0.9562677099124506,
+    "2006": -0.2535224510102685,
+    "2008": -0.3039765234291334,
+    "2010": -0.9922340853115053,
+    "2012": 0.7762062537346626,
+    "2014": -0.8373543305046971,
+    "2016": 1.1304651363979235,
+    "2018": -0.6860314064939921,
+    "2020": -0.2358485125983134,
+    "2022": -1.4578232608536412,
+    "2024": -0.3381387637511335
+   },
+   "E5": {
+    "1986": -2.8992778870170928,
+    "1988": -0.14205363477705624,
+    "1990": -1.7941888363335212,
+    "1992": -2.539507093190352,
+    "1994": -0.1941605843905847,
+    "1996": 0.43273743685163213,
+    "1998": 0.5553900950388826,
+    "2000": 1.2865064173017637,
+    "2002": 1.4998928742276263,
+    "2004": 0.0942999019397317,
+    "2006": 0.9314287757887618,
+    "2008": -0.5269814904517833,
+    "2010": -0.33832913961965305,
+    "2012": -2.1273954145698823,
+    "2014": -0.1591945644209225,
+    "2016": 0.4075591647643373,
+    "2018": -0.23864648310750747,
+    "2020": -2.4421099137437174,
+    "2022": -12.557908408112768,
+    "2024": -0.7567001445485777
+   },
+   "E6": {
+    "1986": 0.20928753488442253,
+    "1988": 0.04462380897299889,
+    "1990": 0.07467970849154848,
+    "1992": -0.49173142677039205,
+    "1994": -0.08365464234205144,
+    "1996": -0.16010994990252625,
+    "1998": -0.015249271358846794,
+    "2000": -0.01743714477105973,
+    "2002": 0.19306005274143878,
+    "2004": 0.21701319055418278,
+    "2006": 0.11610284788439729,
+    "2008": -0.07528854851165923,
+    "2010": 0.20515850172437844,
+    "2012": -0.1459863611531831,
+    "2014": -0.23620919562903908,
+    "2016": 0.10555977690016038,
+    "2018": -0.16495562953381393,
+    "2020": -0.23061712903985065,
+    "2022": -0.8309792408561054,
+    "2024": -0.10179086237343538
+   }
+  },
+  "without_2020_information_only": {
+   "president": {
+    "E1": {
+     "all": {
+      "n": 7,
+      "average_error": 2.649657685387346,
+      "root_mean_square_error": 3.3376228238641974,
+      "average_miss": 0.8643668711946074,
+      "coverage_90": 1.0,
+      "average_width_90": 19.269498673218415,
+      "interval_score_90": 19.269498673218415
+     }
+    },
+    "E2": {
+     "all": {
+      "n": 7,
+      "average_error": 3.3347543507194497,
+      "root_mean_square_error": 3.637871259900648,
+      "average_miss": 3.3347543507194497,
+      "coverage_90": 1.0,
+      "average_width_90": 22.099490115905294,
+      "interval_score_90": 22.099490115905294
+     }
+    },
+    "E3": {
+     "all": {
+      "n": 7,
+      "average_error": 1.7361989293895002,
+      "root_mean_square_error": 1.9369849586286751,
+      "average_miss": 1.033333624706591,
+      "coverage_90": 1.0,
+      "average_width_90": 19.490601839885322,
+      "interval_score_90": 19.490601839885322
+     }
+    },
+    "E4": {
+     "all": {
+      "n": 7,
+      "average_error": 3.7212015197402897,
+      "root_mean_square_error": 4.240126067000582,
+      "average_miss": 3.7212015197402897,
+      "coverage_90": 1.0,
+      "average_width_90": 24.61421308033295,
+      "interval_score_90": 24.61421308033295
+     }
+    },
+    "E5": {
+     "all": {
+      "n": 7,
+      "average_error": 5.311034121079251,
+      "root_mean_square_error": 6.580691614792643,
+      "average_miss": 0.12283735806863204,
+      "coverage_90": 1.0,
+      "average_width_90": 21.071788884731383,
+      "interval_score_90": 21.071788884731383
+     }
+    },
+    "E6": {
+     "all": {
+      "n": 7,
+      "average_error": 2.115444796275224,
+      "root_mean_square_error": 2.5906527038887095,
+      "average_miss": 1.74415161554022,
+      "coverage_90": 1.0,
+      "average_width_90": 20.28653020966968,
+      "interval_score_90": 20.28653020966968
+     }
+    },
+    "last_time": {
+     "all": {
+      "n": 7,
+      "average_error": 2.5362209636613535,
+      "root_mean_square_error": 2.950310591608483,
+      "average_miss": 1.74718793131405,
+      "coverage_90": 1.0,
+      "average_width_90": 24.630239489968346,
+      "interval_score_90": 24.630239489968346
+     }
+    },
+    "midterm_rule": {
+     "all": {
+      "n": 7,
+      "average_error": 2.2060660280316062,
+      "root_mean_square_error": 2.8372793616700958,
+      "average_miss": 1.5118258738790762,
+      "coverage_90": 1.0,
+      "average_width_90": 23.450457482906014,
+      "interval_score_90": 23.450457482906014
+     }
+    },
+    "present_rule": {
+     "all": {
+      "n": 7,
+      "average_error": 2.5362209636613535,
+      "root_mean_square_error": 2.950310591608483,
+      "average_miss": 1.74718793131405,
+      "coverage_90": 1.0,
+      "average_width_90": 24.630239489968346,
+      "interval_score_90": 24.630239489968346
+     }
+    }
+   },
+   "us_house": {
+    "E1": {
+     "all": {
+      "n": 19,
+      "average_error": 2.044434410822532,
+      "root_mean_square_error": 2.5607808448718865,
+      "average_miss": -1.0329942340686984,
+      "coverage_90": 1.0,
+      "average_width_90": 13.961934883129947,
+      "interval_score_90": 13.961934883129947
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.3502805301382526,
+      "root_mean_square_error": 2.6189078003493576,
+      "average_miss": -1.1217166020435727,
+      "coverage_90": 1.0,
+      "average_width_90": 13.640177991964947,
+      "interval_score_90": 13.640177991964947
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.7691729034383825,
+      "root_mean_square_error": 2.507314690524831,
+      "average_miss": -0.9531441028913111,
+      "coverage_90": 1.0,
+      "average_width_90": 14.251516085178446,
+      "interval_score_90": 14.251516085178446
+     }
+    },
+    "E2": {
+     "all": {
+      "n": 19,
+      "average_error": 1.9147300381558303,
+      "root_mean_square_error": 2.4688021791215204,
+      "average_miss": -0.976765208397437,
+      "coverage_90": 1.0,
+      "average_width_90": 14.626111026112067,
+      "interval_score_90": 14.626111026112067
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.0169094444119366,
+      "root_mean_square_error": 2.4054701701689587,
+      "average_miss": -1.05878486160047,
+      "coverage_90": 1.0,
+      "average_width_90": 14.212558845240146,
+      "interval_score_90": 14.212558845240146
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.8227685725253342,
+      "root_mean_square_error": 2.524442891746892,
+      "average_miss": -0.9029475205147076,
+      "coverage_90": 1.0,
+      "average_width_90": 14.998307988896794,
+      "interval_score_90": 14.998307988896794
+     }
+    },
+    "E3": {
+     "all": {
+      "n": 19,
+      "average_error": 1.888971011725619,
+      "root_mean_square_error": 2.4395411067126505,
+      "average_miss": -0.7848229889620544,
+      "coverage_90": 1.0,
+      "average_width_90": 14.484650467087992,
+      "interval_score_90": 14.484650467087992
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.161350294501852,
+      "root_mean_square_error": 2.4484899777317217,
+      "average_miss": -1.066964290882146,
+      "coverage_90": 1.0,
+      "average_width_90": 14.238821782293071,
+      "interval_score_90": 14.238821782293071
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6438296572270095,
+      "root_mean_square_error": 2.431458962762907,
+      "average_miss": -0.5308958172339717,
+      "coverage_90": 1.0,
+      "average_width_90": 14.705896283403423,
+      "interval_score_90": 14.705896283403423
+     }
+    },
+    "E4": {
+     "all": {
+      "n": 19,
+      "average_error": 1.9261541138237674,
+      "root_mean_square_error": 2.3591473603975603,
+      "average_miss": -0.5261921492320342,
+      "coverage_90": 1.0,
+      "average_width_90": 14.917188936215364,
+      "interval_score_90": 14.917188936215364
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 1.8079411640422218,
+      "root_mean_square_error": 2.199792634630102,
+      "average_miss": -0.6743262271335723,
+      "coverage_90": 1.0,
+      "average_width_90": 14.376505841316341,
+      "interval_score_90": 14.376505841316341
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 2.0325457686271586,
+      "root_mean_square_error": 2.4938757061046393,
+      "average_miss": -0.39287147912065,
+      "coverage_90": 1.0,
+      "average_width_90": 15.403803721624488,
+      "interval_score_90": 15.403803721624488
+     }
+    },
+    "E5": {
+     "all": {
+      "n": 19,
+      "average_error": 2.9381025510736585,
+      "root_mean_square_error": 4.5056449149379345,
+      "average_miss": -1.6521696929143086,
+      "coverage_90": 0.9473684210526315,
+      "average_width_90": 12.412748070412409,
+      "interval_score_90": 18.060639048843008
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.5273975860141373,
+      "root_mean_square_error": 2.8966309775576375,
+      "average_miss": -1.2918459954632582,
+      "coverage_90": 1.0,
+      "average_width_90": 11.80953709268288,
+      "interval_score_90": 11.80953709268288
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.307737019627228,
+      "root_mean_square_error": 5.569574909356159,
+      "average_miss": -1.9764610206202538,
+      "coverage_90": 0.9,
+      "average_width_90": 12.955637950368986,
+      "interval_score_90": 23.68663080938712
+     }
+    },
+    "E6": {
+     "all": {
+      "n": 19,
+      "average_error": 1.9189031828933751,
+      "root_mean_square_error": 2.4428123635292183,
+      "average_miss": -0.9315274771427303,
+      "coverage_90": 1.0,
+      "average_width_90": 14.357565458776666,
+      "interval_score_90": 14.357565458776666
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.1761800896840127,
+      "root_mean_square_error": 2.475279136107922,
+      "average_miss": -1.0824885848420631,
+      "coverage_90": 1.0,
+      "average_width_90": 14.030519539832719,
+      "interval_score_90": 14.030519539832719
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6873539667818007,
+      "root_mean_square_error": 2.4132188340461855,
+      "average_miss": -0.7956624802133312,
+      "coverage_90": 1.0,
+      "average_width_90": 14.651906785826222,
+      "interval_score_90": 14.651906785826222
+     }
+    },
+    "last_time": {
+     "all": {
+      "n": 19,
+      "average_error": 2.8396109132535763,
+      "root_mean_square_error": 3.6519435540675307,
+      "average_miss": 1.1967723458326762,
+      "coverage_90": 0.8421052631578947,
+      "average_width_90": 11.989837540331965,
+      "interval_score_90": 16.728110119515055
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 1.7771646011975135,
+      "root_mean_square_error": 2.2280573747033263,
+      "average_miss": -1.172744802693084,
+      "coverage_90": 1.0,
+      "average_width_90": 12.032737416093225,
+      "interval_score_90": 12.032737416093225
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.7958125941040324,
+      "root_mean_square_error": 4.568577303002363,
+      "average_miss": 3.3293377795058596,
+      "coverage_90": 0.7,
+      "average_width_90": 11.951227652146832,
+      "interval_score_90": 20.953945552594696
+     }
+    },
+    "midterm_rule": {
+     "all": {
+      "n": 19,
+      "average_error": 1.841611336035246,
+      "root_mean_square_error": 2.4041394737575987,
+      "average_miss": -0.8315068477956692,
+      "coverage_90": 1.0,
+      "average_width_90": 13.543812856183841,
+      "interval_score_90": 13.543812856183841
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 2.0999313812100717,
+      "root_mean_square_error": 2.4439685823416464,
+      "average_miss": -1.013054262932268,
+      "coverage_90": 1.0,
+      "average_width_90": 13.414089002043593,
+      "interval_score_90": 13.414089002043593
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 1.6091232953779033,
+      "root_mean_square_error": 2.3677205006725877,
+      "average_miss": -0.6681141741727303,
+      "coverage_90": 1.0,
+      "average_width_90": 13.66056432491007,
+      "interval_score_90": 13.66056432491007
+     }
+    },
+    "present_rule": {
+     "all": {
+      "n": 19,
+      "average_error": 2.6166540735765347,
+      "root_mean_square_error": 3.0727529439697303,
+      "average_miss": -0.7922875064875621,
+      "coverage_90": 0.8947368421052632,
+      "average_width_90": 11.101309088060454,
+      "interval_score_90": 11.741480525279954
+     },
+     "presidential_years": {
+      "n": 9,
+      "average_error": 1.7771646011975135,
+      "root_mean_square_error": 2.2280573747033263,
+      "average_miss": -1.172744802693084,
+      "coverage_90": 1.0,
+      "average_width_90": 11.161166281920465,
+      "interval_score_90": 11.161166281920465
+     },
+     "midterms": {
+      "n": 10,
+      "average_error": 3.372194598717653,
+      "root_mean_square_error": 3.670371172702964,
+      "average_miss": -0.4498759399025925,
+      "coverage_90": 0.8,
+      "average_width_90": 11.047437613586442,
+      "interval_score_90": 12.26376334430349
+     }
+    }
+   }
+  },
+  "direction_information_only": {
+   "president": {
+    "E1": {
+     "n": 8,
+     "expected": 8,
+     "steady_since": 1996,
+     "elections_with_the_other_sign": []
+    },
+    "E2": {
+     "n": 8,
+     "expected": 8,
+     "steady_since": 1996,
+     "elections_with_the_other_sign": []
+    },
+    "E3": {
+     "n": 8,
+     "expected": 8,
+     "steady_since": 1996,
+     "elections_with_the_other_sign": []
+    },
+    "E4": {
+     "n": 8,
+     "expected": 8,
+     "steady_since": 1996,
+     "elections_with_the_other_sign": []
+    },
+    "E5": {
+     "n": 8,
+     "expected": 8,
+     "steady_since": 1996,
+     "elections_with_the_other_sign": []
+    }
+   },
+   "us_house": {
+    "E1": {
+     "n": 20,
+     "expected": 20,
+     "steady_since": 1986,
+     "elections_with_the_other_sign": []
+    },
+    "E2": {
+     "n": 20,
+     "expected": 11,
+     "steady_since": 2004,
+     "elections_with_the_other_sign": [
+      1986,
+      1988,
+      1990,
+      1992,
+      1994,
+      1996,
+      1998,
+      2000,
+      2002
+     ]
+    },
+    "E3": {
+     "n": 20,
+     "expected": 19,
+     "steady_since": 2006,
+     "elections_with_the_other_sign": [
+      2004
+     ]
+    },
+    "E4": {
+     "n": 20,
+     "expected": 15,
+     "steady_since": 1998,
+     "elections_with_the_other_sign": [
+      1988,
+      1990,
+      1992,
+      1994,
+      1996
+     ]
+    },
+    "E5": {
+     "n": 20,
+     "expected": 20,
+     "steady_since": 1986,
+     "elections_with_the_other_sign": []
+    }
+   }
+  },
+  "all_elections_information_only": {
+   "us_house": {
+    "E1": {
+     "n": 28,
+     "estimate": 0.14574166528087606,
+     "low_90": -0.22120703485097795,
+     "high_90": 0.5126903654127302,
+     "zero_inside": true
+    },
+    "E2": {
+     "n": 28,
+     "estimate": -0.11960714247928567,
+     "low_90": -0.4471738531603918,
+     "high_90": 0.20795956820182054,
+     "zero_inside": true
+    },
+    "E3": {
+     "n": 28,
+     "estimate": -0.07936729981314353,
+     "low_90": -0.6219605333543283,
+     "high_90": 0.4632259337280413,
+     "zero_inside": true
+    },
+    "E4": {
+     "n": 28,
+     "estimate": -0.2557675930552653,
+     "low_90": -0.6214750435656283,
+     "high_90": 0.10993985745509764,
+     "zero_inside": true
+    },
+    "E5": {
+     "n": 28,
+     "estimate": 0.11684333156292516,
+     "low_90": -0.22116273609499243,
+     "high_90": 0.4548493992208427,
+     "zero_inside": true
+    }
+   },
+   "president": {
+    "E1": {
+     "n": 14,
+     "estimate": 0.39329533575082715,
+     "low_90": -0.4491494072962934,
+     "high_90": 1.2357400787979478,
+     "zero_inside": true
+    },
+    "E2": {
+     "n": 14,
+     "estimate": -0.5537615266414676,
+     "low_90": -1.3134352950803057,
+     "high_90": 0.20591224179737053,
+     "zero_inside": true
+    },
+    "E3": {
+     "n": 14,
+     "estimate": -1.0550178204529572,
+     "low_90": -1.9682581194264719,
+     "high_90": -0.1417775214794425,
+     "zero_inside": false
+    },
+    "E4": {
+     "n": 14,
+     "estimate": -0.4372950997497013,
+     "low_90": -1.4047650512102154,
+     "high_90": 0.5301748517108128,
+     "zero_inside": true
+    },
+    "E5": {
+     "n": 14,
+     "estimate": 0.6475780570606153,
+     "low_90": -0.6801588758085256,
+     "high_90": 1.9753149899297564,
+     "zero_inside": true
+    }
+   }
+  }
+ },
+ "states": {
+  "decision": {
+   "S1_us_senate": {
+    "present": {
+     "n": 10,
+     "races": 335,
+     "average_error_within": 5.49579781139823,
+     "average_error": 5.941953424317795,
+     "root_mean_square_error": 7.563689820814123,
+     "average_miss": 0.5143104907547239,
+     "coverage_90": 0.9398050099805317,
+     "average_width_90": 28.574190512466355,
+     "interval_score_90": 34.10669657451498,
+     "brier": 0.09840811616148662,
+     "log_score": 0.3138702793420135
+    },
+    "corrected": {
+     "n": 10,
+     "races": 335,
+     "average_error_within": 5.5064102650020885,
+     "average_error": 5.940492027738945,
+     "root_mean_square_error": 7.5699820341052995,
+     "average_miss": 0.5143104907547242,
+     "coverage_90": 0.9425827877583096,
+     "average_width_90": 28.574190512466355,
+     "interval_score_90": 34.23597565622871,
+     "brier": 0.0986642101724082,
+     "log_score": 0.31421415340666853
+    },
+    "relative_gain_within": -0.0019310123785574174,
+    "c_by_election": {
+     "2006": 0.010470355732969963,
+     "2008": 0.012283208184286944,
+     "2010": 0.00888694938726103,
+     "2012": 0.006522790310108595,
+     "2014": 0.006875987175732303,
+     "2016": 0.0048917409534840585,
+     "2018": 0.001521723239484774,
+     "2020": 0.0007563658487883113,
+     "2022": 0.00620910715433037,
+     "2024": 0.0067317222415220375
+    },
+    "expected_sign_share": 0.0,
+    "smallest_gain_with_one_election_left_out": -0.022986536589174773,
+    "elections_better": 4,
+    "adjusted_p": 1.0,
+    "conditions": {
+     "1_error_2_percent_smaller_within_elections": false,
+     "2_error_not_larger_as_it_stands": true,
+     "3_adjusted_p_at_most_0.10": false,
+     "4_expected_sign_in_90_percent": false,
+     "5_coverage_loses_at_most_2_points": true,
+     "6_better_without_any_one_election": false
+    },
+    "passed": false,
+    "promoted": false
+   },
+   "S1_us_house": {
+    "present": {
+     "n": 7,
+     "races": 2691,
+     "average_error_within": 5.466430313559296,
+     "average_error": 5.9952208655882275,
+     "root_mean_square_error": 7.782291143027215,
+     "average_miss": 0.2235751652499845,
+     "coverage_90": 0.9199617880066243,
+     "average_width_90": 27.66300547354935,
+     "interval_score_90": 34.74089779115464,
+     "brier": 0.06555683209481626,
+     "log_score": 0.23936322514860184
+    },
+    "corrected": {
+     "n": 7,
+     "races": 2691,
+     "average_error_within": 5.460060534854833,
+     "average_error": 5.987877060983691,
+     "root_mean_square_error": 7.7728106293547095,
+     "average_miss": 0.2235751652499846,
+     "coverage_90": 0.9216908583372777,
+     "average_width_90": 27.66300547354935,
+     "interval_score_90": 34.70928343280678,
+     "brier": 0.06557403614667913,
+     "log_score": 0.23922716379809314
+    },
+    "relative_gain_within": 0.0011652538016743152,
+    "c_by_election": {
+     "2008": -0.0020387798643450375,
+     "2010": -0.004756243028918392,
+     "2014": -0.0012223598477303654,
+     "2016": -0.00231347276350015,
+     "2018": -0.0026432302391448683,
+     "2020": -0.002657798735227574,
+     "2024": -0.0030174599277085134
+    },
+    "expected_sign_share": 1.0,
+    "smallest_gain_with_one_election_left_out": -0.0032271378971575615,
+    "elections_better": 6,
+    "adjusted_p": 0.7763671875,
+    "conditions": {
+     "1_error_2_percent_smaller_within_elections": false,
+     "2_error_not_larger_as_it_stands": true,
+     "3_adjusted_p_at_most_0.10": false,
+     "4_expected_sign_in_90_percent": true,
+     "5_coverage_loses_at_most_2_points": true,
+     "6_better_without_any_one_election": false
+    },
+    "passed": false,
+    "promoted": false
+   },
+   "S1_president": {
+    "present": {
+     "n": 4,
+     "races": 204,
+     "average_error_within": 2.2434879693574676,
+     "average_error": 3.559250370964225,
+     "root_mean_square_error": 4.2581886190526275,
+     "average_miss": 2.4789111088243834,
+     "coverage_90": 0.9607843137254902,
+     "average_width_90": 18.432246875192558,
+     "interval_score_90": 19.87181893977219,
+     "brier": 0.07518739002514119,
+     "log_score": 0.24759426543226862
+    },
+    "corrected": {
+     "n": 4,
+     "races": 204,
+     "average_error_within": 2.5196733061120415,
+     "average_error": 3.89276825826119,
+     "root_mean_square_error": 4.55537212809962,
+     "average_miss": 2.4789111088243834,
+     "coverage_90": 0.9705882352941176,
+     "average_width_90": 18.432246875192558,
+     "interval_score_90": 19.835443443812345,
+     "brier": 0.07549549572460948,
+     "log_score": 0.2455090875894891
+    },
+    "relative_gain_within": -0.12310533442872584,
+    "c_by_election": {
+     "2012": -0.014574818153636761,
+     "2016": -0.009060888225906888,
+     "2020": -0.009751607285312967,
+     "2024": -0.002951491742615916
+    },
+    "expected_sign_share": 1.0,
+    "smallest_gain_with_one_election_left_out": -0.3897950060746642,
+    "elections_better": 1,
+    "description_only": true,
+    "promoted": false
+   },
+   "S2_us_senate": {
+    "present": {
+     "n": 10,
+     "races": 335,
+     "average_error_within": 5.49579781139823,
+     "average_error": 5.941953424317795,
+     "root_mean_square_error": 7.563689820814123,
+     "average_miss": 0.5143104907547239,
+     "coverage_90": 0.9398050099805317,
+     "average_width_90": 28.574190512466355,
+     "interval_score_90": 34.10669657451498,
+     "brier": 0.09840811616148662,
+     "log_score": 0.3138702793420135
+    },
+    "corrected": {
+     "n": 10,
+     "races": 335,
+     "average_error_within": 5.506642625659045,
+     "average_error": 5.96520538737346,
+     "root_mean_square_error": 7.5972351885232525,
+     "average_miss": 0.514310490754724,
+     "coverage_90": 0.9398050099805317,
+     "average_width_90": 28.574190512466355,
+     "interval_score_90": 34.330812448334875,
+     "brier": 0.09923208754052124,
+     "log_score": 0.31628069471279974
+    },
+    "relative_gain_within": -0.0019732920738682047,
+    "c_by_election": {
+     "2006": -0.007005065258373465,
+     "2008": -0.0060326533645731085,
+     "2010": -0.005562953448455805,
+     "2012": -0.005709533595559614,
+     "2014": -0.003334520415159722,
+     "2016": -0.0028041912843062696,
+     "2018": -2.22011910554578e-05,
+     "2020": -0.0008732742385134559,
+     "2022": -0.003055038290612915,
+     "2024": -0.0031553424214887946
+    },
+    "expected_sign_share": 0.0,
+    "smallest_gain_with_one_election_left_out": -0.0204056594251029,
+    "elections_better": 6,
+    "adjusted_p": 1.0,
+    "conditions": {
+     "1_error_2_percent_smaller_within_elections": false,
+     "2_error_not_larger_as_it_stands": false,
+     "3_adjusted_p_at_most_0.10": false,
+     "4_expected_sign_in_90_percent": false,
+     "5_coverage_loses_at_most_2_points": true,
+     "6_better_without_any_one_election": false
+    },
+    "passed": false,
+    "promoted": false
+   },
+   "S2_us_house": {
+    "present": {
+     "n": 7,
+     "races": 2691,
+     "average_error_within": 5.466430313559296,
+     "average_error": 5.9952208655882275,
+     "root_mean_square_error": 7.782291143027215,
+     "average_miss": 0.2235751652499845,
+     "coverage_90": 0.9199617880066243,
+     "average_width_90": 27.66300547354935,
+     "interval_score_90": 34.74089779115464,
+     "brier": 0.06555683209481626,
+     "log_score": 0.23936322514860184
+    },
+    "corrected": {
+     "n": 7,
+     "races": 2691,
+     "average_error_within": 5.477412310213992,
+     "average_error": 6.009280287045393,
+     "root_mean_square_error": 7.798092136008776,
+     "average_miss": 0.22357516524998408,
+     "coverage_90": 0.9191741746363785,
+     "average_width_90": 27.66300547354935,
+     "interval_score_90": 34.78371654460972,
+     "brier": 0.06566249495506452,
+     "log_score": 0.2399585987179933
+    },
+    "relative_gain_within": -0.002008988686356572,
+    "c_by_election": {
+     "2008": -0.0020295307756706057,
+     "2010": -0.0015404063737479926,
+     "2014": -0.0026299859410646416,
+     "2016": -0.0027074905918557986,
+     "2018": -0.0015229527164369793,
+     "2020": -0.0013032831169931286,
+     "2024": 0.0006757015386528065
+    },
+    "expected_sign_share": 0.14285714285714285,
+    "smallest_gain_with_one_election_left_out": -0.016906688638985628,
+    "elections_better": 2,
+    "adjusted_p": 1.0,
+    "conditions": {
+     "1_error_2_percent_smaller_within_elections": false,
+     "2_error_not_larger_as_it_stands": false,
+     "3_adjusted_p_at_most_0.10": false,
+     "4_expected_sign_in_90_percent": false,
+     "5_coverage_loses_at_most_2_points": true,
+     "6_better_without_any_one_election": false
+    },
+    "passed": false,
+    "promoted": false
+   },
+   "S2_president": {
+    "present": {
+     "n": 4,
+     "races": 204,
+     "average_error_within": 2.2434879693574676,
+     "average_error": 3.559250370964225,
+     "root_mean_square_error": 4.2581886190526275,
+     "average_miss": 2.4789111088243834,
+     "coverage_90": 0.9607843137254902,
+     "average_width_90": 18.432246875192558,
+     "interval_score_90": 19.87181893977219,
+     "brier": 0.07518739002514119,
+     "log_score": 0.24759426543226862
+    },
+    "corrected": {
+     "n": 4,
+     "races": 204,
+     "average_error_within": 2.305043572853865,
+     "average_error": 3.597316601398855,
+     "root_mean_square_error": 4.316023706035866,
+     "average_miss": 2.478911108824384,
+     "coverage_90": 0.9607843137254902,
+     "average_width_90": 18.432246875192558,
+     "interval_score_90": 20.28644908754203,
+     "brier": 0.0748422736207182,
+     "log_score": 0.24729580078358987
+    },
+    "relative_gain_within": -0.02743745646829887,
+    "c_by_election": {
+     "2012": -0.0035616522745430855,
+     "2016": -0.004444631634945109,
+     "2020": 0.0001388304921840432,
+     "2024": 0.001331890522846758
+    },
+    "expected_sign_share": 0.5,
+    "smallest_gain_with_one_election_left_out": -0.1040562695012095,
+    "elections_better": 2,
+    "description_only": true,
+    "promoted": false
+   }
+  },
+  "by_election": {
+   "S1_us_senate": [
+    {
+     "cycle": 2006,
+     "version": "present",
+     "races": 31,
+     "average_error_within": 6.379618311293766,
+     "average_error": 6.421527149137127,
+     "root_mean_square_error": 8.608424206456313,
+     "average_miss": -2.644530698967602,
+     "coverage_90": 0.9032258064516129,
+     "average_width_90": 29.388676517593044,
+     "interval_score_90": 36.498399430097756,
+     "brier": 0.12819019541729604,
+     "log_score": 0.3982694102328001
+    },
+    {
+     "cycle": 2006,
+     "version": "corrected",
+     "races": 31,
+     "average_error_within": 6.27886401802977,
+     "average_error": 6.364608322085654,
+     "root_mean_square_error": 8.540510656721796,
+     "average_miss": -2.6445306989676007,
+     "coverage_90": 0.9032258064516129,
+     "average_width_90": 29.388676517593044,
+     "interval_score_90": 36.57902443782301,
+     "brier": 0.128002152848053,
+     "log_score": 0.39529772253589784
+    },
+    {
+     "cycle": 2008,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 6.080004995304807,
+     "average_error": 6.872757607581673,
+     "root_mean_square_error": 8.52499136638933,
+     "average_miss": -3.896666127450831,
+     "coverage_90": 0.8529411764705882,
+     "average_width_90": 29.303611317024558,
+     "interval_score_90": 34.67073389047963,
+     "brier": 0.1532839917487985,
+     "log_score": 0.47584566952374924
+    },
+    {
+     "cycle": 2008,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 6.152259161094731,
+     "average_error": 6.931203865937498,
+     "root_mean_square_error": 8.622622788770045,
+     "average_miss": -3.896666127450832,
+     "coverage_90": 0.8529411764705882,
+     "average_width_90": 29.303611317024558,
+     "interval_score_90": 35.86292762601336,
+     "brier": 0.15392125765718584,
+     "log_score": 0.47924399625876585
+    },
+    {
+     "cycle": 2010,
+     "version": "present",
+     "races": 36,
+     "average_error_within": 6.189898120852436,
+     "average_error": 6.628548861213179,
+     "root_mean_square_error": 8.32026020205201,
+     "average_miss": 3.1875839387054787,
+     "coverage_90": 0.9166666666666666,
+     "average_width_90": 29.19122550580913,
+     "interval_score_90": 35.081203103774676,
+     "brier": 0.10842059908688226,
+     "log_score": 0.344311837045172
+    },
+    {
+     "cycle": 2010,
+     "version": "corrected",
+     "races": 36,
+     "average_error_within": 6.285367191207996,
+     "average_error": 6.656097567762033,
+     "root_mean_square_error": 8.372588571631612,
+     "average_miss": 3.187583938705478,
+     "coverage_90": 0.9444444444444444,
+     "average_width_90": 29.19122550580913,
+     "interval_score_90": 35.145299701242934,
+     "brier": 0.10791059242481614,
+     "log_score": 0.3392996628723159
+    },
+    {
+     "cycle": 2012,
+     "version": "present",
+     "races": 32,
+     "average_error_within": 4.810466134058066,
+     "average_error": 4.94088408768182,
+     "root_mean_square_error": 7.276026661730143,
+     "average_miss": 1.0353829025756562,
+     "coverage_90": 0.875,
+     "average_width_90": 29.029045803563182,
+     "interval_score_90": 37.13129818875175,
+     "brier": 0.09230475907465244,
+     "log_score": 0.300865624967405
+    },
+    {
+     "cycle": 2012,
+     "version": "corrected",
+     "races": 32,
+     "average_error_within": 4.740259583406603,
+     "average_error": 4.811815252515897,
+     "root_mean_square_error": 7.251376970333963,
+     "average_miss": 1.0353829025756562,
+     "coverage_90": 0.875,
+     "average_width_90": 29.029045803563182,
+     "interval_score_90": 36.968228430999034,
+     "brier": 0.09095043661759836,
+     "log_score": 0.2977147642270772
+    },
+    {
+     "cycle": 2014,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 5.91511347013019,
+     "average_error": 6.2382715354413385,
+     "root_mean_square_error": 6.844971031497382,
+     "average_miss": 1.9723386178054814,
+     "coverage_90": 1.0,
+     "average_width_90": 28.76044125544749,
+     "interval_score_90": 28.76044125544749,
+     "brier": 0.11389678856390746,
+     "log_score": 0.35479268240467593
+    },
+    {
+     "cycle": 2014,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 6.027532291601937,
+     "average_error": 6.355329863830967,
+     "root_mean_square_error": 6.91181115710587,
+     "average_miss": 1.9723386178054814,
+     "coverage_90": 1.0,
+     "average_width_90": 28.76044125544749,
+     "interval_score_90": 28.76044125544749,
+     "brier": 0.11419887072943047,
+     "log_score": 0.3538950310989568
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 5.780681100667609,
+     "average_error": 5.800561545234171,
+     "root_mean_square_error": 7.146526929760996,
+     "average_miss": -0.21868489023217938,
+     "coverage_90": 0.9393939393939394,
+     "average_width_90": 28.432932617363736,
+     "interval_score_90": 30.608938489654584,
+     "brier": 0.039084539376060344,
+     "log_score": 0.1651006760110934
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 5.8440176915253925,
+     "average_error": 5.863898136091954,
+     "root_mean_square_error": 7.243694593663704,
+     "average_miss": -0.21868489023217869,
+     "coverage_90": 0.9393939393939394,
+     "average_width_90": 28.432932617363736,
+     "interval_score_90": 30.930562596421765,
+     "brier": 0.03967514530240089,
+     "log_score": 0.16701673731114722
+    },
+    {
+     "cycle": 2018,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 5.407101624340406,
+     "average_error": 6.631232643334287,
+     "root_mean_square_error": 8.66084626534577,
+     "average_miss": 4.562005867883813,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 28.197340139939442,
+     "interval_score_90": 39.12131283426705,
+     "brier": 0.1378133748979571,
+     "log_score": 0.40268412261866937
+    },
+    {
+     "cycle": 2018,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 5.41087449187632,
+     "average_error": 6.63986831791649,
+     "root_mean_square_error": 8.666773226261826,
+     "average_miss": 4.562005867883815,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 28.197340139939442,
+     "interval_score_90": 39.15065735954637,
+     "brier": 0.137934464886097,
+     "log_score": 0.4028434339526108
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 4.492078022102469,
+     "average_error": 4.7028219777194735,
+     "root_mean_square_error": 5.689198866499595,
+     "average_miss": -1.6176918418421329,
+     "coverage_90": 1.0,
+     "average_width_90": 28.167345197956447,
+     "interval_score_90": 28.167345197956447,
+     "brier": 0.04771332041389016,
+     "log_score": 0.17677206255346098
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 4.394247726504867,
+     "average_error": 4.588220892885961,
+     "root_mean_square_error": 5.585379060950008,
+     "average_miss": -1.6176918418421335,
+     "coverage_90": 1.0,
+     "average_width_90": 28.167345197956447,
+     "interval_score_90": 28.167345197956447,
+     "brier": 0.04822459060472295,
+     "log_score": 0.17945004681385024
+    },
+    {
+     "cycle": 2022,
+     "version": "present",
+     "races": 35,
+     "average_error_within": 5.1440654176395215,
+     "average_error": 5.566962159350714,
+     "root_mean_square_error": 6.9201897745238465,
+     "average_miss": -1.3455805418083446,
+     "coverage_90": 0.9714285714285714,
+     "average_width_90": 27.744506066125723,
+     "interval_score_90": 34.06917089647634,
+     "brier": 0.07102194411718281,
+     "log_score": 0.22569733415338122
+    },
+    {
+     "cycle": 2022,
+     "version": "corrected",
+     "races": 35,
+     "average_error_within": 5.086794899862956,
+     "average_error": 5.500765474097203,
+     "root_mean_square_error": 6.841822947010084,
+     "average_miss": -1.3455805418083446,
+     "coverage_90": 0.9714285714285714,
+     "average_width_90": 27.744506066125723,
+     "interval_score_90": 33.89278156670434,
+     "brier": 0.07191912877166735,
+     "log_score": 0.22954686010878353
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 4.758950917593034,
+     "average_error": 5.6159666764841685,
+     "root_mean_square_error": 7.645462903885845,
+     "average_miss": 4.1089476808779,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 27.526780703840814,
+     "interval_score_90": 36.958122458244056,
+     "brier": 0.09235164891823906,
+     "log_score": 0.29436337390972844
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 4.843885594910309,
+     "average_error": 5.693112584265799,
+     "root_mean_square_error": 7.663240368604096,
+     "average_miss": 4.108947680877902,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 27.526780703840814,
+     "interval_score_90": 36.90248839013231,
+     "brier": 0.09390546188210996,
+     "log_score": 0.29783327888727956
+    }
+   ],
+   "S1_us_house": [
+    {
+     "cycle": 2008,
+     "version": "present",
+     "races": 379,
+     "average_error_within": 5.673245963921268,
+     "average_error": 5.810632477524518,
+     "root_mean_square_error": 7.549573932668817,
+     "average_miss": -1.798264361040888,
+     "coverage_90": 0.9182058047493403,
+     "average_width_90": 27.6918966722431,
+     "interval_score_90": 33.45103878535275,
+     "brier": 0.05970254962768035,
+     "log_score": 0.20731825374197624
+    },
+    {
+     "cycle": 2008,
+     "version": "corrected",
+     "races": 379,
+     "average_error_within": 5.6572786409221,
+     "average_error": 5.793414662004135,
+     "root_mean_square_error": 7.535075561804946,
+     "average_miss": -1.798264361040888,
+     "coverage_90": 0.9155672823218998,
+     "average_width_90": 27.6918966722431,
+     "interval_score_90": 33.42674136393853,
+     "brier": 0.059692315161846976,
+     "log_score": 0.20701000083941865
+    },
+    {
+     "cycle": 2010,
+     "version": "present",
+     "races": 406,
+     "average_error_within": 6.557122502180772,
+     "average_error": 8.639110414125511,
+     "root_mean_square_error": 10.648891413482396,
+     "average_miss": 6.10271659366235,
+     "coverage_90": 0.8078817733990148,
+     "average_width_90": 27.490058314509493,
+     "interval_score_90": 46.45735870871284,
+     "brier": 0.14253399127535432,
+     "log_score": 0.5044010381363674
+    },
+    {
+     "cycle": 2010,
+     "version": "corrected",
+     "races": 406,
+     "average_error_within": 6.608196609231326,
+     "average_error": 8.65930927557607,
+     "root_mean_square_error": 10.678655420578506,
+     "average_miss": 6.10271659366235,
+     "coverage_90": 0.8078817733990148,
+     "average_width_90": 27.490058314509493,
+     "interval_score_90": 46.56440851359338,
+     "brier": 0.14270917132766225,
+     "log_score": 0.5054339653019296
+    },
+    {
+     "cycle": 2014,
+     "version": "present",
+     "races": 358,
+     "average_error_within": 4.915427532044705,
+     "average_error": 4.87790203831383,
+     "root_mean_square_error": 6.599221328165226,
+     "average_miss": -0.5234080515072492,
+     "coverage_90": 0.9581005586592178,
+     "average_width_90": 28.236450689316502,
+     "interval_score_90": 31.440897263811436,
+     "brier": 0.04174889171597089,
+     "log_score": 0.1650592977116306
+    },
+    {
+     "cycle": 2014,
+     "version": "corrected",
+     "races": 358,
+     "average_error_within": 4.910596539918802,
+     "average_error": 4.874771062915557,
+     "root_mean_square_error": 6.593263599567181,
+     "average_miss": -0.523408051507249,
+     "coverage_90": 0.9581005586592178,
+     "average_width_90": 28.236450689316502,
+     "interval_score_90": 31.40804450694139,
+     "brier": 0.04173447293039412,
+     "log_score": 0.16504192696827646
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 371,
+     "average_error_within": 5.517396493565422,
+     "average_error": 5.880024813588608,
+     "root_mean_square_error": 7.782172982450991,
+     "average_miss": -2.566646500940195,
+     "coverage_90": 0.9326145552560647,
+     "average_width_90": 27.74424616828856,
+     "interval_score_90": 35.642051849124265,
+     "brier": 0.03403066762037158,
+     "log_score": 0.15078908894198498
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 371,
+     "average_error_within": 5.516071355821756,
+     "average_error": 5.883310888384654,
+     "root_mean_square_error": 7.7784477150445825,
+     "average_miss": -2.566646500940195,
+     "coverage_90": 0.9326145552560647,
+     "average_width_90": 27.74424616828856,
+     "interval_score_90": 35.618466834617365,
+     "brier": 0.033999464475973726,
+     "log_score": 0.15051641797171425
+    },
+    {
+     "cycle": 2018,
+     "version": "present",
+     "races": 393,
+     "average_error_within": 5.751651762046278,
+     "average_error": 6.135556207786705,
+     "root_mean_square_error": 8.306795987916107,
+     "average_miss": -2.598431630549533,
+     "coverage_90": 0.926208651399491,
+     "average_width_90": 27.593192222871945,
+     "interval_score_90": 35.26591106311585,
+     "brier": 0.09255549942431356,
+     "log_score": 0.31285692378812596
+    },
+    {
+     "cycle": 2018,
+     "version": "corrected",
+     "races": 393,
+     "average_error_within": 5.74822076023763,
+     "average_error": 6.133672425128094,
+     "root_mean_square_error": 8.306410605264894,
+     "average_miss": -2.598431630549533,
+     "coverage_90": 0.926208651399491,
+     "average_width_90": 27.593192222871945,
+     "interval_score_90": 35.26683521563813,
+     "brier": 0.09265317653282751,
+     "log_score": 0.31315921204657554
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 407,
+     "average_error_within": 5.1053781925541175,
+     "average_error": 5.890321315460301,
+     "root_mean_square_error": 7.423218727876369,
+     "average_miss": 3.487404003885772,
+     "coverage_90": 0.9312039312039312,
+     "average_width_90": 27.59221361767175,
+     "interval_score_90": 31.252292569242407,
+     "brier": 0.04845030075947985,
+     "log_score": 0.1805832883588665
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 407,
+     "average_error_within": 5.041426914239933,
+     "average_error": 5.844194318830302,
+     "root_mean_square_error": 7.3613248026182045,
+     "average_miss": 3.4874040038857723,
+     "coverage_90": 0.9459459459459459,
+     "average_width_90": 27.59221361767175,
+     "interval_score_90": 30.99993606470177,
+     "brier": 0.048287514146894805,
+     "log_score": 0.17855257429232516
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 377,
+     "average_error_within": 4.744789748602504,
+     "average_error": 4.732998792318114,
+     "root_mean_square_error": 6.166163628630609,
+     "average_miss": -0.538343896760366,
+     "coverage_90": 0.9655172413793104,
+     "average_width_90": 27.292980629944118,
+     "interval_score_90": 29.676734298722913,
+     "brier": 0.03987592424054318,
+     "log_score": 0.15453468536126114
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 377,
+     "average_error_within": 4.738632923612281,
+     "average_error": 4.726466794047028,
+     "root_mean_square_error": 6.156496700604649,
+     "average_miss": -0.5383438967603658,
+     "coverage_90": 0.9655172413793104,
+     "average_width_90": 27.292980629944118,
+     "interval_score_90": 29.68055153021685,
+     "brier": 0.039942138451154505,
+     "log_score": 0.15487604916641226
+    }
+   ],
+   "S1_president": [
+    {
+     "cycle": 2012,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 2.6862414663246197,
+     "average_error": 4.764826846744044,
+     "root_mean_square_error": 5.745797330388997,
+     "average_miss": 4.497526402084137,
+     "coverage_90": 0.9411764705882353,
+     "average_width_90": 19.52780689460173,
+     "interval_score_90": 22.751415824613122,
+     "brier": 0.07833214356106749,
+     "log_score": 0.2617538201144709
+    },
+    {
+     "cycle": 2012,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 2.945411343394034,
+     "average_error": 4.986212572291828,
+     "root_mean_square_error": 5.892027425135467,
+     "average_miss": 4.497526402084137,
+     "coverage_90": 0.9411764705882353,
+     "average_width_90": 19.52780689460173,
+     "interval_score_90": 22.606844387333684,
+     "brier": 0.08190057011242524,
+     "log_score": 0.27017698540078816
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 3.3446362179541826,
+     "average_error": 4.372943491341992,
+     "root_mean_square_error": 5.348206827700734,
+     "average_miss": 3.1633521856595035,
+     "coverage_90": 0.9019607843137255,
+     "average_width_90": 18.64953492329984,
+     "interval_score_90": 21.184214251606978,
+     "brier": 0.0897107348068569,
+     "log_score": 0.28779919628933764
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 3.2799925467484865,
+     "average_error": 4.388576265975139,
+     "root_mean_square_error": 5.303470973741737,
+     "average_miss": 3.163352185659504,
+     "coverage_90": 0.9411764705882353,
+     "average_width_90": 18.64953492329984,
+     "interval_score_90": 21.183283705047042,
+     "brier": 0.0883543504307106,
+     "log_score": 0.28469280772754935
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 1.5710865192413512,
+     "average_error": 1.6475193968495614,
+     "root_mean_square_error": 2.17529079984773,
+     "average_miss": -1.0420127766372456,
+     "coverage_90": 1.0,
+     "average_width_90": 18.172945641810603,
+     "interval_score_90": 18.172945641810603,
+     "brier": 0.06235356983030305,
+     "log_score": 0.21399164091433406
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 2.457948450067965,
+     "average_error": 2.739231069868312,
+     "root_mean_square_error": 3.249509596118601,
+     "average_miss": -1.042012776637246,
+     "coverage_90": 1.0,
+     "average_width_90": 18.172945641810603,
+     "interval_score_90": 18.172945641810603,
+     "brier": 0.06048802780529135,
+     "log_score": 0.19844306937895215
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 1.3719876739097157,
+     "average_error": 3.4517117489213036,
+     "root_mean_square_error": 3.7634595182730495,
+     "average_miss": 3.296778624191139,
+     "coverage_90": 1.0,
+     "average_width_90": 17.378700041058057,
+     "interval_score_90": 17.378700041058057,
+     "brier": 0.07035311190233731,
+     "log_score": 0.22683240441093191
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 1.39534088423768,
+     "average_error": 3.45705312490948,
+     "root_mean_square_error": 3.7764805174026743,
+     "average_miss": 3.296778624191139,
+     "coverage_90": 1.0,
+     "average_width_90": 17.378700041058057,
+     "interval_score_90": 17.378700041058057,
+     "brier": 0.07123903455001074,
+     "log_score": 0.22872348785066673
+    }
+   ],
+   "S2_us_senate": [
+    {
+     "cycle": 2006,
+     "version": "present",
+     "races": 31,
+     "average_error_within": 6.379618311293766,
+     "average_error": 6.421527149137127,
+     "root_mean_square_error": 8.608424206456313,
+     "average_miss": -2.644530698967602,
+     "coverage_90": 0.9032258064516129,
+     "average_width_90": 29.388676517593044,
+     "interval_score_90": 36.498399430097756,
+     "brier": 0.12819019541729604,
+     "log_score": 0.3982694102328001
+    },
+    {
+     "cycle": 2006,
+     "version": "corrected",
+     "races": 31,
+     "average_error_within": 6.42017748535716,
+     "average_error": 6.372347727188153,
+     "root_mean_square_error": 8.639785677625781,
+     "average_miss": -2.6445306989676016,
+     "coverage_90": 0.9032258064516129,
+     "average_width_90": 29.388676517593044,
+     "interval_score_90": 36.612841620739424,
+     "brier": 0.1336146791203163,
+     "log_score": 0.4133070411317347
+    },
+    {
+     "cycle": 2008,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 6.080004995304807,
+     "average_error": 6.872757607581673,
+     "root_mean_square_error": 8.52499136638933,
+     "average_miss": -3.896666127450831,
+     "coverage_90": 0.8529411764705882,
+     "average_width_90": 29.303611317024558,
+     "interval_score_90": 34.67073389047963,
+     "brier": 0.1532839917487985,
+     "log_score": 0.47584566952374924
+    },
+    {
+     "cycle": 2008,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 6.014297680696846,
+     "average_error": 6.926830239785053,
+     "root_mean_square_error": 8.538991597624271,
+     "average_miss": -3.896666127450831,
+     "coverage_90": 0.8529411764705882,
+     "average_width_90": 29.303611317024558,
+     "interval_score_90": 34.7189993091212,
+     "brier": 0.15168418959343202,
+     "log_score": 0.4712297779267826
+    },
+    {
+     "cycle": 2010,
+     "version": "present",
+     "races": 36,
+     "average_error_within": 6.189898120852436,
+     "average_error": 6.628548861213179,
+     "root_mean_square_error": 8.32026020205201,
+     "average_miss": 3.1875839387054787,
+     "coverage_90": 0.9166666666666666,
+     "average_width_90": 29.19122550580913,
+     "interval_score_90": 35.081203103774676,
+     "brier": 0.10842059908688226,
+     "log_score": 0.344311837045172
+    },
+    {
+     "cycle": 2010,
+     "version": "corrected",
+     "races": 36,
+     "average_error_within": 6.169188919408734,
+     "average_error": 6.592461080830394,
+     "root_mean_square_error": 8.295849746795714,
+     "average_miss": 3.187583938705478,
+     "coverage_90": 0.9166666666666666,
+     "average_width_90": 29.19122550580913,
+     "interval_score_90": 34.956425759105635,
+     "brier": 0.10497003970431512,
+     "log_score": 0.3369745813188729
+    },
+    {
+     "cycle": 2012,
+     "version": "present",
+     "races": 32,
+     "average_error_within": 4.810466134058066,
+     "average_error": 4.94088408768182,
+     "root_mean_square_error": 7.276026661730143,
+     "average_miss": 1.0353829025756562,
+     "coverage_90": 0.875,
+     "average_width_90": 29.029045803563182,
+     "interval_score_90": 37.13129818875175,
+     "brier": 0.09230475907465244,
+     "log_score": 0.300865624967405
+    },
+    {
+     "cycle": 2012,
+     "version": "corrected",
+     "races": 32,
+     "average_error_within": 4.969379429180566,
+     "average_error": 5.221150307399149,
+     "root_mean_square_error": 7.501505426180469,
+     "average_miss": 1.035382902575656,
+     "coverage_90": 0.875,
+     "average_width_90": 29.029045803563182,
+     "interval_score_90": 38.01217752512667,
+     "brier": 0.09681339083993408,
+     "log_score": 0.31145088642511837
+    },
+    {
+     "cycle": 2014,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 5.91511347013019,
+     "average_error": 6.2382715354413385,
+     "root_mean_square_error": 6.844971031497382,
+     "average_miss": 1.9723386178054814,
+     "coverage_90": 1.0,
+     "average_width_90": 28.76044125544749,
+     "interval_score_90": 28.76044125544749,
+     "brier": 0.11389678856390746,
+     "log_score": 0.35479268240467593
+    },
+    {
+     "cycle": 2014,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 5.998096135436687,
+     "average_error": 6.294272126434769,
+     "root_mean_square_error": 6.87521277841692,
+     "average_miss": 1.972338617805481,
+     "coverage_90": 1.0,
+     "average_width_90": 28.76044125544749,
+     "interval_score_90": 28.76044125544749,
+     "brier": 0.11386331781816968,
+     "log_score": 0.3528065814509354
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 5.780681100667609,
+     "average_error": 5.800561545234171,
+     "root_mean_square_error": 7.146526929760996,
+     "average_miss": -0.21868489023217938,
+     "coverage_90": 0.9393939393939394,
+     "average_width_90": 28.432932617363736,
+     "interval_score_90": 30.608938489654584,
+     "brier": 0.039084539376060344,
+     "log_score": 0.1651006760110934
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 5.857432418932432,
+     "average_error": 5.864059233787953,
+     "root_mean_square_error": 7.312891735882326,
+     "average_miss": -0.21868489023217916,
+     "coverage_90": 0.9393939393939394,
+     "average_width_90": 28.432932617363736,
+     "interval_score_90": 31.66865317438312,
+     "brier": 0.039572808169307964,
+     "log_score": 0.16705009914678304
+    },
+    {
+     "cycle": 2018,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 5.407101624340406,
+     "average_error": 6.631232643334287,
+     "root_mean_square_error": 8.66084626534577,
+     "average_miss": 4.562005867883813,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 28.197340139939442,
+     "interval_score_90": 39.12131283426705,
+     "brier": 0.1378133748979571,
+     "log_score": 0.40268412261866937
+    },
+    {
+     "cycle": 2018,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 5.406878782566405,
+     "average_error": 6.630704116603816,
+     "root_mean_square_error": 8.660479815514423,
+     "average_miss": 4.562005867883813,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 28.197340139939442,
+     "interval_score_90": 39.12088165167737,
+     "brier": 0.13780164458133579,
+     "log_score": 0.4026647747668096
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 34,
+     "average_error_within": 4.492078022102469,
+     "average_error": 4.7028219777194735,
+     "root_mean_square_error": 5.689198866499595,
+     "average_miss": -1.6176918418421329,
+     "coverage_90": 1.0,
+     "average_width_90": 28.167345197956447,
+     "interval_score_90": 28.167345197956447,
+     "brier": 0.04771332041389016,
+     "log_score": 0.17677206255346098
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 34,
+     "average_error_within": 4.41687522988468,
+     "average_error": 4.602479671321667,
+     "root_mean_square_error": 5.59325606790818,
+     "average_miss": -1.6176918418421327,
+     "coverage_90": 1.0,
+     "average_width_90": 28.167345197956447,
+     "interval_score_90": 28.167345197956447,
+     "brier": 0.04780071673255997,
+     "log_score": 0.1782584432845465
+    },
+    {
+     "cycle": 2022,
+     "version": "present",
+     "races": 35,
+     "average_error_within": 5.1440654176395215,
+     "average_error": 5.566962159350714,
+     "root_mean_square_error": 6.9201897745238465,
+     "average_miss": -1.3455805418083446,
+     "coverage_90": 0.9714285714285714,
+     "average_width_90": 27.744506066125723,
+     "interval_score_90": 34.06917089647634,
+     "brier": 0.07102194411718281,
+     "log_score": 0.22569733415338122
+    },
+    {
+     "cycle": 2022,
+     "version": "corrected",
+     "races": 35,
+     "average_error_within": 5.087285568692604,
+     "average_error": 5.510182310403798,
+     "root_mean_square_error": 6.897299995976022,
+     "average_miss": -1.3455805418083446,
+     "coverage_90": 0.9714285714285714,
+     "average_width_90": 27.744506066125723,
+     "interval_score_90": 34.306626817275095,
+     "brier": 0.07427402402056733,
+     "log_score": 0.23589109530356492
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 33,
+     "average_error_within": 4.758950917593034,
+     "average_error": 5.6159666764841685,
+     "root_mean_square_error": 7.645462903885845,
+     "average_miss": 4.1089476808779,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 27.526780703840814,
+     "interval_score_90": 36.958122458244056,
+     "brier": 0.09235164891823906,
+     "log_score": 0.29436337390972844
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 33,
+     "average_error_within": 4.726814606434328,
+     "average_error": 5.637567059979844,
+     "root_mean_square_error": 7.657079043308409,
+     "average_miss": 4.108947680877901,
+     "coverage_90": 0.9696969696969697,
+     "average_width_90": 27.526780703840814,
+     "interval_score_90": 36.9837321725163,
+     "brier": 0.091926064825274,
+     "log_score": 0.29317366637284825
+    }
+   ],
+   "S2_us_house": [
+    {
+     "cycle": 2008,
+     "version": "present",
+     "races": 379,
+     "average_error_within": 5.673245963921268,
+     "average_error": 5.810632477524518,
+     "root_mean_square_error": 7.549573932668817,
+     "average_miss": -1.798264361040888,
+     "coverage_90": 0.9182058047493403,
+     "average_width_90": 27.6918966722431,
+     "interval_score_90": 33.45103878535275,
+     "brier": 0.05970254962768035,
+     "log_score": 0.20731825374197624
+    },
+    {
+     "cycle": 2008,
+     "version": "corrected",
+     "races": 379,
+     "average_error_within": 5.685775612391269,
+     "average_error": 5.828217256887891,
+     "root_mean_square_error": 7.561194577969819,
+     "average_miss": -1.798264361040888,
+     "coverage_90": 0.9155672823218998,
+     "average_width_90": 27.6918966722431,
+     "interval_score_90": 33.46336691926705,
+     "brier": 0.05977239710060086,
+     "log_score": 0.20791870225595535
+    },
+    {
+     "cycle": 2010,
+     "version": "present",
+     "races": 406,
+     "average_error_within": 6.557122502180772,
+     "average_error": 8.639110414125511,
+     "root_mean_square_error": 10.648891413482396,
+     "average_miss": 6.10271659366235,
+     "coverage_90": 0.8078817733990148,
+     "average_width_90": 27.490058314509493,
+     "interval_score_90": 46.45735870871284,
+     "brier": 0.14253399127535432,
+     "log_score": 0.5044010381363674
+    },
+    {
+     "cycle": 2010,
+     "version": "corrected",
+     "races": 406,
+     "average_error_within": 6.532556346929741,
+     "average_error": 8.621410484308848,
+     "root_mean_square_error": 10.631730055069607,
+     "average_miss": 6.1027165936623495,
+     "coverage_90": 0.8103448275862069,
+     "average_width_90": 27.490058314509493,
+     "interval_score_90": 46.35643271932498,
+     "brier": 0.14239581248304406,
+     "log_score": 0.5037409037393066
+    },
+    {
+     "cycle": 2014,
+     "version": "present",
+     "races": 358,
+     "average_error_within": 4.915427532044705,
+     "average_error": 4.87790203831383,
+     "root_mean_square_error": 6.599221328165226,
+     "average_miss": -0.5234080515072492,
+     "coverage_90": 0.9581005586592178,
+     "average_width_90": 28.236450689316502,
+     "interval_score_90": 31.440897263811436,
+     "brier": 0.04174889171597089,
+     "log_score": 0.1650592977116306
+    },
+    {
+     "cycle": 2014,
+     "version": "corrected",
+     "races": 358,
+     "average_error_within": 4.907414903204325,
+     "average_error": 4.88203176429037,
+     "root_mean_square_error": 6.590325190970484,
+     "average_miss": -0.5234080515072496,
+     "coverage_90": 0.9553072625698324,
+     "average_width_90": 28.236450689316502,
+     "interval_score_90": 31.450967556976448,
+     "brier": 0.04171489183185121,
+     "log_score": 0.16520114953271153
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 371,
+     "average_error_within": 5.517396493565422,
+     "average_error": 5.880024813588608,
+     "root_mean_square_error": 7.782172982450991,
+     "average_miss": -2.566646500940195,
+     "coverage_90": 0.9326145552560647,
+     "average_width_90": 27.74424616828856,
+     "interval_score_90": 35.642051849124265,
+     "brier": 0.03403066762037158,
+     "log_score": 0.15078908894198498
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 371,
+     "average_error_within": 5.555321986693424,
+     "average_error": 5.915138234732947,
+     "root_mean_square_error": 7.832123974022904,
+     "average_miss": -2.566646500940195,
+     "coverage_90": 0.9326145552560647,
+     "average_width_90": 27.74424616828856,
+     "interval_score_90": 35.69759913862463,
+     "brier": 0.034323359137772715,
+     "log_score": 0.15240209659281995
+    },
+    {
+     "cycle": 2018,
+     "version": "present",
+     "races": 393,
+     "average_error_within": 5.751651762046278,
+     "average_error": 6.135556207786705,
+     "root_mean_square_error": 8.306795987916107,
+     "average_miss": -2.598431630549533,
+     "coverage_90": 0.926208651399491,
+     "average_width_90": 27.593192222871945,
+     "interval_score_90": 35.26591106311585,
+     "brier": 0.09255549942431356,
+     "log_score": 0.31285692378812596
+    },
+    {
+     "cycle": 2018,
+     "version": "corrected",
+     "races": 393,
+     "average_error_within": 5.7532462437406275,
+     "average_error": 6.132997987036358,
+     "root_mean_square_error": 8.3113155905798,
+     "average_miss": -2.598431630549534,
+     "coverage_90": 0.9236641221374046,
+     "average_width_90": 27.593192222871945,
+     "interval_score_90": 35.25810012891865,
+     "brier": 0.09262922706061141,
+     "log_score": 0.3129536344782355
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 407,
+     "average_error_within": 5.1053781925541175,
+     "average_error": 5.890321315460301,
+     "root_mean_square_error": 7.423218727876369,
+     "average_miss": 3.487404003885772,
+     "coverage_90": 0.9312039312039312,
+     "average_width_90": 27.59221361767175,
+     "interval_score_90": 31.252292569242407,
+     "brier": 0.04845030075947985,
+     "log_score": 0.1805832883588665
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 407,
+     "average_error_within": 5.160161128713295,
+     "average_error": 5.950042641359457,
+     "root_mean_square_error": 7.493616894315533,
+     "average_miss": 3.4874040038857728,
+     "coverage_90": 0.9312039312039312,
+     "average_width_90": 27.59221361767175,
+     "interval_score_90": 31.590891810762685,
+     "brier": 0.0488685207323431,
+     "log_score": 0.18272587690276795
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 377,
+     "average_error_within": 4.744789748602504,
+     "average_error": 4.732998792318114,
+     "root_mean_square_error": 6.166163628630609,
+     "average_miss": -0.538343896760366,
+     "coverage_90": 0.9655172413793104,
+     "average_width_90": 27.292980629944118,
+     "interval_score_90": 29.676734298722913,
+     "brier": 0.03987592424054318,
+     "log_score": 0.15453468536126114
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 377,
+     "average_error_within": 4.747409949825269,
+     "average_error": 4.735123640701882,
+     "root_mean_square_error": 6.166338669133284,
+     "average_miss": -0.5383438967603666,
+     "coverage_90": 0.9655172413793104,
+     "average_width_90": 27.292980629944118,
+     "interval_score_90": 29.66865753839357,
+     "brier": 0.039933256339228215,
+     "log_score": 0.1547678275241562
+    }
+   ],
+   "S2_president": [
+    {
+     "cycle": 2012,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 2.6862414663246197,
+     "average_error": 4.764826846744044,
+     "root_mean_square_error": 5.745797330388997,
+     "average_miss": 4.497526402084137,
+     "coverage_90": 0.9411764705882353,
+     "average_width_90": 19.52780689460173,
+     "interval_score_90": 22.751415824613122,
+     "brier": 0.07833214356106749,
+     "log_score": 0.2617538201144709
+    },
+    {
+     "cycle": 2012,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 2.620295071806582,
+     "average_error": 4.769991401632136,
+     "root_mean_square_error": 5.696707760283585,
+     "average_miss": 4.497526402084137,
+     "coverage_90": 0.9411764705882353,
+     "average_width_90": 19.52780689460173,
+     "interval_score_90": 22.630179864824225,
+     "brier": 0.07709706535870095,
+     "log_score": 0.25837412790532144
+    },
+    {
+     "cycle": 2016,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 3.3446362179541826,
+     "average_error": 4.372943491341992,
+     "root_mean_square_error": 5.348206827700734,
+     "average_miss": 3.1633521856595035,
+     "coverage_90": 0.9019607843137255,
+     "average_width_90": 18.64953492329984,
+     "interval_score_90": 21.184214251606978,
+     "brier": 0.0897107348068569,
+     "log_score": 0.28779919628933764
+    },
+    {
+     "cycle": 2016,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 3.6336312234759376,
+     "average_error": 4.5264354370303,
+     "root_mean_square_error": 5.626249914712371,
+     "average_miss": 3.1633521856595035,
+     "coverage_90": 0.9019607843137255,
+     "average_width_90": 18.64953492329984,
+     "interval_score_90": 22.96397080247524,
+     "brier": 0.08899758779542188,
+     "log_score": 0.2886350847197367
+    },
+    {
+     "cycle": 2020,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 1.5710865192413512,
+     "average_error": 1.6475193968495614,
+     "root_mean_square_error": 2.17529079984773,
+     "average_miss": -1.0420127766372456,
+     "coverage_90": 1.0,
+     "average_width_90": 18.172945641810603,
+     "interval_score_90": 18.172945641810603,
+     "brier": 0.06235356983030305,
+     "log_score": 0.21399164091433406
+    },
+    {
+     "cycle": 2020,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 1.5548359598516024,
+     "average_error": 1.635203956205366,
+     "root_mean_square_error": 2.159421610546544,
+     "average_miss": -1.0420127766372451,
+     "coverage_90": 1.0,
+     "average_width_90": 18.172945641810603,
+     "interval_score_90": 18.172945641810603,
+     "brier": 0.062153885236198275,
+     "log_score": 0.2133385294959303
+    },
+    {
+     "cycle": 2024,
+     "version": "present",
+     "races": 51,
+     "average_error_within": 1.3719876739097157,
+     "average_error": 3.4517117489213036,
+     "root_mean_square_error": 3.7634595182730495,
+     "average_miss": 3.296778624191139,
+     "coverage_90": 1.0,
+     "average_width_90": 17.378700041058057,
+     "interval_score_90": 17.378700041058057,
+     "brier": 0.07035311190233731,
+     "log_score": 0.22683240441093191
+    },
+    {
+     "cycle": 2024,
+     "version": "corrected",
+     "races": 51,
+     "average_error_within": 1.411412036281338,
+     "average_error": 3.457635610727618,
+     "root_mean_square_error": 3.781715538600962,
+     "average_miss": 3.296778624191139,
+     "coverage_90": 1.0,
+     "average_width_90": 17.378700041058057,
+     "interval_score_90": 17.378700041058057,
+     "brier": 0.07112055609255168,
+     "log_score": 0.2288354610133712
+    }
+   ]
+  },
+  "midterms_and_presidential_years": {
+   "S1_us_senate": {
+    "presidential_years": {
+     "corrected": {
+      "n": 5,
+      "races": 166,
+      "average_error_within": 5.194933951488379,
+      "average_error": 5.577650146339422,
+      "root_mean_square_error": 7.273262756464362,
+      "average_miss": -0.11774245521431723,
+      "coverage_90": 0.9274064171122994,
+      "average_width_90": 28.491943127949746,
+      "interval_score_90": 33.76631044830458,
+      "brier": 0.0853353784128036,
+      "log_score": 0.284251764699624
+     },
+     "present": {
+      "n": 5,
+      "races": 166,
+      "average_error_within": 5.184436233945196,
+      "average_error": 5.586598378940261,
+      "root_mean_square_error": 7.256441345653181,
+      "average_miss": -0.11774245521431723,
+      "coverage_90": 0.9274064171122994,
+      "average_width_90": 28.491943127949746,
+      "interval_score_90": 33.50728764501729,
+      "brier": 0.0849476519063281,
+      "log_score": 0.2825894813930874
+     }
+    },
+    "midterms": {
+     "corrected": {
+      "n": 5,
+      "races": 169,
+      "average_error_within": 5.817886578515796,
+      "average_error": 6.30333390913847,
+      "root_mean_square_error": 7.8667013117462385,
+      "average_miss": 1.1463634367237656,
+      "coverage_90": 0.9577591584043196,
+      "average_width_90": 28.656437896982965,
+      "interval_score_90": 34.70564086415283,
+      "brier": 0.1119930419320128,
+      "log_score": 0.34417654211371296
+     },
+     "present": {
+      "n": 5,
+      "races": 169,
+      "average_error_within": 5.807159388851264,
+      "average_error": 6.297308469695329,
+      "root_mean_square_error": 7.870938295975064,
+      "average_miss": 1.1463634367237652,
+      "coverage_90": 0.952203602848764,
+      "average_width_90": 28.656437896982965,
+      "interval_score_90": 34.706105504012655,
+      "brier": 0.11186858041664513,
+      "log_score": 0.3451510772909397
+     }
+    }
+   },
+   "S1_us_house": {
+    "presidential_years": {
+     "corrected": {
+      "n": 4,
+      "races": 1534,
+      "average_error_within": 5.238352458649016,
+      "average_error": 5.561846665816529,
+      "root_mean_square_error": 7.207836195018095,
+      "average_miss": -0.3539626887139191,
+      "coverage_90": 0.9399112562258053,
+      "average_width_90": 27.58033427203688,
+      "interval_score_90": 32.43142394836863,
+      "brier": 0.04548035805896751,
+      "log_score": 0.1727387605674676
+     },
+     "present": {
+      "n": 4,
+      "races": 1534,
+      "average_error_within": 5.260202599660827,
+      "average_error": 5.578494349722885,
+      "root_mean_square_error": 7.230282317906696,
+      "average_miss": -0.3539626887139193,
+      "coverage_90": 0.9368853831471617,
+      "average_width_90": 27.58033427203688,
+      "interval_score_90": 32.505529375610585,
+      "brier": 0.04551486056201874,
+      "log_score": 0.1733063291010222
+     }
+    },
+    "midterms": {
+     "corrected": {
+      "n": 3,
+      "races": 1157,
+      "average_error_within": 5.755671303129252,
+      "average_error": 6.55591758787324,
+      "root_mean_square_error": 8.52610987513686,
+      "average_miss": 0.993625637201856,
+      "coverage_90": 0.8973969944859079,
+      "average_width_90": 27.773233742232648,
+      "interval_score_90": 37.74642941205764,
+      "brier": 0.09236560693029462,
+      "log_score": 0.3278783681055939
+     },
+     "present": {
+      "n": 3,
+      "races": 1157,
+      "average_error_within": 5.741400598757252,
+      "average_error": 6.5508562200753495,
+      "root_mean_square_error": 8.518302909854576,
+      "average_miss": 0.993625637201856,
+      "coverage_90": 0.8973969944859079,
+      "average_width_90": 27.773233742232648,
+      "interval_score_90": 37.72138901188004,
+      "brier": 0.09227946080521293,
+      "log_score": 0.3274390865453747
+     }
+    }
+   },
+   "S1_president": {
+    "presidential_years": {
+     "corrected": {
+      "n": 4,
+      "races": 204,
+      "average_error_within": 2.5196733061120415,
+      "average_error": 3.89276825826119,
+      "root_mean_square_error": 4.55537212809962,
+      "average_miss": 2.4789111088243834,
+      "coverage_90": 0.9705882352941176,
+      "average_width_90": 18.432246875192558,
+      "interval_score_90": 19.835443443812345,
+      "brier": 0.07549549572460948,
+      "log_score": 0.2455090875894891
+     },
+     "present": {
+      "n": 4,
+      "races": 204,
+      "average_error_within": 2.2434879693574676,
+      "average_error": 3.559250370964225,
+      "root_mean_square_error": 4.2581886190526275,
+      "average_miss": 2.4789111088243834,
+      "coverage_90": 0.9607843137254902,
+      "average_width_90": 18.432246875192558,
+      "interval_score_90": 19.87181893977219,
+      "brier": 0.07518739002514119,
+      "log_score": 0.24759426543226862
+     }
+    }
+   },
+   "S2_us_senate": {
+    "presidential_years": {
+     "corrected": {
+      "n": 5,
+      "races": 166,
+      "average_error_within": 5.1969598730257704,
+      "average_error": 5.650417302454733,
+      "root_mean_square_error": 7.32074477418073,
+      "average_miss": -0.11774245521431706,
+      "coverage_90": 0.9274064171122994,
+      "average_width_90": 28.491943127949746,
+      "interval_score_90": 33.91018147582074,
+      "brier": 0.08555943403210162,
+      "log_score": 0.28423257463121576
+     },
+     "present": {
+      "n": 5,
+      "races": 166,
+      "average_error_within": 5.184436233945196,
+      "average_error": 5.586598378940261,
+      "root_mean_square_error": 7.256441345653181,
+      "average_miss": -0.11774245521431723,
+      "coverage_90": 0.9274064171122994,
+      "average_width_90": 28.491943127949746,
+      "interval_score_90": 33.50728764501729,
+      "brier": 0.0849476519063281,
+      "log_score": 0.2825894813930874
+     }
+    },
+    "midterms": {
+     "corrected": {
+      "n": 5,
+      "races": 169,
+      "average_error_within": 5.816325378292317,
+      "average_error": 6.279993472292186,
+      "root_mean_square_error": 7.873725602865771,
+      "average_miss": 1.1463634367237652,
+      "coverage_90": 0.952203602848764,
+      "average_width_90": 28.656437896982965,
+      "interval_score_90": 34.751443420849,
+      "brier": 0.11290474104894085,
+      "log_score": 0.34832881479438355
+     },
+     "present": {
+      "n": 5,
+      "races": 169,
+      "average_error_within": 5.807159388851264,
+      "average_error": 6.297308469695329,
+      "root_mean_square_error": 7.870938295975064,
+      "average_miss": 1.1463634367237652,
+      "coverage_90": 0.952203602848764,
+      "average_width_90": 28.656437896982965,
+      "interval_score_90": 34.706105504012655,
+      "brier": 0.11186858041664513,
+      "log_score": 0.3451510772909397
+     }
+    }
+   },
+   "S2_us_house": {
+    "presidential_years": {
+     "corrected": {
+      "n": 4,
+      "races": 1534,
+      "average_error_within": 5.287167169405814,
+      "average_error": 5.6071304434205445,
+      "root_mean_square_error": 7.263318528860386,
+      "average_miss": -0.3539626887139192,
+      "coverage_90": 0.9362257525403016,
+      "average_width_90": 27.58033427203688,
+      "interval_score_90": 32.60512885176198,
+      "brier": 0.045724383327486226,
+      "log_score": 0.17445362581892487
+     },
+     "present": {
+      "n": 4,
+      "races": 1534,
+      "average_error_within": 5.260202599660827,
+      "average_error": 5.578494349722885,
+      "root_mean_square_error": 7.230282317906696,
+      "average_miss": -0.3539626887139193,
+      "coverage_90": 0.9368853831471617,
+      "average_width_90": 27.58033427203688,
+      "interval_score_90": 32.505529375610585,
+      "brier": 0.04551486056201874,
+      "log_score": 0.1733063291010222
+     }
+    },
+    "midterms": {
+     "corrected": {
+      "n": 3,
+      "races": 1157,
+      "average_error_within": 5.731072497958231,
+      "average_error": 6.545480078545192,
+      "root_mean_square_error": 8.511123612206632,
+      "average_miss": 0.9936256372018551,
+      "coverage_90": 0.896438737431148,
+      "average_width_90": 27.773233742232648,
+      "interval_score_90": 37.688500135073355,
+      "brier": 0.09224664379183556,
+      "log_score": 0.3272985625834179
+     },
+     "present": {
+      "n": 3,
+      "races": 1157,
+      "average_error_within": 5.741400598757252,
+      "average_error": 6.5508562200753495,
+      "root_mean_square_error": 8.518302909854576,
+      "average_miss": 0.993625637201856,
+      "coverage_90": 0.8973969944859079,
+      "average_width_90": 27.773233742232648,
+      "interval_score_90": 37.72138901188004,
+      "brier": 0.09227946080521293,
+      "log_score": 0.3274390865453747
+     }
+    }
+   },
+   "S2_president": {
+    "presidential_years": {
+     "corrected": {
+      "n": 4,
+      "races": 204,
+      "average_error_within": 2.305043572853865,
+      "average_error": 3.597316601398855,
+      "root_mean_square_error": 4.316023706035866,
+      "average_miss": 2.478911108824384,
+      "coverage_90": 0.9607843137254902,
+      "average_width_90": 18.432246875192558,
+      "interval_score_90": 20.28644908754203,
+      "brier": 0.0748422736207182,
+      "log_score": 0.24729580078358987
+     },
+     "present": {
+      "n": 4,
+      "races": 204,
+      "average_error_within": 2.2434879693574676,
+      "average_error": 3.559250370964225,
+      "root_mean_square_error": 4.2581886190526275,
+      "average_miss": 2.4789111088243834,
+      "coverage_90": 0.9607843137254902,
+      "average_width_90": 18.432246875192558,
+      "interval_score_90": 19.87181893977219,
+      "brier": 0.07518739002514119,
+      "log_score": 0.24759426543226862
+     }
+    }
+   }
+  }
+ },
+ "input_files": {
+  "ndpiQvQd.xlsx": "a90bb8c38bb95e46571ea7084ac728a36bd89a8c0d3c8eef7a07c09d6d3a16bc",
+  "pconQvQd.xlsx": "daac1f71863faaad8726c9940eac1f7c8de575b246fac1b30996e40c032a7d36",
+  "rucQvMd.xlsx": "6d71ed02af7c0615104702115554c99f52e470a022c461b6acb56d5c8c5c4072",
+  "cpi_1969_1978.json": "d62a9c43fb58e707397e8b3005876c96358ff669843b179ad97e311085eb26f7",
+  "cpi_1979_1988.json": "320461b222f250a1950c7c4dc9fe0b09f371a9fcbb8c96ec1e66d795084354cf",
+  "cpi_1989_1998.json": "0922bb3a6abf3708e52d5a82b43ec874b0306b3168fd3097f45ddabfd9b2477d",
+  "cpi_1999_2008.json": "9144dcb918cc553e4d04963ae55fea99af0143b043490b595beb522ae4bf93d9",
+  "cpi_2009_2018.json": "a0693445613c398205589b99a7efd2e1685665c7f0101aa8b1d196619fa848f9",
+  "cpi_2019_2024.json": "5d7e8dee582164ec3e98b47d0f1451eedda0fd100d3fd075fb278df9c1d27667",
+  "cpi_011973.pdf": "4cf53e9b29f26c0e390b860b097e9e30c699df6227f08410c0dfe518e1337063",
+  "cpi_061971.pdf": "c5e7d415d382bdacc137505c9a0eeb25667149df1f7e043ec5d52a368dbf8afc",
+  "cpi_061972.pdf": "cb6cc962658faa073c24f1465872cccc2ca2e7c38657d07d5e38e20e58c0f3e8",
+  "cpi_061974.pdf": "a3ac4c1688b1274b539e59e313c8f026e36d6ff7802b8e903f46b4a805bff31e",
+  "cpi_200006.pdf": "8bd33adae4b0d970ee62de9008b38809a1cb819fc6d16ee65bac0e55a9cbc1ff",
+  "cpi_200009.pdf": "a2867314d79f341ac528d26f2276ffec2cc30d4dbe95fa0c62d9ee74d6712566",
+  "cpi_200101.pdf": "a13ac5dd860ecce96d14dc8d0c0afb908015bc9463cbc9b5f7c0340387f6e600",
+  "cpi_200106.pdf": "820ce293d57cff93acd34c88089780eea62a647061da5591d26650ce28b35657",
+  "cpi_200206.pdf": "b0d102e28255288d86d75b23c307096d824e9f13d6b4e0cae579b8c863f2c035",
+  "cpi_200306.pdf": "b657ef563ab90cad373ae1aa5c5f3ac4f9a46a6f61eeb0246da35dce314fd7c1",
+  "cpi_200406.pdf": "5fc4f52da6afb1de5fb30e8ac7fce673e0abe47fe1d1a3735859fbf79745e782",
+  "cpi_200501.pdf": "85d7a0955d4025a04f53f38c4d5d91e2e7287eb99c0f34b9245a23273142be12",
+  "cpi_200506.pdf": "dfa2e0d2bf32f135e739af55053024244405cf3872f6eae8a085cdeb8d508557",
+  "cpi_200606.pdf": "d7a67a99bb48a31a34495206782b1d8fa5fd2c29c454bc18e7c75e661a99602e",
+  "cpi_200706.pdf": "1ca1979856f6f995685368fbdadce840c999010cb04d9773dee70df9898b1465",
+  "cpi_200806.pdf": "fb0b6d7eab2e43c4a1fd6f1dda2171474ee304ca6ee9ea71cbe29a5da0b39b20",
+  "cpi_200901.pdf": "3bee69ab0b6ed594b3fccceb9dcd6dacd987026fef925dc4087d5892e2abc345",
+  "cpi_200906.pdf": "e96b0400993310cdb08fd8e815c0a525b1ac111eac670d82888a8b43c41c65c6",
+  "cpi_201006.pdf": "b2c0313ffebd41f9f0c5e3c48919b5a8fd4d4ff591db10531fe72238c24e16e1",
+  "cpi_201106.pdf": "17aa1ca0a450d6f4ee079ddb94bf554a29c5b8056868a65bec0304159f248587",
+  "cpi_201206.pdf": "f682f624ceab84db18e3f71279e9e0eb596993545a090fad2c45239c5447f461",
+  "cpi_201301.pdf": "538b6ab318cd97af98c8cb5d322c69018f10e40c22c9ff8cff0781503873fe56",
+  "cpi_201306.pdf": "99e549842733cdcf121c534c2e4a41c174fcd5dfbc4f22fec113475bf22e9b1a",
+  "cpi_201406.pdf": "cd1bbad290bacdf4cfe3132ee352cc3b7c8e1994b099ac3349b71edc235968e9",
+  "cpi_201506.pdf": "583dd407fbf63505b68d670d150a81b3b348d0e9d3c08584bd9886797a68cdc5",
+  "cpi_201606.pdf": "f4fb36e1bc2832be50513c1151b4e28f7c3cbabf3e6346c23cc61fccd2ad0ac9",
+  "cpi_201701.pdf": "248b1616c7c1fdf3e2d0e4da324831b088cca060d4b4b684be2e12a2bb5c6523",
+  "cpi_201706.pdf": "e43c327df0c3d75701845708d37f44b500141321df40d1e18c93c0bc9c96de91",
+  "cpi_20110715.pdf": "814377035ecb01ae5c0aa4b0c615d3a09190906c8fa1ad506db9a289b8c114b7",
+  "cpi_20161018.pdf": "ddc725e23f2edf304605cb7a6023ce4ef5509770a39677db797950a57fa7cc6e",
+  "cpi_20180712.pdf": "c64f93803109c2fe72bf1bff93266f6961c58dee158c277dcf40798b24573fdf",
+  "cpi_20190711.pdf": "f717961c31426bdb1bdb1b4889103c0a7d1c448b339923e211d688beaac62fb4",
+  "cpi_20200714.pdf": "361b903b46e5fab3c97a82242dc5a3f794806b5b55026565bbd83fa8e9a76bc8",
+  "cpi_20210210.pdf": "cda3a68be0b83954d8f7893feed079dee4486fd7beb966439bf5e6c66316d1cd",
+  "cpi_20210713.pdf": "a3619acdb447cb1aff08259b2366eb2e5867a0d384b8861891dbe480b5cc6abe",
+  "cpi_20220713.pdf": "79a2a4ab488c6450a4f062756bc7f0353eb6888a29cbd57a3ea51c6633e84feb",
+  "cpi_20230712.pdf": "a06fec02b6e28289130e68105f3ac977dac8eee55aec3e7232f6b4f3503e5dc7",
+  "cpi_20240711.pdf": "753c3ad4e67eb02d61406697a9726d58cf6d3ac91506f468ad059ab97e8eed3a",
+  "ERP_1971.pdf": "d29617cbe5200e91a7ea229bcbb3206f4fbb02f53adcdf15654667cbec82435d",
+  "ERP_1974.pdf": "c69491478c7ca85d2ecbd7fee4d1fed9ef39c9101292cb1104fa8ba83c7e4646",
+  "07-1972.pdf": "10c3d2da5a27d9d432b2a6bd80c0914461471c62ab2f5fc13d18f436fad932c8",
+  "laus_19940802.pdf": "0a09c0583d3c544fb89087a371afffc8c5a24d838c9b9915e8d4b39c7b96f70d",
+  "laus_19960731.pdf": "55454bc0dbe45f235240bd2f1e43e4d224ce2d93b1992534b385c4863a0a0d37",
+  "laus_19980717.pdf": "dd27ef6d310107de5b3679e01239f3d8e26f17c6b4df03f9f427e29af0e00b48",
+  "laus_20000721.pdf": "469c6bde707c3d05be15712664d6f1b49b2931588afd4f229faaa153861563d7",
+  "laus_20020723.pdf": "d74dd362c9ffe0f59d10542cf7b02d22763895030eae4a6ae554121dd7464739",
+  "laus_20040720.pdf": "d341b60515b4c2981247aef60a6e2ac0cdbec8d70e82d982802087988c1b425e",
+  "laus_20060721.pdf": "ab3643ad46de4c3d94daf6fc8e9044dd9756d7c4509fc46fa738446a779b2630",
+  "laus_20080718.pdf": "a3570f4728eb81c6e78995bc93692e43838a617d876c614d2ec8302a62c65422",
+  "laus_20100720.pdf": "0338dbc9d40fad49f6cfea593fd55986eb799660dd847ff69d12333878270ff4",
+  "laus_20120720.pdf": "420757cddf037030f9cf0414c93190cbe28b6a91e3ee934a8fd14e87d08a7460",
+  "laus_20140718.pdf": "6836e3bfed2c70e25ff1a60372a32c1ca6ea2e4fb647e35b9e0a9c344861c38d",
+  "laus_20160722.pdf": "ec2f54c89f7ca4174e6a7275e1d2ac4ace254311c953a02d5ea916b352c35058",
+  "laus_20180720.pdf": "bb140566bb9143fe74fd5967dc4caff9a13bb76a6add742e248f5839ad46aafc",
+  "laus_20200717.pdf": "9882a72210e7b0823024ab8035c8bd22245289bd8dbaddbc171b11644e8082af",
+  "laus_20220722.pdf": "1462ee2cddb10e6de6a0b3a53792fe20deab50802b78472b0964c26981e2b923",
+  "laus_20240719.pdf": "7dd527a725b39fd6cb8d851b508e05ed8268be0899647a7d54ab5fefc8aaed57",
+  "1970election.pdf": "2f60f275ddca0efea603f4b990f0dcff2064cc6f8df1c22569541540fc7e3fd7",
+  "1972election.pdf": "154ec5627a2ad3bd7d914af246fc3306f974f4fdf9e01405cb7d6c40c9649be6",
+  "1974election.pdf": "5903a8a73acd03f1679bdf92db418488ecf3bb99109b9d143aa3010e59d5d15d",
+  "1976election.pdf": "98dcd1da28b455312664ca57bafc1986035e57d663015b7093f902e6b231bd5b",
+  "1978election.pdf": "687bbdf80589978d23d23b99bf4466ac90e88117e1305bb66c3bd0895234bebd",
+  "1980election.pdf": "57df745d0245d3815cd7fd3a2bde14eb13904cb9af55dcd2630d5323bdb58a99",
+  "1982election.pdf": "eb3a4397ea768e622f5c467c8a456b0ac61448a6d6d2d1c0e755dfab964d4baf",
+  "1984election.pdf": "c61c6af3f87cb860e1836e93f47d920e5dbba736a3b56da49f9ef2e95f963b0e"
+ },
+ "result_tables": {
+  "race_results.parquet": "cc766e3e43bf2b506dee06c45ee300e8cea939df57a44248f3928ebf6ec6935e",
+  "house_panel.parquet": "62c6ab290d6313c4128ccb40da37427df260224a252d970e7f87ff6965f0e257",
+  "senate_panel.parquet": "4bdb0cc0cc47bd4579db35df218e688fd4e2c8fa9a629588eb5ef28829fb2c50",
+  "presidential_panel.parquet": "1634332dd8d47522f0a249f1befff95625bfef77f250511532cfc8ec4bd1c9b8"
+ }
+}

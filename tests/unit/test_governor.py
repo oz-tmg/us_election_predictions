@@ -336,3 +336,39 @@ def test_state_cycle_with_an_unrecognised_major_party_is_flagged():
     flagged = out.set_index(["cycle", "state_po"])["two_party_suspect"]
     assert flagged.loc[(2022, "MN")].all(), "a zero major party must be flagged"
     assert not flagged.loc[(2022, "CO")].any()
+
+
+# ------------------------------------------------- one state, two files
+def _drop(tmp_path, *names):
+    """A 2020 release in which every named file holds the same small count of one state."""
+    folder = tmp_path / "data/raw/source=medsl/dataset=precinct_by_state/vintage=2020"
+    folder.mkdir(parents=True)
+    rows = _precinct_rows(
+        [
+            {"year": "2020", "state_po": "NC", "office": office, "candidate": name, "votes": votes}
+            | {"party_detailed": party, "party_simplified": party, "mode": "TOTAL"}
+            for office in ("US PRESIDENT", "GOVERNOR")
+            for name, party, votes in (("ANN ABLE", "DEMOCRAT", 60), ("BOB BAKER", "REPUBLICAN", 40))
+        ]
+    )
+    for name in names:
+        rows.to_csv(folder / name, index=False)
+
+
+def test_a_state_in_two_files_stops_the_build(tmp_path):
+    """Adding both files is how North Carolina 2020 came to be counted twice."""
+    from election_prediction.build_governor import build
+
+    _drop(tmp_path, "2020-nc-precinct-general.csv", "north_carolina_2020_final.csv")
+    with pytest.raises(RuntimeError, match="NC arrives in two files"):
+        build(tmp_path, vintages=(2020,))
+    assert not (tmp_path / "data/gold/governor_county_returns.parquet").exists()
+
+
+def test_the_sorted_copy_of_a_state_is_not_added(tmp_path):
+    from election_prediction.build_governor import build
+
+    _drop(tmp_path, "2020-nc-precinct-general.csv", "2020-nc-precinct-general-sorted.csv")
+    county = build(tmp_path, vintages=(2020,))["county"]
+    votes = county[county["office"] == "president"].set_index("candidate")["votes"]
+    assert votes.to_dict() == {"ANN ABLE": 60, "BOB BAKER": 40}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -18,6 +18,7 @@ capture_daily = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(capture_daily)
 
 TODAY = datetime.now(UTC).date().isoformat()
+TOMORROW = (datetime.fromisoformat(TODAY) + timedelta(days=1)).date().isoformat()
 
 
 def _fake_ma(labelled: str = "unknown"):
@@ -26,6 +27,7 @@ def _fake_ma(labelled: str = "unknown"):
         path.write_text(
             'City/Town,,,"Ann A","Bob B","All Others",Blanks,"Total Votes Cast"\n'
             ",,,Democratic,Republican\n"
+            'Abington,,,"60,000","40,000",10,500,"100,510"\n'
             'TOTALS,,,"60,000","40,000",10,500,"100,510"\n'
         )
         return state_fetchers.FetchedRelease(
@@ -102,6 +104,66 @@ def test_certified_needs_an_operator_flag_and_a_non_unofficial_release(
         )
 
 
+ACCEPTED_HEAD = "state_po,office,district_num,dem_votes,rep_votes,other_votes,reason\n"
+
+
+@pytest.mark.parametrize("label", ["unofficial", "official", "unknown"])
+@pytest.mark.parametrize("change", ["none", "one vote", "another contest"])
+def test_an_accepted_label_holds_only_for_the_accepted_votes(
+    env: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, label: str, change: str
+) -> None:
+    capture_daily.run(states=["MA"], certified={}, dry_run=False, **env)
+    row = pd.read_csv(env["ledger_dir"] / f"snapshot={TODAY}.csv").iloc[0]
+    votes = f"{row.dem_votes - (change == 'one vote')},{row.rep_votes},{row.other_votes}"
+    accepted = tmp_path / "accepted.csv"
+    accepted.write_text(
+        ACCEPTED_HEAD
+        + f"MA,us_senate,,{votes},flag withdrawn after the canvass\n"
+        + ("MA,us_house,3,1,2,3,not in the release\n" if change == "another contest" else "")
+    )
+    monkeypatch.setitem(state_fetchers.FETCHERS, "MA", _fake_ma(labelled=label))
+    arguments = {
+        "states": ["MA"],
+        "certified": {"MA": "https://sec.example/cert.pdf"},
+        "dry_run": True,
+        "accepted_labels": accepted,
+        **env,
+    }
+    if change == "none":
+        report = capture_daily.run(**arguments)
+        assert report["certified_seats"] == 1 and report["states"]["MA"]["labelled"] == label
+    else:
+        with pytest.raises(SystemExit, match="differ from the votes accepted"):
+            capture_daily.run(**arguments)
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        ("ID,us_house,1,5,6,7,x\nID,us_house,1,5,6,8,x\n", "listed twice"),
+        ("ID,us_house,1,5,,7,x\n", "whole number"),
+        ("id,us_house,1,5,6,7,x\n", "unknown state"),
+        ("ID,us_house,1,5,6,7,\n", "with a reason"),
+    ],
+)
+def test_a_faulty_list_of_accepted_labels_is_refused(tmp_path: Path, rows: str, message: str) -> None:
+    path = tmp_path / "accepted.csv"
+    path.write_text(ACCEPTED_HEAD + rows)
+    with pytest.raises(SystemExit, match=message):
+        capture_daily.load_accepted_labels(path)
+
+
+def test_every_accepted_label_belongs_to_a_certified_state() -> None:
+    accepted = capture_daily.load_accepted_labels(capture_daily.ACCEPTED_LABELS)
+    certified = capture_daily.load_attestations(capture_daily.ATTESTATIONS)
+    assert set(accepted.state_po) <= set(certified.state_po)
+    for state, rows in accepted.groupby("state_po"):
+        listed = {
+            (r.office, None if pd.isna(r.district_num) else int(r.district_num)) for r in rows.itertuples()
+        }
+        assert listed == capture_daily.expected_races(capture_daily.UNIVERSE, state)
+
+
 def test_incomplete_coverage_is_refused(env: dict) -> None:
     pd.DataFrame(
         {
@@ -131,7 +193,8 @@ def test_a_later_release_replaces_the_same_race_and_keeps_its_own_source(
             path.write_text(
                 'City/Town,,,"Ann A","Bob B","All Others",Blanks,"Total Votes Cast"\n'
                 ",,,Democratic,Republican\n"
-                f'TOTALS,,,"{dem}","40,000",10,500,"1"\n'
+                f'Abington,,,"{dem}","40,000",10,500,"{dem + 40_510}"\n'
+                f'TOTALS,,,"{dem}","40,000",10,500,"{dem + 40_510}"\n'
             )
             out.append(
                 state_fetchers.FetchedRelease(
@@ -164,7 +227,7 @@ def test_an_attested_certification_carries_into_later_captures(env: dict, tmp_pa
         states=["MA"],
         certified={"MA": "https://example.gov/canvass"},
         dry_run=False,
-        observed_on="2026-11-20",
+        observed_on=TODAY,
         attestations=book,
         **env,
     )
@@ -173,15 +236,15 @@ def test_an_attested_certification_carries_into_later_captures(env: dict, tmp_pa
         {
             "state_po": "MA",
             "certification_evidence": "https://example.gov/canvass",
-            "first_captured_on": "2026-11-20",
+            "first_captured_on": TODAY,
         }
     ]
     # The next day's plain run must not record the seat as uncertified (a revocation).
     later = capture_daily.run(
-        states=["MA"], certified={}, dry_run=False, observed_on="2026-11-21", attestations=book, **env
+        states=["MA"], certified={}, dry_run=False, observed_on=TOMORROW, attestations=book, **env
     )
     assert later["certified_seats"] == 1 and later["states"]["MA"]["certification_carried_forward"]
-    snap = pd.read_csv(env["ledger_dir"] / "snapshot=2026-11-21.csv")
+    snap = pd.read_csv(env["ledger_dir"] / f"snapshot={TOMORROW}.csv")
     assert str(snap.loc[0, "certified"]) == "True"
     assert len(pd.read_csv(book)) == 1
 
@@ -200,6 +263,41 @@ def test_a_dry_run_or_failed_state_records_no_attestation(env: dict, tmp_path: P
         **env,
     )
     assert not book.exists()
+
+
+def test_reviewed_attestation_waits_for_a_successful_capture_date(env: dict, tmp_path: Path) -> None:
+    book = tmp_path / "certifications.csv"
+    book.write_text(
+        "state_po,certification_evidence,first_captured_on\n"
+        "MA,https://example.gov/canvass,\n"
+        "ZZ,https://example.gov/zz,\n"
+    )
+    before = book.read_bytes()
+    capture_daily.run(states=["MA"], certified={}, dry_run=True, attestations=book, **env)
+    assert book.read_bytes() == before
+    report = capture_daily.run(
+        states=["MA", "ZZ"],
+        certified={},
+        dry_run=False,
+        observed_on=TODAY,
+        attestations=book,
+        **env,
+    )
+    assert report["certified_seats"] == 1 and "ZZ" in report["failures"]
+    rows = capture_daily.load_attestations(book).set_index("state_po")
+    assert rows.loc["MA", "first_captured_on"] == TODAY
+    assert rows.loc["ZZ", "first_captured_on"] == ""
+    capture_daily.run(
+        states=["MA"],
+        certified={},
+        dry_run=False,
+        observed_on=TOMORROW,
+        attestations=book,
+        **env,
+    )
+    rows = capture_daily.load_attestations(book).set_index("state_po")
+    assert rows.loc["MA", "first_captured_on"] == TODAY
+    assert rows.loc["ZZ", "first_captured_on"] == ""
 
 
 def test_the_committed_attestations_cover_every_state_a_capture_index_certified() -> None:
@@ -240,3 +338,73 @@ def test_an_unresolved_seat_missing_from_the_release_fails_that_state(env: dict,
     )
     with pytest.raises(SystemExit, match="not in the release"):
         capture_daily.run(states=["MA"], certified={}, dry_run=False, unresolved=pending, **env)
+
+
+def _inbox_with_ma(tmp_path: Path, *, sidecar: bool = True) -> Path:
+    inbox = tmp_path / "inbox"
+    release = _fake_ma()(tmp_path)
+    folder = inbox / "MA"
+    folder.mkdir(parents=True)
+    target = folder / release.path.name
+    target.write_bytes(release.path.read_bytes())
+    if sidecar:
+        (folder / (target.name + ".source.json")).write_text(
+            json.dumps(
+                {
+                    "source_url": "https://example.gov/downloads",
+                    "retrieved_at": "2026-11-25T06:56:49+00:00",
+                    "labelled": "unknown",
+                }
+            )
+        )
+    return inbox
+
+
+def test_a_hand_downloaded_release_is_used_instead_of_fetching(
+    env: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(state_fetchers.FETCHERS, "MA", _broken)
+    inbox = _inbox_with_ma(tmp_path)
+    first = capture_daily.run(states=[], certified={}, dry_run=False, observed_on=TODAY, inbox=inbox, **env)
+    assert first["states"]["MA"]["manual_download"] and not first["failures"]
+    assert first["states"]["MA"]["releases"][0]["source_url"] == "https://example.gov/downloads"
+    snap = pd.read_csv(env["ledger_dir"] / f"snapshot={TODAY}.csv")
+    assert snap.loc[0, "retrieved_on"] == "2026-11-25"
+    # The file stays in the inbox; the next day reuses the evidence already preserved.
+    later = capture_daily.run(
+        states=[], certified={}, dry_run=False, observed_on=TOMORROW, inbox=inbox, **env
+    )
+    assert later["states"]["MA"]["releases"][0]["sha256"] == first["states"]["MA"]["releases"][0]["sha256"]
+
+
+def test_a_hand_downloaded_release_needs_its_source_record(env: dict, tmp_path: Path) -> None:
+    inbox = _inbox_with_ma(tmp_path, sidecar=False)
+    with pytest.raises(SystemExit, match="no .source.json"):
+        capture_daily.run(states=[], certified={}, dry_run=False, inbox=inbox, **env)
+
+
+def test_an_unopposed_seat_is_added_with_its_winner_and_no_votes(env: dict, tmp_path: Path) -> None:
+    seats = pd.read_csv(env["universe"])
+    extra = {"state_po": "MA", "office": "us_house", "geography_id": "state:25|d:9", "district_num": 9}
+    pd.concat([seats, pd.DataFrame([extra])]).to_csv(env["universe"], index=False)
+    listed = tmp_path / "unopposed.csv"
+    listed.write_text(
+        "state_po,office,district_num,winner_party,evidence_url\n"
+        "MA,us_house,9,DEMOCRAT,https://example.gov/candidates\n"
+    )
+    report = capture_daily.run(states=["MA"], certified={}, dry_run=False, unopposed=listed, **env)
+    assert report["seats"] == 2 and report["states"]["MA"]["unopposed_seats"][0]["district_num"] == 9
+    snap = pd.read_csv(env["ledger_dir"] / f"snapshot={TODAY}.csv")
+    row = snap[snap.office == "us_house"].iloc[0]
+    assert (row.dem_votes, row.rep_votes, row.winner_party) == (0, 0, "DEMOCRAT")
+    assert row.source_url == snap[snap.office == "us_senate"].iloc[0].source_url
+
+
+def test_a_seat_listed_unopposed_that_has_results_fails_its_state(env: dict, tmp_path: Path) -> None:
+    listed = tmp_path / "unopposed.csv"
+    listed.write_text(
+        "state_po,office,district_num,winner_party,evidence_url\n"
+        "MA,us_senate,,DEMOCRAT,https://example.gov/candidates\n"
+    )
+    with pytest.raises(SystemExit, match="listed unopposed but has results"):
+        capture_daily.run(states=["MA"], certified={}, dry_run=False, unopposed=listed, **env)

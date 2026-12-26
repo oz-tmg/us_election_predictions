@@ -1,7 +1,5 @@
 """California layouts: Statement of Vote table and the media us-rep.json (synthetic)."""
 
-import json
-
 import pandas as pd
 import pytest
 
@@ -75,9 +73,7 @@ def test_media_json_uses_districtwide_totals_checked_against_counties(tmp_path):
         _entry(6, "Districtwide", ("C", "Dem", "50"), ("D", "NPP", "40")),
         _entry(7, "Districtwide", ("E", "Dem", "30"), ("F", "Dem", "20")),
     ]
-    path = tmp_path / "us-rep.json"
-    path.write_text(json.dumps(records))
-    out = se.extract("CA", [path])
+    out = ca.media_races(records, source="us-rep.json")
     assert out[["district_num", "dem_votes", "rep_votes", "other_votes"]].values.tolist() == [
         [1, 1200, 900, 0],
         [6, 50, 0, 40],

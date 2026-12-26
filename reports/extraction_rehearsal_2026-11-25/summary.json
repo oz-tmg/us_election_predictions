@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-11-25",
+  "states": {
+    "FL": {
+      "access": "automated_ok",
+      "catalog_access": "blocked_manual_download",
+      "source": "https://results.elections.myflorida.com/ResultsExtract.Asp",
+      "release_page": "https://results.elections.myflorida.com/downloadresults.asp?ElectionDate=11/5/2024&DATAMODE=",
+      "official": "official (the page's own download form posts OfficialResults=Y)",
+      "note": "Tested 2026-11-25. Same tab-delimited layout as the 2026 file from Florida Election Watch (contest column OfficeDesc in 2024, RaceName in 2026). CD20 was unopposed in 2024 and has no rows; unopposed candidates are not on the ballot.",
+      "preserved": [
+        {
+          "file": "FL_2024_general_ResultsExtract_official.txt",
+          "sha256": "c2d4756803a9a051fabf30a42699d455ee7218ec62208846e87d4967b0bcf3e3",
+          "raw_path": "data/raw/source=state_results_rehearsal_2024/state=FL/sha256=c2d4756803a9a051fabf30a42699d455ee7218ec62208846e87d4967b0bcf3e3/FL_2024_general_ResultsExtract_official.txt"
+        }
+      ],
+      "reconciliation": {
+        "passed": true,
+        "races": 29,
+        "status_counts": {
+          "exact": 28,
+          "unopposed_no_votes": 1
+        },
+        "max_abs_share_diff": 0.0
+      }
+    }
+  }
+}

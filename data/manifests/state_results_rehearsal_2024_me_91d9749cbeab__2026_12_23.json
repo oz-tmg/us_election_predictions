@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-23T19:36:20+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "91d9749cbeabc8d62450846296044f9c2b3330e4ae8f6dd0d7709586471a46b4",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "elec_20241105n.pdf",
+  "election_cycle": "2024",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "state",
+    "district"
+  ],
+  "known_caveats": "",
+  "license_or_terms": "Public official election results; cite the state authority.",
+  "office_coverage": [
+    "us_house",
+    "us_senate"
+  ],
+  "owner": "Alex Oswald (data steward)",
+  "permitted_use": "Nonpartisan rehearsal of results extraction against certified history.",
+  "privacy_tier": 0,
+  "prohibited_use": "No personal data; aggregate results only.",
+  "raw_path": "data/raw/source=state_results_rehearsal_2024/state=ME/sha256=91d9749cbeabc8d62450846296044f9c2b3330e4ae8f6dd0d7709586471a46b4/elec_20241105n.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "",
+  "review_date": "2027-12-23",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-23",
+  "source_id": "state_results_rehearsal_2024_me_91d9749cbeab",
+  "source_owner": "ME state election authority",
+  "source_url": "https://lldc.mainelegislature.org/Open/Elections/Returns/2024/20241105/elec_20241105n.pdf",
+  "unique_key": [],
+  "update_cadence": "per_cycle",
+  "validation_status": "passed"
+}

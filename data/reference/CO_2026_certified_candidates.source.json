@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "election_date": "2026-11-03",
+  "pdf_url": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+  "pdf_sha256": "c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549",
+  "candidate_file": "CO_2026_certified_candidates.csv",
+  "candidate_sha256": "8e9b34cecac234172c9aa4b376bdcf72582c430ae2cf2c3b750a27ce8693c3d2",
+  "candidate_rows": 47,
+  "federal_contests": 9,
+  "physical_pdf_pages_manually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "extraction_method": "Manual visual transcription of complete federal tables in image-only certified PDF, anchored to exact PDF and candidate CSV SHA-256; no OCR result treated as source.",
+  "winner_basis": "Bold winner identities printed in the certified abstract; checked against individual candidate counts.",
+  "authority_certification_date_printed": "2026-11-27",
+  "reviewed_on": "2026-12-15",
+  "corrected_on": "2026-12-23",
+  "correction": "Two write-in names were misread (Ryan Apelbaum, Kevin StClair); no vote, party or winner changed.",
+  "labelled": "official",
+  "label_basis": "PDF page 1 is the Secretary of State's signed and sealed certificate: 'certify that the county abstracts of votes cast submitted in the State of Colorado have been compiled and totaled'.",
+  "original_pdf_retrieved_at": "2026-12-15T22:01:25.533219+00:00",
+  "source_receipts": [
+    "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220055985684Z/sha256=9a3a1116e641111a418d1f0423cd140c36e9902868dcb0a534186ffd047a3cc5/CO_general_certification_2026.html.source.json",
+    "data/raw/source=state_canvass_evidence/state=CO/retrieved=20261215T220125533219Z/sha256=c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549/CO_2026_certified_abstract.pdf.source.json"
+  ],
+  "review_report": "reports/captures/CO_certification_review_2026-12-15.json"
+}

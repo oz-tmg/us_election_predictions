@@ -1,0 +1,5 @@
+state_po,office,district_num,dem_ext,dem_cert,rep_ext,rep_cert,share_diff,status
+IA,us_house,1,206156,206156.0,206955,206955.0,0.0,exact
+IA,us_house,2,169740,169740.0,233340,233340.0,0.0,exact
+IA,us_house,3,197962,197962.0,213746,213746.0,0.0,exact
+IA,us_house,4,122175,122175.0,250522,250522.0,0.0,exact

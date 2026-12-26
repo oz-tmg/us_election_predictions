@@ -51,6 +51,7 @@ ep-fit-basis-map = "election_prediction.fit_basis_map:main"  # presidential -> H
 ep-results-2026 = "election_prediction.build_results_2026:main"  # capture 2026 results as they certify
 ep-build-ballots = "election_prediction.build_ballots:main"
 ep-build-economics = "election_prediction.build_economics:main"
+ep-build-economics-2028 = "election_prediction.build_economics_2028:main"  # held-out test, docs/economics-2028-plan.md
 ep-build-generic-ballot = "election_prediction.build_generic_ballot:main"
 ep-export-dashboard = "election_prediction.dashboard.export:main"  # build artefacts -> run bundles
 ep-dashboard = "election_prediction.dashboard.wsgi:main"  # run the dashboard locally
@@ -89,3 +90,5 @@ testpaths = ["tests"]
 "blog/build_pdf.py" = ["E501"]
 # Verbatim official source URLs in the per-state rehearsal config.
 "scripts/test_state_extraction.py" = ["E501"]
+# The sentences of a printed report, kept whole so that they can be read and searched.
+"src/election_prediction/reporting/economics_2028.py" = ["E501"]

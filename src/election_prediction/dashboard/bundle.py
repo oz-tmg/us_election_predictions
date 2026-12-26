@@ -4,11 +4,12 @@ A bundle is a directory ``<root>/<tier>/<run_id>/`` holding ``run.json`` (this m
 ``RunManifest``) and the tables it names. The dashboard lists bundles to let a reader cycle
 through past projections, scenarios and historical results.
 
-Tier is part of the contract, not a deployment setting. The 2026 projection is held, not
-published (PROJECT_CONTEXT.md §13, 2026-09-30), so **only historical certified results may
-be public**: a manifest that claims ``tier = public`` for any modelled kind raises at
-construction. Publishing a projection is therefore a code change made against the §13
-revisit triggers, never a flag flipped at deploy time.
+Tier is part of the contract, not a deployment setting. **Only historical certified results
+may be public** (the dashboard decision of 2026-10-28, PROJECT_CONTEXT.md §13): a manifest
+that claims ``tier = public`` for any other kind raises at construction. The 2026 band was
+published in the project's writing on 2026-11-03; that did not change what this site may
+show. Putting a projection or 2026 results on the public site is the owner's decision and
+a code change here, never a flag flipped at deploy time.
 """
 
 from __future__ import annotations
@@ -48,6 +49,11 @@ KIND_LABELS: dict[RunKind, str] = {
     RunKind.RESULTS: "2026 results as observed — unofficial and certified are labelled per seat",
     RunKind.HISTORICAL: "Historical certified results",
 }
+
+# The refresh that was published, and when. The final pre-election run is the project's
+# published projection (blog/posts/07-what-the-model-says-and-how-i-will-grade-it.md); every
+# earlier refresh stays internal, so the label above still holds for those.
+PUBLISHED_REFRESHES: dict[str, str] = {"refresh_2026-10-29": "2026-11-03"}
 
 PUBLIC_KINDS = frozenset({RunKind.HISTORICAL})
 
@@ -163,9 +169,9 @@ class RunManifest:
         object.__setattr__(self, "tier", Tier(self.tier))
         if self.tier is Tier.PUBLIC and self.kind not in PUBLIC_KINDS:
             raise BundleError(
-                f"run {self.run_id!r}: a {self.kind.value} run cannot be public. The 2026 "
-                "projection is held (PROJECT_CONTEXT.md §13); only historical certified "
-                "results are public."
+                f"run {self.run_id!r}: a {self.kind.value} run cannot be public. Only historical "
+                "certified results are public (dashboard decision of 2026-10-28, "
+                "PROJECT_CONTEXT.md §13)."
             )
         if not self.run_id or "/" in self.run_id or self.run_id.startswith("."):
             raise BundleError(f"invalid run_id {self.run_id!r}")
@@ -177,6 +183,9 @@ class RunManifest:
 
     @property
     def status_label(self) -> str:
+        published_on = PUBLISHED_REFRESHES.get(self.run_id) if self.kind is RunKind.REFRESH else None
+        if published_on:
+            return f"Final pre-election run — modelled projection, published as a band on {published_on}"
         return KIND_LABELS[self.kind]
 
     def to_json(self) -> str:

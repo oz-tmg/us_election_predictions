@@ -1,0 +1,114 @@
+{
+  "states": {
+    "AZ": {
+      "extraction_status": "parser_cross_checked_2026",
+      "state": "AZ",
+      "checked_at_utc": "2026-12-23T23:54:22.132790+00:00",
+      "parsed_file_url": "https://app.enhancedvoting.com/cdn/results/01000000-0496-9e5d-0291-08dbda35db79/All%20Results_615b7b36-8aa0-4d53-b794-893ba26c4528.xlsx",
+      "parsed_file_sha256": "adfbfc011d1b0d836e45b0a6c2ca535414a14002074f2ace03152b1fd5ced0c3",
+      "parsed_file_retrieved_at": "2026-12-21T18:26:32-07:00",
+      "summary_source_url": "https://azsos.gov/elections/results-data/election-results",
+      "summary_sha256_or_note": "d2ac96dc75e8466f27125f6cb2f03e437591dfa7dc49d468f03aa143f74b6ff4",
+      "reconciliation_2024": {
+        "passed": true,
+        "rule": "The project's reconciliation rule: every contest within max(10 votes, 0.1%). Nine contests are exact; the Senate contest is within the limit, not exact.",
+        "races": 10,
+        "status_counts": {
+          "exact": 9,
+          "within_tolerance": 1
+        },
+        "max_abs_share_diff": 1.2838423798622323e-05,
+        "document": "State of Arizona Official Canvass, 2024 General Election (signed PDF AZ_SS_1.3.C_15-2024-G.pdf), pages 5 and 6",
+        "sha256": "e3d4ac92726529992a0b2f7201ba33ec1c40cce66fcc2b40eac1053be5f922f8",
+        "not_exact": [
+          {
+            "office": "us_senate",
+            "district_num": null,
+            "rep_votes_canvass": 1595843,
+            "rep_votes_reference": 1595761,
+            "difference": 82,
+            "reason": "The canvass has seven write-in candidates for the Senate with 850 votes, one of them a Republican with 82. The file behind the reference (MEDSL Senate returns, marked unofficial for this contest) lists only the three candidates printed on the ballot, each with the same votes as the canvass, and a total that is their sum. In the House contests the reference has the write-in candidates."
+          }
+        ],
+        "how_read": "The registered 2024 reader takes the text layer. The layer lost 19 of the 286 figures, each of them a lone 1, in nine lines of write-in candidates; a line is accepted only if its county figures with 1 for each lost figure add up to the printed total. Two readings of the page images by eye, made separately, agree in all 576 cells and with the reader in all 10 contests."
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 9,
+        "status_counts": {
+          "exact": 9
+        },
+        "max_abs_share_diff": 0.0,
+        "other_votes_and_winners_equal": true,
+        "candidates_equal": 31,
+        "write_in_candidates_among_them": 7,
+        "figures_compared": 130,
+        "figures_equal": 130,
+        "write_in_votes_credited_to_nobody_in_the_workbook": {
+          "Unassigned Write-in": 437,
+          "Unofficial Write-in": 3972,
+          "in_the_canvass": "no such line"
+        },
+        "counties_where_all_lines_of_the_workbook_equal_the_ballots_cast_of_the_canvass": 15
+      },
+      "notes": "Parsed file = the All Results workbook of the Secretary of State's results site. Summary = the signed State canvass of 2026, a scan without a text layer (report time 11/20/2026 4:10:04 PM, certified on November 23, 2026), pages 1 and 2. Two readings of its page images by eye, made separately and before the workbook was opened, agree in all 496 cells. The workbook then equals them for every candidate, in every county and in every total, by a script that shares no code with the reader. There is no Senate contest in 2026. The canvass prints nothing about a recount. Both documents are publications of one count, so this checks the reading and the agreement of the two publications, not the count.",
+      "summary_source_note": "Signed PDF AZ-2026-GE-Canvass-Signed.pdf, saved in a browser by the operator and handed over on December 23, 2026. It came through chat without the browser's record of its address, so the state's results page is cited.",
+      "races_2026": [
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 2,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 3,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 4,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 5,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 6,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 7,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 8,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 9,
+          "status": "exact",
+          "share_diff": 0.0
+        }
+      ]
+    }
+  }
+}

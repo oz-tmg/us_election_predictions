@@ -69,7 +69,7 @@ def actual(args: argparse.Namespace) -> int:
 
     as_of = pd.Timestamp(args.as_of) if args.as_of else pd.Timestamp(datetime.now(UTC).date())
     ledger = results_2026.certification_ledger(snapshots, as_of=str(as_of.date()))
-    frame = results_2026.to_actual(ledger, state_fips=_state_fips_map())
+    frame = results_2026.mark_uncontested(results_2026.to_actual(ledger, state_fips=_state_fips_map()))
 
     certified_on = pd.to_datetime(frame["certified_on"], errors="coerce")
     scoreable = certified_on.notna() & (certified_on <= as_of)
@@ -85,6 +85,8 @@ def actual(args: argparse.Namespace) -> int:
         "certified_by_as_of": int(scoreable.sum()),
         "not_yet_certified": int((~scoreable).sum()),
         "snapshots": used_snapshots,
+        "uncontested": int(frame["uncontested"].sum()),
+        "one_party_seats_to_review": sorted(frame.loc[frame["one_party_unreviewed"], "geography_id"]),
         "missing_states": sorted(set(ref.STATES) - {"DC", "PR"} - set(frame.state_po)),
         "coverage_is_complete": False,
     }

@@ -1,0 +1,37 @@
+{
+  "acquired_at": "2026-12-24T08:30:38+00:00",
+  "acquisition_method": "http_download",
+  "checksum_sha256": "d74dd362c9ffe0f59d10542cf7b02d22763895030eae4a6ae554121dd7464739",
+  "contains_personal_data": false,
+  "contains_sensitive_data": false,
+  "dataset_name": "laus_20020723.pdf",
+  "election_cycle": "2002",
+  "file_format": "pdf",
+  "geography_coverage": [
+    "state"
+  ],
+  "known_caveats": "Published 2002-07-23. June and June of the year before are taken from this one release.",
+  "license_or_terms": "Marked 'No Copyright - United States' by FRASER; cite BLS and FRASER.",
+  "office_coverage": [
+    "president",
+    "us_senate",
+    "us_house"
+  ],
+  "owner": "project owner (data steward)",
+  "permitted_use": "Nonpartisan aggregate research with attribution.",
+  "privacy_tier": 0,
+  "prohibited_use": "Do not replace the values known at the time by corrected ones.",
+  "raw_path": "data/raw/source=bls_state_employment_june_releases/retrieved=2026-12-24/laus_20020723.pdf",
+  "redistribution_allowed": true,
+  "required_attribution": "BLS, State Employment and Unemployment, June releases (FRASER title 9619).",
+  "review_date": "2027-12-24",
+  "row_count": null,
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-24",
+  "source_id": "bls_state_employment_june_releases_d74dd362c9ff",
+  "source_owner": "U.S. Bureau of Labor Statistics; kept by FRASER",
+  "source_url": "https://fraser.stlouisfed.org/files/docs/releases/laus/laus_20020723.pdf",
+  "unique_key": [],
+  "update_cadence": "static",
+  "validation_status": "passed"
+}

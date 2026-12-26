@@ -1,0 +1,697 @@
+{
+  "state_po": "IL",
+  "reviewed_at": "2026-12-05T22:16:39.381422+00:00",
+  "source_url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+  "raw_release_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T220431119010Z/sha256=b5778b25a1d08b5d4a9448ba348180c960c4f1d83e1c3cd1cd07a77787b10165/IL_missing_primary.html",
+  "raw_release_sha256": "b5778b25a1d08b5d4a9448ba348180c960c4f1d83e1c3cd1cd07a77787b10165",
+  "retrieved_at": "2026-12-05T22:04:31.119010+00:00",
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T220431119010Z/sha256=b5778b25a1d08b5d4a9448ba348180c960c4f1d83e1c3cd1cd07a77787b10165/IL_missing_primary.html.source.json",
+      "role": "missing_state_landing_only",
+      "reused_existing_receipt": false,
+      "state_po": "IL",
+      "source_url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+      "retrieved_at": "2026-12-05T22:04:31.119010+00:00",
+      "retrieved_on": "2026-12-05",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T220431119010Z/sha256=b5778b25a1d08b5d4a9448ba348180c960c4f1d83e1c3cd1cd07a77787b10165/IL_missing_primary.html",
+      "checksum_sha256": "b5778b25a1d08b5d4a9448ba348180c960c4f1d83e1c3cd1cd07a77787b10165",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T220956661996Z/sha256=23594e4781bbadafd637404719f85fb387b1a5adb399b6f8cc80e69269080c2b/IL_download_options.html.source.json",
+      "role": "IL_public_aggregate_download_options",
+      "reused_existing_receipt": false,
+      "state_po": "IL",
+      "source_url": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+      "retrieved_at": "2026-12-05T22:09:56.661996+00:00",
+      "retrieved_on": "2026-12-05",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T220956661996Z/sha256=23594e4781bbadafd637404719f85fb387b1a5adb399b6f8cc80e69269080c2b/IL_download_options.html",
+      "checksum_sha256": "23594e4781bbadafd637404719f85fb387b1a5adb399b6f8cc80e69269080c2b",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221153037891Z/sha256=83674381a3ecba52ae3465e4593b69d16aa3a40bdbf3137e10cfb0d794ad24ba/IL_download_options_2026.html.source.json",
+      "role": "IL_2026_public_aggregate_download_options",
+      "reused_existing_receipt": false,
+      "state_po": "IL",
+      "source_url": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+      "retrieved_at": "2026-12-05T22:11:53.037891+00:00",
+      "retrieved_on": "2026-12-05",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221153037891Z/sha256=83674381a3ecba52ae3465e4593b69d16aa3a40bdbf3137e10cfb0d794ad24ba/IL_download_options_2026.html",
+      "checksum_sha256": "83674381a3ecba52ae3465e4593b69d16aa3a40bdbf3137e10cfb0d794ad24ba",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221242930557Z/sha256=8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b/IL_2026GEOfficialVote_candidate_totals.pdf.source.json",
+      "role": "IL_official_candidate_totals_PDF",
+      "reused_existing_receipt": false,
+      "state_po": "IL",
+      "source_url": "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1ZX6%2f0lBROK1DmIXy%2fEucNyaXZqwll6ndvejVr6lkKL1sYsp9%2bSoVxwYUC5MB9a8%2fdRmQCJg81KsXkrD1hsTpmew2BYj2n3bVZ01cpHMFtu0C",
+      "retrieved_at": "2026-12-05T22:12:42.930557+00:00",
+      "retrieved_on": "2026-12-05",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221242930557Z/sha256=8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b/IL_2026GEOfficialVote_candidate_totals.pdf",
+      "checksum_sha256": "8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "election_selected": "2026 GENERAL ELECTION",
+  "election_id": "71",
+  "federal_contests": 18,
+  "house": 17,
+  "senate": 1,
+  "all_candidate_and_party_totals_reconcile_to_printed_contest_totals": true,
+  "checks": [
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "printed_label": "UNITED STATES SENATOR",
+      "candidate_rows": 5,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 4233584
+    },
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "printed_label": "1ST CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 243816
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "printed_label": "2ND CONGRESS",
+      "candidate_rows": 3,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 225235
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "printed_label": "3RD CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 204917
+    },
+    {
+      "office": "us_house",
+      "district_num": 4,
+      "printed_label": "4TH CONGRESS",
+      "candidate_rows": 4,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 164289
+    },
+    {
+      "office": "us_house",
+      "district_num": 5,
+      "printed_label": "5TH CONGRESS",
+      "candidate_rows": 3,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 280580
+    },
+    {
+      "office": "us_house",
+      "district_num": 6,
+      "printed_label": "6TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 268992
+    },
+    {
+      "office": "us_house",
+      "district_num": 7,
+      "printed_label": "7TH CONGRESS",
+      "candidate_rows": 3,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 210344
+    },
+    {
+      "office": "us_house",
+      "district_num": 8,
+      "printed_label": "8TH CONGRESS",
+      "candidate_rows": 3,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 217483
+    },
+    {
+      "office": "us_house",
+      "district_num": 9,
+      "printed_label": "9TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 265706
+    },
+    {
+      "office": "us_house",
+      "district_num": 10,
+      "printed_label": "10TH CONGRESS",
+      "candidate_rows": 6,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 243492
+    },
+    {
+      "office": "us_house",
+      "district_num": 11,
+      "printed_label": "11TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 270404
+    },
+    {
+      "office": "us_house",
+      "district_num": 12,
+      "printed_label": "12TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 283836
+    },
+    {
+      "office": "us_house",
+      "district_num": 13,
+      "printed_label": "13TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 255105
+    },
+    {
+      "office": "us_house",
+      "district_num": 14,
+      "printed_label": "14TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 250350
+    },
+    {
+      "office": "us_house",
+      "district_num": 15,
+      "printed_label": "15TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 291990
+    },
+    {
+      "office": "us_house",
+      "district_num": 16,
+      "printed_label": "16TH CONGRESS",
+      "candidate_rows": 2,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 297017
+    },
+    {
+      "office": "us_house",
+      "district_num": 17,
+      "printed_label": "17TH CONGRESS",
+      "candidate_rows": 3,
+      "candidate_and_party_sums_equal_publisher_footer": true,
+      "total_votes": 237766
+    }
+  ],
+  "historical_parser_validated": false,
+  "independent_second_release_verified": true,
+  "catalog_status_unchanged": "manual_review_pending",
+  "publisher_certification_label": "not stated on reviewed page",
+  "certification_status": "unverified",
+  "outcome_resolution_status": "not attested",
+  "official_winner_identity_attested": false,
+  "provisional_leaders_are_not_winner_attestations": true,
+  "certification_attestation_added": false,
+  "daily_ledger_integrated": false,
+  "existing_daily_snapshot_and_scores_unchanged": true,
+  "additional_download_options_check": {
+    "source_url": "https://www.elections.il.gov/ElectionOperations/DownloadVoteTotals.aspx",
+    "request_method": "POST",
+    "public_form_selection": {
+      "control": "ctl00$ContentPlaceHolder1$ddlCurrent",
+      "year": 2026
+    },
+    "readable": true,
+    "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221153037891Z/sha256=83674381a3ecba52ae3465e4593b69d16aa3a40bdbf3137e10cfb0d794ad24ba/IL_download_options_2026.html",
+    "retrieved_at": "2026-12-05T22:11:53.037891+00:00",
+    "sha256": "83674381a3ecba52ae3465e4593b69d16aa3a40bdbf3137e10cfb0d794ad24ba",
+    "links": [
+      {
+        "text": "2026GEOfficialVote.pdf",
+        "role": "candidate totals",
+        "href": "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1ZX6%2f0lBROK1DmIXy%2fEucNyaXZqwll6ndvejVr6lkKL1sYsp9%2bSoVxwYUC5MB9a8%2fdRmQCJg81KsXkrD1hsTpmew2BYj2n3bVZ01cpHMFtu0C"
+      }
+    ],
+    "public_2026_general_links_found_after_selection": 2
+  },
+  "compiled_review_only": [
+    {
+      "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-05/IL_unattested_aggregate_review.csv",
+      "sha256": "8de7a6df6b40c67ac9762bccaf5633f80b8d5715d2b0604b59f0677b0883bb7d"
+    },
+    {
+      "path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/bronze/results_review_2026-12-05/IL_candidate_aggregate_review.csv",
+      "sha256": "8840f17b5373abd9afdcc3e9fd7771bfab76f4c39e4582b9e89398139eadf3e0"
+    }
+  ],
+  "remaining_work": [
+    "Verify readable completed certification/proclamation evidence and any federal exceptions; preserve the distinction between published official canvass, legal certification date and first captured certified status.",
+    "Validate or formally review an extraction path before upgrading the catalog or daily collector; the 18 current contests and all 50 candidate totals now have an independent HTML/PDF reconciliation, but no historical parser test.",
+    "Integrate reviewed counts and receipts only in a future combined daily UTC capture; never edit the occupied December 5 observation or backdate certification."
+  ],
+  "official_canvass_review": {
+    "source_url": "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1ZX6%2f0lBROK1DmIXy%2fEucNyaXZqwll6ndvejVr6lkKL1sYsp9%2bSoVxwYUC5MB9a8%2fdRmQCJg81KsXkrD1hsTpmew2BYj2n3bVZ01cpHMFtu0C",
+    "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IL/retrieved=20261205T221242930557Z/sha256=8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b/IL_2026GEOfficialVote_candidate_totals.pdf",
+    "sha256": "8c7139aa04b43ac04ea01a5d92f6c86ebe01be6fa94f793262d3cf6eee16356b",
+    "retrieved_at": "2026-12-05T22:12:42.930557+00:00",
+    "pages": 207,
+    "visually_reviewed_PDF_pages": [
+      1,
+      5,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "publisher_title": "OFFICIAL CANVASS General Election November 3, 2026",
+    "all_50_federal_candidate_party_and_vote_totals_match_HTML": true,
+    "candidate_checks": [
+      {
+        "office": "us_senate",
+        "district_num": null,
+        "candidate_name": "Juliana Stratton",
+        "party_label": "DEMOCRATIC",
+        "votes": 2627752,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_senate",
+        "district_num": null,
+        "candidate_name": "Don Tracy",
+        "party_label": "REPUBLICAN",
+        "votes": 1538203,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_senate",
+        "district_num": null,
+        "candidate_name": "Whitfield Harrington Jr",
+        "party_label": "AMERICAN CENTER PARTY",
+        "votes": 67622,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_senate",
+        "district_num": null,
+        "candidate_name": "Chris Gant",
+        "party_label": "",
+        "votes": 5,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_senate",
+        "district_num": null,
+        "candidate_name": "Brooks Edward Gargiulo",
+        "party_label": "",
+        "votes": 2,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 1,
+        "candidate_name": "Jonathan L. Jackson",
+        "party_label": "DEMOCRATIC",
+        "votes": 176852,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 1,
+        "candidate_name": "Christian Maxwell",
+        "party_label": "REPUBLICAN",
+        "votes": 66964,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 2,
+        "candidate_name": "Donna Miller",
+        "party_label": "DEMOCRATIC",
+        "votes": 164725,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 2,
+        "candidate_name": "Michael Scott Noack",
+        "party_label": "REPUBLICAN",
+        "votes": 60503,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 2,
+        "candidate_name": "Ashley A. Banks",
+        "party_label": "",
+        "votes": 7,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 3,
+        "candidate_name": "Delia Ramirez",
+        "party_label": "DEMOCRATIC",
+        "votes": 158936,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 3,
+        "candidate_name": "Angel Oakley",
+        "party_label": "REPUBLICAN",
+        "votes": 45981,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 4,
+        "candidate_name": "Patty Garcia",
+        "party_label": "DEMOCRATIC",
+        "votes": 117293,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 4,
+        "candidate_name": "Lupe Castillo",
+        "party_label": "REPUBLICAN",
+        "votes": 25940,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 4,
+        "candidate_name": "Chris Getty",
+        "party_label": "INDEPENDENT",
+        "votes": 15023,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 4,
+        "candidate_name": "Ed Hershey",
+        "party_label": "WORKING CLASS PARTY",
+        "votes": 6033,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 5,
+        "candidate_name": "Mike Quigley",
+        "party_label": "DEMOCRATIC",
+        "votes": 216875,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 5,
+        "candidate_name": "Tommy Hanson",
+        "party_label": "REPUBLICAN",
+        "votes": 63675,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 5,
+        "candidate_name": "Frank Rowder",
+        "party_label": "",
+        "votes": 30,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 6,
+        "candidate_name": "Sean Casten",
+        "party_label": "DEMOCRATIC",
+        "votes": 169468,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 6,
+        "candidate_name": "Niki Conforti",
+        "party_label": "REPUBLICAN",
+        "votes": 99524,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 7,
+        "candidate_name": "La Shawn K. Ford",
+        "party_label": "DEMOCRATIC",
+        "votes": 187874,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 7,
+        "candidate_name": "Chad Koppie",
+        "party_label": "REPUBLICAN",
+        "votes": 22380,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 7,
+        "candidate_name": "Lien Choi",
+        "party_label": "",
+        "votes": 90,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 8,
+        "candidate_name": "Melissa L. Bean",
+        "party_label": "DEMOCRATIC",
+        "votes": 140071,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 8,
+        "candidate_name": "Jennifer Davis",
+        "party_label": "REPUBLICAN",
+        "votes": 77335,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 8,
+        "candidate_name": "Christopher Krumpack",
+        "party_label": "",
+        "votes": 77,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 9,
+        "candidate_name": "Daniel Biss",
+        "party_label": "DEMOCRATIC",
+        "votes": 204450,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 9,
+        "candidate_name": "John Elleson",
+        "party_label": "REPUBLICAN",
+        "votes": 61256,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "Brad Schneider",
+        "party_label": "DEMOCRATIC",
+        "votes": 171351,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "Carl Lambrecht",
+        "party_label": "REPUBLICAN",
+        "votes": 71862,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "Alexandria Keating-Sofiakis",
+        "party_label": "",
+        "votes": 268,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "Thomas Rudd",
+        "party_label": "",
+        "votes": 5,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "James Jay Mote",
+        "party_label": "",
+        "votes": 4,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 10,
+        "candidate_name": "John Minarcik",
+        "party_label": "",
+        "votes": 2,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 11,
+        "candidate_name": "Bill Foster",
+        "party_label": "DEMOCRATIC",
+        "votes": 174344,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 11,
+        "candidate_name": "Jeff Walter",
+        "party_label": "REPUBLICAN",
+        "votes": 96060,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 12,
+        "candidate_name": "Mike Bost",
+        "party_label": "REPUBLICAN",
+        "votes": 196853,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 12,
+        "candidate_name": "Julie Fortier",
+        "party_label": "DEMOCRATIC",
+        "votes": 86983,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 13,
+        "candidate_name": "Nikki Budzinski",
+        "party_label": "DEMOCRATIC",
+        "votes": 160590,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 13,
+        "candidate_name": "Jeff Wilson",
+        "party_label": "REPUBLICAN",
+        "votes": 94515,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 14,
+        "candidate_name": "Lauren Underwood",
+        "party_label": "DEMOCRATIC",
+        "votes": 157420,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 14,
+        "candidate_name": "James T. \"Jim\" Marter",
+        "party_label": "REPUBLICAN",
+        "votes": 92930,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 15,
+        "candidate_name": "Mary E. Miller",
+        "party_label": "REPUBLICAN",
+        "votes": 194761,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 15,
+        "candidate_name": "Jennifer Todd",
+        "party_label": "DEMOCRATIC",
+        "votes": 97229,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 16,
+        "candidate_name": "Darin LaHood",
+        "party_label": "REPUBLICAN",
+        "votes": 174175,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 16,
+        "candidate_name": "Paul Nolley",
+        "party_label": "DEMOCRATIC",
+        "votes": 122842,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 17,
+        "candidate_name": "Eric Sorensen",
+        "party_label": "DEMOCRATIC",
+        "votes": 143279,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 17,
+        "candidate_name": "Dillan S. Vancil",
+        "party_label": "REPUBLICAN",
+        "votes": 94485,
+        "exact_candidate_party_vote_match": true
+      },
+      {
+        "office": "us_house",
+        "district_num": 17,
+        "candidate_name": "Brad Ahrens",
+        "party_label": "",
+        "votes": 2,
+        "exact_candidate_party_vote_match": true
+      }
+    ],
+    "all_18_party_totals_including_blank_party_write_ins_cross_checked": true,
+    "formal_certification_statement_or_completed_proclamation_action_not_found": true,
+    "publication_status_does_not_supply_a_legal_certification_date": true,
+    "conservative_operator_certification_attestation_not_added": true
+  }
+}

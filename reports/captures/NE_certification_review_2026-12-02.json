@@ -1,0 +1,159 @@
+{
+  "state_po": "NE",
+  "reviewed_at": "2026-12-02T22:07:19.901391+00:00",
+  "certification_evidence_url": "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_General_Canvass_Book.pdf",
+  "raw_PDF_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220235558080Z/sha256=d49c903df29c226d32f4237f366448a604ff1bb181b387b1803ada92b08b10b8/NE_canvass_book.pdf",
+  "raw_PDF_sha256": "d49c903df29c226d32f4237f366448a604ff1bb181b387b1803ada92b08b10b8",
+  "retrieved_at": "2026-12-02T22:02:35.558080+00:00",
+  "raw_PDF_pages": 88,
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    12,
+    13,
+    14,
+    15,
+    16,
+    88
+  ],
+  "signature_page": 88,
+  "authority_certification_date_printed": "2026-11-30",
+  "basis": "Official 2026 general-election canvass book links from the authority elections page. Page 88 explicitly certifies the attached results, with four signatures and the state seal; all four federal contest totals and marked winner identities match the separately retrieved official CSV reports.",
+  "four_signatures_visible": [
+    "Governor",
+    "Secretary of State",
+    "Attorney General",
+    "State Treasurer"
+  ],
+  "Auditor_signature_line_blank": true,
+  "printed_authority_date_is_not_ledger_certification_date": true,
+  "federal_contests_checked": [
+    {
+      "office": "us_house",
+      "district_num": 1,
+      "pdf_page": 14,
+      "dem_votes": 121416,
+      "rep_votes": 128955,
+      "other_components": [
+        4749,
+        4517
+      ],
+      "winner_party": "REPUBLICAN",
+      "winner_identity": "Mike Flood",
+      "other_votes": 9266,
+      "CSV_totals_exact_match": true,
+      "winner_explicitly_marked_in_official_PDF": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 2,
+      "pdf_page": 14,
+      "dem_votes": 147699,
+      "rep_votes": 105417,
+      "other_components": [
+        6818
+      ],
+      "winner_party": "DEMOCRAT",
+      "winner_identity": "Denise Powell",
+      "other_votes": 6818,
+      "CSV_totals_exact_match": true,
+      "winner_explicitly_marked_in_official_PDF": true
+    },
+    {
+      "office": "us_house",
+      "district_num": 3,
+      "pdf_page": 15,
+      "dem_votes": 49109,
+      "rep_votes": 174552,
+      "other_components": [
+        7161,
+        6894,
+        8117
+      ],
+      "winner_party": "REPUBLICAN",
+      "winner_identity": "Adrian Smith",
+      "other_votes": 22172,
+      "CSV_totals_exact_match": true,
+      "winner_explicitly_marked_in_official_PDF": true
+    },
+    {
+      "office": "us_senate",
+      "district_num": null,
+      "pdf_page": 12,
+      "dem_votes": 0,
+      "rep_votes": 382401,
+      "other_components": [
+        16737,
+        20045,
+        9278,
+        338741
+      ],
+      "winner_party": "REPUBLICAN",
+      "winner_identity": "Pete Ricketts",
+      "other_votes": 384801,
+      "CSV_totals_exact_match": true,
+      "winner_explicitly_marked_in_official_PDF": true
+    }
+  ],
+  "Senate_candidate_identity_note": "Pete Ricketts is explicitly marked as winner and has more votes than each individual other candidate. Aggregate other_votes exceeds rep_votes because it combines four candidates; it does not identify a third-party winner.",
+  "new_parser_or_trust_upgrade": false,
+  "federal_rounds": "general",
+  "federal_outcomes_resolved_from_official_marked_winners": true,
+  "reported_problem_exceptions_on_page_6": "Butler County ESU 7 District 7 and Dundy County natural resources district; neither is a federal contest.",
+  "temporary_capture_rehearsal": {
+    "directory": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/NE-certification-rehearsal-20261202-1espllu4",
+    "command_output": "captured 4 seats observed 2026-12-02\n  certified so far: 4 of 4\n  -> /var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/NE-certification-rehearsal-20261202-1espllu4/ledger/snapshot=2026-12-02.csv\n",
+    "certified_resolved_contests": 4,
+    "production_capture_written": false,
+    "production_scores_changed": false
+  },
+  "pending_attestation_for_next_successful_daily_observation": true,
+  "first_captured_on": null,
+  "no_backdating_into_Dec2_snapshot": true,
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220235558080Z/sha256=d49c903df29c226d32f4237f366448a604ff1bb181b387b1803ada92b08b10b8/NE_canvass_book.pdf.source.json",
+      "role": "authority_document_requires_review",
+      "reused_existing_receipt": false,
+      "state_po": "NE",
+      "source_url": "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_General_Canvass_Book.pdf",
+      "retrieved_at": "2026-12-02T22:02:35.558080+00:00",
+      "retrieved_on": "2026-12-02",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220235558080Z/sha256=d49c903df29c226d32f4237f366448a604ff1bb181b387b1803ada92b08b10b8/NE_canvass_book.pdf",
+      "checksum_sha256": "d49c903df29c226d32f4237f366448a604ff1bb181b387b1803ada92b08b10b8",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220235668773Z/sha256=f3197d305dbe60bd04b710fa64dddff85bb725f342c9213e3a2b64be3b30414f/NE_canvass_schedule_announcement.pdf.source.json",
+      "role": "authority_results_status_context",
+      "reused_existing_receipt": false,
+      "state_po": "NE",
+      "source_url": "https://sos.nebraska.gov/sites/default/files/doc/news-releases/Board%20of%20State%20Canvassers%20to%20certify%20general%20election%20results.pdf",
+      "retrieved_at": "2026-12-02T22:02:35.668773+00:00",
+      "retrieved_on": "2026-12-02",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220235668773Z/sha256=f3197d305dbe60bd04b710fa64dddff85bb725f342c9213e3a2b64be3b30414f/NE_canvass_schedule_announcement.pdf",
+      "checksum_sha256": "f3197d305dbe60bd04b710fa64dddff85bb725f342c9213e3a2b64be3b30414f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "aggregate_CSV_evidence_receipts": [
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220200631043Z/sha256=c8db315ae99c343d8cf0aef6c16668b6eb6605cccd1c5528083ed24d69694996/NE_2026GE_resultsCSV_CG.csv.source.json",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261202T220201314985Z/sha256=ba62216b87131b7f048c38f0b33114ec0a37c46a8cf3c3a773e44f871ee5d821/NE_2026GE_resultsCSV_SW.csv.source.json"
+  ],
+  "queued_attestation_cache_check": {
+    "certified_resolved_contests_in_cached_dry_run": 4,
+    "production_cache_sha256_unchanged": "9c3299c155ce087ebfb5983833a66fab6f06b8440d20bf8a4e05076e41d791ac",
+    "first_captured_on_remains_blank": true,
+    "existing_nonblank_dates_unchanged": true,
+    "production_capture_written": false,
+    "dry_run": true
+  }
+}

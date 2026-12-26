@@ -1,0 +1,64 @@
+{
+  "states": {
+    "RI": {
+      "extraction_status": "parser_cross_checked_2026",
+      "state": "RI",
+      "checked_at_utc": "2026-12-23T19:24:44.818870+00:00",
+      "parsed_file_url": "https://electionresults.ri.gov/results/public/api/elections/RhodeIsland/2026StatewideGeneralElection/ballot-items (with the election record https://electionresults.ri.gov/results/public/api/elections/RhodeIsland/2026StatewideGeneralElection)",
+      "parsed_file_sha256": "5cc1a31ea9e3cf3fa2c86127332e15bd34536ba95dce19c173e8481ea3115c24",
+      "election_record_sha256": "279797117d2c17b9a4c8d2aefe93ea1e3a427503576cf0e3321d1301385333e3",
+      "parsed_file_retrieved_at": [
+        "2026-12-23T06:57:44+00:00",
+        "2026-12-23T06:57:32+00:00"
+      ],
+      "summary_source_url": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2026-12/Gen26_EXPORT.CSV",
+      "summary_sha256_or_note": "0def66245d1c6c6eda573f14d107c54851ad603d5f16158c41387a5df9c8c17f",
+      "reconciliation_2024": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0,
+        "source_url": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2024-12/Gen24SummaryReport.pdf",
+        "sha256": "2a616df01fae3e53ec3587671ca19bdfcd464278bd996b7f9ab6f7526fef2c7f"
+      },
+      "cross_check_2026": {
+        "passed": true,
+        "races": 3,
+        "status_counts": {
+          "exact": 3
+        },
+        "max_abs_share_diff": 0.0,
+        "candidate_rows_equal": 11,
+        "all_contests_of_the_election_equal": 453,
+        "city_and_town_cells_equal": 306,
+        "precincts_in_the_export": 458,
+        "precincts_equal_to_the_precinct_report_pdf": 458,
+        "precinct_report_pdf_url": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2026-12/Gen26_PrecinctSummaryReport.pdf",
+        "precinct_report_pdf_sha256": "ab8752479a3d0823f0ebb1ecda0ce1b3249e116b5bad26563d26316f5ef2cb47"
+      },
+      "notes": "Parsed file = the contest list of the Board of Elections' results application, with its election record (official, asOf 2026-11-25). Summary = the Board's precinct export for the same election, a separate file on its website (browser download by the operator): votes of its COUNTY TOTALS row, which equals the sum of its precinct rows in every column, read by a script that shares no code with the reader. Democratic, Republican and other votes are equal in all three contests, and so is every candidate, by way of voting and by city and town. The export prints no date and no status word; the Board's Precinct Summary Report of the same download (OFFICIAL RESULTS, November 3, 2026, printed 11/30/2026) gives the same federal figures for every precinct. Both publications are of one count, so this checks the reading and the agreement of the two publications, not the count. The 2024 reconciliation is of the other layout of the same reader, the statewide Summary Results Report PDF; the application holds no 2024 election. The statewide 2026 Summary Results Report has not been obtained.",
+      "races_2026": [
+        {
+          "office": "us_house",
+          "district_num": 1,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_house",
+          "district_num": 2,
+          "status": "exact",
+          "share_diff": 0.0
+        },
+        {
+          "office": "us_senate",
+          "district_num": null,
+          "status": "exact",
+          "share_diff": 0.0
+        }
+      ]
+    }
+  }
+}

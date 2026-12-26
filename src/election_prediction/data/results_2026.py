@@ -66,6 +66,27 @@ ACTUAL_COLUMNS = ["geography_id", "office", "actual_dem_share", "certified_on"]
 
 SNAPSHOT_DIR = Path("data/raw/source=state_canvass/dataset=us_house_2026")
 
+#: A ranked-choice contest as it is captured: the votes are first-choice votes, candidates
+#: of one party added together (the basis of the certified history the forecast was fitted
+#: on), and ``winner_party`` is the winner of the tabulation's final round.
+RANKED_FIRST_CHOICE = "rcv_first_choice"
+#: A row whose votes are the final round of a ranked-choice tabulation, where a party
+#: eliminated earlier has no votes at all. No reader writes it any more. It stays readable
+#: because the snapshots of 2026-12-22 and 2026-12-23 hold one, ``to_actual`` never scores
+#: it, and ``write_snapshot`` does not store a certified one.
+RANKED_LAST_ROUND = "rcv_final"
+ELECTION_ROUNDS = frozenset({"general", "first_round", "runoff", RANKED_FIRST_CHOICE, RANKED_LAST_ROUND})
+
+
+#: Contests with only one large party on the ballot, each looked up in the state's own file:
+#: was anybody else printed there? ``uncontested`` follows the backtest's flag
+#: (``medsl._uncontested``): fewer than two candidates other than write-ins had votes.
+UNCONTESTED_REVIEW = Path("data/reference/uncontested_seats_2026.csv")
+#: Below this part of the two-party vote, one large party had at most write-in votes, and
+#: somebody has to look at the ballot. Arizona 3 (a write-in Republican) had 1.5%.
+ONE_PARTY_REVIEW_BELOW = 0.02
+UNCONTESTED_COLUMNS = ["state_po", "office", "district_num", "uncontested", "opponents", "evidence_url"]
+
 
 class SnapshotRejected(ValueError):
     """A compiled snapshot is missing provenance or is internally inconsistent."""
@@ -146,7 +167,7 @@ def validate_snapshot(df: pd.DataFrame) -> pd.DataFrame:
     if louisiana_house.any() and not {"election_round", "outcome_resolved"}.issubset(out):
         raise SnapshotRejected("Louisiana House needs election_round and explicit outcome_resolved")
     out["election_round"] = out.get("election_round", pd.Series("general", index=out.index)).fillna("general")
-    if not out.election_round.isin({"general", "first_round", "runoff", "rcv_final"}).all():
+    if not out.election_round.isin(ELECTION_ROUNDS).all():
         raise SnapshotRejected("unsupported election_round; do not ingest nomination-primary counts")
     if (louisiana_house & ~out.election_round.isin({"first_round", "runoff"})).any():
         raise SnapshotRejected("Louisiana House uses first_round or runoff, not ordinary general")
@@ -167,6 +188,33 @@ def validate_snapshot(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _refuse_ranked_choice(rows: pd.DataFrame, eligible: pd.Series) -> None:
+    """Refuse a ranked-choice row that is up for scoring and cannot be scored.
+
+    ``eligible`` marks the rows that are certified with a resolved outcome. The rule is
+    applied when a row would be scored and already when it would be stored, because a
+    stored snapshot is never rewritten: one such row would block every scorecard from its
+    date until a later capture replaced it.
+    """
+    rounds = rows.get("election_round", pd.Series("general", index=rows.index)).fillna("general")
+    rounds = rounds.astype(str).str.strip().str.lower()
+    last_round = rounds.eq(RANKED_LAST_ROUND) & eligible
+    if last_round.any():
+        held = rows[last_round]
+        seats = ", ".join(sorted(f"{s} {o}" for s, o in zip(held["state_po"], held["office"], strict=True)))
+        raise SnapshotRejected(
+            f"{seats}: a certified {RANKED_LAST_ROUND} row holds the last round of a ranked-choice "
+            "count, not first choices, and is not scored; capture the contest again as "
+            f"{RANKED_FIRST_CHOICE} (first-choice votes, winner from the final round)"
+        )
+    winner = rows.get("winner_party", pd.Series("", index=rows.index)).fillna("")
+    if (rounds.eq(RANKED_FIRST_CHOICE) & winner.eq("") & eligible).any():
+        raise SnapshotRejected(
+            f"a certified {RANKED_FIRST_CHOICE} row needs winner_party from the final round; "
+            "first-choice votes do not say who won"
+        )
+
+
 def write_snapshot(
     df: pd.DataFrame, *, observed_on: str | None = None, directory: Path | None = None
 ) -> Path:
@@ -177,6 +225,7 @@ def write_snapshot(
     rule ``reporting.preregistration`` applies to the seal itself.
     """
     validated = validate_snapshot(df)
+    _refuse_ranked_choice(validated, validated["certified"] & validated["outcome_resolved"])
     observed_on = observed_on or datetime.now(UTC).date().isoformat()
     try:
         observed_on = date.fromisoformat(observed_on).isoformat()
@@ -279,6 +328,14 @@ def to_actual(ledger: pd.DataFrame, *, state_fips: dict[str, str]) -> pd.DataFra
     ``actual_dem_share`` is a **two-party** share, matching the basis the forecast predicted
     on (CLAUDE.md §6). A seat never seen certified carries a null ``certified_on``, which the
     scorer treats as unscored at any ``as_of`` — the registered behaviour, not a convenience.
+
+    A ranked-choice seat (``rcv_first_choice``) is scored like any other on its votes, which
+    are first-choice votes, and its Democratic-win flag is its ``winner_party``, the winner
+    of the final round: more first choices for one party than the other does not say who
+    won that round, so a certified row without ``winner_party`` is refused.
+    A row of last-round votes (``rcv_final``) is never scored: a party eliminated before the
+    last round would read as a share of zero. Its share is left empty, and a certified one
+    is refused until the contest has been captured again on first choices.
     """
     if not len(ledger):
         return pd.DataFrame(columns=ACTUAL_COLUMNS)
@@ -290,15 +347,58 @@ def to_actual(ledger: pd.DataFrame, *, state_fips: dict[str, str]) -> pd.DataFra
         if col not in out:
             out[col] = 0
         out[col] = pd.to_numeric(out[col], errors="coerce")
+    _refuse_ranked_choice(out, out["certified_on"].notna())
+    rounds = out.get("election_round", pd.Series("general", index=out.index)).fillna("general")
+    last_round = rounds.astype(str).str.strip().str.lower().eq(RANKED_LAST_ROUND)
     two_party = out["dem_votes"] + out["rep_votes"]
-    out["actual_dem_share"] = out["dem_votes"] / two_party.where(two_party > 0)
+    out["actual_dem_share"] = (out["dem_votes"] / two_party.where(two_party > 0)).mask(last_round)
     winner = out.get("winner_party", pd.Series("", index=out.index)).fillna("").str.upper()
     ambiguous = (out["other_votes"] > 0) & (out["other_votes"] >= out[["dem_votes", "rep_votes"]].max(axis=1))
     if (ambiguous & winner.eq("") & out["certified_on"].notna()).any():
         raise SnapshotRejected("a possible third-party winner needs explicit winner_party")
     out["actual_dem_win"] = (out["dem_votes"] > out["rep_votes"]).where(winner.eq(""), winner.eq("DEMOCRAT"))
+    # No votes and no named winner: nothing says who won, so the flag is blank, not False.
+    nothing_known = ~(two_party > 0) & ~(out["other_votes"] > 0) & winner.eq("")
+    if nothing_known.any():
+        out["actual_dem_win"] = out["actual_dem_win"].astype(object).where(~nothing_known, None)
     out["geography_id"] = [
         geography_id(state_fips.get(str(s), "00"), d, o)
         for s, d, o in zip(out["state_po"], out["district_num"], out["office"], strict=True)
     ]
     return out.reindex(columns=[*ACTUAL_COLUMNS, "actual_dem_win", "state_po", "district_num"])
+
+
+def mark_uncontested(actual: pd.DataFrame, path: Path | None = None) -> pd.DataFrame:
+    """Add ``uncontested``, ``one_large_party`` and ``one_party_unreviewed`` to ``to_actual``'s frame.
+
+    The ledger holds party totals, so it cannot say whether a seat with votes for one large
+    party was uncontested, a contest of two members of that party, or a contest with a minor
+    party. ``path`` answers that seat by seat, with evidence. A seat that is not listed
+    although one large party has almost no votes (``ONE_PARTY_REVIEW_BELOW``) is scored as
+    contested and named in the scorecard, so it is never lost silently. So is a seat that is
+    listed as uncontested although both large parties have real votes.
+    """
+    path = path or UNCONTESTED_REVIEW
+    review = pd.read_csv(path, dtype=str)
+    missing = set(UNCONTESTED_COLUMNS) - set(review)
+    if missing:
+        raise SnapshotRejected(f"{path} is missing column(s) {sorted(missing)}")
+    if review["evidence_url"].isna().any() or not review["evidence_url"].str.startswith("https://").all():
+        raise SnapshotRejected(f"{path}: every row needs an https evidence_url")
+    review["uncontested"] = _boolean(review["uncontested"], "uncontested")
+    review["geography_id"] = [
+        geography_id(reference.by_postal(s).fips, d, o)
+        for s, d, o in zip(review["state_po"], review["district_num"], review["office"], strict=True)
+    ]
+    if review.duplicated(["geography_id", "office"]).any():
+        raise SnapshotRejected(f"{path} lists a seat twice")
+    key = ["geography_id", "office"]
+    listed = review[[*key, "uncontested"]].assign(_reviewed=True)
+    out = actual.merge(listed, on=key, how="left", validate="one_to_one")
+    share = pd.to_numeric(out["actual_dem_share"], errors="coerce")
+    two_parties = share.between(ONE_PARTY_REVIEW_BELOW, 1 - ONE_PARTY_REVIEW_BELOW)
+    one_party = ~two_parties & (share.notna() | out["certified_on"].notna())
+    out["uncontested"] = out["uncontested"].eq(True)
+    out["one_party_unreviewed"] = (one_party & out["_reviewed"].isna()) | (two_parties & out["uncontested"])
+    out["one_large_party"] = out["_reviewed"].eq(True)
+    return out.drop(columns="_reviewed")

@@ -15,6 +15,9 @@ recomputed from per-seat probabilities (that would treat seats as independent â€
     ep-export-dashboard context reports/texas_context_2026-10-29
     ep-export-dashboard results "data/raw/source=state_canvass/dataset=us_house_2026" --as-of 2026-11-14
 
+The results bundle counts its seats from a seat list (``--universe``, by default the frozen
+final refresh that the daily capture checks every state against); no seat total is typed here.
+
 Bundles are written to ``data/gold/dashboard_bundles/<tier>/<run_id>/`` (git-ignored with
 the rest of gold) and are immutable: re-exporting an existing run raises unless
 ``--replace`` is given. Upload with ``gcloud storage rsync`` (docs/deployment-plan.md).
@@ -38,6 +41,7 @@ import pandas as pd
 
 from election_prediction.dashboard.bundle import (
     MANIFEST_NAME,
+    PUBLISHED_REFRESHES,
     TABLE_COLUMNS,
     BundleError,
     RunKind,
@@ -46,6 +50,16 @@ from election_prediction.dashboard.bundle import (
 )
 
 DEFAULT_OUT = Path("data/gold/dashboard_bundles")
+
+#: The seat list the 2026 results ledger is captured against: the final pre-election refresh,
+#: frozen on 2026-10-29. ``scripts/capture_daily.py`` refuses a state whose contests differ
+#: from this file, so it is the denominator of "seats observed". The registration sealed on
+#: 2026-09-30 is a shorter list (it has no row for the Florida or Ohio special Senate
+#: election), which is why the total is counted from this file and never typed.
+DEFAULT_UNIVERSE = Path("reports/refresh_2026-10-29/projection_seats.csv")
+
+#: What a seat looks like in a seat list. Any other row would be counted as a seat.
+SEAT_IDS = {"us_house": r"state:\d{2}\|district:cong_\d{2}", "us_senate": r"state:\d{2}"}
 
 # Columns a source may lack; every other declared column is required.
 OPTIONAL_COLUMNS = {"seats": {"incumbent_party", "litigation_risk", "boundary_confidence"}}
@@ -181,6 +195,12 @@ def export_refresh(
     the scenario; both are required for ``kind=scenario`` and the scenario's own
     description becomes a bundle document, so the assumption travels with the numbers.
     """
+    name = run_id or refresh_dir.name
+    if name != refresh_dir.name and {name, refresh_dir.name} & set(PUBLISHED_REFRESHES):
+        # The "published" status line goes by the run's name, so that name cannot be lent.
+        raise BundleError(
+            f"{refresh_dir}: cannot be exported as {name!r}; a published run keeps its own name"
+        )
     seats_path = refresh_dir / "projection_seats.csv"
     band_paths = sorted(refresh_dir.glob("national_environment_*.json"))
     if len(band_paths) != 1:
@@ -223,10 +243,10 @@ def export_refresh(
         if shares_path.exists():
             tables["region_shares"] = pd.read_csv(shares_path)
     else:
-        title = f"Internal refresh as of {as_of}"
+        title = f"Refresh as of {as_of}"
         summary_text = " ".join(doc["conclusions"]) + _coverage_sentence(ne.get("house_coverage"))
     manifest = RunManifest(
-        run_id=run_id or refresh_dir.name,
+        run_id=name,
         kind=kind,
         tier=Tier.VAULT,
         title=title,
@@ -355,15 +375,52 @@ def export_preregistration(
 # --- 2026 results ledger ----------------------------------------------------------------
 
 
+def seat_universe(seats_csv: Path) -> pd.DataFrame:
+    """One row per contest in a seat list.
+
+    A projection file repeats every seat once per assumption, so its row count is not a
+    seat count: a seat is a distinct ``(office, geography_id)`` pair. A row that is not a
+    House or Senate seat (blank, another office, an id written another way) is refused, since
+    it would raise the total.
+    """
+    if not seats_csv.is_file():
+        raise BundleError(f"{seats_csv}: seat list not found")
+    seats = pd.read_csv(seats_csv)
+    missing = [c for c in ("office", "geography_id") if c not in seats.columns]
+    if missing:
+        raise BundleError(f"{seats_csv}: seat list is missing columns {missing}")
+    if seats.empty:
+        raise BundleError(f"{seats_csv}: seat list is empty")
+    ids = seats["geography_id"].astype("string")
+    is_seat = pd.Series(False, index=seats.index)
+    for office, pattern in SEAT_IDS.items():
+        is_seat |= seats["office"].eq(office) & ids.str.fullmatch(pattern).fillna(False).astype(bool)
+    if not is_seat.all():
+        first = seats.loc[~is_seat, ["office", "geography_id"]].iloc[0].tolist()
+        raise BundleError(
+            f"{seats_csv}: {int((~is_seat).sum())} row(s) are not a House or Senate seat (first: {first})"
+        )
+    return seats[["office", "geography_id"]].drop_duplicates().reset_index(drop=True)
+
+
 def export_results(
-    ledger_dir: Path, out_root: Path = DEFAULT_OUT, *, as_of: str, replace: bool = False
+    ledger_dir: Path,
+    out_root: Path = DEFAULT_OUT,
+    *,
+    as_of: str,
+    universe: Path = DEFAULT_UNIVERSE,
+    replace: bool = False,
 ) -> Path:
     """The 2026 results ledger as of one UTC date, for display beside the frozen runs.
 
     Status comes only from the ledger: a seat is ``certified`` if a snapshot observed it
     certified with a resolved outcome by ``as_of``; otherwise it is ``unofficial``. A
-    seat with an unresolved outcome (a Louisiana first round headed to a runoff) carries
-    no winner. Nothing here scores anything.
+    seat with an unresolved outcome (a first round headed to a runoff, or a seat under
+    recount) carries no winner. Nothing here scores anything.
+
+    The number of seats the ledger is measured against is counted from ``universe``, and
+    an observed seat that is not in that list is refused, so "observed of total" is always
+    a share of one seat list.
     """
     from election_prediction.build_results_2026 import _state_fips_map
     from election_prediction.data import results_2026
@@ -386,12 +443,22 @@ def export_results(
     frame["certified_on"] = frame["certified_on"].astype("string")
     frame["observed_on"] = frame["observed_on"].astype("string")
 
+    listed = seat_universe(universe)
+    known = set(zip(listed["office"], listed["geography_id"], strict=True))
+    outside = sorted(set(zip(frame["office"], frame["geography_id"], strict=True)) - known)
+    if outside:
+        raise BundleError(
+            f"{ledger_dir}: {len(outside)} observed seat(s) are not in the seat list {universe} "
+            f"(first: {outside[0]}); the observed count would not be a share of that list"
+        )
+
     seats_by_state = frame.groupby("state_po").size()
     snapshot_dates = sorted(snapshots["observed_on"].astype(str).unique().tolist())
     coverage: dict[str, Any] = {
         "as_of": as_of,
         "seats_observed": int(len(frame)),
-        "seats_registered": 468,
+        "seats_in_universe": int(len(listed)),
+        "universe_source": _source_key(universe),
         "seats_certified": int(certified.sum()),
         "seats_unresolved": int((~resolved).sum()),
         "states_observed": {k: int(v) for k, v in seats_by_state.items()},
@@ -406,9 +473,9 @@ def export_results(
         title=f"2026 results as observed through {as_of}",
         as_of=as_of,
         summary=(
-            f"{coverage['seats_observed']} of 468 registered House and Senate seats observed in "
-            f"{len(seats_by_state)} states; {coverage['seats_certified']} certified, the rest "
-            "unofficial. Shares are two-party Democratic vote share."
+            f"{coverage['seats_observed']} of {coverage['seats_in_universe']} House and Senate "
+            f"seats observed in {len(seats_by_state)} states; {coverage['seats_certified']} "
+            "certified, the rest unofficial. Shares are two-party Democratic vote share."
         ),
         tables=("results_2026",),
         documents=("coverage",),
@@ -420,9 +487,12 @@ def export_results(
             "exists for 2026-11-03 through 2026-11-11.",
         ),
         sources={
-            f"ledger snapshot {d}": sha256_file(Path(ledger_dir) / f"snapshot={d}.csv")
-            for d in snapshot_dates
-            if d <= as_of
+            **_sources(universe),
+            **{
+                f"ledger snapshot {d}": sha256_file(Path(ledger_dir) / f"snapshot={d}.csv")
+                for d in snapshot_dates
+                if d <= as_of
+            },
         },
         exporter_git_commit=_git_commit(Path.cwd()),
         exported_on=dt.date.today().isoformat(),
@@ -536,6 +606,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     p = sub.add_parser("results", help="the 2026 results ledger directory (snapshot=*.csv)")
     p.add_argument("path", type=Path)
     p.add_argument("--as-of", required=True, help="UTC date of the latest observation to include")
+    p.add_argument(
+        "--universe",
+        type=Path,
+        default=DEFAULT_UNIVERSE,
+        help="seat list the ledger is captured against (the seat total is counted from it)",
+    )
     p = sub.add_parser("preregistration", help="a reports/preregistration_<date>.json seal")
     p.add_argument("path", type=Path)
     p = sub.add_parser("backtest", help="reports/p1_results.json")
@@ -555,7 +631,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.cmd == "context":
             out = export_texas_context(args.path, args.out, replace=args.replace)
         elif args.cmd == "results":
-            out = export_results(args.path, args.out, as_of=args.as_of, replace=args.replace)
+            out = export_results(
+                args.path, args.out, as_of=args.as_of, universe=args.universe, replace=args.replace
+            )
         elif args.cmd == "preregistration":
             out = export_preregistration(args.path, args.out, replace=args.replace)
         elif args.cmd == "backtest":

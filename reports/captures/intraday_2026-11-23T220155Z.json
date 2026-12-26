@@ -1,0 +1,2030 @@
+{
+  "heartbeat_id": "capture-official-2026-election-results",
+  "triggered_at": "2026-11-23T22:01:55.166+00:00",
+  "completed_at": "2026-11-23T22:03:50.841152+00:00",
+  "intraday_evidence_only": true,
+  "daily_slot_already_occupied": true,
+  "new_daily_snapshot_written": false,
+  "existing_scores_overwritten": false,
+  "fresh_states": {
+    "CA": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 52,
+      "releases": [
+        {
+          "state_po": "CA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/CA/CA_2026GE_us-rep.json",
+          "source_url": "https://media.sos.ca.gov/media/us-rep.json",
+          "retrieved_at": "2026-11-23T22:03:03.407461+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "667ef80425051dd03adebd9377b85b598d8e6428c5144ef59103474a8ec45af8"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/CA/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "CO": {
+      "parser_status": "parser_tested_2024",
+      "seats": 9,
+      "releases": [
+        {
+          "state_po": "CO",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/CO/CO_2026GE_387404_detailxml.zip",
+          "source_url": "https://results.enr.clarityelections.com/CO/127407/387404/reports/detailxml.zip",
+          "retrieved_at": "2026-11-23T22:03:04.650089+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "c9d4bd34b2790a8f6ffbdf8524b528a52de2312999b010d09ed9ef669bff534f"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/CO/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "AL": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 8,
+      "releases": [
+        {
+          "state_po": "AL",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AL/AL_2026GE_sosEnrExport.xlsx",
+          "source_url": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+          "retrieved_at": "2026-11-23T22:03:04.182179+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "a3122e0b83c63983da430694a1a2ab398969b07ecd1014b0dd7f8e52edcc9c16"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AL/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "AR": {
+      "parser_status": "parser_tested_2024",
+      "seats": 5,
+      "releases": [
+        {
+          "state_po": "AR",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AR/AR_2026GE_federal_results.json",
+          "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestResults?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd&contestType=Federal",
+          "retrieved_at": "2026-11-23T22:03:03.593323+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "b10a56b900ef40dcad218a3c857e53e335eff614c2cac0795bbbaf99a0624227"
+        },
+        {
+          "state_po": "AR",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AR/AR_2026GE_contestlist.json",
+          "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestSearchList?cid=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+          "retrieved_at": "2026-11-23T22:03:04.252686+00:00",
+          "labelled": "official",
+          "role": "support",
+          "sha256": "574dae87b290b329a4e487c26688553bc099a188c5de63ae6bca04ab9b5afa76"
+        },
+        {
+          "state_po": "AR",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AR/AR_2026GE_electioninfo.json",
+          "source_url": "https://enr-results-api.totalresults.com/Election/GetElectionInfo?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+          "retrieved_at": "2026-11-23T22:03:04.845573+00:00",
+          "labelled": "official",
+          "role": "support",
+          "sha256": "a2209d4c447966b5908edb5b4d824fb03242daa2d42a52866321b9c447a2c386"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/AR/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "HI": {
+      "parser_status": "parser_tested_2024",
+      "seats": 2,
+      "releases": [
+        {
+          "state_po": "HI",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/HI/HI_2026GE_summary.txt",
+          "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+          "retrieved_at": "2026-11-23T22:03:04.983371+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/HI/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "GA": {
+      "parser_status": "parser_tested_2024",
+      "seats": 15,
+      "releases": [
+        {
+          "state_po": "GA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/GA/GA_2026GE_TotalVotes.xlsx",
+          "source_url": "https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_b4156d6b-fdd0-46b8-885a-2cb1b8c0349b.xlsx",
+          "retrieved_at": "2026-11-23T22:03:05.103644+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "d7e73f159766804fa0ea3848a592429f0e3e5f8f318c80170ef07879e35ec510"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/GA/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "ID": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 3,
+      "releases": [
+        {
+          "state_po": "ID",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ID/ID_2026GE_ballot_items.json",
+          "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026/ballot-items",
+          "retrieved_at": "2026-11-23T22:03:05.825300+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "578f4d9fead74a0037569a1316813cd50862a55e4453a18e399c0d27864384e1"
+        },
+        {
+          "state_po": "ID",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ID/ID_2026GE_election.json",
+          "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026",
+          "retrieved_at": "2026-11-23T22:03:05.824715+00:00",
+          "labelled": "official",
+          "role": "support",
+          "sha256": "18e84081b84cebb2bc107ddefd2f538b30cf84cd19b601a31d841a263095d2d4"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ID/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "MD": {
+      "parser_status": "parser_tested_2024",
+      "seats": 8,
+      "releases": [
+        {
+          "state_po": "MD",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MD/MD_2026GE_USHouse_gen_results_2026_4.html",
+          "source_url": "https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_4.html",
+          "retrieved_at": "2026-11-23T22:03:06.399298+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "f805b847fb548458e969d0121463c8c205d71689911a07c6831c66bfe1e67dec"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MD/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "MN": {
+      "parser_status": "parser_tested_2024",
+      "seats": 9,
+      "releases": [
+        {
+          "state_po": "MN",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MN/MN_2026GE_ushouse.txt",
+          "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ushouse.txt",
+          "retrieved_at": "2026-11-23T22:03:06.848344+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "69cc9e24e88147ae4ebd1cb279cc18235a042a2237ae4a6952fde9ac43ebf4c7"
+        },
+        {
+          "state_po": "MN",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MN/MN_2026GE_ussenate.txt",
+          "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ussenate.txt",
+          "retrieved_at": "2026-11-23T22:03:07.099198+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "ec68ec40dbfbbeae51e427998f85791bbe43ae056fbf6bbaa31ba106f8356824"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MN/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "DE": {
+      "parser_status": "parser_tested_2024",
+      "seats": 2,
+      "releases": [
+        {
+          "state_po": "DE",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/DE/DE_2026GE_statewide_opendata.csv",
+          "source_url": "https://data.delaware.gov/resource/4hbv-7brf.csv?electiondate=2026-11-03T00:00:00.000",
+          "retrieved_at": "2026-11-23T22:03:07.549837+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "f75e9b91fceea53ce29618411c3491b1294787a1210a2b5614f88f6ba52d1fb2"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/DE/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "IN": {
+      "parser_status": "parser_tested_2024",
+      "seats": 9,
+      "releases": [
+        {
+          "state_po": "IN",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/IN/IN_2026GE_AllOfficeResults.csv",
+          "source_url": "https://enr.indianavoters.in.gov/site/download/AllOfficeResults.csv",
+          "retrieved_at": "2026-11-23T22:03:06.676981+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "fe537e140c7ac917b765cd448be070ba5ac1cda7b8a67a5dbb07a3708bdce6c6"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/IN/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "LA": {
+      "parser_status": "parser_tested_2024",
+      "seats": 7,
+      "releases": [
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_67997.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_67997.csv",
+          "retrieved_at": "2026-11-23T22:03:06.570004+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "66947eb67880e3525f5c94fdb27d9b38ccfa58b883d729c164d22cdbc3a32132"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70195.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70195.csv",
+          "retrieved_at": "2026-11-23T22:03:06.835124+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "b992f91582a2387a70dd877618d2081bcf4ee53594e9071bf81ee954d83e5dee"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70196.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70196.csv",
+          "retrieved_at": "2026-11-23T22:03:07.002489+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "f3e5285db5ad49457b6a739f94d41f9278d34acd7f5f779ccd48b67207770d41"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70197.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70197.csv",
+          "retrieved_at": "2026-11-23T22:03:07.240875+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "fcabfadc356d8ccd4b63d758c2f217fc9d85027e8a23d208c90671d60156cee6"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70198.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70198.csv",
+          "retrieved_at": "2026-11-23T22:03:07.536954+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "5560e277cf3cc3ce59b6ff50a7cffd40e240da74d9e94cd1f4d72b5fbc844085"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70199.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70199.csv",
+          "retrieved_at": "2026-11-23T22:03:07.785362+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "3aaf5a2184af681e6df916a8790a7dbddde8d2aea62cacf18d7010589c0fb3f9"
+        },
+        {
+          "state_po": "LA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/LA_2026GE_ByParish_70200.csv",
+          "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70200.csv",
+          "retrieved_at": "2026-11-23T22:03:08.003731+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "0462454ebf3091fdc1cc22adfa6bb8a026975fc44c0ff843b5bb7ed4d27686e4"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/LA/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "ND": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 1,
+      "releases": [
+        {
+          "state_po": "ND",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ND/ND_2026GE_statewide_results.json",
+          "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW",
+          "retrieved_at": "2026-11-23T22:03:08.345238+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "64f800091b81d54afc79a84b31027bf7d5de268334619f43ae86879401effc0d"
+        },
+        {
+          "state_po": "ND",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ND/ND_2026GE_contestlist.json",
+          "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestSearchList?cid=north-dakota&electionID=348",
+          "retrieved_at": "2026-11-23T22:03:08.558038+00:00",
+          "labelled": "official",
+          "role": "support",
+          "sha256": "b347ccd829ea83bbe3b3a1f5bca5ded1c4883ff5cef0e9dd7a8576fa0f6d40d3"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/ND/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "MT": {
+      "parser_status": "parser_tested_2024",
+      "seats": 3,
+      "releases": [
+        {
+          "state_po": "MT",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MT/MT_2026GE_Statewide_Results.xlsx",
+          "source_url": "https://electionresults.mt.gov/ResultsExport.aspx",
+          "retrieved_at": "2026-11-23T22:03:08.737932+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "273611ca76595494a7b1b49376a09f2978a62a3396e532858eb193f94362e56d"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/MT/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "NC": {
+      "parser_status": "parser_tested_2024",
+      "seats": 15,
+      "releases": [
+        {
+          "state_po": "NC",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/NC/NC_2026GE_results_pct_20261103.zip",
+          "source_url": "https://dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip",
+          "retrieved_at": "2026-11-23T22:03:08.312579+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "4fcc5999bbafe8f6e3e350632fa9f7f6009e10b00e14df2d4f86d095cc90fc8c"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/NC/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "NE": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 4,
+      "releases": [
+        {
+          "state_po": "NE",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/NE/NE_2026GE_resultsCSV_CG.csv",
+          "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=CG&map=DIST",
+          "retrieved_at": "2026-11-23T22:03:09.053751+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "8c58606dcbd135b0202243c938acf1f178879bd6783ef2cb96b3b89277eaf3dd"
+        },
+        {
+          "state_po": "NE",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/NE/NE_2026GE_resultsCSV_SW.csv",
+          "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+          "retrieved_at": "2026-11-23T22:03:09.309159+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "12a4da6769670d8cf495d1374b2c68ca980cd90b3893043e7194fc031776d74b"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/NE/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "SC": {
+      "parser_status": "parser_tested_2024",
+      "seats": 8,
+      "releases": [
+        {
+          "state_po": "SC",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/SC/SC_2026GE_general_127300_386661_summary.zip",
+          "source_url": "https://www.enr-scvotes.org/SC/127300/386661/reports/summary.zip",
+          "retrieved_at": "2026-11-23T22:03:09.165873+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "910b1f0c4eaf6d4cb5a8d298acb4d165ba0ea232f8c556a37310a8cd5af47886"
+        },
+        {
+          "state_po": "SC",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/SC/SC_2026GE_recount_127592_386752_summary.zip",
+          "source_url": "https://www.enr-scvotes.org/SC/127592/386752/reports/summary.zip",
+          "retrieved_at": "2026-11-23T22:03:09.373939+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "035bc0b7ba6a5c944f04e525c1b72d45f59fc984e8c0e1df47941fcc4e252cb9"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/SC/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "UT": {
+      "parser_status": "parser_tested_2024",
+      "seats": 4,
+      "releases": [
+        {
+          "state_po": "UT",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/UT/UT_2026GE_export-General11032026.json",
+          "source_url": "https://electionresults.utah.gov/cdn/results/Utah/export-General11032026.json",
+          "retrieved_at": "2026-11-23T22:03:09.798681+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "e438edc310126c7793bfab1f0ece9501728b2baa7480ed10848a8aa4ae33b7d7"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/UT/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "WV": {
+      "parser_status": "parser_tested_2024",
+      "seats": 3,
+      "releases": [
+        {
+          "state_po": "WV",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WV/WV_2026GE_387101_summary.zip",
+          "source_url": "https://results.enr.clarityelections.com/WV/127496/387101/reports/summary.zip",
+          "retrieved_at": "2026-11-23T22:03:10.079562+00:00",
+          "labelled": "unknown",
+          "role": "results",
+          "sha256": "9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WV/extracted.csv",
+      "labels": [
+        "unknown"
+      ]
+    },
+    "WA": {
+      "parser_status": "parser_cross_checked_2026",
+      "seats": 10,
+      "releases": [
+        {
+          "state_po": "WA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WA/WA_2026GE_AllResults.xlsx",
+          "source_url": "https://results.votewa.gov/cdn/results/01000000-f977-1a83-1ed4-08ddd69e9e69/All%20Results_a47ae934-6754-448a-99d9-68e3be611fc0.xlsx",
+          "retrieved_at": "2026-11-23T22:03:10.193214+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "9154b2a6d176bd9631e2b613e8daba300e02114ee51cdd5a0e7a9cd5f70ebd65"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WA/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "VA": {
+      "parser_status": "parser_tested_2024",
+      "seats": 12,
+      "releases": [
+        {
+          "state_po": "VA",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/VA/VA_2026GE_ElectionResults.csv",
+          "source_url": "https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_8ca14cc1-43e2-4009-a569-14409e1917b5.csv",
+          "retrieved_at": "2026-11-23T22:03:10.720424+00:00",
+          "labelled": "unofficial",
+          "role": "results",
+          "sha256": "fc939925f9e937f42a5cbf3d52c6a8c9f1c46915d8e8f113dc7e243f54365e26"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/VA/extracted.csv",
+      "labels": [
+        "unofficial"
+      ]
+    },
+    "WY": {
+      "parser_status": "parser_tested_2024",
+      "seats": 2,
+      "releases": [
+        {
+          "state_po": "WY",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WY/WY_2026GE_Wyoming_General_Results.zip",
+          "source_url": "https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip",
+          "retrieved_at": "2026-11-23T22:03:11.135135+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/WY/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    },
+    "VT": {
+      "parser_status": "parser_tested_2024",
+      "seats": 1,
+      "releases": [
+        {
+          "state_po": "VT",
+          "path": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/VT/VT_2026GE_68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json",
+          "source_url": "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json",
+          "retrieved_at": "2026-11-23T22:03:11.354910+00:00",
+          "labelled": "official",
+          "role": "results",
+          "sha256": "144361738949a56b731b9de97a04118210167940e3d55b7332c81251ccc7a31c"
+        }
+      ],
+      "extracted": "/var/folders/1x/syzvdl7d78q9sfkt3h9q55tr0000gn/T/elections-intraday-20261123-q817djty/VT/extracted.csv",
+      "labels": [
+        "official"
+      ]
+    }
+  },
+  "failures": {
+    "PA": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "source_receipts": [
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AL/retrieved=20261123T220304182179Z/sha256=a3122e0b83c63983da430694a1a2ab398969b07ecd1014b0dd7f8e52edcc9c16/AL_2026GE_sosEnrExport.xlsx.source.json",
+      "role": "results",
+      "state_po": "AL",
+      "source_url": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "retrieved_at": "2026-11-23T22:03:04.182179+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AL/retrieved=20261123T220304182179Z/sha256=a3122e0b83c63983da430694a1a2ab398969b07ecd1014b0dd7f8e52edcc9c16/AL_2026GE_sosEnrExport.xlsx",
+      "checksum_sha256": "a3122e0b83c63983da430694a1a2ab398969b07ecd1014b0dd7f8e52edcc9c16",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220303593323Z/sha256=b10a56b900ef40dcad218a3c857e53e335eff614c2cac0795bbbaf99a0624227/AR_2026GE_federal_results.json.source.json",
+      "role": "results",
+      "state_po": "AR",
+      "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestResults?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd&contestType=Federal",
+      "retrieved_at": "2026-11-23T22:03:03.593323+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220303593323Z/sha256=b10a56b900ef40dcad218a3c857e53e335eff614c2cac0795bbbaf99a0624227/AR_2026GE_federal_results.json",
+      "checksum_sha256": "b10a56b900ef40dcad218a3c857e53e335eff614c2cac0795bbbaf99a0624227",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220304252686Z/sha256=574dae87b290b329a4e487c26688553bc099a188c5de63ae6bca04ab9b5afa76/AR_2026GE_contestlist.json.source.json",
+      "role": "support",
+      "state_po": "AR",
+      "source_url": "https://enr-results-api.totalresults.com/Contest/GetContestSearchList?cid=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+      "retrieved_at": "2026-11-23T22:03:04.252686+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220304252686Z/sha256=574dae87b290b329a4e487c26688553bc099a188c5de63ae6bca04ab9b5afa76/AR_2026GE_contestlist.json",
+      "checksum_sha256": "574dae87b290b329a4e487c26688553bc099a188c5de63ae6bca04ab9b5afa76",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220304845573Z/sha256=a2209d4c447966b5908edb5b4d824fb03242daa2d42a52866321b9c447a2c386/AR_2026GE_electioninfo.json.source.json",
+      "role": "support",
+      "state_po": "AR",
+      "source_url": "https://enr-results-api.totalresults.com/Election/GetElectionInfo?cId=arkansas&electionID=11b07106-031e-4d7c-911a-d01fb473d6dd",
+      "retrieved_at": "2026-11-23T22:03:04.845573+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=AR/retrieved=20261123T220304845573Z/sha256=a2209d4c447966b5908edb5b4d824fb03242daa2d42a52866321b9c447a2c386/AR_2026GE_electioninfo.json",
+      "checksum_sha256": "a2209d4c447966b5908edb5b4d824fb03242daa2d42a52866321b9c447a2c386",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CA/retrieved=20261123T220303407461Z/sha256=667ef80425051dd03adebd9377b85b598d8e6428c5144ef59103474a8ec45af8/CA_2026GE_us-rep.json.source.json",
+      "role": "results",
+      "state_po": "CA",
+      "source_url": "https://media.sos.ca.gov/media/us-rep.json",
+      "retrieved_at": "2026-11-23T22:03:03.407461+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CA/retrieved=20261123T220303407461Z/sha256=667ef80425051dd03adebd9377b85b598d8e6428c5144ef59103474a8ec45af8/CA_2026GE_us-rep.json",
+      "checksum_sha256": "667ef80425051dd03adebd9377b85b598d8e6428c5144ef59103474a8ec45af8",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261123T220304650089Z/sha256=c9d4bd34b2790a8f6ffbdf8524b528a52de2312999b010d09ed9ef669bff534f/CO_2026GE_387404_detailxml.zip.source.json",
+      "role": "results",
+      "state_po": "CO",
+      "source_url": "https://results.enr.clarityelections.com/CO/127407/387404/reports/detailxml.zip",
+      "retrieved_at": "2026-11-23T22:03:04.650089+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=CO/retrieved=20261123T220304650089Z/sha256=c9d4bd34b2790a8f6ffbdf8524b528a52de2312999b010d09ed9ef669bff534f/CO_2026GE_387404_detailxml.zip",
+      "checksum_sha256": "c9d4bd34b2790a8f6ffbdf8524b528a52de2312999b010d09ed9ef669bff534f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=DE/retrieved=20261123T220307549837Z/sha256=f75e9b91fceea53ce29618411c3491b1294787a1210a2b5614f88f6ba52d1fb2/DE_2026GE_statewide_opendata.csv.source.json",
+      "role": "results",
+      "state_po": "DE",
+      "source_url": "https://data.delaware.gov/resource/4hbv-7brf.csv?electiondate=2026-11-03T00:00:00.000",
+      "retrieved_at": "2026-11-23T22:03:07.549837+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=DE/retrieved=20261123T220307549837Z/sha256=f75e9b91fceea53ce29618411c3491b1294787a1210a2b5614f88f6ba52d1fb2/DE_2026GE_statewide_opendata.csv",
+      "checksum_sha256": "f75e9b91fceea53ce29618411c3491b1294787a1210a2b5614f88f6ba52d1fb2",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=GA/retrieved=20261123T220305103644Z/sha256=d7e73f159766804fa0ea3848a592429f0e3e5f8f318c80170ef07879e35ec510/GA_2026GE_TotalVotes.xlsx.source.json",
+      "role": "results",
+      "state_po": "GA",
+      "source_url": "https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_b4156d6b-fdd0-46b8-885a-2cb1b8c0349b.xlsx",
+      "retrieved_at": "2026-11-23T22:03:05.103644+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=GA/retrieved=20261123T220305103644Z/sha256=d7e73f159766804fa0ea3848a592429f0e3e5f8f318c80170ef07879e35ec510/GA_2026GE_TotalVotes.xlsx",
+      "checksum_sha256": "d7e73f159766804fa0ea3848a592429f0e3e5f8f318c80170ef07879e35ec510",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261123T220304983371Z/sha256=b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4/HI_2026GE_summary.txt.source.json",
+      "role": "results",
+      "state_po": "HI",
+      "source_url": "https://elections.hawaii.gov/wp-content/results/2026%20General/summary.txt",
+      "retrieved_at": "2026-11-23T22:03:04.983371+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=HI/retrieved=20261123T220304983371Z/sha256=b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4/HI_2026GE_summary.txt",
+      "checksum_sha256": "b262fa9df3b4d828468dbb2ad2f28f2273455af190b79cb2948073265c835db4",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ID/retrieved=20261123T220305825300Z/sha256=578f4d9fead74a0037569a1316813cd50862a55e4453a18e399c0d27864384e1/ID_2026GE_ballot_items.json.source.json",
+      "role": "results",
+      "state_po": "ID",
+      "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026/ballot-items",
+      "retrieved_at": "2026-11-23T22:03:05.825300+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ID/retrieved=20261123T220305825300Z/sha256=578f4d9fead74a0037569a1316813cd50862a55e4453a18e399c0d27864384e1/ID_2026GE_ballot_items.json",
+      "checksum_sha256": "578f4d9fead74a0037569a1316813cd50862a55e4453a18e399c0d27864384e1",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ID/retrieved=20261123T220305824715Z/sha256=18e84081b84cebb2bc107ddefd2f538b30cf84cd19b601a31d841a263095d2d4/ID_2026GE_election.json.source.json",
+      "role": "support",
+      "state_po": "ID",
+      "source_url": "https://results.voteidaho.gov/results/public/api/elections/id/nov2026",
+      "retrieved_at": "2026-11-23T22:03:05.824715+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ID/retrieved=20261123T220305824715Z/sha256=18e84081b84cebb2bc107ddefd2f538b30cf84cd19b601a31d841a263095d2d4/ID_2026GE_election.json",
+      "checksum_sha256": "18e84081b84cebb2bc107ddefd2f538b30cf84cd19b601a31d841a263095d2d4",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IN/retrieved=20261123T220306676981Z/sha256=fe537e140c7ac917b765cd448be070ba5ac1cda7b8a67a5dbb07a3708bdce6c6/IN_2026GE_AllOfficeResults.csv.source.json",
+      "role": "results",
+      "state_po": "IN",
+      "source_url": "https://enr.indianavoters.in.gov/site/download/AllOfficeResults.csv",
+      "retrieved_at": "2026-11-23T22:03:06.676981+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=IN/retrieved=20261123T220306676981Z/sha256=fe537e140c7ac917b765cd448be070ba5ac1cda7b8a67a5dbb07a3708bdce6c6/IN_2026GE_AllOfficeResults.csv",
+      "checksum_sha256": "fe537e140c7ac917b765cd448be070ba5ac1cda7b8a67a5dbb07a3708bdce6c6",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220306570004Z/sha256=66947eb67880e3525f5c94fdb27d9b38ccfa58b883d729c164d22cdbc3a32132/LA_2026GE_ByParish_67997.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_67997.csv",
+      "retrieved_at": "2026-11-23T22:03:06.570004+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220306570004Z/sha256=66947eb67880e3525f5c94fdb27d9b38ccfa58b883d729c164d22cdbc3a32132/LA_2026GE_ByParish_67997.csv",
+      "checksum_sha256": "66947eb67880e3525f5c94fdb27d9b38ccfa58b883d729c164d22cdbc3a32132",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220306835124Z/sha256=b992f91582a2387a70dd877618d2081bcf4ee53594e9071bf81ee954d83e5dee/LA_2026GE_ByParish_70195.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70195.csv",
+      "retrieved_at": "2026-11-23T22:03:06.835124+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220306835124Z/sha256=b992f91582a2387a70dd877618d2081bcf4ee53594e9071bf81ee954d83e5dee/LA_2026GE_ByParish_70195.csv",
+      "checksum_sha256": "b992f91582a2387a70dd877618d2081bcf4ee53594e9071bf81ee954d83e5dee",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307002489Z/sha256=f3e5285db5ad49457b6a739f94d41f9278d34acd7f5f779ccd48b67207770d41/LA_2026GE_ByParish_70196.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70196.csv",
+      "retrieved_at": "2026-11-23T22:03:07.002489+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307002489Z/sha256=f3e5285db5ad49457b6a739f94d41f9278d34acd7f5f779ccd48b67207770d41/LA_2026GE_ByParish_70196.csv",
+      "checksum_sha256": "f3e5285db5ad49457b6a739f94d41f9278d34acd7f5f779ccd48b67207770d41",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307240875Z/sha256=fcabfadc356d8ccd4b63d758c2f217fc9d85027e8a23d208c90671d60156cee6/LA_2026GE_ByParish_70197.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70197.csv",
+      "retrieved_at": "2026-11-23T22:03:07.240875+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307240875Z/sha256=fcabfadc356d8ccd4b63d758c2f217fc9d85027e8a23d208c90671d60156cee6/LA_2026GE_ByParish_70197.csv",
+      "checksum_sha256": "fcabfadc356d8ccd4b63d758c2f217fc9d85027e8a23d208c90671d60156cee6",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307536954Z/sha256=5560e277cf3cc3ce59b6ff50a7cffd40e240da74d9e94cd1f4d72b5fbc844085/LA_2026GE_ByParish_70198.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70198.csv",
+      "retrieved_at": "2026-11-23T22:03:07.536954+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307536954Z/sha256=5560e277cf3cc3ce59b6ff50a7cffd40e240da74d9e94cd1f4d72b5fbc844085/LA_2026GE_ByParish_70198.csv",
+      "checksum_sha256": "5560e277cf3cc3ce59b6ff50a7cffd40e240da74d9e94cd1f4d72b5fbc844085",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307785362Z/sha256=3aaf5a2184af681e6df916a8790a7dbddde8d2aea62cacf18d7010589c0fb3f9/LA_2026GE_ByParish_70199.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70199.csv",
+      "retrieved_at": "2026-11-23T22:03:07.785362+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220307785362Z/sha256=3aaf5a2184af681e6df916a8790a7dbddde8d2aea62cacf18d7010589c0fb3f9/LA_2026GE_ByParish_70199.csv",
+      "checksum_sha256": "3aaf5a2184af681e6df916a8790a7dbddde8d2aea62cacf18d7010589c0fb3f9",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220308003731Z/sha256=0462454ebf3091fdc1cc22adfa6bb8a026975fc44c0ff843b5bb7ed4d27686e4/LA_2026GE_ByParish_70200.csv.source.json",
+      "role": "results",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/csv/ByParish_70200.csv",
+      "retrieved_at": "2026-11-23T22:03:08.003731+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220308003731Z/sha256=0462454ebf3091fdc1cc22adfa6bb8a026975fc44c0ff843b5bb7ed4d27686e4/LA_2026GE_ByParish_70200.csv",
+      "checksum_sha256": "0462454ebf3091fdc1cc22adfa6bb8a026975fc44c0ff843b5bb7ed4d27686e4",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261123T220306399298Z/sha256=f805b847fb548458e969d0121463c8c205d71689911a07c6831c66bfe1e67dec/MD_2026GE_USHouse_gen_results_2026_4.html.source.json",
+      "role": "results",
+      "state_po": "MD",
+      "source_url": "https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_4.html",
+      "retrieved_at": "2026-11-23T22:03:06.399298+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MD/retrieved=20261123T220306399298Z/sha256=f805b847fb548458e969d0121463c8c205d71689911a07c6831c66bfe1e67dec/MD_2026GE_USHouse_gen_results_2026_4.html",
+      "checksum_sha256": "f805b847fb548458e969d0121463c8c205d71689911a07c6831c66bfe1e67dec",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220306848344Z/sha256=69cc9e24e88147ae4ebd1cb279cc18235a042a2237ae4a6952fde9ac43ebf4c7/MN_2026GE_ushouse.txt.source.json",
+      "role": "results",
+      "state_po": "MN",
+      "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ushouse.txt",
+      "retrieved_at": "2026-11-23T22:03:06.848344+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220306848344Z/sha256=69cc9e24e88147ae4ebd1cb279cc18235a042a2237ae4a6952fde9ac43ebf4c7/MN_2026GE_ushouse.txt",
+      "checksum_sha256": "69cc9e24e88147ae4ebd1cb279cc18235a042a2237ae4a6952fde9ac43ebf4c7",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220307099198Z/sha256=ec68ec40dbfbbeae51e427998f85791bbe43ae056fbf6bbaa31ba106f8356824/MN_2026GE_ussenate.txt.source.json",
+      "role": "results",
+      "state_po": "MN",
+      "source_url": "https://electionresultsfiles.sos.mn.gov/20261103/ussenate.txt",
+      "retrieved_at": "2026-11-23T22:03:07.099198+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220307099198Z/sha256=ec68ec40dbfbbeae51e427998f85791bbe43ae056fbf6bbaa31ba106f8356824/MN_2026GE_ussenate.txt",
+      "checksum_sha256": "ec68ec40dbfbbeae51e427998f85791bbe43ae056fbf6bbaa31ba106f8356824",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MT/retrieved=20261123T220308737932Z/sha256=273611ca76595494a7b1b49376a09f2978a62a3396e532858eb193f94362e56d/MT_2026GE_Statewide_Results.xlsx.source.json",
+      "role": "results",
+      "state_po": "MT",
+      "source_url": "https://electionresults.mt.gov/ResultsExport.aspx",
+      "retrieved_at": "2026-11-23T22:03:08.737932+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MT/retrieved=20261123T220308737932Z/sha256=273611ca76595494a7b1b49376a09f2978a62a3396e532858eb193f94362e56d/MT_2026GE_Statewide_Results.xlsx",
+      "checksum_sha256": "273611ca76595494a7b1b49376a09f2978a62a3396e532858eb193f94362e56d",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261123T220308312579Z/sha256=4fcc5999bbafe8f6e3e350632fa9f7f6009e10b00e14df2d4f86d095cc90fc8c/NC_2026GE_results_pct_20261103.zip.source.json",
+      "role": "results",
+      "state_po": "NC",
+      "source_url": "https://dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip",
+      "retrieved_at": "2026-11-23T22:03:08.312579+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NC/retrieved=20261123T220308312579Z/sha256=4fcc5999bbafe8f6e3e350632fa9f7f6009e10b00e14df2d4f86d095cc90fc8c/NC_2026GE_results_pct_20261103.zip",
+      "checksum_sha256": "4fcc5999bbafe8f6e3e350632fa9f7f6009e10b00e14df2d4f86d095cc90fc8c",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220308345238Z/sha256=64f800091b81d54afc79a84b31027bf7d5de268334619f43ae86879401effc0d/ND_2026GE_statewide_results.json.source.json",
+      "role": "results",
+      "state_po": "ND",
+      "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW",
+      "retrieved_at": "2026-11-23T22:03:08.345238+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220308345238Z/sha256=64f800091b81d54afc79a84b31027bf7d5de268334619f43ae86879401effc0d/ND_2026GE_statewide_results.json",
+      "checksum_sha256": "64f800091b81d54afc79a84b31027bf7d5de268334619f43ae86879401effc0d",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220308558038Z/sha256=b347ccd829ea83bbe3b3a1f5bca5ded1c4883ff5cef0e9dd7a8576fa0f6d40d3/ND_2026GE_contestlist.json.source.json",
+      "role": "support",
+      "state_po": "ND",
+      "source_url": "https://api.resultsnd.sos.nd.gov/Contest/GetContestSearchList?cid=north-dakota&electionID=348",
+      "retrieved_at": "2026-11-23T22:03:08.558038+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220308558038Z/sha256=b347ccd829ea83bbe3b3a1f5bca5ded1c4883ff5cef0e9dd7a8576fa0f6d40d3/ND_2026GE_contestlist.json",
+      "checksum_sha256": "b347ccd829ea83bbe3b3a1f5bca5ded1c4883ff5cef0e9dd7a8576fa0f6d40d3",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261123T220309053751Z/sha256=8c58606dcbd135b0202243c938acf1f178879bd6783ef2cb96b3b89277eaf3dd/NE_2026GE_resultsCSV_CG.csv.source.json",
+      "role": "results",
+      "state_po": "NE",
+      "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=CG&map=DIST",
+      "retrieved_at": "2026-11-23T22:03:09.053751+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261123T220309053751Z/sha256=8c58606dcbd135b0202243c938acf1f178879bd6783ef2cb96b3b89277eaf3dd/NE_2026GE_resultsCSV_CG.csv",
+      "checksum_sha256": "8c58606dcbd135b0202243c938acf1f178879bd6783ef2cb96b3b89277eaf3dd",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261123T220309309159Z/sha256=12a4da6769670d8cf495d1374b2c68ca980cd90b3893043e7194fc031776d74b/NE_2026GE_resultsCSV_SW.csv.source.json",
+      "role": "results",
+      "state_po": "NE",
+      "source_url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+      "retrieved_at": "2026-11-23T22:03:09.309159+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=NE/retrieved=20261123T220309309159Z/sha256=12a4da6769670d8cf495d1374b2c68ca980cd90b3893043e7194fc031776d74b/NE_2026GE_resultsCSV_SW.csv",
+      "checksum_sha256": "12a4da6769670d8cf495d1374b2c68ca980cd90b3893043e7194fc031776d74b",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220309165873Z/sha256=910b1f0c4eaf6d4cb5a8d298acb4d165ba0ea232f8c556a37310a8cd5af47886/SC_2026GE_general_127300_386661_summary.zip.source.json",
+      "role": "results",
+      "state_po": "SC",
+      "source_url": "https://www.enr-scvotes.org/SC/127300/386661/reports/summary.zip",
+      "retrieved_at": "2026-11-23T22:03:09.165873+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220309165873Z/sha256=910b1f0c4eaf6d4cb5a8d298acb4d165ba0ea232f8c556a37310a8cd5af47886/SC_2026GE_general_127300_386661_summary.zip",
+      "checksum_sha256": "910b1f0c4eaf6d4cb5a8d298acb4d165ba0ea232f8c556a37310a8cd5af47886",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220309373939Z/sha256=035bc0b7ba6a5c944f04e525c1b72d45f59fc984e8c0e1df47941fcc4e252cb9/SC_2026GE_recount_127592_386752_summary.zip.source.json",
+      "role": "results",
+      "state_po": "SC",
+      "source_url": "https://www.enr-scvotes.org/SC/127592/386752/reports/summary.zip",
+      "retrieved_at": "2026-11-23T22:03:09.373939+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220309373939Z/sha256=035bc0b7ba6a5c944f04e525c1b72d45f59fc984e8c0e1df47941fcc4e252cb9/SC_2026GE_recount_127592_386752_summary.zip",
+      "checksum_sha256": "035bc0b7ba6a5c944f04e525c1b72d45f59fc984e8c0e1df47941fcc4e252cb9",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220309798681Z/sha256=e438edc310126c7793bfab1f0ece9501728b2baa7480ed10848a8aa4ae33b7d7/UT_2026GE_export-General11032026.json.source.json",
+      "role": "results",
+      "state_po": "UT",
+      "source_url": "https://electionresults.utah.gov/cdn/results/Utah/export-General11032026.json",
+      "retrieved_at": "2026-11-23T22:03:09.798681+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220309798681Z/sha256=e438edc310126c7793bfab1f0ece9501728b2baa7480ed10848a8aa4ae33b7d7/UT_2026GE_export-General11032026.json",
+      "checksum_sha256": "e438edc310126c7793bfab1f0ece9501728b2baa7480ed10848a8aa4ae33b7d7",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261123T220310720424Z/sha256=fc939925f9e937f42a5cbf3d52c6a8c9f1c46915d8e8f113dc7e243f54365e26/VA_2026GE_ElectionResults.csv.source.json",
+      "role": "results",
+      "state_po": "VA",
+      "source_url": "https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_8ca14cc1-43e2-4009-a569-14409e1917b5.csv",
+      "retrieved_at": "2026-11-23T22:03:10.720424+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VA/retrieved=20261123T220310720424Z/sha256=fc939925f9e937f42a5cbf3d52c6a8c9f1c46915d8e8f113dc7e243f54365e26/VA_2026GE_ElectionResults.csv",
+      "checksum_sha256": "fc939925f9e937f42a5cbf3d52c6a8c9f1c46915d8e8f113dc7e243f54365e26",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220311354910Z/sha256=144361738949a56b731b9de97a04118210167940e3d55b7332c81251ccc7a31c/VT_2026GE_68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json.source.json",
+      "role": "results",
+      "state_po": "VT",
+      "source_url": "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json",
+      "retrieved_at": "2026-11-23T22:03:11.354910+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220311354910Z/sha256=144361738949a56b731b9de97a04118210167940e3d55b7332c81251ccc7a31c/VT_2026GE_68d61e96-1d28-4210-8c1d-8e90512ae105-f-20261117185828.json",
+      "checksum_sha256": "144361738949a56b731b9de97a04118210167940e3d55b7332c81251ccc7a31c",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261123T220310193214Z/sha256=9154b2a6d176bd9631e2b613e8daba300e02114ee51cdd5a0e7a9cd5f70ebd65/WA_2026GE_AllResults.xlsx.source.json",
+      "role": "results",
+      "state_po": "WA",
+      "source_url": "https://results.votewa.gov/cdn/results/01000000-f977-1a83-1ed4-08ddd69e9e69/All%20Results_a47ae934-6754-448a-99d9-68e3be611fc0.xlsx",
+      "retrieved_at": "2026-11-23T22:03:10.193214+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WA/retrieved=20261123T220310193214Z/sha256=9154b2a6d176bd9631e2b613e8daba300e02114ee51cdd5a0e7a9cd5f70ebd65/WA_2026GE_AllResults.xlsx",
+      "checksum_sha256": "9154b2a6d176bd9631e2b613e8daba300e02114ee51cdd5a0e7a9cd5f70ebd65",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WV/retrieved=20261123T220310079562Z/sha256=9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0/WV_2026GE_387101_summary.zip.source.json",
+      "role": "results",
+      "state_po": "WV",
+      "source_url": "https://results.enr.clarityelections.com/WV/127496/387101/reports/summary.zip",
+      "retrieved_at": "2026-11-23T22:03:10.079562+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WV/retrieved=20261123T220310079562Z/sha256=9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0/WV_2026GE_387101_summary.zip",
+      "checksum_sha256": "9ee3a000215bb9a730a37ecae7b1a94fe28a2ea8e65c154198ccc1fc50c017b0",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WY/retrieved=20261123T220311135135Z/sha256=c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1/WY_2026GE_Wyoming_General_Results.zip.source.json",
+      "role": "results",
+      "state_po": "WY",
+      "source_url": "https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip",
+      "retrieved_at": "2026-11-23T22:03:11.135135+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WY/retrieved=20261123T220311135135Z/sha256=c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1/WY_2026GE_Wyoming_General_Results.zip",
+      "checksum_sha256": "c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220311899533Z/sha256=0c5af6b9cdbb80a8986c4a56749d67effaec4daa4b16f29b3f2cec398ea4cb8c/MN_certification.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "MN",
+      "source_url": "https://sos.mn.gov/about-the-office/news-room/state-canvassing-board-certifies-results-of-the-2026-general-election/",
+      "retrieved_at": "2026-11-23T22:03:11.899533+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220311899533Z/sha256=0c5af6b9cdbb80a8986c4a56749d67effaec4daa4b16f29b3f2cec398ea4cb8c/MN_certification.html",
+      "checksum_sha256": "0c5af6b9cdbb80a8986c4a56749d67effaec4daa4b16f29b3f2cec398ea4cb8c",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220312566440Z/sha256=b5072f87590c9f35dfd6b0317e1dfd2d7d79894b73ebcb6df81a0c2b083ae621/MN_recounts.html.source.json",
+      "role": "blocked_supplemental_context",
+      "state_po": "MN",
+      "source_url": "https://sos.mn.gov/elections-voting/election-results/2026/2026-general-election-results/2026-state-recounts/",
+      "retrieved_at": "2026-11-23T22:03:12.566440+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=MN/retrieved=20261123T220312566440Z/sha256=b5072f87590c9f35dfd6b0317e1dfd2d7d79894b73ebcb6df81a0c2b083ae621/MN_recounts.html",
+      "checksum_sha256": "b5072f87590c9f35dfd6b0317e1dfd2d7d79894b73ebcb6df81a0c2b083ae621",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220313370461Z/sha256=15a329b422f0a85adfc99b03b81518da965ad28a451434d437c5f6ae72d025b9/ND_certification.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "ND",
+      "source_url": "https://www.sos.nd.gov/news/state-canvassing-board-certifies-2026-general-election-results",
+      "retrieved_at": "2026-11-23T22:03:13.370461+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=ND/retrieved=20261123T220313370461Z/sha256=15a329b422f0a85adfc99b03b81518da965ad28a451434d437c5f6ae72d025b9/ND_certification.html",
+      "checksum_sha256": "15a329b422f0a85adfc99b03b81518da965ad28a451434d437c5f6ae72d025b9",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220314226534Z/sha256=c19ea68731f14991cce2ae7c62741d0997d788d6de2f382ef6ff71afc55e350f/SC_certification.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "SC",
+      "source_url": "https://scvotes.gov/state-election-commission-certifies-2026-statewide-general-election/",
+      "retrieved_at": "2026-11-23T22:03:14.226534+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220314226534Z/sha256=c19ea68731f14991cce2ae7c62741d0997d788d6de2f382ef6ff71afc55e350f/SC_certification.html",
+      "checksum_sha256": "c19ea68731f14991cce2ae7c62741d0997d788d6de2f382ef6ff71afc55e350f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220314506081Z/sha256=42777e4bb281d1c91f648194ded84f5e136f7be3329075ad8094c3bfb59fd442/SC_official_recounts.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "SC",
+      "source_url": "https://scvotes.gov/",
+      "retrieved_at": "2026-11-23T22:03:14.506081+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=SC/retrieved=20261123T220314506081Z/sha256=42777e4bb281d1c91f648194ded84f5e136f7be3329075ad8094c3bfb59fd442/SC_official_recounts.html",
+      "checksum_sha256": "42777e4bb281d1c91f648194ded84f5e136f7be3329075ad8094c3bfb59fd442",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220315030664Z/sha256=054c1cff429feba0ceaf528d4d02c7b91607dffbe8564e639b9b1270ae0a0b9e/VT_official.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "VT",
+      "source_url": "https://sos.vermont.gov/elections/election-info-resources/elections-results-data",
+      "retrieved_at": "2026-11-23T22:03:15.030664+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220315030664Z/sha256=054c1cff429feba0ceaf528d4d02c7b91607dffbe8564e639b9b1270ae0a0b9e/VT_official.html",
+      "checksum_sha256": "054c1cff429feba0ceaf528d4d02c7b91607dffbe8564e639b9b1270ae0a0b9e",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WY/retrieved=20261123T220315314350Z/sha256=c72d171fbdf805431112014836f3752a6e5d8cc6df9a9668649ee897d9417d94/WY_certification.html.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "WY",
+      "source_url": "https://sos.wyo.gov/",
+      "retrieved_at": "2026-11-23T22:03:15.314350+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=WY/retrieved=20261123T220315314350Z/sha256=c72d171fbdf805431112014836f3752a6e5d8cc6df9a9668649ee897d9417d94/WY_certification.html",
+      "checksum_sha256": "c72d171fbdf805431112014836f3752a6e5d8cc6df9a9668649ee897d9417d94",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220315494142Z/sha256=2a9e9bc5cbb161e7893a2887cb7e859f55c73990f3e0f56dc4551f98c14183e7/LA_election_dates.json.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "LA",
+      "source_url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=ElectionDates.htm",
+      "retrieved_at": "2026-11-23T22:03:15.494142+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=LA/retrieved=20261123T220315494142Z/sha256=2a9e9bc5cbb161e7893a2887cb7e859f55c73990f3e0f56dc4551f98c14183e7/LA_election_dates.json",
+      "checksum_sha256": "2a9e9bc5cbb161e7893a2887cb7e859f55c73990f3e0f56dc4551f98c14183e7",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=GA/retrieved=20261123T220315562789Z/sha256=3d5683e8c6c13d6406d91061d703e757f045cc5397d157de4c606d6c6c70bb82/GA_publisher_status.json.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "GA",
+      "source_url": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection",
+      "retrieved_at": "2026-11-23T22:03:15.562789+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=GA/retrieved=20261123T220315562789Z/sha256=3d5683e8c6c13d6406d91061d703e757f045cc5397d157de4c606d6c6c70bb82/GA_publisher_status.json",
+      "checksum_sha256": "3d5683e8c6c13d6406d91061d703e757f045cc5397d157de4c606d6c6c70bb82",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220316126715Z/sha256=f4f6a07a93c0765c14083284c64cfabec6c618854e5f875728ae3f40aa37c035/VT_publisher_status.json.source.json",
+      "role": "certification_or_publisher_context",
+      "state_po": "VT",
+      "source_url": "https://static.electionresults.vermont.gov/elections/68d61e96-1d28-4210-8c1d-8e90512ae105.json",
+      "retrieved_at": "2026-11-23T22:03:16.126715+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=VT/retrieved=20261123T220316126715Z/sha256=f4f6a07a93c0765c14083284c64cfabec6c618854e5f875728ae3f40aa37c035/VT_publisher_status.json",
+      "checksum_sha256": "f4f6a07a93c0765c14083284c64cfabec6c618854e5f875728ae3f40aa37c035",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220317122754Z/sha256=71741429e293749e38d22bca12296a116ea11778d9abf75b7fb546bb33df6f6f/UT_results_authority.html.source.json",
+      "role": "authority_landing_only_not_certification_evidence",
+      "state_po": "UT",
+      "source_url": "https://vote.utah.gov/election-results/",
+      "retrieved_at": "2026-11-23T22:03:17.122754+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220317122754Z/sha256=71741429e293749e38d22bca12296a116ea11778d9abf75b7fb546bb33df6f6f/UT_results_authority.html",
+      "checksum_sha256": "71741429e293749e38d22bca12296a116ea11778d9abf75b7fb546bb33df6f6f",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220457758157Z/sha256=6b5e97196ab687c3991e2f510904d87b68245b35924c195ba77d402dfdba6ce1/UT_history.html.source.json",
+      "role": "unverified_authority_context",
+      "state_po": "UT",
+      "source_url": "https://vote.utah.gov/historical-election-results/",
+      "retrieved_at": "2026-11-23T22:04:57.758157+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220457758157Z/sha256=6b5e97196ab687c3991e2f510904d87b68245b35924c195ba77d402dfdba6ce1/UT_history.html",
+      "checksum_sha256": "6b5e97196ab687c3991e2f510904d87b68245b35924c195ba77d402dfdba6ce1",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    },
+    {
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220459090608Z/sha256=8ca7db035f0edb1a9b2871d5a0a6fcf9872c4da11793989e00753647f23b598e/UT_news.html.source.json",
+      "role": "unverified_authority_context",
+      "state_po": "UT",
+      "source_url": "https://www.utah.gov/ltgovernor/news",
+      "retrieved_at": "2026-11-23T22:04:59.090608+00:00",
+      "retrieved_on": "2026-11-23",
+      "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220459090608Z/sha256=8ca7db035f0edb1a9b2871d5a0a6fcf9872c4da11793989e00753647f23b598e/UT_news.html",
+      "checksum_sha256": "8ca7db035f0edb1a9b2871d5a0a6fcf9872c4da11793989e00753647f23b598e",
+      "privacy_tier": 0,
+      "contains_personal_data": false,
+      "review": "Caller attests public aggregate release; no inferred certification"
+    }
+  ],
+  "receipt_count": 49,
+  "retrieval_time_basis": "Release-file write completion immediately after the response bytes were received; metadata/context timestamps recorded after HTTP response completion. All actual UTC timestamps, not the heartbeat time or server Last-Modified.",
+  "fresh_contests": 192,
+  "certification_checks": {
+    "MN_certification": {
+      "readable": true,
+      "certification_still_present": true,
+      "congressional_recount_still_pending": true,
+      "margin_324_still_reported": true
+    },
+    "MN_recounts": {
+      "readable": false,
+      "http_reachable": true,
+      "content_verified": false,
+      "error": "HTTP 200 CAPTCHA barrier; no recount content and no challenge bypassed.",
+      "primary_article_still_confirms_pending_house_district_1_recount": true
+    },
+    "ND_certification": {
+      "readable": true,
+      "certification_still_present": true
+    },
+    "SC_certification": {
+      "readable": true,
+      "certification_still_present": true
+    },
+    "SC_official_recounts": {
+      "readable": true,
+      "official_recounts_still_listed": true
+    },
+    "VT_official": {
+      "readable": true,
+      "official_general_results_still_listed": true
+    },
+    "WY_certification": {
+      "readable": true,
+      "certification_still_present": true
+    },
+    "LA_election_dates": {
+      "readable": true,
+      "publisher_flags": {
+        "12/12/2026": "0",
+        "11/03/2026": "1"
+      }
+    },
+    "GA_publisher_status": {
+      "readable": true,
+      "publisher_flags": {
+        "isOfficialResults": true
+      }
+    },
+    "VT_publisher_status": {
+      "readable": true,
+      "publisher_flags": {
+        "isOfficial": true
+      }
+    },
+    "FL_current_catalog_landing": {
+      "readable": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  },
+  "publisher_label_changes": {},
+  "leading_party_changes": [],
+  "certifications_first_recorded_on_2026_11_22": [
+    "MN",
+    "ND",
+    "SC"
+  ],
+  "pending_minnesota_recount_district": 1,
+  "louisiana": {
+    "future_templates_fetched": 0,
+    "unresolved_districts": [
+      5,
+      6
+    ],
+    "correct_first_round_rows_verified": true,
+    "november_20_snapshot_two_future_template_rows_unchanged": true,
+    "correction_saved_in_november_21_daily_snapshot": true,
+    "later_dated_correction_still_required": false
+  },
+  "coverage": {
+    "ledger_states": 24,
+    "ledger_contests": 209,
+    "fresh_states": 23,
+    "fresh_contests": 192,
+    "missing_states": [
+      "AK",
+      "AZ",
+      "CT",
+      "FL",
+      "IA",
+      "IL",
+      "KS",
+      "KY",
+      "MA",
+      "ME",
+      "MI",
+      "MO",
+      "MS",
+      "NH",
+      "NJ",
+      "NM",
+      "NV",
+      "NY",
+      "OH",
+      "OK",
+      "OR",
+      "RI",
+      "SD",
+      "TN",
+      "TX",
+      "WI"
+    ],
+    "pennsylvania_last_observed_on": "2026-11-15",
+    "missing_state_landing_checks_last_reviewed": "2026-11-23T22:07:26.586533+00:00",
+    "missing_state_checks_evidence": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/captures/intraday_2026-11-20T193952Z.json",
+    "reachable_landing_is_not_validated_feed": true,
+    "missing_state_primary_checks": {
+      "FL": {
+        "state_po": "FL",
+        "url": "https://floridaelectionwatch.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:15.488151+00:00"
+      },
+      "AZ": {
+        "state_po": "AZ",
+        "url": "https://azsos.gov/elections/results-data/election-results",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:15.595662+00:00"
+      },
+      "AK": {
+        "state_po": "AK",
+        "url": "https://www.elections.alaska.gov/election-results/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 405: Not Allowed",
+        "checked_at": "2026-11-23T22:07:15.919331+00:00"
+      },
+      "IA": {
+        "state_po": "IA",
+        "url": "https://electionresults.iowa.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://electionresults.iowa.gov:443/IA/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:16.120469+00:00",
+        "sha256": "7032b162ec5b3e9677621c47314cd51a0a209d6fd248fe716552b2ce3f28209b",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/IA/primary_url/page_220716120469.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "KS": {
+        "state_po": "KS",
+        "url": "https://ent.sos.ks.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:16.363069+00:00"
+      },
+      "CT": {
+        "state_po": "CT",
+        "url": "https://portal.ct.gov/sots/election-services/election-results/election-results",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://portal.ct.gov/sots/election-services/election-results/election-results",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:16.410602+00:00",
+        "sha256": "1e8d07e71bfb751353dfee259e281b3ed20bffd9135cbec70382e1b63c333edc",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/CT/primary_url/page_220716410602.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "KY": {
+        "state_po": "KY",
+        "url": "https://elect.ky.gov/results/Pages/default.aspx",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:16.516950+00:00"
+      },
+      "ME": {
+        "state_po": "ME",
+        "url": "https://www.maine.gov/sos/cec/elec/results/index.html",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:16.568092+00:00"
+      },
+      "MO": {
+        "state_po": "MO",
+        "url": "https://enr.sos.mo.gov/",
+        "parser_status": "parser_tested_2024",
+        "download_access_catalog": "automated_ok",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:16.754656+00:00"
+      },
+      "MA": {
+        "state_po": "MA",
+        "url": "https://electionstats.state.ma.us/",
+        "parser_status": "parser_tested_2024",
+        "download_access_catalog": "automated_ok",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://electionstats.state.ma.us/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:16.881250+00:00",
+        "sha256": "1b5adeb2c18183a21b0c4ef47319307c12a945a7ce74153b3f3f192840bd7073",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/MA/primary_url/page_220716881250.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "IL": {
+        "state_po": "IL",
+        "url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:17.110889+00:00",
+        "sha256": "c2e3d88b1840362381bb710a9f1f0d02bb859ccd9fe4813cbea874d542dfdbc9",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/IL/primary_url/page_220717110889.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "NH": {
+        "state_po": "NH",
+        "url": "https://www.sos.nh.gov/2026-general-election-results",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:17.159645+00:00"
+      },
+      "NM": {
+        "state_po": "NM",
+        "url": "https://electionresults.sos.nm.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:17.302540+00:00"
+      },
+      "NV": {
+        "state_po": "NV",
+        "url": "https://silverstateelection.nv.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:17.529108+00:00"
+      },
+      "MS": {
+        "state_po": "MS",
+        "url": "https://www.sos.ms.gov/elections-voting/election-results",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://www.sos.ms.gov/elections-voting/election-results",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:17.529362+00:00",
+        "sha256": "fb6794089d0e27d72aef00f4ebbb207e52cb9f0fdea5197921d881e38a69d7a8",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/MS/primary_url/page_220717529362.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "OH": {
+        "state_po": "OH",
+        "url": "https://liveresults.ohiosos.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:17.779045+00:00"
+      },
+      "NJ": {
+        "state_po": "NJ",
+        "url": "https://www.nj.gov/state/elections/election-information-2026.shtml",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://www.nj.gov/state/elections/election-information-2026.shtml",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:17.844290+00:00",
+        "sha256": "6063e1f870dad009956a58092ddc91469d3bae4c881b10f10dae4bc7d191c657",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/NJ/primary_url/page_220717844290.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "OK": {
+        "state_po": "OK",
+        "url": "https://results.okelections.gov/OKER/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:18.071427+00:00"
+      },
+      "NY": {
+        "state_po": "NY",
+        "url": "https://nyenr.elections.ny.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://nyenr.elections.ny.gov/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:18.226302+00:00",
+        "sha256": "8fe5b539b1664eb7b22db383300a35b2c1c3f0722a86adf2409e8e0c6ecc10ef",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/NY/primary_url/page_220718226302.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "RI": {
+        "state_po": "RI",
+        "url": "https://www.ri.gov/election/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://www.ri.gov/edemocracy/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:18.903835+00:00",
+        "sha256": "103e0eba28cd2d2f5a450d9cbf33e88d22698eb5761771ae22a6b0e9dadba36a",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/RI/primary_url/page_220718903835.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "SD": {
+        "state_po": "SD",
+        "url": "https://electionresults.sd.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://electionresults.sd.gov/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:19.023019+00:00",
+        "sha256": "b7a3e7db0d1dcdcf10854f3f4a622da373892f09fbbeb0ff9a6be7b4e72fd64f",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/SD/primary_url/page_220719023019.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "OR": {
+        "state_po": "OR",
+        "url": "https://results.oregonvotes.gov/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "final_url": "https://results.oregonvotes.gov/",
+        "http_status": 200,
+        "retrieved_at": "2026-11-23T22:07:19.065273+00:00",
+        "sha256": "ae76034ab565200c0135bedcc01615a45971bceab2987c14d8a22ad6bc5f5996",
+        "raw_path": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_readiness_2026/snapshot=2026-11-23/OR/primary_url/page_220719065273.html",
+        "status": "reachable_landing_only_unvalidated"
+      },
+      "TN": {
+        "state_po": "TN",
+        "url": "https://elections.tn.gov/results.php",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:19.112024+00:00"
+      },
+      "TX": {
+        "state_po": "TX",
+        "url": "https://results.texas-election.com/",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "untested",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:19.216757+00:00"
+      },
+      "WI": {
+        "state_po": "WI",
+        "url": "https://elections.wi.gov/elections/election-results",
+        "parser_status": "parser_tested_2024",
+        "download_access_catalog": "automated_ok",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "checked_at": "2026-11-23T22:07:19.314886+00:00"
+      },
+      "MI": {
+        "state_po": "MI",
+        "url": "https://mielections.us/election/results/2026GEN_CENR.html",
+        "parser_status": "manual_review_pending",
+        "download_access_catalog": "blocked_manual_download",
+        "validated_2026_aggregate_feed": false,
+        "status": "unreadable",
+        "error": "URLError: <urlopen error timed out>",
+        "checked_at": "2026-11-23T22:07:26.585567+00:00"
+      }
+    },
+    "missing_state_primary_checks_scope": "All 26 missing states, primary landing once each; no fallback substituted and no landing promoted to a feed. Existing 24-state fetchers were checked separately."
+  },
+  "scoring": {
+    "as_of": "2026-11-23",
+    "certified_resolved_contests": 20,
+    "chamber_evaluable": false,
+    "existing_scorecard": "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/scorecards/scorecard_asof_2026-11-23.json",
+    "actual_path": "data/gold/actual_2026_certified_asof_2026-11-23.csv",
+    "actual_sha256": "fd0f01b3b158dc510d59329dabb4a29e4734d01b2e5f3c0f6bad51bdb7fd58c4",
+    "actual_contains_only_certified_resolved_rows": true,
+    "house_scoreable": 17,
+    "senate_scoreable": 3,
+    "all_four_runs_independently_reproduced": true,
+    "assumptions_each": 5,
+    "existing_scorecard_sha256": "fb48a3431dfeeab66114af851a96855f9b56609ee25496965497a890da811a8f",
+    "existing_scorecards_not_overwritten": true,
+    "november21_asof_replay_scoreable": 3,
+    "failure_triggered": null,
+    "integrity_note": "Only the September registration is historically sealed. The comparison runs retain their frozen-file SHA-256 guarantees; runtime scorer digests are self-checks and do not create historical seals."
+  },
+  "protected_files_verified_unchanged": {
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-13.manifest.json": "87c29f7e092ac76b58ef4a6ba682a68b53f04f17ed75670ff4f9e90e53653d29",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-14.manifest.json": "c7d848dd44ffa1c046c8683c1d21186bcdaaa6922bda826b4bf7b9cb1bf99a3a",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-23.manifest.json": "1cc3f0f0076d0a8d5c35bfc8fbd522c6031a2256e40d5e01ca385f41fd1c2379",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-21.csv": "b2d98bf4838a932f7ee6a22b55669b988e90b6710cd020fc38a4b3f124b42aaa",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-20.manifest.json": "b640f23a16d9edb2bee3635a102f27b93a62b191a72775a968b17d3711ca2786",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-20.csv": "757bb95376585827a0e745e14b9a5f1a5c00a1920f7989ff89599dccc71b904f",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-22.csv": "9dd3e505448b4731d9ed581a83bd90a5f14f7c9516b0d1520a9890d7070b3258",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-23.csv": "4d8e2d707f6a30f2ea7563f9cc706cff43d53d98d70f4f8e559018dea4954677",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-12.csv": "b8e462deaf65d7078924f682827a1c4e349a00a7f64afaaf4db77ce05b8d18b5",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-13.csv": "f043467cb87121d8894e9a9aa0c63ab5d409a1c091c46a3bb513aa02d9184f03",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-21.manifest.json": "cc0429b37233b19f72f8f583af5b20f6a21fac14b580d93513b8d10a8ae3a471",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-14.csv": "9a906d9994bfbaf45b40d07fbde1485614883811621f408a5d2f6bb5fe60ec44",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-15.csv": "bb8139183f43ac2f3cae17f8b8b9a0f6574a049111854116bd93330655e90ee2",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-22.manifest.json": "5fbe037e19f46d4f2fe1fba479d2b524408a31c45ed5a9d83e0b943d62e8c05a",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-15.manifest.json": "3f7ccd9f10c255b3dcff5d105199a4b4fad076724a7ba90045594e9779f25565",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-12.manifest.json": "f9822a8dd69e723afaf576912e6de0c8a1ee8b4b3a5dc4b86003074f78bfe886",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/preregistration_2026-11-03.md": "05fab6c032cbb8c020c2097ad9b2c929bd53fddbd121d3e1ac6d34e9c882c708",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/preregistration_2026-11-03_findings.md": "646027da2224e6b75d72cbaceedb84fd54da05fbc631d67f7f5d7741e855f196",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/preregistration_2026-11-03_seats.csv": "61a1e569a053535543a45848772f6fba909d200dfba8a63467cb07dd96119723",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/preregistration_2026-11-03.json": "a9986ff474fc82356f257de73e72981ff036293c31ea8a87c3541df1d649aeb5",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/scorecards/scorecard_asof_2026-11-23.md": "0a3e109338bbe8ba9316eb9d91bc7fa55bba2eee3e59ce44989cca1a5d9ecdd9",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/scorecards/scorecard_asof_2026-11-23.json": "fb48a3431dfeeab66114af851a96855f9b56609ee25496965497a890da811a8f",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/src/election_prediction/data/state_fetchers.py": "e88d5b41a0ecbc8fbae871d818852d734e443dd8d944e5a2e221b04e9d3dbb03",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/tests/unit/test_louisiana_capture_rounds.py": "2c273b018f6a654793ea3f77d62d31e4fe082cb6371f03cc11c3d5c44e3c9210",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/scripts/capture_daily.py": "42cc3629cb5cae399de40673e34c94fd43939367b4573058edaa8f29503fe9dc",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/tests/unit/test_capture_daily.py": "c9bf3f57cc52c05695d4d153a9af5e422f57d7b7b253a57241b3219243951cea",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/reference/certifications_2026.csv": "cbcdd9d667d546607374bb5c3a88615e4a71cf7db662355db987ac177dad19fe",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/reference/unresolved_seats_2026.csv": "94a5865c9efb05fec1ca90205e7efddf63909996f91b53f2111515fc35fee0ff",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/data/reference/results_sources_2026.csv": "148db44cc8d5b24106da9751b4bf15ba9a7c30199b2f3f999df87d27f57807d0",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/captures/intraday_2026-11-20T193952Z.json": "72e7fa020b08197947b6b21f1ce736c11791b7601b2d17d37fd0f3004526f270",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-22/projection_seats.csv": "f7a7b6c970198d36d4e3abe4153abba4cc23540169d161d2d76b2e8fed5d26d3",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-22/national_environment_2026-10-22.json": "ffbb37eb9f254c3cfaba3bbbf17570c4cfa7514e5289434fbf63ad5d76c611c4",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-29/projection_seats.csv": "554a82db0b61036ff5f3ede457ab4d46ea7bcb3aaca08dc96739e4bc0425adcb",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/refresh_2026-10-29/national_environment_2026-10-29.json": "bd6e4c6f8fa71d085c777b5e11655099b0a97a45c6a1589713286e2fca257126",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/scenario_south_texas_2026-10-29/projection_seats.csv": "3042fda8bf54fa585174b23f896a142956e7d60b21f4f757af0a4720f7683a67",
+    "/Users/alexoswald/Projects/Elections/us_election_predictions/reports/scenario_south_texas_2026-10-29/national_environment_2026-10-29.json": "f350a576c314c01c773e2d7ab17f5852c8239542b0ccf90d4d3ba92b7fe6c824"
+  },
+  "guidance": {
+    "AGENTS.md": "absent",
+    "PROJECT_CONTEXT.md": "absent",
+    "runbook_read": true,
+    "pre_election_checklist_read": true
+  },
+  "scheduler": {
+    "intended": "22:00 America/Vancouver",
+    "observed_local": "2026-11-23T15:01:55.166000-07:00",
+    "execution_matches_intended_time": false,
+    "manual_fallback_required": true,
+    "configuration_changed": false,
+    "separate_launchd_execution_verified": true
+  },
+  "remaining_work": "Re-fetch and append once on each actual free UTC day; retain Minnesota House 1 and Louisiana House 5/6 as unresolved, keep missing/unreadable states explicit, and review further certifications and revocations. Continue recounts and December runoffs through final resolution or January 4, 2027.",
+  "utah_authority_discovery": [
+    {
+      "url": "https://vote.utah.gov/historical-election-results/",
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220457758157Z/sha256=6b5e97196ab687c3991e2f510904d87b68245b35924c195ba77d402dfdba6ce1/UT_history.html.source.json",
+      "certification_of_2026_federal_results_verified": false
+    },
+    {
+      "url": "https://www.utah.gov/ltgovernor/news",
+      "receipt": "/Users/alexoswald/Projects/Elections/us_election_predictions/data/raw/source=state_canvass_evidence/state=UT/retrieved=20261123T220459090608Z/sha256=8ca7db035f0edb1a9b2871d5a0a6fcf9872c4da11793989e00753647f23b598e/UT_news.html.source.json",
+      "certification_of_2026_federal_results_verified": false
+    }
+  ],
+  "utah_certification_review": {
+    "authority_results_history_and_news_checked": true,
+    "explicit_2026_state_certification_not_verified_in_retrieved_pages": true,
+    "deadline_not_used_as_certification_evidence": true,
+    "new_attestation_entered": false
+  },
+  "verified_overnight_scheduled_run": {
+    "log": "/Users/alexoswald/Library/Logs/elections-capture/capture_2026-11-23.log",
+    "log_sha256": "d9d1d5faa7ae03efd4d9bfd93c875b6d668a9d847aef5cb565fac86f7e9cd383",
+    "started_at": "2026-11-23T05:05:03Z",
+    "snapshot": "data/raw/source=state_canvass/dataset=us_house_2026/snapshot=2026-11-23.csv",
+    "snapshot_sha256": "4d8e2d707f6a30f2ea7563f9cc706cff43d53d98d70f4f8e559018dea4954677",
+    "source_receipts_validated": 36,
+    "unattended_partial_capture_validated": true,
+    "complete_capture": false,
+    "exit_status": 1,
+    "failures": {
+      "PA": "HTTP 403"
+    },
+    "certified_contests": 21,
+    "scoreable_contests": 20
+  },
+  "aggregate_count_revisions_since_nov20_review": [
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 1
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 2
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 3
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 4
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 5
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 6
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 7
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 8
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 9
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 10
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 13
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 16
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 17
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 18
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 19
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 20
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 21
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 22
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 23
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 24
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 25
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 28
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 31
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 33
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 35
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 38
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 39
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 40
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 41
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 42
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 45
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 46
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 47
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 48
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 49
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 50
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 51
+    },
+    {
+      "state_po": "CA",
+      "office": "us_house",
+      "district_num": 52
+    },
+    {
+      "state_po": "CO",
+      "office": "us_house",
+      "district_num": 2
+    },
+    {
+      "state_po": "CO",
+      "office": "us_house",
+      "district_num": 3
+    },
+    {
+      "state_po": "CO",
+      "office": "us_house",
+      "district_num": 4
+    },
+    {
+      "state_po": "CO",
+      "office": "us_house",
+      "district_num": 7
+    },
+    {
+      "state_po": "CO",
+      "office": "us_senate",
+      "district_num": null
+    },
+    {
+      "state_po": "MD",
+      "office": "us_house",
+      "district_num": 4
+    },
+    {
+      "state_po": "MD",
+      "office": "us_house",
+      "district_num": 5
+    },
+    {
+      "state_po": "MD",
+      "office": "us_house",
+      "district_num": 6
+    },
+    {
+      "state_po": "MD",
+      "office": "us_house",
+      "district_num": 8
+    },
+    {
+      "state_po": "NE",
+      "office": "us_house",
+      "district_num": 1
+    },
+    {
+      "state_po": "NE",
+      "office": "us_house",
+      "district_num": 3
+    },
+    {
+      "state_po": "NE",
+      "office": "us_senate",
+      "district_num": null
+    },
+    {
+      "state_po": "VA",
+      "office": "us_house",
+      "district_num": 2
+    },
+    {
+      "state_po": "VA",
+      "office": "us_senate",
+      "district_num": null
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 1
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 4
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 5
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 6
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 7
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 8
+    },
+    {
+      "state_po": "WA",
+      "office": "us_house",
+      "district_num": 9
+    }
+  ],
+  "count_comparison_baseline": "Verified November 20 19:39 UTC aggregate releases, not the overnight November 23 observation.",
+  "verification": {
+    "protected_files_unchanged": true,
+    "all_saved_raw_hashes_verified": true,
+    "all_scorecards_reproduced": true,
+    "new_code_changes_or_unit_tests_this_review": false
+  },
+  "notification_decision": "DONT_NOTIFY",
+  "notification_reason": "No newly verified certification, outcome resolution, leading-party or captured coverage change; twenty contests remain scoreable and the known gaps persist.",
+  "review_completed_at": "2026-11-23T22:08:30.354034+00:00"
+}
