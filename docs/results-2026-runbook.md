@@ -739,7 +739,8 @@ exactly. There was no Senate contest in 2024, so the table by county was tried o
 file, which also gives the certified result exactly.
 
 - The 2026 files print no status word, and the House files were last changed on November 5 and 6.
-  Compare them with the state's page before attesting New Hampshire.
+  They were compared with the certified return of votes on December 25: see New Hampshire under
+  "Work of December 25".
 - The 2022 House workbooks leave the write-in cells empty, and the reader refuses them. They are
   not needed for the test.
 - The certified history counts blank and spoiled ballots as votes in New Hampshire's 2024 House
@@ -833,7 +834,7 @@ note named `<file>.filing.json`. It says how the file was fetched, what status w
 what it does and does not show. The daily capture does not read these files. It takes a results file
 only from the inbox or from a fetcher.
 
-### Work of December 25: Idaho and Rhode Island attested, Florida House 26 kept open
+### Work of December 25: Idaho, Rhode Island and New Hampshire attested, Florida House 26 kept open
 
 - **Idaho (3 seats).** The operator accepts the Secretary of State's release of November 24, 2026:
   "The Idaho Board of Canvassers officially certified the results of the November 3, 2026 General
@@ -853,6 +854,21 @@ only from the inbox or from a fetcher.
   open-meetings site lists them as approved. The 365,493 ballots they name equal the Board's own results
   export. The results on file carry the state's official flag and were last updated on the evening of that
   meeting.
+- **New Hampshire (3 seats), accepted for now.** The Governor and Executive Council voted on December 2,
+  2026 to accept and file the return of votes for US Senator and both US House districts: item 121, page 33
+  of the minutes (<https://media.sos.nh.gov/govcouncil/2026/1202/GC-Minutes-120226.pdf>). The return itself,
+  with a letter signed by the Secretary of State, prints the votes and declares the winners
+  (<https://media.sos.nh.gov/govcouncil/2026/1202/121-GC-Agenda-120226.pdf>). Copies of the page and of the
+  return are in the evidence store. Every candidate's votes equal the files on hand except one: the return
+  gives Chris Pappas 356,426 votes for Senate, the state's workbook 356,425. The margin is over 87,000
+  votes, and the operator called the one vote negligible. The ledger keeps the workbook's number, because the
+  return has no votes by county. The operator will download the Senate file again; a new file is to be
+  compared with both numbers before this entry is called final.
+- **Georgia (15 seats), not accepted.** The only statement of certification found is a post of November 20
+  on X by the Secretary of State's account
+  (<https://x.com/GaSecofState/status/2123798710014660682>). The operator does not accept a post on social
+  media as proof. Georgia stays uncertified until an official document is found; the state's own results page
+  refuses the project's client.
 - **Florida House 26.** The Democratic candidate contests the result in Leon County Circuit Court,
   saying that 2,553 votes were left out. The margin on file is 1,670 votes for the Republican candidate
   (114,581 to 112,911). On the operator's instruction the seat stays pending: it is in
