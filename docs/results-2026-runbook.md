@@ -833,7 +833,7 @@ note named `<file>.filing.json`. It says how the file was fetched, what status w
 what it does and does not show. The daily capture does not read these files. It takes a results file
 only from the inbox or from a fetcher.
 
-### Work of December 25: Idaho attested, Florida House 26 kept open
+### Work of December 25: Idaho and Rhode Island attested, Florida House 26 kept open
 
 - **Idaho (3 seats).** The operator accepts the Secretary of State's release of November 24, 2026:
   "The Idaho Board of Canvassers officially certified the results of the November 3, 2026 General
@@ -846,6 +846,13 @@ only from the inbox or from a fetcher.
   anywhere we found. The votes of all three
   contests are the same in every daily record from November 14 to December 25. They are listed in
   `data/reference/accepted_labels_2026.csv`, so a changed party total stops the state's capture.
+- **Rhode Island (3 seats).** The operator accepts the minutes of the State Board of Elections of
+  November 24, 2026: a 6 to 0 vote to certify the results of the general election, for state, federal and
+  local contests (<https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C132%5C2026%5C573476.pdf>;
+  a copy is in the evidence store). The minutes print no votes per candidate and the PDF is not signed; the
+  open-meetings site lists them as approved. The 365,493 ballots they name equal the Board's own results
+  export. The results on file carry the state's official flag and were last updated on the evening of that
+  meeting.
 - **Florida House 26.** The Democratic candidate contests the result in Leon County Circuit Court,
   saying that 2,553 votes were left out. The margin on file is 1,670 votes for the Republican candidate
   (114,581 to 112,911). On the operator's instruction the seat stays pending: it is in
