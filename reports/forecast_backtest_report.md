@@ -1,6 +1,6 @@
 # Forecast Backtest Report — P1 Baselines
 
-_Generated: 2026-12-24_
+_Generated: 2026-12-25_
 
 
 
@@ -38,7 +38,7 @@ _Generated: 2026-12-24_
 
 States are simulated with shared national + regional error (never independent).
 
-- Mean Democratic electoral votes: **274** (90% range 174–403)
+- Mean Democratic electoral votes: **275** (90% range 174–403)
 - P(Democratic EC majority ≥270): **0.48**
 
 ## House district fundamentals (district two-party Dem share)

@@ -36,7 +36,9 @@ between them. Copies belong in `data/raw/_backups/gold_of_the_first_economics_ru
 House and of the Federal Election Commission, state results and biographies that the correction tables in
 `data/reference/` and the [list of contests with one name](../reports/history_corrections_2026-12-24_one_name_races.csv)
 cite as proof. The 52 files that no other folder held are in
-`data/raw/source=history_correction_documents/retrieved=2026-12-24`, with `SHA256SUMS`. Each file name starts with the
+`data/raw/source=history_correction_documents/retrieved=2026-12-24`, with `SHA256SUMS`; two on
+Virginia's vote of 2024 (the Governor's certificate from the National Archives, a results sheet of the Federal Election
+Commission) are in `retrieved=2026-12-25`. Each file name starts with the
 first 12 signs of its checksum, so a checksum in one of the tables leads to its file. Official public documents, for
 checking only: no build reads them.
 

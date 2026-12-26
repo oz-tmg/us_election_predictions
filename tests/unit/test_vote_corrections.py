@@ -237,7 +237,7 @@ def test_the_republican_of_virginia_9_in_2002_was_on_the_ballot(tracked):
     silver, _ = medsl.standardize_silver_with_stats(
         pd.DataFrame(rows),
         "us_house",
-        figure_corrections=tracked[tracked["state_po"].eq("VA")],
+        figure_corrections=tracked[tracked["state_po"].eq("VA") & tracked["year"].eq(2002)],
         label_corrections=labels[labels["state_po"].eq("VA")],
     )
     assert not silver["uncontested_flag"].any()
@@ -247,6 +247,35 @@ def test_the_republican_of_virginia_9_in_2002_was_on_the_ballot(tracked):
         "J KATZEN": False,
         "WRITEIN": True,
     }
+
+
+def test_virginia_in_2024_has_the_votes_of_the_governors_certificate(tracked):
+    """Harris 2,335,395, Trump 2,075,085; the Clerk's book adds up to 4,505,941 with the write-ins."""
+    votes = {
+        "HARRIS, KAMALA D.": ("DEMOCRAT", 2333778),
+        "TRUMP, DONALD J.": ("REPUBLICAN", 2074097),
+        "STEIN, JILL": ("GREEN", 34880),
+        "OLIVER, CHASE": ("LIBERTARIAN", 19802),
+        "WEST, CORNEL": ("INDEPENDENT", 8975),
+        "DE LA CRUZ, CLAUDIA": ("INDEPENDENT", 8408),
+        "WRITE-IN": (None, 23348),
+    }
+    rows = [
+        _line(
+            name, party, count, state="VA", year="2024", total="4503288", writein=str(party is None).upper()
+        )
+        | {"office": "US PRESIDENT", "district": ""}
+        for name, (party, count) in votes.items()
+    ]
+    silver, stats = medsl.standardize_silver_with_stats(
+        pd.DataFrame(rows),
+        "president",
+        figure_corrections=tracked[tracked["state_po"].eq("VA") & tracked["year"].eq(2024)],
+    )
+    assert stats["vote_figures_corrected"] == 8
+    race = build_race_table(silver).iloc[0]
+    assert (race["dem_votes"], race["rep_votes"], race["total_votes"]) == (2335395, 2075085, 4505941)
+    assert quarantine.find_reconciliation_failures(silver).empty
 
 
 def test_the_contests_whose_printed_candidates_the_source_calls_write_ins(tracked):

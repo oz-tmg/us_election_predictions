@@ -1,6 +1,6 @@
 # Data-Quality Report — P0 Foundation
 
-_Generated: 2026-12-24T14:15:30+00:00Z_
+_Generated: 2026-12-26T05:38:28+00:00Z_
 
 > Scope: loaded MEDSL federal returns (silver), model-ready race table (gold),
 > and the canonical geography spine. Nonpartisan; historical/certified returns.
@@ -43,7 +43,7 @@ These races' candidate votes do not sum to the jurisdiction's reported total. Th
 
 What the raw → silver transform dropped or merged, per source:
 
-- `president` — dropped non general: 0, mode rows collapsed: 0, vote figures corrected: 5, party lines corrected: 0, party named rows kept: 4, fusion candidates merged: 42, party labels corrected: 0, unreported vote races: 0, rows: 4,775
+- `president` — dropped non general: 0, mode rows collapsed: 0, vote figures corrected: 13, party lines corrected: 0, party named rows kept: 4, fusion candidates merged: 42, party labels corrected: 0, unreported vote races: 0, rows: 4,775
 - `us_house` — dropped non general: 60, mode rows collapsed: 105, vote figures corrected: 11, party lines corrected: 9, party named rows kept: 5, fusion candidates merged: 1,143, party labels corrected: 3, unreported vote races: 3, rows: 32,141
 - `us_senate` — dropped non general: 9, mode rows collapsed: 129, vote figures corrected: 2, party lines corrected: 0, party named rows kept: 1, fusion candidates merged: 41, party labels corrected: 11, unreported vote races: 0, rows: 3,749
 
@@ -63,9 +63,9 @@ Primaries and other non-general stages are excluded so comparisons stay like-for
 
 ## Source freshness
 
-- `medsl_house_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
-- `medsl_president_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
-- `medsl_senate_1976_2024` — snapshot 2026-12-24 (0 days, fresh)
+- `medsl_house_1976_2024` — snapshot 2026-12-25 (0 days, fresh)
+- `medsl_president_1976_2024` — snapshot 2026-12-25 (0 days, fresh)
+- `medsl_senate_1976_2024` — snapshot 2026-12-25 (0 days, fresh)
 
 ## Overall
 

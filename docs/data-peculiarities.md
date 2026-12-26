@@ -16,7 +16,8 @@ smallest area with a count of its own.
 and the reason is written down. *Known, not handled*: numbers are still affected or at risk; [listed at the
 end](#open). *Watch for it*: the project is not affected, but a reader can be misled.
 
-Errors of the history were corrected on December 24, 2026, in sixteen steps. The [report][history-report] shows
+Errors of the history were corrected on December 24, 2026, in sixteen steps, and Virginia's vote for President in 2024
+on December 25. The [report][history-report] shows
 what each step changed, before and after. The sealed forecast was made before and stays as it is.
 
 ## The Ones That Change a Number

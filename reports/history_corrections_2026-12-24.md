@@ -15,7 +15,8 @@ on a score, and nothing here was compared with a result of 2026.
 
 Steps 1 to 5 were made first. A second reader checked them and found more, which led to steps 6 to 14. An
 independent check of all fourteen led to step 15. Step 16 waited for a second official document, which was found later
-on the same day. Earlier versions of this page covered steps 1 to 5, 1 to 14 and 1 to 15.
+on the same day. Earlier versions of this page covered steps 1 to 5, 1 to 14 and 1 to 15. **Step 17 was added on December
+25** and stands [apart](#step-17-virginia-2024). The lists and the tables of errors below end with step 16.
 
 ## What Was Corrected
 
@@ -225,6 +226,25 @@ party lines). By itself that one moves four House seats by up to 1.0 points and 
 - **Arizona 6 in 2006 (step 9).** The commission's book has the Libertarian on the ballot in November, the Clerk's
   book calls him a write-in. The project follows the commission.
 - **New York 18 and 21 in 1996** show the same number of blank ballots, 27,852. The Clerk's book prints it for both.
+
+## Step 17: Virginia 2024
+
+The source has 2,333,778 votes for Kamala Harris and 2,074,097 for Donald Trump in Virginia in 2024. The Governor's
+certificate and the book of the Clerk of the House have 2,335,395 and 2,075,085, together 2,605 more. The missing votes
+are those of Rockingham County. The results sheet of the Federal Election Commission has the low numbers too. A test of
+House districts found it, because one of two compilations had more votes there than the "certified" total. All seven rows
+and the total are corrected, with document, page and checksum in `data/reference/vote_corrections.csv`.
+
+Virginia's two-party share goes from 52.946 to 52.951 percent. The national share of 2024, which two of the model tables
+use, moves by 0.0002 points, and no winner changes. The average error of the presidential and Senate
+models moves by less than 0.001 points. All 51 totals of 2024 were compared with the Clerk's book. In the votes of the two
+parties only Maine (301 and 140 votes) and New York, where the Clerk lists party lines apart, also differ. The sealed
+forecast and the economic test of December 24 were made before this step and are not run again.
+
+The step changes 8 of the 25 files: `race_results` and `election_returns` (each as `.parquet` and `.csv`),
+`presidential_panel.parquet`, `senate_panel.parquet`, `race_universe_2026.parquet`, and only the date in
+`quarantined_returns.parquet`. The files as they were are in
+`data/raw/_backups/gold_and_silver_before_virginia_2024_2026-12-25`. Keep them.
 
 ## The Tables in the Main Folder
 
