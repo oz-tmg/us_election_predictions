@@ -82,9 +82,10 @@ its counties together by fewer than ten votes. So 2024 has a false zero and a fu
 a short total. Handled in code: the [reader][nv] allows exactly this difference and keeps the votes unnamed.
 
 <a id="nv-precincts"></a>**Nevada: hidden precincts** (2020, 2022, 2024). For President in 2024, 124 of 1,671
-precincts are hidden, and the others add up to 140 Democratic and 242 Republican votes less than the certified
-count. The two-party share hardly moves: by less than 0.01 points for the state and less than 0.1 for any
-county. For exact votes use certified county totals. Known, not handled (next entry).
+precincts are hidden, and the others add up to a few hundred votes less than the certified count. The exact
+gap is left out on purpose: it would say how many votes are hidden, and for whom. The two-party share hardly
+moves: by less than 0.01 points for the state and less than 0.1 for any county. For exact votes use certified
+county totals. Known, not handled (next entry).
 
 <a id="mask-code"></a>**The project's own readers take a hidden count for a number** (2020 to 2024). The MIT
 files mark a hidden count with -1 in 2020 and with an asterisk in 2022 and 2024. Two readers turn the asterisk
